@@ -11,14 +11,6 @@
       "Back extension",
       "Roman chair back extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "048913",
-      "title": "Hyperextension",
-      "url": "https://gymvisual.com/animated-gifs/1988-hyperextension.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Lower back and hips",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #048913, Hyperextension, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/1988-hyperextension.html"
-      },
       {
         "id": "bourne2017",
         "title": "Bourne, Williams, Opar, Al Najjar, Kerr & Shield 2017, impact of exercise selection on hamstring muscle activation (Br J Sports Med; PubMed 27467123)",

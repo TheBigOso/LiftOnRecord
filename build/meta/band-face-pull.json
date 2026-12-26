@@ -7,14 +7,6 @@
    "Banded face pull",
    "Band face pull with external rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7013",
-   "title": "Band Face Pull",
-   "url": "https://gymvisual.com/videos/7013-band-face-pull.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7013, Band Face Pull, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7013-band-face-pull.html"
-   },
    {
     "id": "reinold2007",
     "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

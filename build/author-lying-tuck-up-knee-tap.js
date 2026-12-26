@@ -1,4 +1,4 @@
-// Lying Tuck-up Knee Tap (GymVisual #16001; page not readable here, movement from the name and standard coaching): lying
+// Lying Tuck-up Knee Tap: lying
 // on the back on a mat, legs straight, arms reaching overhead on the mat. Curl the trunk up while pulling the knees in
 // toward the chest (balanced on the buttocks), swing the arms forward and tap both hands on the knees, then straighten the
 // legs and roll back down with the arms returning overhead. Bilateral. Body shapes from the b7-39 supine body (trunk angle

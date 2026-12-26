@@ -1,4 +1,4 @@
-// Cable Seated Front Press (GymVisual 20734; movement reference only, page not readable): seated upright on a bench with
+// Cable Seated Front Press: seated upright on a bench with
 // a near-vertical back pad (back on the pad, feet flat: planted leg contacts) between two low pulleys set out to the sides
 // and a little behind. A D-handle in each hand at shoulder height, palms forward, elbows out and under the hands. Both
 // hands press up and slightly in until the arms are long overhead, then lower to the shoulders under control: a seated

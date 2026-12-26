@@ -1,4 +1,4 @@
-// Dumbbell Incline Curl (GymVisual #031712): seated on an adjustable bench with the back pad at 60 degrees, buttocks and upper
+// Dumbbell Incline Curl: seated on an adjustable bench with the back pad at 60 degrees, buttocks and upper
 // back on the pad, head neutral, feet flat. Arms hang straight down behind the trunk line, palms forward; both arms curl with
 // the upper arms kept back, short squeeze, slow 2.5 s lower and a pause in the stretch. Bilateral.
 const L = require('./lib');

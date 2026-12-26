@@ -8,14 +8,6 @@
    "Weighted sit-up press",
    "Otis-up (dumbbell)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8755",
-   "title": "Otis-Up",
-   "url": "https://gymvisual.com/videos/8755-otis-up.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8755, Otis-Up, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/8755-otis-up.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

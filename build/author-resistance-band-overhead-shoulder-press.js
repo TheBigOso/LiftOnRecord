@@ -1,5 +1,5 @@
-// Resistance Band Overhead Shoulder Press (GymVisual, Resistance Band Overhead Shoulder Press; movement reference only,
-// page not readable): standing on the bands, feet a little wider than hip width, knees soft (planted leg contacts); one band per hand,
+// Resistance Band Overhead Shoulder Press:
+// standing on the bands, feet a little wider than hip width, knees soft (planted leg contacts); one band per hand,
 // each anchored under the ball of its own foot (anchorJoint toe_r / toe_l). The hands start at the front of the shoulders,
 // palms forward, elbows under the hands and a little forward; both arms press straight up to nearly straight over the
 // shoulders, the shoulder blades rotating up, then lower under control. The hands sit a little wider than the shoulders

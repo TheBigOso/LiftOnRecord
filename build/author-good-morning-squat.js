@@ -1,4 +1,4 @@
-// Good Morning Squat (GymVisual #10552; page not readable here, movement from the name and standard coaching): a barbell on
+// Good Morning Squat: a barbell on
 // the upper back (high bar, hands just outside the shoulders), feet about shoulder width (ankle centres 30 cm apart), toes
 // out 15 degrees, planted. From standing, a good morning: knees soft, the hips push back and the trunk hinges forward with a
 // flat back to about 60 degrees from vertical; from the bottom of the hinge the knees bend and the hips sink straight down

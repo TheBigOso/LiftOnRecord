@@ -1,5 +1,5 @@
-// Glute Bridge Alternating Tip Toe (GymVisual #20835; page not readable here, movement from the name and standard
-// coaching): supine bridge (knees, hips and shoulders in one line), then, holding the hips high, the right heel rises onto
+// Glute Bridge Alternating Tip Toe:
+// supine bridge (knees, hips and shoulders in one line), then, holding the hips high, the right heel rises onto
 // the ball of the foot and lowers, then the left, twice each, and the hips lower. Bridge solve from
 // author-glute-bridge-march.js (b6-14 makeBridge). The rising foot hands over to FK on an identical key, and its channels
 // are fitted so the ball of the foot stays where it was planted while the heel lifts (L.solvePose).

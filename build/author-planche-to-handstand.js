@@ -1,5 +1,5 @@
-// Planche to Handstand (GymVisual #24070; page not readable here, movement from the name and standard coaching: the
-// planche press, shown here from a tuck planche). Hands shoulder width on a mat, arms locked: from a tuck planche
+// Planche to Handstand.
+// Hands shoulder width on a mat, arms locked: from a tuck planche
 // (shoulders leaning ahead of the wrists, knees tucked, hips at shoulder height, feet off the floor) press up with straight
 // arms: the hips rise over the shoulders as the lean comes back over the hands, then the legs extend into a free
 // handstand; hold, then lower back down the same path to the tuck planche. Hands are arm contacts (constant targets,

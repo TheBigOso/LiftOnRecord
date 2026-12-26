@@ -1,4 +1,4 @@
-// Lever Assisted Triceps Pushdown (GymVisual #18695; movement reference only, the page could not be read): standing tall
+// Machine Assisted Triceps Pushdown: standing tall
 // at a selectorized lever pushdown station (prop kind 'lever_machine', type pulldown re-fitted: iso-lateral lever arms
 // pivoting low in front of the athlete, a horizontal handle on each arm, weight stack; no seat), feet about
 // hip width (planted leg contacts), knees soft. Hands overhand on the handles at chest height with the elbows bent and
@@ -15,7 +15,7 @@ const F = require('./families/b3-shoulders');
 
 const ID = 'lever-assisted-triceps-pushdown';
 const meta = K.writeMeta({
-  id: ID, name: 'Lever Assisted Triceps Pushdown', url: 'https://gymvisual.com/videos/18695-lever-assisted-triceps-pushdown-female.html', noCable: true,
+  id: ID, name: 'Machine Assisted Triceps Pushdown', url: '', noCable: true,
   aliases: ['Machine triceps pushdown', 'Lever pushdown, standing', 'Selectorized triceps press-down'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders'], equipment: ['Lever triceps pushdown machine (weight stack)'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow)', plane: 'Sagittal', camera: 'threeQuarter',
@@ -56,4 +56,4 @@ K.fill(R.ex, {
   Tempo: ['Pause 0.5 s at the chest', '1.2 s down, 0.4 s squeeze, 2 s up'],
 });
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Assisted Triceps Pushdown', R));
+console.log(G3.summary('Machine Assisted Triceps Pushdown', R));

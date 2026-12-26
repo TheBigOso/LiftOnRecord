@@ -1,4 +1,4 @@
-// Glute Bridge March (GymVisual #7627, page not readable; movement from the name): supine bridge (author-glute-bridge.js
+// Glute Bridge March: supine bridge (author-glute-bridge.js
 // solve via b6-14 makeBridge): lift into the bridge with knees, hips and shoulders in one line, then, keeping the pelvis high
 // and level, lift the right knee until the thigh is about vertical (hip about 62 degrees, knee 90) and set it down, then the left, and lower.
 // Alternating, one march per leg per loop. Hands planted beside the hips (arm contacts). Feet planted with leg contacts;
@@ -37,7 +37,7 @@ set('Knee flexion', 'setup', `≈${Math.round(H.kneeOf(Wl, 'r'))}°`); set('Knee
 set('Hip height', 'setup', `Hip joint ${r1(Wl.hip_r.p[1])} cm above the floor`); set('Hip height', 'peak', `${r1(Wt.hip_r.p[1])} cm, held while marching`);
 set('Lifted leg', 'setup', 'Both feet planted'); set('Lifted leg', 'peak', `Hip ${LIFT.hip}°, knee ${LIFT.knee}°; foot ${r1(H.bottomOf(Wm, 'foot_r'))} cm off the floor; pelvis level`);
 set('Tempo', 'setup', `Lying ${ph[0]} s; ${r1(ph[1] - ph[0])} s up`); set('Tempo', 'peak', `${r1(ph[2] - ph[1])} s per march (0.5 s up, 0.2 s hold, 0.5 s down), ${r1(ph[4] - ph[3])} s down`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'hipFlexion');
 console.log(`Glute Bridge March: feet x ${Bq.AX}, roll ${Bq.DP_TOP}° wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} free foot min ${footMin.toFixed(2)} peak hip ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'glute-bridge-march', rep);

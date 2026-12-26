@@ -11,14 +11,6 @@
       "Overhead dumbbell crunch",
       "Long-lever weighted crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1087312",
-      "title": "Weighted Dumbbell Crunch (hands overhead)",
-      "url": "https://gymvisual.com/videos/24281-weighted-dumbbell-crunch-hands-overhead.html",
-      "listing": "Video; data sheet: body part Waist, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1087312, Weighted Dumbbell Crunch (hands overhead), video (movement reference)",
-        "url": "https://gymvisual.com/videos/24281-weighted-dumbbell-crunch-hands-overhead.html"
-      },
       {
         "id": "crommert2021",
         "title": "Crommert, Bjerkefors, Tarassova and Ekblom 2021, abdominal muscle activation during common modifications of the trunk curl-up exercise (J Strength Cond Res 35(2):428-435; PMID 29319600)",

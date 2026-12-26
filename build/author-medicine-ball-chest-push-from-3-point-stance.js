@@ -1,5 +1,5 @@
-// Medicine Ball Chest Push from 3 Point Stance (GymVisual #3076, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): a low crouched start like a lineman's three-point stance, feet
+// Medicine Ball Chest Push from 3 Point Stance:
+// a low crouched start like a lineman's three-point stance, feet
 // planted about shoulder width, hips back and trunk leaning well forward, both hands on a medicine ball resting on the
 // floor just ahead of the feet (feet and ball are the three points). Explode up and forward: legs and hips extend while
 // the ball is pulled to the chest and pushed out forward and slightly up to arm's length (the release point is drawn;
@@ -9,7 +9,7 @@ const F = require('./families/b8-50');
 const { G } = F;
 const ID = 'medicine-ball-chest-push-from-3-point-stance';
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Chest Push from 3 Point Stance', url: 'https://gymvisual.com/animated-gifs/3076-medicine-ball-chest-push-from-3-point-stance.html',
+  id: ID, name: 'Medicine Ball Chest Push from 3 Point Stance', url: '',
   aliases: ['Three-point stance chest push', 'Lineman medicine ball push', 'Crouch-start chest pass'], bodyPart: 'Chest (pectoralis major)', secondary: ['Triceps', 'Shoulders', 'Glutes', 'Quadriceps'], equipment: ['Medicine ball'],
   mechanics: 'Compound (triple extension and push, power)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('pec'), synergist: [...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('serratus'), ...G.both('quads'), ...G.both('glute_max')], lengthened: [] },

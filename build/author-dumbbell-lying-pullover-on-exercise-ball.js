@@ -1,5 +1,5 @@
-// Dumbbell Lying Pullover on Exercise Ball (GymVisual #13790; page not readable here, movement from the name and standard
-// coaching): bridge ("table top") with the upper back and head on a 55 cm stability ball, hips lifted level with the
+// Dumbbell Lying Pullover on Exercise Ball:
+// bridge ("table top") with the upper back and head on a 55 cm stability ball, hips lifted level with the
 // shoulders, knees about 90 degrees and feet planted hip width (leg contacts). One dumbbell over the chest with both palms
 // cupping the top plate (as the bench pullover); arms nearly straight with a soft fixed bend; the dumbbell lowers in an
 // arc behind the head until the arms are about in line with the body, pauses in the stretch, then is pulled back over

@@ -1,4 +1,4 @@
-// Band Alternate Lat Pulldown with Twist (GymVisual #9843, movement reference only; the page could not be read): standing
+// Band Alternate Lat Pulldown with Twist: standing
 // facing a rack, feet a little wider than the hips, knees soft (planted leg contacts). A band is looped high round each
 // upright (in line with each shoulder); a band end in each hand, both arms reaching up and forward toward the uprights.
 // The right elbow pulls down to the side of the ribs while the chest turns about 20 degrees to the right (spine rotation,

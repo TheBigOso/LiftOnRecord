@@ -1,4 +1,4 @@
-// Lever Stack Seated Incline Chest Press (GymVisual; movement reference only, the page could not be read): seated on a
+// Machine Stack Seated Incline Chest Press: seated on a
 // selectorized incline chest press (prop kind 'lever_machine', type chest_press, weight stack, back pad reclined 35
 // degrees, horizontal handles), feet flat. Palms down (pronated): from beside the upper chest the handles ride the lever
 // arc up and forward to the arms extended. Bilateral, right arm solved on the arc and mirrored. Family
@@ -10,8 +10,8 @@ const CH = require('./families/b3-chest');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-stack-seated-incline-chest-press', name: 'Lever Stack Seated Incline Chest Press', base: 'lever-incline-hammer-chest-press',
-  url: 'https://gymvisual.com/videos/23275-lever-stack-seated-incline-chest-press-male.html',
+  id: 'lever-stack-seated-incline-chest-press', name: 'Machine Stack Seated Incline Chest Press', base: 'lever-incline-hammer-chest-press',
+  url: '',
   aliases: ['Selectorized incline chest press', 'Seated incline press machine', 'Incline chest press machine (weight stack)'],
   set: {
     'exercise.equipment': ['Selectorized incline chest press (weight stack, lever arms, horizontal handles)'],
@@ -40,4 +40,4 @@ const R = G3.arcPress(meta, {
   elbow1: (W0, S, Fr, G0, G1) => V.add(S, V.scale(V.norm(V.sub(V.add(G1, V.scale(Fr.u, -6)), S)), L.UA)),
 });
 G3.kinPress(R, { grip: 'Palms down on horizontal handles', bottom: 'with the hands beside the upper chest', rows: { Incline: [`Back pad reclined ${R.M.P.back.angle}°`, 'Hands finish above the shoulders'] } });
-console.log(G3.summary('Lever Stack Seated Incline Chest Press', R));
+console.log(G3.summary('Machine Stack Seated Incline Chest Press', R));

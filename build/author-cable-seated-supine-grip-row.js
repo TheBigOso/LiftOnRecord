@@ -1,5 +1,5 @@
-// Cable Seated Supine grip Row (GymVisual 13819; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): seated on a box facing a low pulley, feet braced on a foot plate (planted leg
+// Cable Seated Supine grip Row:
+// seated on a box facing a low pulley, feet braced on a foot plate (planted leg
 // contacts, knees bent about 25 degrees). A straight bar held underhand (palms up), hands about shoulder width. From a
 // full reach (arms long, shoulder blades forward, trunk about 14 degrees forward) the trunk comes upright as the bar is
 // rowed to the navel, the elbows staying close to the sides and travelling well back, shoulder blades drawn together;

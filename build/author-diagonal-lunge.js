@@ -1,4 +1,4 @@
-// Diagonal Lunge (GymVisual #13451; page not readable here, movement from the name and standard coaching): stand tall,
+// Diagonal Lunge: stand tall,
 // hands on hips; step forward and out at about 40 degrees with the right foot (toes turned with the step), land heel first
 // as the left heel rolls up onto the ball of the foot; lower until the front knee is about 90 degrees and the back knee
 // hovers; push off to step back. Built from author-forward-lunge.js (lunge family) with the right foot's path, its yaw
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeFamily, BALL_SHIFT } = require('./families/lunge');
 const { derive } = require('./families/b8-60');
 const meta = derive('forward-lunge', {
-  id: 'diagonal-lunge', name: 'Diagonal Lunge', url: 'https://gymvisual.com/animated-gifs/13451-diagonal-lunge.html',
+  id: 'diagonal-lunge', name: 'Diagonal Lunge', url: '',
   aliases: ['45-degree lunge', 'Forward diagonal lunge', 'Angled lunge', 'Oblique-angle lunge'],
   bodyPart: 'Thighs (quadriceps, glutes)', plane: 'Multiplanar', laterality: 'Unilateral', authoredSide: 'right',
   cues: [['setup', 'Stand tall, feet hip-width, hands on the hips.'], ['step', 'Step forward and out at about 45 degrees with the right foot, toes turned with the step.'], ['lower', 'Lower until the front knee is about 90 degrees, knee over the toes, back knee just above the floor.'], ['rise', 'Push off the front foot and step back to the start.'], ['reset', 'Stand tall and repeat; then switch sides.']],
@@ -65,6 +65,6 @@ set('Front knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}° standing`); se
 set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Diagonal Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

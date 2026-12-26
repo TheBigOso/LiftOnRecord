@@ -1,5 +1,5 @@
-// Kettlebell Half Turkish Get-Up (GymVisual #7256; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): lying on the back with a kettlebell pressed up over the right shoulder
+// Kettlebell Half Turkish Get-Up:
+// lying on the back with a kettlebell pressed up over the right shoulder
 // (grip 'rack', bell on the back of the forearm, elbow locked), right knee bent with the foot flat, left leg long and a
 // little out to the side, left arm on the floor about 45 degrees from the body. Driving through the right foot, roll up
 // onto the left elbow (the chest turns toward the bell), then press up onto the left hand to a tall sit, the right arm

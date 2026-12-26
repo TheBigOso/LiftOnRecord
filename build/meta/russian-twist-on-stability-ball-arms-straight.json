@@ -7,14 +7,6 @@
    "Swiss ball torso twist",
    "Ball bridge rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "998",
-   "title": "Russian Twist (on stability ball arms straight)",
-   "url": "https://gymvisual.com/videos/998-russian-twist-on-stability-ball-arms-straight.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #998, Russian Twist (on stability ball arms straight), video (movement reference)",
-    "url": "https://gymvisual.com/videos/998-russian-twist-on-stability-ball-arms-straight.html"
-   },
    {
     "id": "marshall2005",
     "title": "Marshall and Murphy 2005, core stability exercises on and off a Swiss ball (Arch Phys Med Rehabil 86(2):242-249)",

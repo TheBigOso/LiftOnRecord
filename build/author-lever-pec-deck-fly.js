@@ -1,4 +1,4 @@
-// Lever Pec Deck Fly (GymVisual; movement reference only, the page could not be read): seated on a pec deck (prop kind
+// Machine Pec Deck Fly: seated on a pec deck (prop kind
 // 'lever_machine', type pec_deck: two lever arms hanging from overhead axles, a forearm pad on each), back on the pad,
 // feet flat. Upper arms level with the shoulders, elbows bent 90 degrees, forearms upright against the pads; each axle is
 // lined up over its shoulder joint, so the pads turn with the forearms as the shoulders adduct horizontally. From the arms
@@ -18,4 +18,4 @@ set('Shoulder elevation', 'setup', `${d(R.poses.top.ch.shoulder_r.elev)}`); set(
 set('Lever', 'setup', `Axles over the shoulders (${M.P.pivot[0]}, ±${M.P.pivot[2]} cm)`); set('Lever', 'peak', `Arms turn ${Math.abs(R.A1)}°; pads within ${G3.offArcOf(rep)} cm of the forearms`);
 set('Tempo', 'setup', 'Pause 0.5 s open'); set('Tempo', 'peak', '1.3 s in, 0.5 s squeeze, 2 s out');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Pec Deck Fly', R));
+console.log(G3.summary('Machine Pec Deck Fly', R));

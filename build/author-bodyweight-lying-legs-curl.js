@@ -1,4 +1,4 @@
-// Bodyweight Lying Legs Curl (GymVisual #15205, movement reference only): lying face down on a mat, arms resting overhead,
+// Bodyweight Lying Legs Curl: lying face down on a mat, arms resting overhead,
 // legs long. Curl both heels toward the glutes together to about 110 degrees of knee flexion with the feet flexed, squeeze
 // briefly, and lower them slowly until the feet are just off the mat. Hips stay pressed into the mat. Bilateral.
 // Prone base from gear-g3attach.js (proneLie, armsOverhead), as author-band-lying-leg-curl.js without the band.
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const G = require('./families/gear-g3attach');
 
 const meta = M.meta({
-  id: 'bodyweight-lying-legs-curl', name: 'Bodyweight Lying Legs Curl', url: 'https://gymvisual.com/videos/15205-bodyweight-lying-legs-curl-male.html',
+  id: 'bodyweight-lying-legs-curl', name: 'Bodyweight Lying Legs Curl', url: '',
   aliases: ['Prone leg curl (no weight)', 'Lying hamstring curl, both legs'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Body weight', 'Mat'],
   mechanics: 'Isolation (knee flexion)', side: 'bilateral', cam: 'side',
   muscles: { target: ['hamstrings_r', 'hamstrings_l'], synergist: ['calves_r', 'calves_l'], stabilizer: ['glute_max_r', 'glute_max_l', 'core'], lengthened: ['quads_r', 'quads_l'] },

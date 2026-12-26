@@ -1,4 +1,4 @@
-// Sled Lying Single Leg Squat (GymVisual #23516; movement reference only, the page could not be read): one-leg vertical
+// Sled Lying Single Leg Squat: one-leg vertical
 // sled press: lying on the back on the nearly flat pad (78 degrees back from vertical) under the vertical sled (prop kind
 // 'sled', type leg_press, sled mode, rails 85 degrees to the floor), hands on the side handles. The right foot pushes the
 // middle of the plate; the left foot rests flat on the floor beside the machine. The sled comes down until the right knee

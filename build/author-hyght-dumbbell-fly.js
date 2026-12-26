@@ -1,5 +1,5 @@
-// Hyght Dumbbell Fly (GymVisual #14642; page not readable here, movement from weighttraining.guide's description of the
-// Hyght fly): back pad at 45 degrees, glutes in the crease, upper back and head on the pad, feet planted (leg contacts). A
+// Hyght Dumbbell Fly:
+// back pad at 45 degrees, glutes in the crease, upper back and head on the pad, feet planted (leg contacts). A
 // dumbbell in each hand with the palms turned up (supinated) and the elbows softly bent. From arms out to the sides at
 // shoulder level, the dumbbells sweep up and in until they meet high over the face (the arms form a V whose tip is over the
 // nose), squeeze, and return along the same arc. The palms stay up throughout: the handle runs along the trunk with the arms

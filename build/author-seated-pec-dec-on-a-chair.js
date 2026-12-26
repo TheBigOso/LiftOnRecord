@@ -1,4 +1,4 @@
-// Seated Pec Dec on a Chair (GymVisual #19591; page not readable here, movement from the name and standard coaching): a
+// Seated Pec Dec on a Chair: a
 // no-equipment "pec deck" done sitting tall near the front of a chair, feet flat (planted). The upper arms are raised out
 // to the sides at shoulder height, elbows bent 90 degrees with the forearms vertical and the palms facing forward (the
 // pec-deck pad position). Squeezing the chest, both arms swing forward in the horizontal plane until the forearms and
@@ -11,7 +11,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-pec-dec-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Pec Dec on a Chair', aliases: ['Chair pec deck', 'Seated elbow-up chest squeeze', 'No-equipment pec deck'],
-  ref: ['19591', 'https://gymvisual.com/videos/19591-seated-pec-dec-on-a-chair-male.html', 'Seated Pec Dec on a Chair', false],
+  ref: ['', '', 'Seated Pec Dec on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder horizontal adduction)', plane: 'Transverse',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'serratus*'], stabilizer: ['lat_deltoid*', 'upper_traps*', 'infraspinatus*', 'core'], lengthened: ['pec*'] },
   notes: { pec: 'Draws the upper arms together across the front of the body.', ant_deltoid: 'Helps bring the arms forward and holds them up.', serratus: 'Slides the shoulder blades forward as the elbows meet.', lat_deltoid: 'Holds the arms up at shoulder height.', upper_traps: 'Supports the raised arms.', infraspinatus: 'Holds the forearms upright (upper arm turned out).', core: 'Keeps the trunk tall.' },

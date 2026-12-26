@@ -12,14 +12,6 @@
       "Barbell bridge",
       "Loaded glute bridge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13813",
-      "title": "Barbell Glute Bridge (hands on bar)",
-      "url": "https://gymvisual.com/videos/13813-barbell-glute-bridge-hands-on-bar.html",
-      "listing": "Video (title and product number from the listing URL; the page itself could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Glute Bridge (hands on bar), video (movement reference only)",
-        "url": "https://gymvisual.com/videos/13813-barbell-glute-bridge-hands-on-bar.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

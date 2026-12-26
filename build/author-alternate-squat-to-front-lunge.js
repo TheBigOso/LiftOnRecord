@@ -1,4 +1,4 @@
-// Alternate Squat to Front Lunge (GymVisual #21199; page not readable here, movement from the name and standard coaching):
+// Alternate Squat to Front Lunge:
 // stand with the feet about hip width, hands clasped at the chest. Squat down to about parallel and stand up; then take a
 // long step forward with the right foot into a front lunge (front knee about 90 degrees, back knee just above the floor,
 // back heel up), push off the front foot and step back to standing. Squat again and lunge with the left leg. Planted feet

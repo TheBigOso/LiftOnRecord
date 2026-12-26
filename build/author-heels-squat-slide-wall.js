@@ -1,5 +1,5 @@
-// Heels Squat Slide Wall (GymVisual #20143, movement reference only; the page could not be read, so the movement is taken
-// from the name): back flat against a wall, feet about a thigh length out from it and hip width apart, heels raised on the
+// Heels Squat Slide Wall:
+// back flat against a wall, feet about a thigh length out from it and hip width apart, heels raised on the
 // balls of the feet. Slide the back down the wall until the knees are about 90 degrees, staying up on the toes, then slide
 // back up. The pelvis moves straight down along the wall; the feet stay in place on their balls. Bilateral.
 const M = require('./families/b7-32');
@@ -8,7 +8,7 @@ const { r1 } = L;
 const { makeSingle } = require('./families/single');
 
 const meta = M.meta({
-  id: 'heels-squat-slide-wall', name: 'Heels Squat Slide Wall', url: 'https://gymvisual.com/videos/20143-heels-squat-slide-wall-male.html',
+  id: 'heels-squat-slide-wall', name: 'Heels Squat Slide Wall', url: '',
   aliases: ['Heels-up wall slide squat', 'Wall slide squat on the toes'], bodyPart: 'Thighs (quadriceps)', secondary: ['Calves'], equipment: ['Body weight', 'Wall'],
   side: 'bilateral',
   muscles: { target: ['quads_r', 'quads_l'], synergist: ['calves_r', 'calves_l', 'glute_max_r', 'glute_max_l'], stabilizer: ['core', 'adductors_r', 'adductors_l'] },

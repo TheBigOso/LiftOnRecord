@@ -1,12 +1,12 @@
-// Box Single Leg Assisted Pull-up (GymVisual #20947, movement reference only; page not readable, movement from the name and
-// standard coaching): a pull-up bar with a high box underneath. Overhand grip a little wider than the shoulders, only the
+// Box Single Leg Assisted Pull-up:
+// a pull-up bar with a high box underneath. Overhand grip a little wider than the shoulders, only the
 // right foot on the box, the left leg bent and hanging free behind; at the bottom the arms are straight and the right knee
 // bent. Pull up with the arms while the one leg pushes only as much as needed, until the chin is over the bar, then lower
 // slowly. Built by b8-54 boxPull (opt single: hands planted on the bar, right foot planted on the box, left leg FK).
 // Authored with the right foot on the box; the player mirrors.
 const M = require('./families/b8-54');
 const meta = M.meta({
-  id: 'box-single-leg-assisted-pull-up', name: 'Box Single Leg Assisted Pull-up', url: 'https://gymvisual.com/videos/20947-box-single-leg-assisted-pull-up-female.html', side: 'right', laterality: 'Bilateral arms, one-leg assist (switch legs)',
+  id: 'box-single-leg-assisted-pull-up', name: 'Box Single Leg Assisted Pull-up', url: '', side: 'right', laterality: 'Bilateral arms, one-leg assist (switch legs)',
   aliases: ['One-leg box-assisted pull-up', 'Single-leg assisted pull-up', 'Box pull-up, one foot'], bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Thighs'], equipment: ['Pull-up bar', 'Plyo box'],
   difficulty: 'Intermediate', mechanics: 'Compound (vertical pull with one-leg assistance)', camera: 'threeQuarter',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'quads_r', 'glute_max_r'], stabilizer: ['core', 'infraspinatus*', 'calves_r', 'hip_flexors_l'] },

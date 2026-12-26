@@ -1,5 +1,5 @@
-// Barbell Standing Close Grip Military Press (GymVisual #2959; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width and planted, glutes and trunk braced. Overhand close grip, the hands about
+// Barbell Standing Close Grip Military Press:
+// standing tall, feet about hip width and planted, glutes and trunk braced. Overhand close grip, the hands about
 // shoulder-joint width (40 cm between the handle centres), so the elbows sit well in front of the bar at the bottom. The bar
 // starts at the front of the shoulders, is pressed past the face (head back a little, bar path pushed forward just enough to
 // clear the chin and nose) to straight arms overhead with the bar over the shoulders and the head coming back through;

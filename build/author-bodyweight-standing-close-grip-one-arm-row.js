@@ -1,5 +1,5 @@
-// Bodyweight Standing Close grip One Arm Row (GymVisual #17612; page not readable here, movement from the name and
-// standard coaching): hold a sturdy upright post (or door frame) at chest height with the right hand, feet close to its
+// Bodyweight Standing Close grip One Arm Row:
+// hold a sturdy upright post (or door frame) at chest height with the right hand, feet close to its
 // base, and lean back on a straight arm with the body straight from heels to head; row the chest toward the hand (elbow
 // close to the body, shoulder blade squeezing) so the body comes more upright, then lower back to the straight-arm lean;
 // three reps. Left arm relaxed by the side. Standing base and planted flat feet from author-standing-alternate-glute-kickback.js;
@@ -34,7 +34,7 @@ const FS = [0, 0.25, 0.5, 0.75, 1], poses = {};
 FS.forEach((f, i) => { poses[`k${i}`] = key(LEAN0 + (LEAN1 - LEAN0) * f); });
 poses.sq = key(LEAN1 - 0.6);
 const pull = (ph) => [['k1', ph, 0.3], ['k2', ph, 0.55], ['k3', ph, 0.8], ['k4', ph, 0.95], ['sq', ph, 1]];
-const back = (ph, end = 1) => [['k4', ph, 0.12], ['k3', ph, 0.35], ['k2', ph, 0.6], ['k1', ph, 0.82], ['k0', ph, end]];
+const back = (ph, end = 1) => [['k4', ph, 0.12], ['k3', ph, 0.35], ['k2', ph, 0.6], ['k1', ph, 0.82], ['k0', ph, 1]].map(([k, p, f]) => [k, p, r1(f * end * 1000) / 1000]);
 const list = [['k0', 'setup', 0], ['k0', 'setup', 1], ...pull('pull1'), ...back('back1'), ...pull('pull2'), ...back('back2'), ...pull('pull3'), ...back('back3', 0.75), ['k0', 'end']];
 const POST = { id: 'post', kind: 'box', center: [r1(HAND[0] + 5.5), 0, r1(HAND[2] - 2)], size: [6, 215, 6] };
 const ex = B.build(meta, { contacts, poses, list, props: [POST] });

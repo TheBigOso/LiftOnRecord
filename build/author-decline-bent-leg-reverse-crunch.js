@@ -1,5 +1,5 @@
-// Decline Bent Leg Reverse Crunch (GymVisual #005140; page not readable here, movement from the name and standard
-// coaching): lying head-up on a 25-degree decline bench (gear pack decline_bench), hands gripping the ankle roller behind
+// Decline Bent Leg Reverse Crunch:
+// lying head-up on a 25-degree decline bench (gear pack decline_bench), hands gripping the ankle roller behind
 // the head (planted), hips and knees bent about 90 degrees. Curl the pelvis off the board, knees toward the chest, upper
 // back on the board; roll back down. Built by g3-benches.declineHeadUp. Bilateral.
 const G = require('./families/g3-benches');

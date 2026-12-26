@@ -11,14 +11,6 @@
       "Standing incline cross-body knee drive and kick",
       "Wall mountain climber kick-through"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20012",
-      "title": "Cross Mountain Climber Kick against Wall",
-      "url": "https://gymvisual.com/videos/20012-cross-mountain-climber-kick-against-wall-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20012, Cross Mountain Climber Kick against Wall, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20012-cross-mountain-climber-kick-against-wall-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

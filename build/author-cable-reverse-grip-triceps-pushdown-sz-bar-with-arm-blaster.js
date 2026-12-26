@@ -1,5 +1,5 @@
-// Cable Reverse Grip Triceps Pushdown (SZ-bar) (with arm blaster) (GymVisual 5416, animated GIF; movement reference only,
-// the page could not be read, so the movement follows the name and standard coaching): standing facing a high pulley,
+// Cable Reverse Grip Triceps Pushdown (SZ-bar) (with arm blaster):
+// standing facing a high pulley,
 // feet about hip width (planted leg contacts), knees soft, trunk upright. An SZ (EZ-curl) cable bar is held underhand
 // (palms up, reverse grip) on its inner angled grips, about 30 cm between the hands; an arm blaster (a rigid plate across
 // the front of the trunk on a neck strap) locks the elbows at the sides, so the upper arms do not move at all. The elbows

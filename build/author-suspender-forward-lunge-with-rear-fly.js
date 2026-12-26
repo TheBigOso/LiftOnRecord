@@ -1,5 +1,5 @@
-// Suspender Forward Lunge with Rear Fly (GymVisual #14482; page not readable here, movement from the name and standard
-// coaching): facing a suspension anchor on a pull-up bar, a handle in each hand, arms long in front, straps taut, in a
+// Suspender Forward Lunge with Rear Fly:
+// facing a suspension anchor on a pull-up bar, a handle in each hand, arms long in front, straps taut, in a
 // split stance with the right foot forward (flat) and the left on the ball of the foot. Lower into the lunge (front knee
 // about 90 degrees, back knee toward the floor) with the arms long, then drive up out of the lunge while opening the
 // straight arms out to the sides into a rear fly (T); hold, bring the arms back in front. Drawn as a stationary split-stance
@@ -17,7 +17,7 @@ const ID = 'suspender-forward-lunge-with-rear-fly', ENV = (k, d) => +(process.en
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.meta({
-  id: ID, name: 'Suspender Forward Lunge with Rear Fly', url: 'https://gymvisual.com/videos/14482-suspender-forward-lunge-with-rear-fly-male.html', refTitle: 'Suspender Forward Lunge with Rear Fly',
+  id: ID, name: 'Suspender Forward Lunge with Rear Fly', url: '', refTitle: 'Suspender Forward Lunge with Rear Fly',
   aliases: ['Suspension lunge with reverse fly', 'TRX lunge to rear delt fly', 'Suspension split lunge with T fly'], bodyPart: 'Shoulders (rear deltoids)', secondary: ['Upper back', 'Thighs', 'Glutes'], equipment: ['Suspension trainer straps', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (lunge plus rear fly)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*', 'quads_r', 'glute_max_r'], synergist: ['infraspinatus*', 'lat_deltoid*', 'hamstrings_r', 'adductors_r', 'quads_l'], stabilizer: ['core', 'glute_med_r', 'calves*', 'spinal_extensors*', 'upper_traps*'] },

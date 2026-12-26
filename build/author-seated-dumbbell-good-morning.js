@@ -1,4 +1,4 @@
-// Seated Dumbbell Good Morning (GymVisual #951512): sitting tall on the end of a flat bench (45 cm), feet wide and flat, toes
+// Seated Dumbbell Good Morning: sitting tall on the end of a flat bench (45 cm), feet wide and flat, toes
 // turned out, one dumbbell held upright against the chest (goblet hold, as in the standing good morning). Hinge forward
 // from the hips with a flat back, the chest lowering between the thighs to a lean of about 50 degrees, then sit tall again.
 // The hips stay on the seat: each key pelvis pitch is solved so the hip joints keep their place over the seat and the

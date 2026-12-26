@@ -1,4 +1,4 @@
-// Barbell Hang Snatch (GymVisual #11618; page not readable here, movement from the name and standard coaching): stand tall
+// Barbell Hang Snatch: stand tall
 // with a wide snatch grip (90 cm between the handle centres, the bar at the top of the thighs), feet hip width, toes out 8
 // degrees, planted throughout (heels rise in the jump). Push the hips back and slide the bar to just above the knees (the
 // hang); jump onto the balls of the feet with a shrug, high pull with the elbows high and out, the bar passes the face and

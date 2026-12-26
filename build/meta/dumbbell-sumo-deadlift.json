@@ -7,14 +7,6 @@
    "Wide-stance dumbbell deadlift",
    "Dumbbell sumo squat deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "819212",
-   "title": "Dumbbell Sumo Deadlift (male)",
-   "url": "https://gymvisual.com/videos/19020-dumbbell-sumo-deadlift-male.html",
-   "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and thighs",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #819212, Dumbbell Sumo Deadlift (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/19020-dumbbell-sumo-deadlift-male.html"
-   },
    {
     "id": "escamilla2002",
     "title": "An electromyographic analysis of sumo and conventional style deadlifts (Med Sci Sports Exerc 34(4):682-688, 2002; PubMed 11932579)",

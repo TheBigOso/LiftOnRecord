@@ -1,4 +1,4 @@
-// Dumbbell Lying Alternate Extension (GymVisual #9137, page not readable here): lying face up on a flat bench, head, upper
+// Dumbbell Lying Alternate Extension: lying face up on a flat bench, head, upper
 // back and buttocks on the pad, feet planted (leg contacts). A dumbbell in each hand, palms facing each other, both arms
 // straight up over the shoulders. The right elbow bends, lowering the dumbbell back beside the head, and straightens while
 // the left arm holds straight; then the left arm does the same. Upper arms stay vertical (constant shoulder channels).

@@ -11,14 +11,6 @@
       "Straddle planche hold",
       "Straddle planche on the floor"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22566",
-      "title": "Straddle Planche",
-      "url": "https://gymvisual.com/videos/22566-straddle-planche.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core) and shoulders",
     "secondaryBodyParts": [
@@ -166,13 +158,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22566, Straddle Planche, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22566-straddle-planche.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or giving-way occurs.",

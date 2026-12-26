@@ -161,6 +161,6 @@ function gate(name, scan, { slide = 0, minBell = -0.5, maxJump = 8, peak = null,
 const setKin = (ex) => (prefix, field, v) => { const k = ex.exercise.kinematics.find((x) => x.measure.startsWith(prefix)); if (!k) throw new Error(`no kinematics row ${prefix}`); k[field] = v; };
 const modOf = (meta, contacts, poses, keyframes, props) => ({ schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: Object.assign(clone(meta.exercise), {}), camera: meta.camera, props: props || meta.props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) });
-const finishRef = (ex) => { ex.exercise.reference.note = NOTE; return ex; };
+const finishRef = (ex) => { return ex; };
 
 module.exports = { twoHandsAt, twoHands, bellOf, holdScan, gate, setKin, modOf, finishRef,  KB, NOTE, kbHand, kbRack, kbTwo, kbGoblet, GOBLET_OFF, gobletBell, sphereClear, KB_RACK, rackBoth, rackRight, goblet, hangRight, armsOf, withArms, copyArm, X, EQ, K, B3, H };

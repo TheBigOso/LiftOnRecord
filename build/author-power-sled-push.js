@@ -1,4 +1,4 @@
-// Power Sled Push (GymVisual; movement reference only, the page could not be read): pushing a plate-loaded power sled
+// Power Sled Push: pushing a plate-loaded power sled
 // (prop kind 'sled', type power_sled, style push; src/gear/g3lower-sled.js) across the floor. The body leans far forward
 // (root pitched 62 degrees, trunk about 57 degrees from vertical, so about 33 degrees above level; GYM-242) with the
 // knees well bent (about 40 degrees, near 60 in the swing), hands on the sled's upright poles at a constant height just

@@ -1,4 +1,4 @@
-// Cable Twisting Standing Row (GymVisual 2662; movement reference only, page not readable): standing facing a cable
+// Cable Twisting Standing Row: standing facing a cable
 // tower, feet about hip width and knees soft (planted leg contacts), a D-handle on a pulley at about waist height in the
 // right hand. From the arm reaching to the pulley with the right shoulder turned forward, the athlete rows the handle to
 // the side of the waist while the ribs and shoulders turn to the right (the pelvis follows a little, the feet stay
@@ -9,7 +9,7 @@ const { L, V, r1, K } = X;
 
 const ID = 'cable-twisting-standing-row';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Twisting Standing Row', url: 'https://gymvisual.com/animated-gifs/2662-cable-twisting-standing-row.html',
+  id: ID, name: 'Cable Twisting Standing Row', url: '',
   aliases: ['Standing one-arm cable row with rotation', 'Rotational standing cable row', 'Single-arm twisting cable row'],
   bodyPart: 'Back (lats, mid-back)', secondary: ['Waist (obliques)', 'Upper arms (biceps)'], equipment: ['Cable machine (pulley at waist height)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (row with trunk rotation)', plane: 'Transverse', uni: true,

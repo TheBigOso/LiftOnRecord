@@ -1,4 +1,4 @@
-// Cable Standing Tate Press (V bar) (GymVisual 21883; movement reference only, the page could not be read): standing tall
+// Cable Standing Tate Press (V bar): standing tall
 // facing a high pulley, feet hip width (planted leg contacts), knees soft, slight forward lean. A V-handle (drawn with
 // the cable 'bar' attachment, grip points 16 cm apart; build/families/b6-08.js VBAR) is held overhand at the upper chest
 // with the elbows flared out wide and high, as in a Tate press. The elbows straighten and press the handle down and
@@ -13,7 +13,7 @@ const K = require('./families/b7-06');
 const ID = 'cable-standing-tate-press-v-bar';
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Tate Press (V bar)', url: 'https://gymvisual.com/videos/21883-cable-standing-tate-press-v-bar-male.html',
+  id: ID, name: 'Cable Standing Tate Press (V bar)', url: '',
   aliases: ['Cable Tate press with a V-bar', 'Elbows-out cable press-down (V-bar)', 'Standing cable Tate extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (posterior deltoid)'], equipment: ['Cable machine (high pulley)', 'V-bar attachment'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

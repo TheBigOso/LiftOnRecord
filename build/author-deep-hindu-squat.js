@@ -1,4 +1,4 @@
-// Deep Hindu Squat (GymVisual #23986; movement reference only, the page could not be read): feet hip width, arms
+// Deep Hindu Squat: feet hip width, arms
 // forward; squat all the way down (about 135 degrees of knee flexion) with the heels rising onto the balls of the feet
 // in the lower half while the arms sweep down beside the legs; drive up through the balls of the feet, heels returning
 // to the floor and the arms swinging forward again. Bilateral.

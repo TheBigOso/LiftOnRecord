@@ -1,5 +1,5 @@
-// Kettlebell Suitcase Deadlift (GymVisual #11700; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall, feet hip width, one kettlebell on the floor just
+// Kettlebell Suitcase Deadlift:
+// standing tall, feet hip width, one kettlebell on the floor just
 // outside the right foot, held by the handle in the right hand at the side (neutral grip), the left arm hanging free.
 // Push the hips back and bend the knees with a flat back until the bell touches the floor beside the foot, then stand up
 // with hips and shoulders rising together, trunk square (no leaning toward the bell: the obliques resist the side pull).
@@ -12,7 +12,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('dumbbell-deadlift', {
-  id: 'kettlebell-suitcase-deadlift', name: 'Kettlebell Suitcase Deadlift', url: 'https://gymvisual.com/videos/11700-kettlebell-suitcase-deadlift-male.html',
+  id: 'kettlebell-suitcase-deadlift', name: 'Kettlebell Suitcase Deadlift', url: '',
   aliases: ['Single kettlebell suitcase deadlift', 'One-arm kettlebell deadlift', 'Kettlebell side deadlift'],
   oneSide: true,
   exercise: { equipment: ['Kettlebell'], laterality: 'Unilateral load (right hand authored; switch sides)', authoredSide: 'right', secondaryBodyParts: ['Waist (obliques)', 'Back', 'Forearms (grip)'],

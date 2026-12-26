@@ -1,5 +1,5 @@
-// Resistance Band Standing Y-Raise (GymVisual #24717, Resistance Band Standing Y-Raise; movement reference only, the page
-// could not be read here, so the movement follows the name): standing tall on the middle of the band, feet about hip width
+// Resistance Band Standing Y-Raise:
+// standing tall on the middle of the band, feet about hip width
 // (planted leg contacts), knees soft, one band end under the ball of each foot. Hands start just in front of and outside
 // the thighs, thumbs up; straight arms (soft elbows) rise in a Y, about 30 degrees in front of the frontal plane, to
 // about 135-140 degrees overhead (arms about 45 degrees out from vertical) with the thumbs pointing up and back and the

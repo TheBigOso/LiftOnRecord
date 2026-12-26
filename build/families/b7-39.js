@@ -14,7 +14,7 @@ const C = require('./core-a');
 const META = path.join(__dirname, '../meta');
 const SRC = (() => {
   const out = {};
-  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
+  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
   return out;
 })();
 const both = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`, `${i}_l`]));
@@ -39,11 +39,11 @@ function make(s) {
   }
   const muscleNotes = {};
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), n = s.notes[m] || s.notes[base]; if (n) muscleNotes[m] = n; }
-  const productRef = s.url.match(/\/(\d+)-/)[1];
+  const productRef = (s.url.match(/\/(\d+)-/) || [])[1];
   return {
     exercise: {
       id: s.id, name: s.name, aliases: s.aliases,
-      reference: { source: 'GymVisual', productRef, title: s.name, url: s.url, listing: 'Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)', note: '' },
+      reference: { source: '', productRef, title: s.name, url: s.url, listing: 'Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)', note: '' },
       type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty || 'Beginner', mechanics: s.mechanics, plane: s.plane || 'Sagittal',
       laterality: s.laterality || 'Bilateral, symmetric', authoredSide: s.authoredSide || 'bilateral',
       muscles: s.muscles,
@@ -52,7 +52,7 @@ function make(s) {
       cues: s.phases.map((p, i) => ({ id: `c${i + 1}`, phase: p[0], text: p[5] })),
       mistakes: s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix })),
       kinematics: s.kin.map(([measure, norm, sources = []]) => ({ measure, setup: '', peak: '', norm, sources })),
-      sources: [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, video (movement reference)`, url: s.url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
+      sources: [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
       safety: { cautions: [...(s.safety.cautions || []), ...TAIL_SAFETY], modify: s.safety.modify, regressions: s.safety.regressions, progressions: s.safety.progressions },
       muscleNotes,
     },
@@ -64,7 +64,7 @@ function make(s) {
     checks: Object.assign({ floorTolerance: 0.5 }, s.checks || {}),
   };
 }
-function writeMeta(s) { const m = make(s); fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1) + '\n'); return m; }
+function writeMeta(s) { const m = make(s); fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n'); return m; }
 
 /* ---------------- poses ---------------- */
 function mirrorPose(p) {

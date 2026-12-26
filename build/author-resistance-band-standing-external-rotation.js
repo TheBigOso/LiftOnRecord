@@ -1,6 +1,5 @@
-// Resistance Band Standing External Rotation (GymVisual #18909, Resistance Band Standing External Rotation; movement
-// reference only, the page could not be read here, so the movement follows the name and standard rehab coaching: the
-// elbow-at-the-side version). Standing tall, feet hip width (planted leg contacts), side-on to a power rack: the band is
+// Resistance Band Standing External Rotation.
+// Standing tall, feet hip width (planted leg contacts), side-on to a power rack: the band is
 // looped round the near upright on the athlete's left at elbow height, the right hand holds the other end. The right
 // upper arm stays by the side (elbow a fist's width from the ribs, bent 90 degrees, thumb up); the forearm swings out
 // about the upper arm from across the front of the belly to about 50 degrees out to the side while the elbow stays put,

@@ -1,4 +1,4 @@
-// Cable Lying Close Grip Curl (GymVisual #22767, movement reference only; the page could not be read): lying face up on a
+// Cable Lying Close Grip Curl: lying face up on a
 // mat, legs long, the feet toward a cable tower, both hands on a straight cable bar with a close underhand grip (about 22
 // cm between the hands) on the cable from a pulley a little above the feet, so the cable runs above the legs. The upper
 // arms lie still beside the trunk, elbows just off the mat (the elbow targets are fixed), and only the elbows bend: from
@@ -13,7 +13,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-close-grip-curl';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Close Grip Curl', url: 'https://gymvisual.com/videos/22767-cable-lying-close-grip-curl.html',
+  id: ID, name: 'Cable Lying Close Grip Curl', url: '',
   aliases: ['Supine close-grip cable curl', 'Lying cable bar curl (close grip)', 'Floor cable curl, narrow grip'], bodyPart: 'Upper arms (biceps)', secondary: ['Forearm flexors (brachialis, brachioradialis)'], equipment: ['Cable machine (low pulley)', 'Straight bar', 'Mat'],
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['biceps_r', 'biceps_l'], synergist: ['forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['ant_deltoid_r', 'ant_deltoid_l', 'core'], lengthened: ['biceps_r', 'biceps_l'] },

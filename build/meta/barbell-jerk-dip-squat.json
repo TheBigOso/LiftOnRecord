@@ -7,14 +7,6 @@
    "Barbell jerk dip",
    "Dip squat (jerk drill)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3388",
-   "title": "Barbell Jerk Dip Squat",
-   "url": "https://gymvisual.com/animated-gifs/3388-barbell-jerk-dip-squat.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs",
   "secondaryBodyParts": [
@@ -169,11 +161,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3388, Barbell Jerk Dip Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3388-barbell-jerk-dip-squat.html"
-   },
    {
     "id": "suchomel2014",
     "title": "Suchomel, Wright, Kernozek & Kline 2014, kinetic comparison of the power development between power clean variations (J Strength Cond Res 28(2):350-360)",

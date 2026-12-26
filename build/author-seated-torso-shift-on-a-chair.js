@@ -1,5 +1,5 @@
-// Seated Torso Shift on a Chair (GymVisual #25395; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair, feet flat, arms crossed on the chest. Keeping the hips still and
+// Seated Torso Shift on a Chair:
+// sitting tall on the front half of a chair, feet flat, arms crossed on the chest. Keeping the hips still and
 // the shoulders level, slide the ribcage sideways to the right (a lateral shift over the pelvis, the head staying upright),
 // pause, return through the centre and shift to the left. Both sides in one loop. The legs and pelvis stay still (stored
 // channels); the shift is an S-shaped side bend (lower spine bends toward the shift, upper spine back the other way) so
@@ -13,7 +13,7 @@ const GB = require('./families/g3-benches');
 
 const ID = 'seated-torso-shift-on-a-chair';
 const meta = F.meta({
-  id: ID, name: 'Seated Torso Shift on a Chair', url: 'https://gymvisual.com/videos/25395-seated-torso-shift-on-a-chair-male.html',
+  id: ID, name: 'Seated Torso Shift on a Chair', url: '',
   aliases: ['Seated ribcage shift', 'Seated lateral trunk shift', 'Chair rib slide'], bodyPart: 'Waist (obliques)', secondary: ['Quadratus lumborum and erectors', 'Abdominals'],
   equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (lateral trunk translation)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   camPresets: { front: { yaw: 70, pitch: 16, label: 'Front' } },

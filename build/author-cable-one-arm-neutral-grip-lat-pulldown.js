@@ -1,4 +1,4 @@
-// Cable One Arm Neutral grip Lat Pulldown (GymVisual 23238; movement reference only, page not readable): seated tall on a
+// Cable One Arm Neutral grip Lat Pulldown: seated tall on a
 // box under a high pulley, feet flat on the floor (planted leg contacts), trunk upright with a slight lean back, left hand
 // on the hip. The right hand holds a D-handle with a neutral grip (palm in). From the arm long overhead with the shoulder
 // blade lifted, the shoulder blade draws down and the elbow drives straight down to the side of the ribs, the handle
@@ -10,7 +10,7 @@ const { K, L, V, B, r1 } = P;
 
 const ID = 'cable-one-arm-neutral-grip-lat-pulldown';
 const meta = P.meta({
-  id: ID, name: 'Cable One Arm Neutral grip Lat Pulldown', url: 'https://gymvisual.com/videos/23238-cable-one-arm-neutral-grip-lat-pulldown.html',
+  id: ID, name: 'Cable One Arm Neutral grip Lat Pulldown', url: '',
   aliases: ['Single-arm lat pulldown, neutral grip', 'One-arm D-handle pulldown', 'Unilateral seated cable pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)'], equipment: ['Cable machine (high pulley)', 'D-handle', 'Box or bench seat'],
   mechanics: 'Compound (pull)', plane: 'Frontal', uni: true,

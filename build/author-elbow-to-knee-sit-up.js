@@ -1,4 +1,4 @@
-// Elbow to Knee Sit-up (GymVisual #7635, movement reference only; page not readable here). Bilateral, alternating: supine
+// Elbow to Knee Sit-up. Bilateral, alternating: supine
 // on a mat, knees bent about 90 degrees with the feet flat and anchored (planted contacts), fingertips behind the head
 // with the elbows wide. Curl up and sit up, turning the trunk on the way so the right elbow comes to the left knee at the
 // top; pause, roll back down (low back first, head last); repeat with the left elbow to the right knee. Body from

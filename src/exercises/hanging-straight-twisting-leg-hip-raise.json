@@ -11,14 +11,6 @@
       "Hanging twisting leg raise",
       "Hanging side straight leg hip raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22774",
-      "title": "Hanging Straight Twisting Leg Hip Raise",
-      "url": "https://gymvisual.com/videos/22774-hanging-straight-twisting-leg-hip-raise.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques, abs)",
     "secondaryBodyParts": [
@@ -176,11 +168,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22774, Hanging Straight Twisting Leg Hip Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22774-hanging-straight-twisting-leg-hip-raise.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

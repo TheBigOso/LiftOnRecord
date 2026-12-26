@@ -1,5 +1,5 @@
-// Reverse Lunge Chair Supported (GymVisual #25747; page not readable here, movement from the name and standard
-// coaching): standing tall beside a sturdy chair, left hand resting on top of its backrest for balance, right hand on the
+// Reverse Lunge Chair Supported:
+// standing tall beside a sturdy chair, left hand resting on top of its backrest for balance, right hand on the
 // hip. Step the left foot straight back and land on its ball, lower until the right (front) knee is about 90 degrees and
 // the back knee is just above the floor, drive up through the front heel and step back in. The right foot stays planted
 // the whole loop; the left hand stays on the chair (planted arm contact). Built on the lunge family exactly as
@@ -13,7 +13,7 @@ const { makeFamily } = require('./families/lunge');
 
 const ID = 'reverse-lunge-chair-supported';
 const meta = G.meta({
-  id: ID, name: 'Reverse Lunge Chair Supported', url: 'https://gymvisual.com/videos/25747-reverse-lunge-chair-supported-male.html',
+  id: ID, name: 'Reverse Lunge Chair Supported', url: '',
   aliases: ['Chair-assisted reverse lunge', 'Supported rear lunge', 'Reverse lunge holding a chair'], bodyPart: 'Thighs (quadriceps and glutes)', secondary: ['Hamstrings', 'Calves'], equipment: ['Chair (support)'],
   mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['hamstrings_r', 'adductors_r', 'quads_l'], stabilizer: ['glute_med_r', 'calves_r', 'core'], lengthened: ['hip_flexors_l'] },

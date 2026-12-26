@@ -58,5 +58,5 @@ What bit us building batches 6 to 8, and the fix for each. Read this before plan
 ## Process
 
 - Ryan approves every push. Show the file list, the shared-file diff and the media, then ask with an Approve button. CI or tooling changes need their own approval, even mid-PR.
-- GymVisual stays link-only. The site is blocked from the sandbox anyway, so every movement is read from its name; say so in the meta `listing` note.
+- GymVisual names and links came out of every exercise on 2026-12-25 (GYM-365). Don't add them back. Every movement is read from its name.
 - Keep helper reports short (25 lines) and log them as they arrive. Twenty reports at once is a lot of text for the integrator.

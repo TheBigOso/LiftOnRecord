@@ -1,9 +1,9 @@
-// Ring Dip (GymVisual #12851; page not readable here, movement from the name and standard coaching): support on
+// Ring Dip: support on
 // gymnastic rings hung from a pull-up bar, arms straight, rings beside the hips (neutral grip), knees bent with the feet
 // behind and the trunk leaning slightly forward. Lower until the upper arms are about parallel to the floor, keeping the
 // rings close to the body, then press back to straight arms. Built by g3-benches.dips (hands planted, each key solves the
 // root for a shoulder height and trunk lean) with the dip station swapped for rings: one strap per ring from an anchor
-// straight above the grip (b7-18 support().rings). Bilateral. "Ring Dips" (GymVisual #2170) is the same movement.
+// straight above the grip (b7-18 support().rings). Bilateral. "Ring Dips" is the same movement.
 const L = require('./lib');
 const { r1 } = L;
 const F = require('./families/b7-22');
@@ -13,7 +13,7 @@ const K = require('./families/b7-18');
 const ID = 'ring-dip';
 
 const meta = F.meta({
-  id: ID, name: 'Ring Dip', url: 'https://gymvisual.com/videos/12851-ring-dip.html',
+  id: ID, name: 'Ring Dip', url: '',
   aliases: ['Ring dips', 'Gymnastic ring dip', 'Bodyweight ring dip'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest (lower pecs)', 'Front shoulders', 'Core'],
   equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'], difficulty: 'Advanced', mechanics: 'Compound (elbow extension, shoulder flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: Object.assign({}, DIP.muscles, { lengthened: F.both('pec', 'ant_deltoid') }), notes: Object.assign({}, DIP.notes), breathing: DIP.breathing,

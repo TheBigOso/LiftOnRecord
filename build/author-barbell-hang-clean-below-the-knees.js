@@ -1,5 +1,5 @@
-// Barbell Hang Clean Below the Knees (GymVisual #20061; page not readable here, movement from the name and standard
-// coaching): author-barbell-hang-power-clean.js with a lower hang and a deeper catch. Stand tall holding the bar at the
+// Barbell Hang Clean Below the Knees:
+// author-barbell-hang-power-clean.js with a lower hang and a deeper catch. Stand tall holding the bar at the
 // thighs (overhand, 58 cm between the handle centres), feet hip width, planted; push the hips back and slide the bar down
 // past the knees to just below them (the low hang, f = 0.36 on the first-pull hinge path); jump with a shrug, elbows high
 // and out, then whip the elbows round and catch the bar on the front of the shoulders in a squat; stand tall; lower the

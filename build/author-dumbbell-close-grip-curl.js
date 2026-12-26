@@ -1,4 +1,4 @@
-// Dumbbell Close Grip Curl (GymVisual #415212): standing, two dumbbells held in line in front of the thighs with the inner
+// Dumbbell Close Grip Curl: standing, two dumbbells held in line in front of the thighs with the inner
 // ends almost touching (handle centres about 17 cm either side of the midline), palms forward. Both arms curl together with
 // the elbows close in front of the hips, the hands staying close; short squeeze, slow lower. Bilateral.
 const L = require('./lib');

@@ -1,4 +1,4 @@
-// Suspender Self Assisted Triceps Dip (GymVisual #2555) and Suspender Self Assisted Chest Dip (GymVisual #14277); pages
+// Suspender Self Assisted Triceps Dip and Suspender Self Assisted Chest Dip; pages
 // not readable here, movement from the names and standard coaching. Two suspension straps hang from a pull-up bar; the
 // athlete stands between them with a handle in each hand beside the hips (neutral grip, arms straight) and the feet flat
 // on the floor, so the legs can help. Triceps version: trunk upright, feet in front with the knees bent; lower by bending
@@ -25,7 +25,7 @@ const common = {
   guides: [{ id: 'path', kind: 'path', joint: 'neck_c7', from: 0.6, to: 2.6, label: 'Body lowers' }],
 };
 const spec = CHEST ? {
-  name: 'Suspender Self Assisted Chest Dip', url: 'https://gymvisual.com/videos/14277-suspender-self-assisted-chest-dip-female.html',
+  name: 'Suspender Self Assisted Chest Dip', url: '',
   aliases: ['Suspension assisted chest dip', 'TRX assisted chest dip', 'Suspension leaning dip'], bodyPart: 'Chest (lower pecs)', secondary: ['Triceps', 'Front shoulders', 'Core'], mechanics: 'Compound (shoulder flexion from extension, elbow extension)',
   muscles: { target: F.both('pec'), synergist: F.both('triceps', 'ant_deltoid'), stabilizer: [...F.both('serratus', 'lats', 'forearm_flexors', 'quads', 'glute_max'), 'core'], lengthened: F.both('pec', 'ant_deltoid') },
   notes: Object.assign({}, DIP.notes, F.notes2({ quads: 'Take part of the body weight as the knees bend.', glute_max: 'Helps the legs assist.' })),
@@ -34,7 +34,7 @@ const spec = CHEST ? {
   mistakes: [['Handles drifting wide', 'Keep them close to the body.'], ['Shoulders shrugging', 'Keep the shoulders pulled down.'], ['Pushing only with the legs', 'Let the arms do most of the work.'], ['Dropping too deep', 'Stop at about 90 degrees at the elbows.']],
   safety: { cautions: ['Check the anchor and the straps before each set.', 'Stop at any pinching pain at the front of the shoulder (clinical opinion).'], modify: ['More help from the legs.'], regressions: ['Bench dip with the feet on the floor.'], progressions: ['Feet further back (less leg help).', 'Ring or bar dips.'] },
 } : {
-  name: 'Suspender Self assisted Triceps Dip', url: 'https://gymvisual.com/animated-gifs/2555-suspender-self-assisted-triceps-dip.html',
+  name: 'Suspender Self assisted Triceps Dip', url: '',
   aliases: ['Suspension assisted triceps dip', 'TRX assisted dip', 'Suspension upright dip'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Front shoulders', 'Core'], mechanics: 'Compound (elbow extension, shoulder flexion from extension)',
   muscles: { target: F.both('triceps'), synergist: F.both('pec', 'ant_deltoid'), stabilizer: [...F.both('serratus', 'lats', 'forearm_flexors', 'quads', 'glute_max'), 'core'], lengthened: F.both('ant_deltoid') },
   notes: Object.assign({}, DIP.notes, F.notes2({ quads: 'Take part of the body weight as the knees bend.', glute_max: 'Helps the legs assist.' })),

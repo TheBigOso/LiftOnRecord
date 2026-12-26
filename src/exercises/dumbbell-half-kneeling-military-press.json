@@ -11,14 +11,6 @@
       "Half-kneeling double dumbbell press",
       "Kneeling DB military press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22583",
-      "title": "Dumbbell Half Kneeling Military Press",
-      "url": "https://gymvisual.com/videos/22583-dumbbell-half-kneeling-military-press.html",
-      "listing": "Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22583, Dumbbell Half Kneeling Military Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22583-dumbbell-half-kneeling-military-press.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

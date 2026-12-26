@@ -1,4 +1,4 @@
-// Lying Lat Pulldown (GymVisual #11736; movement reference only, the page could not be read): lying face up on a flat
+// Lying Lat Pulldown: lying face up on a flat
 // 42 cm bench with the head toward a cable tower, feet flat on the floor (planted). The pulley sits behind the head end of
 // the bench, a little above the chest, so the cable runs over the face. A wide lat bar (cable attachment 'bar'), overhand
 // grip about 1.5 shoulder widths: from the arms long behind the head (the "overhead" of a seated pulldown), the bar is

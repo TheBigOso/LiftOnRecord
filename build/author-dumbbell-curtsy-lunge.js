@@ -1,4 +1,4 @@
-// Dumbbell Curtsy Lunge (GymVisual #631812, performed here with a dumbbell in each hand): stand tall with the dumbbells
+// Dumbbell Curtsy Lunge: stand tall with the dumbbells
 // hanging at the sides; step the right foot back and across, landing on its ball behind and past the left heel, hips square
 // to the front; bend both knees until the front (left) knee is about 90 degrees, then drive through the left heel and step
 // the right foot back beside the left. The left foot stays planted all loop. Authored right leg stepping (the player mirrors).
@@ -42,7 +42,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.85, pose: 'unload' }, { t: 4.1, pose: 'swingIn' }, { t: 4.3, pose: 'preLand' }, { t: 4.45, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r'), B.heldProp('l')], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = K.NOTE;
+
 const HOLDS = [{ side: 'r' }, { side: 'l' }];
 const rep = K.scan(ex, { holds: HOLDS, planted: ['leg_l', 'ball_r'] });
 const fr = F.report(ex), Wb = F.fk(poses.bottom), Ws = F.fk(poses.stand);

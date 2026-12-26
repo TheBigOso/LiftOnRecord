@@ -7,14 +7,6 @@
    "Suspension trainer Y fly",
    "Strap Y lateral raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14433",
-   "title": "Suspender Y Lateral Raise",
-   "url": "https://gymvisual.com/videos/14433-suspender-y-lateral-raise-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lower trapezius, rear and side deltoids)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14433, Suspender Y Lateral Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14433-suspender-y-lateral-raise-female.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

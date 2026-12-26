@@ -1,4 +1,4 @@
-// Band One Arm Twisting Seated Delt Row (GymVisual #21839, movement reference only; the page could not be read): sitting
+// Band One Arm Twisting Seated Delt Row: sitting
 // tall on a box facing a rack, feet flat (planted leg contacts), left hand on the hip. The band is looped round the upright
 // in line with the right shoulder at shoulder height. The arm starts straight forward (palm down) with the chest turned
 // about 15 degrees to the left; the elbow pulls out and back at shoulder height while the chest turns about 25 degrees to

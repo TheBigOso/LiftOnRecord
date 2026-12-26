@@ -11,14 +11,6 @@
       "Reverse tabletop knee drive",
       "Crab cross-body knee tap"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17785",
-      "title": "Crab Knee to Elbow",
-      "url": "https://gymvisual.com/videos/17785-crab-knee-to-elbow-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques, rectus abdominis)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17785, Crab Knee to Elbow, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17785-crab-knee-to-elbow-male.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

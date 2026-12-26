@@ -1,4 +1,4 @@
-// Side Bend Plank (GymVisual #16302; page not readable here, movement from the name and standard coaching): forearm side
+// Side Bend Plank: forearm side
 // plank hip dips, right side down (the player mirrors). From the hips resting on the mat the hips lift into one straight
 // line; then the trunk bends sideways so the bottom hip dips toward the mat (without resting on it) and lifts back into
 // line, twice, and the hips lower. Contacts: right forearm (wrist IK target, elbow kept on its mat point by the root solve)

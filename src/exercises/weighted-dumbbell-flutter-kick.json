@@ -11,14 +11,6 @@
       "Flutter kicks holding a dumbbell overhead",
       "Weighted lying flutter kick"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25620",
-      "title": "Weighted Dumbbell Flutter Kick",
-      "url": "https://gymvisual.com/videos/25620-weighted-dumbbell-flutter-kick-female.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored lying on the back holding one dumbbell by its ends in both hands with straight arms over the chest while the legs flutter)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors) and waist",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25620, Weighted Dumbbell Flutter Kick, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25620-weighted-dumbbell-flutter-kick-female.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

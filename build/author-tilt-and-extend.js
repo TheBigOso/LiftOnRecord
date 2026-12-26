@@ -1,4 +1,4 @@
-// Tilt and Extend (GymVisual #21416; page not readable here, movement from the name and standard coaching): supine on the
+// Tilt and Extend: supine on the
 // mat, knees bent about 90 degrees with the feet flat (planted), palms planted by the hips. The pelvis tilts back (posterior
 // tilt: the low back flattens into the mat, buttocks down, as author-pelvic-tilt.js); holding the tilt, the right leg
 // slides out and straightens until the heel hovers just above the mat, then returns; then the left leg; then the tilt is

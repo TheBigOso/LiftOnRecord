@@ -1,4 +1,4 @@
-// Cable Standing Single Arm Horizontal Triceps Extension (GymVisual 19932; movement reference only, page not readable):
+// Cable Standing Single Arm Horizontal Triceps Extension:
 // standing side-on to a pulley set at shoulder height on the left, feet hip width (planted leg contacts), knees soft,
 // left hand on the hip. The right upper arm is held horizontal at shoulder height, pointing forward and out (about 45
 // degrees from straight ahead), palm down. From the elbow bent about 120 degrees (the hand in front of the chest, toward
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-single-arm-horizontal-triceps-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Single Arm Horizontal Triceps Extension', url: 'https://gymvisual.com/videos/19932-cable-standing-single-arm-horizontal-triceps-extension-male.html',
+  id: ID, name: 'Cable Standing Single Arm Horizontal Triceps Extension', url: '',
   aliases: ['Cable cross-body triceps extension', 'Single-arm horizontal cable triceps extension', 'Standing cable side triceps extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (isometric)'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Transverse', uni: true,

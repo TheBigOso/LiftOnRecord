@@ -1,4 +1,4 @@
-// Sled 45 degrees Deep Leg Press (GymVisual; movement reference only, the page could not be read): bilateral press on a 45-degree
+// Sled 45 degrees Deep Leg Press: bilateral press on a 45-degree
 // plate-loaded leg press sled (prop kind 'sled', type leg_press, src/gear/g3lower-sled.js). Seated with the hips on the seat
 // and the back on the pad, hands on the side handles. Feet a little wider than the hips and a little higher on the plate, toes out: the carriage slides on 45-degree rails and follows the balls of the feet, from nearly straight knees down to about 115 degrees of knee bend (thighs close to the chest, pelvis still on the seat) and back up.
 // Family gear-g3lower.js legPressAuthor, b8-05.js (meta).
@@ -6,7 +6,7 @@ const B = require('./families/b8-05');
 const G = require('./families/gear-g3lower');
 B.meta({
   id: 'sled-45-degrees-deep-leg-press', name: "Sled 45 degrees Deep Leg Press", base: 'sled-glute-dominant-leg-press', camera: false,
-  url: 'https://gymvisual.com/videos/23310-sled-45-degrees-deep-leg-press.html',
+  url: '',
   aliases: ["Deep 45-degree leg press","Full-range sled leg press","Deep incline leg press"], bodyPart: 'Hips',
   equipment: ['45-degree leg press (plate-loaded sled)', 'Weight plates'],
   measure: { name: 'kneeFlexion', min: 100, max: 125 },

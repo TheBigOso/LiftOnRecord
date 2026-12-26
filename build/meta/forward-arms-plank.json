@@ -7,14 +7,6 @@
    "Extended forearm plank",
    "Elbows-forward plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16619",
-   "title": "Forward Arms Plank",
-   "url": "https://gymvisual.com/videos/16619-forward-arms-plank-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core, anti-extension)",
   "secondaryBodyParts": [
@@ -126,11 +118,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16619, Forward Arms Plank, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16619-forward-arms-plank-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

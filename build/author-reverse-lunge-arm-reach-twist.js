@@ -1,4 +1,4 @@
-// Reverse Lunge Arm Reach Twist (GymVisual #24224; page not readable here, movement from the name and standard coaching):
+// Reverse Lunge Arm Reach Twist:
 // stand tall with the hands clasped in front of the chest; the right foot steps straight back into a reverse lunge
 // (left knee about 90 degrees, back knee just above the floor). At the bottom the arms reach straight forward and the
 // trunk rotates toward the front (left) leg, about 30 degrees through the thoracic and lumbar spine with the pelvis
@@ -11,7 +11,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'reverse-lunge-arm-reach-twist', name: 'Reverse Lunge Arm Reach Twist', url: 'https://gymvisual.com/videos/24224-reverse-lunge-arm-reach-twist-male.html',
+  id: 'reverse-lunge-arm-reach-twist', name: 'Reverse Lunge Arm Reach Twist', url: '',
   aliases: ['Reverse lunge with rotation', 'Reverse lunge reach and twist', 'Lunge with trunk twist'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Waist (obliques)', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee, ankle and trunk rotation)', plane: 'Multiplanar', laterality: 'Unilateral, alternating', side: 'right',

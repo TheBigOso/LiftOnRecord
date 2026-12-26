@@ -11,14 +11,6 @@
       "Glute-ham developer raise",
       "GHD raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "011225",
-      "title": "Glute Ham Raise",
-      "url": "https://gymvisual.com/videos/11225-glute-ham-raise-version-2.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings) and glutes",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #011225, Glute Ham Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11225-glute-ham-raise-version-2.html"
-      },
       {
         "id": "mcallister2014",
         "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

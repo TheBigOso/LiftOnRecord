@@ -1,4 +1,4 @@
-// Resistance Band Anti Rotation Dead Bug (GymVisual #23151, movement reference only; the page could not be read): lying on
+// Resistance Band Anti Rotation Dead Bug: lying on
 // the back on a mat beside a rack, hips and knees at 90 degrees, both hands together on a band held straight above the
 // chest; the band is looped round the rack upright on the right at hand height, so it pulls the arms toward the rack and
 // the trunk must resist the turn. The legs take turns reaching long toward the floor (left, then right) and returning;

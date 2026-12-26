@@ -1,5 +1,5 @@
-// Kneeling Hip Thrust (GymVisual #15541; page not readable here, movement from the name: the body-weight kneeling hip
-// hinge to tall kneeling). Bilateral: kneeling on a mat, knees about hip width, toes tucked (planted leg contacts: shins
+// Kneeling Hip Thrust.
+// Bilateral: kneeling on a mat, knees about hip width, toes tucked (planted leg contacts: shins
 // and feet stay put), hands on the hips. Sit the hips back toward the heels while the trunk hinges forward with a neutral
 // back (the thighs tilt back about 38 degrees), then drive the hips forward by squeezing the glutes until thighs and trunk
 // are upright in tall kneeling; brief squeeze, repeat. (The knee centres roll up to about 0.9 cm as the thighs tilt.) Knees stay on their floor spots: each key is a tall-kneel base

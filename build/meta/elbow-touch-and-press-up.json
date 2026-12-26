@@ -7,14 +7,6 @@
    "Elbows together and press up",
    "Bodyweight elbow touch press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18294",
-   "title": "Elbow Touch and Press-up",
-   "url": "https://gymvisual.com/videos/18294-elbow-touch-and-press-up-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored from the goal-post position (upper arms out at shoulder height, elbows bent 90 degrees, fists up): the elbows squeeze together in front of the face, open back to the goal post, then the arms press straight up overhead and come back)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18294, Elbow Touch and Press-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18294-elbow-touch-and-press-up-male.html"
-   },
    {
     "id": "botton2013",
     "title": "Botton, Wilhelm, Ughini, Pinto and Lima 2013, electromyographical analysis of the deltoid between different strength training exercises (Medicina Sportiva 17(2):67-71)",

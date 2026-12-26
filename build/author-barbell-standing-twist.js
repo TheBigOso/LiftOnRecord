@@ -1,4 +1,4 @@
-// Barbell Standing Twist (GymVisual #14577; page not readable here, movement from the name and standard coaching): a
+// Barbell Standing Twist: a
 // light bar across the upper back (high bar on the upper traps, fixed in the spine_t6 frame as in the full squat), hands
 // just outside the shoulders (80 cm between the handle centres), overhand, elbows down; feet about shoulder width and
 // planted, knees soft. The shoulders and the bar turn to the right about 40 degrees, back to the middle, then to the left

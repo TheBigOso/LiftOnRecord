@@ -1,4 +1,4 @@
-// Elevated Side Lunge (GymVisual #11529; page not readable here, movement from the name and standard coaching): a side
+// Elevated Side Lunge: a side
 // lunge onto a low step. Stand tall beside a 20 cm step, arms reaching forward; take a wide step out to the right and
 // place the whole foot on the step, sit the hips back over the right foot (left leg straight, both heels down), then push
 // back to the middle. Authored stepping right (the player mirrors for the left). Same engine and timing as
@@ -54,7 +54,7 @@ set('Stepping knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Ste
 set('Straight leg', 'setup', `≈${Math.round(F.kneeOf(Ws, 'l'))}°`); set('Straight leg', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const HB6 = require('./families/b6-16');
 const stepClr = (() => { const tl = L.R.buildTimeline(ex); let m = { d: 1e9 }; for (let i = 0; i <= 600; i++) { const W = L.R.evalPose(L.rig, tl.pose(i / 600 * ex.timeline.duration), ex.contacts); const c = HB6.boxClear(W, STEP); if (c.d < m.d) m = Object.assign(c, { t: +(i / 100).toFixed(2) }); } return m; })();
 console.log(`Elevated Side Lunge: step ${JSON.stringify(stepClr)} wide ${JSON.stringify(wideTop.root)} bottom ${JSON.stringify(bottom.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}  hipL ${JSON.stringify(poses.bottom.ch.hip_l)}`);

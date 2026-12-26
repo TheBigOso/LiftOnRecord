@@ -1,5 +1,5 @@
-// Dumbbell One Arm Hammer Press on Exercise Ball (GymVisual #3559, page not readable here: movement from the name and
-// standard coaching). Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top),
+// Dumbbell One Arm Hammer Press on Exercise Ball.
+// Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top),
 // feet flat and hip width. One dumbbell in the right hand beside the chest with a neutral grip (palm in), forearm vertical,
 // elbow about 35 degrees from the trunk; the left hand rests on the stomach. Press straight up until the arm is straight
 // over the shoulder, then lower under control while the hips stay up. Family build/families/b8-43-ball.js. Authored on the
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const BB = require('./families/b8-43-ball');
 const { S } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-hammer-press-on-exercise-ball', name: 'Dumbbell One Arm Hammer Press on Exercise Ball', url: 'https://gymvisual.com/animated-gifs/3559-dumbbell-one-arm-hammer-press-on-exercise-ball.html',
+  id: 'dumbbell-one-arm-hammer-press-on-exercise-ball', name: 'Dumbbell One Arm Hammer Press on Exercise Ball', url: '',
   aliases: ['Single-arm neutral-grip press on a stability ball', 'One-arm Swiss ball hammer press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest (pectoralis major)', 'Shoulders (front deltoid)', 'Core (obliques)', 'Hips (glutes)'], equipment: ['Dumbbell (one)', 'Stability ball'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder flexion and elbow extension)', plane: 'Sagittal', laterality: 'Unilateral (switch sides)', side: 'right',

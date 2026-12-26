@@ -8,14 +8,6 @@
    "Leg raise to hip lift",
    "Supine leg and hip raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7579",
-   "title": "Lying Leg Hip Raise on Floor",
-   "url": "https://gymvisual.com/videos/7579-lying-leg-hip-raise-on-floor.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7579, Lying Leg Hip Raise on Floor, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7579-lying-leg-hip-raise-on-floor.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

@@ -1,5 +1,5 @@
-// Cable Cross over Revers Fly (GymVisual 5008; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): standing tall between two cable towers (a crossover) with the pulleys at
+// Cable Cross over Revers Fly:
+// standing tall between two cable towers (a crossover) with the pulleys at
 // shoulder height in front, feet hip width, knees soft (planted leg contacts). The right hand holds the cable from the
 // left pulley and the left hand the cable from the right pulley (D-handles, thumbs up), so the cables cross in front of
 // the chest. From the arms long in front at shoulder height, sweep both arms out in a wide horizontal arc to a T in line

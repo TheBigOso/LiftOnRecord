@@ -1,4 +1,4 @@
-// Dumbbell Side Bend (GymVisual #040712). Authored on the right: standing tall, feet hip width (planted), one dumbbell in
+// Dumbbell Side Bend. Authored on the right: standing tall, feet hip width (planted), one dumbbell in
 // the right hand hanging at the side (neutral grip, palm to the thigh), left fingertips behind the head. Bend sideways toward the
 // dumbbell so it slides down the outside of the right thigh, then pull the trunk back up with the left obliques and
 // quadratus lumborum to just past upright. The pelvis shifts a little away from the bend; the right arm hangs straight
@@ -45,7 +45,6 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.7, pose: 'stand' }, { t: 1.5,
 const props = (meta.props || []).filter((p) => p.kind !== 'dumbbell').concat([B3.heldProp('r', 'handle')]);
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 const rep = CA.scan(ex, { lat: (W) => lat(W), handDrop: (W) => W.wrist_r.p[1], armVert: (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, -1, 0]) });
 Object.assign(rep, B3.dbLoop(ex, [{ side: 'r', grip: 'handle' }], ['thigh', 'quad', 'shank', 'calf', 'buttock', 'pelvis', 'hand_l', 'forearm_l']));

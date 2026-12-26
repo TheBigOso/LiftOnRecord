@@ -1,5 +1,5 @@
-// Resistance Band Neutral Grip Front Raise (GymVisual 22186; movement reference only, the page could not be read here, so
-// the movement follows the name): standing tall on the middle of the band, feet about hip width (planted leg contacts),
+// Resistance Band Neutral Grip Front Raise:
+// standing tall on the middle of the band, feet about hip width (planted leg contacts),
 // knees soft, one band end under the ball of each foot. Hands start in front of the thighs, palms facing each other
 // (neutral grip, thumbs up); both straight arms (soft elbows) rise straight forward, about 80 degrees in front of the
 // frontal plane, to shoulder height, then lower slowly against the band. 2 s up, 0.4 s at the top, 2.2 s down.

@@ -1,4 +1,4 @@
-// Cable Kneeling Woodchop (VERSION 3) (GymVisual 24395; movement reference only, page not readable): high-to-low cable
+// Cable Kneeling Woodchop (VERSION 3): high-to-low cable
 // chop from tall kneeling. Both knees on a mat about hip width with the toes tucked (planted leg contacts, b5-cablearms
 // tallKneel), hips extended, side-on to a cable tower with the pulley set high on the right. Both hands hold the D-handle
 // (drawn as a short cable bar, hands 10 cm apart, arms long). From the handle up by the pulley above the right shoulder,

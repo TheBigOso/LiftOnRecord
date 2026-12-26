@@ -1,4 +1,4 @@
-// Single-Arm Overhead Triceps Extension (GymVisual #615812, Dumbbell Seated Single Arm Overhead Triceps Extension):
+// Single-Arm Overhead Triceps Extension:
 // seated tall on the end of a flat bench, feet flat (planted leg contacts), the left hand resting on the left thigh.
 // One dumbbell in the right hand overhead, palm facing in (neutral grip, 'handle'). The upper arm stays still beside the
 // head, elbow pointing up (constant upper-arm direction; the humeral rotation follows the forearm so the hand stays at

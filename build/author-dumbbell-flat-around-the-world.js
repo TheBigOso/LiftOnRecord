@@ -1,11 +1,11 @@
-// Dumbbell Flat Around the World (GymVisual #10058, page not readable here: movement from the name and standard coaching).
+// Dumbbell Flat Around the World.
 // Lying on a flat bench, glutes on the seat, back and head on the pad, feet planted. A light dumbbell in each hand,
 // palms up, arms long beside the hips. Both arms sweep a wide half circle with soft elbows, about level with the bench:
 // out to the sides and on to overhead beside the head, then back the same way to the hips. Bilateral; the left arm
 // mirrors the right. Built with the b8-44 around-the-world builder on the b3-chest bench base.
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-flat-around-the-world', name: 'Dumbbell Flat Around the World', url: 'https://gymvisual.com/animated-gifs/10058-dumbbell-flat-around-the-world.html',
+  id: 'dumbbell-flat-around-the-world', name: 'Dumbbell Flat Around the World', url: '',
   aliases: ["Lying dumbbell around the world","Flat bench around the worlds","Bench dumbbell arm circles"],
   laterality: 'Bilateral (both arms together)', side: 'bilateral',
   bodyPart: 'Chest; Shoulders', secondary: ['Lats', 'Serratus anterior', 'Rotator cuff'], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Intermediate',

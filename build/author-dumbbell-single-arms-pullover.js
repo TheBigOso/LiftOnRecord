@@ -1,5 +1,5 @@
-// Dumbbell Single Arms Pullover (GymVisual #17151; page not readable here, movement from the name and standard coaching:
-// the one-arm dumbbell pullover): lying along a flat bench with the head near its end, glutes on the seat, feet planted (leg
+// Dumbbell Single Arms Pullover:
+// lying along a flat bench with the head near its end, glutes on the seat, feet planted (leg
 // contacts). One dumbbell in the right hand by the handle with a neutral grip (palm toward the midline), arm straight up
 // over the shoulder with a soft elbow (fixed 12 degrees). The dumbbell lowers in a long arc beside the head until the arm is
 // about in line with the body, pauses in the stretch, then is pulled back over the chest. The left hand rests on the

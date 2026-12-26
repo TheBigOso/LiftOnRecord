@@ -1,5 +1,5 @@
-// Barbell Finger Curls (GymVisual #19708; page not readable here, movement from the name, standard coaching and the
-// library's Dumbbell Finger Curl): seated on the end of a flat bench, feet flat (planted leg contacts), forearms along the
+// Barbell Finger Curls:
+// seated on the end of a flat bench, feet flat (planted leg contacts), forearms along the
 // tops of the thighs with the palms up and the wrists just past the knees, a light barbell in both hands (underhand, about
 // 40 cm between the handle points). The wrists bend back as the bar rolls toward the fingertips, short hold, then the
 // fingers and wrists curl it back up a little past straight with a squeeze. Limitation (as in the dumbbell version): the

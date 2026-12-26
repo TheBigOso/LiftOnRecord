@@ -1,4 +1,4 @@
-// Barbell Clean and Press (GymVisual "Barbell Clean and Press", movement reference only): power clean from the floor and a
+// Barbell Clean and Press: power clean from the floor and a
 // strict overhead press. Feet hip width, toes out 8 degrees; overhand grip just outside the shoulders (58 cm between the
 // handle centres), held the whole rep. Start like a deadlift (plates on the floor, shins to the bar, hips above the knees,
 // flat back); first pull to mid-thigh with the back angle held; second pull: hips, knees and ankles extend (onto the balls

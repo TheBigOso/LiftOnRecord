@@ -7,14 +7,6 @@
    "Prone scaption, thumbs up",
    "Incline prone full can raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15722",
-   "title": "Dumbbell Prone Full Can Exercise",
-   "url": "https://gymvisual.com/videos/15722-dumbbell-prone-full-can-exercise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored lying chest-down on a 45-degree incline bench, the straight arms rising thumbs-up between a T and a Y (about 60 degrees out from the line of the trunk) to level with the back)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rotator cuff: supraspinatus)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15722, Dumbbell Prone Full Can Exercise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15722-dumbbell-prone-full-can-exercise-male.html"
-   },
    {
     "id": "reinold2007",
     "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

@@ -1,4 +1,4 @@
-// Lever Military Press (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on a
+// Machine Military Press (plate loaded): seated on a
 // plate-loaded shoulder press (prop kind 'lever_machine', type shoulder_press, iso-lateral arms, plates on the horns), back
 // on the 8 degree pad, feet flat. Palms forward on horizontal handles: from beside the head at about chin height the
 // handles ride the lever arc up to the arms long overhead; the pivot sits low behind the seat. Bilateral, right arm solved
@@ -16,4 +16,4 @@ const R = G3.arcPress(meta, {
   elbow1: (W0, S, Fr, G0, G1) => V.add(S, V.scale(V.norm(V.sub(G1, S)), L.UA)),
 });
 G3.kinPress(R, { grip: 'Palms forward on horizontal handles', top: 'overhead', bottom: 'at the shoulders', rows: { 'Shoulder elevation': [`${G3.deg(R.poses.top.ch.shoulder_r.elev)} overhead`, `${G3.deg(R.poses.bottom.ch.shoulder_r.elev)} at the shoulders`] }, tempo: ['Pause 0.5 s overhead', '2 s down, 0.3 s pause, 1.3 s press'] });
-console.log(G3.summary('Lever Military Press (plate loaded)', R));
+console.log(G3.summary('Machine Military Press (plate loaded)', R));

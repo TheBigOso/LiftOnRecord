@@ -12,14 +12,6 @@
       "Kneeling plank shoulder tap",
       "Shoulder taps on the knees"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10493",
-      "title": "Kneeling Shoulder Tap",
-      "url": "https://gymvisual.com/videos/10493-kneeling-shoulder-tap.html",
-      "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10493, Kneeling Shoulder Tap, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/10493-kneeling-shoulder-tap.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

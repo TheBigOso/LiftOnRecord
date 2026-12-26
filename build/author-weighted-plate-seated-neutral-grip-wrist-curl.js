@@ -1,4 +1,4 @@
-// Weighted Plate Seated Neutral grip Wrist Curl (GymVisual #22915; page not read, movement from the name): seated on the end
+// Weighted Plate Seated Neutral grip Wrist Curl: seated on the end
 // of a flat bench, feet flat (planted), trunk leaning forward from the hips so the forearms lie along the thighs with the
 // thumbs up (neutral grip), wrists just past the knees, a small weight plate (25 cm) pinched by the rim in each hand. The
 // forearms stay still (one constant arm pose); only the wrists move in deviation: from ulnar deviation (plates tipped down

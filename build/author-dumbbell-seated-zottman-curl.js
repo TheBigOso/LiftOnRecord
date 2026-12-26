@@ -1,4 +1,4 @@
-// Dumbbell Seated Zottman Curl (GymVisual #25095, movement reference only): sitting tall on the end of a flat bench, feet
+// Dumbbell Seated Zottman Curl: sitting tall on the end of a flat bench, feet
 // flat, dumbbells hanging beside the bench. Curl both dumbbells up with the palms up (supinated), turn the palms down at
 // the top (pronated), lower slowly with the palms down, and turn the palms back up near the bottom. Bilateral.
 // The seated curl path is the authored module's (src/exercises/seated-dumbbell-curl.json, built by
@@ -10,7 +10,7 @@ const H = require('./families/b7-15');
 const base = require('../src/exercises/seated-dumbbell-curl.json');
 
 const m = H.meta({
-  id: 'dumbbell-seated-zottman-curl', name: 'Dumbbell Seated Zottman Curl', url: 'https://gymvisual.com/videos/25095-dumbbell-seated-zottman-curl-male.html',
+  id: 'dumbbell-seated-zottman-curl', name: 'Dumbbell Seated Zottman Curl', url: '',
   aliases: ['Seated Zottman curl', 'Zottman curl on a bench', 'Seated twist curl (palms up, palms down)'],
   bodyPart: 'Upper arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis, wrist extensors)'], equipment: ['Dumbbell (two)', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion with forearm rotation)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

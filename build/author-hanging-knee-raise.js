@@ -1,4 +1,4 @@
-// Hanging Knee Raise (GymVisual 21522, movement reference only; the page could not be read at authoring time). Dead hang
+// Hanging Knee Raise. Dead hang
 // from a free-standing pull-up bar, overhand grip a little wider than the shoulders, shoulder blades set down. Bend the
 // knees and draw them up past the hips (hips about 110 degrees, knees about 100), finishing with a small pelvic curl;
 // short hold, lower slowly without swinging. Bilateral. Hands planted on the bar (author-pull-up.js grip); each key

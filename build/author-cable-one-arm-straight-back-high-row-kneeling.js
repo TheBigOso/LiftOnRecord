@@ -1,5 +1,5 @@
-// Cable One Arm Straight Back High Row (Kneeling) (GymVisual 25912; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching): tall kneeling on a mat facing a cable column, both knees down
+// Cable One Arm Straight Back High Row (Kneeling):
+// tall kneeling on a mat facing a cable column, both knees down
 // under the hips, toes tucked (planted leg contacts, b5-cablepush tallKneel), trunk tall and straight (no lean, no twist).
 // The right hand holds a D-handle on the cable from a HIGH pulley in front and above, in line with the right shoulder; the
 // left hand rests on the hip. From the arm reaching up and forward toward the pulley (shoulder blade lifted and forward)
@@ -11,7 +11,7 @@ const B7 = require('./families/b7-03');
 const P = require('./families/b5-cablepush');
 const ID = 'cable-one-arm-straight-back-high-row-kneeling';
 const meta = B7.meta(B7.oneArmRowSpec({
-  id: ID, name: 'Cable One Arm Straight Back High Row (Kneeling)', url: 'https://gymvisual.com/videos/25912-cable-one-arm-straight-back-high-row-kneeling.html',
+  id: ID, name: 'Cable One Arm Straight Back High Row (Kneeling)', url: '',
   aliases: ['Tall-kneeling one-arm high cable row', 'Kneeling single-arm high-pulley row', 'Kneeling one-arm high row, upright trunk'],
   equipment: ['Cable machine (high pulley)', 'D-handle', 'Mat'],
   muscles: { target: ['lats_r', 'rhomboids_midtrap_r'], synergist: ['post_deltoid_r', 'biceps_r', 'lower_traps_r'], stabilizer: ['forearm_flexors_r', 'core', 'obliques*', 'glute_max*', 'spinal_extensors*'] },

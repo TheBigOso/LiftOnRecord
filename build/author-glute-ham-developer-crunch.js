@@ -1,5 +1,5 @@
-// Glute-Ham Developer Crunch (GHD sit-up; GymVisual #4164, page not readable here, movement from the name and standard
-// coaching). Seated on the round pad of a glute-ham developer (gear pack hyperextension_bench, variant 'ghd'), facing
+// Glute-Ham Developer Crunch.
+// Seated on the round pad of a glute-ham developer (gear pack hyperextension_bench, variant 'ghd'), facing
 // the foot plate: soles on the plate with the insteps hooked under the top roller (planted), knees slightly bent, arms
 // crossed on the chest. Lean back with a long trunk to about parallel with the floor (hips extended over the pad), then
 // sit up, curling the trunk toward the feet, and lower again. The legs stay fixed; the hip joint stays over the pad while
@@ -13,7 +13,7 @@ const M4 = require('./families/b4-core2');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'glute-ham-developer-crunch', name: 'Glute-Ham Developer crunch', url: 'https://gymvisual.com/videos/4164-glute-ham-developer-crunch.html',
+  id: 'glute-ham-developer-crunch', name: 'Glute-Ham Developer crunch', url: '',
   aliases: ['GHD sit-up', 'Glute-ham developer sit-up', 'GHD crunch'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Thighs (quadriceps)'], equipment: ['Glute-ham developer (GHD)'], difficulty: 'Advanced',
   mechanics: 'Trunk and hip flexion from hip extension', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

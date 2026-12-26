@@ -11,14 +11,6 @@
       "Straddle legs-up crunch",
       "Wide-leg vertical crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16706",
-      "title": "Lying Crunch Through Legs Abduction",
-      "url": "https://gymvisual.com/videos/16706-lying-crunch-through-legs-abduction-male.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16706, Lying Crunch Through Legs Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16706-lying-crunch-through-legs-abduction-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

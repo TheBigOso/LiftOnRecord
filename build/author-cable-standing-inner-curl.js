@@ -1,4 +1,4 @@
-// Cable Standing Inner Curl (GymVisual 5028; movement reference only, page not readable): standing facing a low pulley,
+// Cable Standing Inner Curl: standing facing a low pulley,
 // feet hip width (planted leg contacts), knees soft. A long straight bar (cable 'bar', 76 cm) held underhand with a wide
 // grip (about 62 cm between the hands, outside the shoulders) while the elbows stay pinned at the sides, so the forearms
 // angle out: the wide-grip curl used to bias the inner (short) head of the biceps. The elbows bend from nearly straight

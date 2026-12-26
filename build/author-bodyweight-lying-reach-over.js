@@ -1,4 +1,4 @@
-// Bodyweight Lying Reach Over (GymVisual #24126; page not readable here, movement from the name and standard coaching):
+// Bodyweight Lying Reach Over:
 // a cross-body reach crunch. Supine on a mat, knees bent with the feet flat (planted), arms resting by the sides palms
 // down. Curl the head and shoulders up and turn the upper trunk to the left while the right hand lifts and reaches
 // across the body to the outside of the left knee; the left hand stays on the mat. Lower, then the same with the left

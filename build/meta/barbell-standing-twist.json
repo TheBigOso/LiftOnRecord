@@ -7,14 +7,6 @@
    "Standing barbell rotation",
    "Barbell trunk twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Barbell Standing Twist",
-   "url": "https://gymvisual.com/videos/14577-barbell-standing-twist.html",
-   "productRef": "14577",
-   "listing": "Video (title from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement is taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -174,11 +166,6 @@
    "rhomboids_midtrap_l": "Keep the shoulder blades squeezed under the bar."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Standing Twist, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14577-barbell-standing-twist.html"
-   },
    {
     "id": "marshall2010",
     "title": "Marshall and McGill 2010, the role of axial torque in disc herniation (Clin Biomech 25:6-9), porcine model",

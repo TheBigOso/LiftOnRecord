@@ -1,4 +1,4 @@
-// Cable Straight Leg Diagonal Kickback (GymVisual #19231, movement reference only; the page could not be read): an ankle
+// Cable Straight Leg Diagonal Kickback: an ankle
 // strap on the right ankle clipped to a low pulley in front of the athlete and a little toward the left. Standing on the
 // left leg (planted contact) facing the tower, trunk hinged slightly forward, hands on the hips. The long right leg (knee
 // almost straight) sweeps back and out on a diagonal (hip extension with abduction) to about 15 degrees behind vertical
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-straight-leg-diagonal-kickback';
 const meta = M.meta({
-  id: ID, name: 'Cable Straight Leg Diagonal Kickback', url: 'https://gymvisual.com/videos/19231-cable-straight-leg-diagonal-kickback-male.html',
+  id: ID, name: 'Cable Straight Leg Diagonal Kickback', url: '',
   aliases: ['Cable diagonal glute kickback', 'Standing cable kickback, straight leg, diagonal', 'Ankle-strap diagonal hip extension'], bodyPart: 'Hips (gluteus maximus and medius)', secondary: ['Hamstrings', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap'],
   mechanics: 'Isolation (hip extension with abduction)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['glute_max_r', 'glute_med_r'], synergist: ['hamstrings_r'], stabilizer: ['glute_med_l', 'glute_max_l', 'core', 'obliques_r', 'obliques_l', 'calves_l'], lengthened: ['hip_flexors_r', 'adductors_r'] },

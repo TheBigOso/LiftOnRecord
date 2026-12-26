@@ -1,4 +1,4 @@
-// Ring Incline Plank (GymVisual #18612; page not readable here, movement from the name and standard coaching): gymnastic
+// Ring Incline Plank: gymnastic
 // rings hang at about knee to mid-thigh height (wrists 62 cm) at shoulder width (one strap per ring from a pull-up bar). Incline plank on the rings:
 // arms straight and about square to the inclined body, neutral ring grip (palms in), balls of the feet on the floor, body
 // straight. Brace (shoulder blades pushed forward, shoulders a little ahead of the hands), hold, ease off. Hands planted

@@ -1,5 +1,5 @@
-// Push up (one arm on stability ball) (GymVisual #2150, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): a push-up with the right hand on top of a small (45 cm) stability
+// Push up (one arm on stability ball):
+// a push-up with the right hand on top of a small (45 cm) stability
 // ball and the left hand flat on the floor (both planted), on the balls of the feet with the body in one line. Lower the
 // chest toward the floor (the floor-side elbow bends deeper; the body tilts toward it), then press back up. Authored with
 // the right hand on the ball; the player mirrors.
@@ -12,7 +12,7 @@ const PS = require('./families/push');
 const GA = require('./families/gear-attach');
 const ID = 'push-up-one-arm-on-stability-ball';
 const meta = G.meta({
-  id: ID, name: 'Push up (one arm on stability ball)', url: 'https://gymvisual.com/animated-gifs/2150-push-up-one-arm-on-stability-ball.html', refTitle: 'Push up (one arm on stability ball)',
+  id: ID, name: 'Push up (one arm on stability ball)', url: '', refTitle: 'Push up (one arm on stability ball)',
   aliases: ['One hand on Swiss ball push-up', 'Offset stability ball push-up', 'Staggered ball push-up'], bodyPart: 'Chest', secondary: ['Upper arms', 'Shoulders', 'Waist'], equipment: ['Stability ball'],
   mechanics: 'Compound (push)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: [...G.both('pec')], synergist: [...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('obliques'), ...G.both('serratus'), ...G.both('rotator_cuff')], lengthened: [] },

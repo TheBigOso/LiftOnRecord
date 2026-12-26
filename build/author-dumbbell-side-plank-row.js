@@ -1,4 +1,4 @@
-// Dumbbell Side Plank Row (GymVisual #17969, movement reference only): forearm side plank on the right side (right forearm
+// Dumbbell Side Plank Row: forearm side plank on the right side (right forearm
 // on the mat, feet stacked, body in one line), a dumbbell in the left (top) hand hanging straight down in front of the
 // chest. Lift into the side plank, then row the dumbbell up and back toward the top hip (elbow back along the trunk) and
 // lower it to a long arm, two reps, keeping the hips high; lower the hips. Authored on the right side (the player mirrors).
@@ -12,7 +12,7 @@ const H = require('./families/b7-15');
 const base = require('../src/exercises/side-plank.json');
 
 const m = H.meta({
-  id: 'dumbbell-side-plank-row', name: 'Dumbbell Side Plank Row', url: 'https://gymvisual.com/videos/17969-dumbbell-side-plank-row-male.html',
+  id: 'dumbbell-side-plank-row', name: 'Dumbbell Side Plank Row', url: '',
   aliases: ['Side plank dumbbell row', 'Forearm side plank row', 'Side bridge row'],
   bodyPart: 'Waist (obliques)', secondary: ['Back (lats, mid back)', 'Shoulders (rear deltoid)', 'Hips (glute medius)'], equipment: ['Dumbbell (one)', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Compound (isometric side plank with a one-arm row)', plane: 'Multiplanar', laterality: 'Unilateral (switch sides)', side: 'right',

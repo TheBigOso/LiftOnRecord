@@ -1,4 +1,4 @@
-// Incline Calf Raise (GymVisual #22394, page not readable; movement from the name and standard coaching): hips hinged about
+// Incline Calf Raise: hips hinged about
 // 45-50 degrees with the trunk inclined forward and the back long, hands on a 75 cm box in front (planted, palms down, arms
 // long), feet hip width, knees straight but soft. Both heels rise onto the balls of the feet (1 s), hold (0.8 s), lower
 // slowly (1.8 s). Read as the incline (hands-supported) version of the donkey calf raise; the reading is flagged as uncertain.
@@ -9,7 +9,7 @@ const { R, V, Q, r1, clone } = L;
 const H = require('./families/hips');
 const F = require('./families/b4-calvesglutes');
 const meta = require('./families/b8-25').spec({
-  id: 'incline-calf-raise', name: 'Incline Calf Raise', url: 'https://gymvisual.com/videos/22394-incline-calf-raise-male.html', bodyPart: 'Calves',
+  id: 'incline-calf-raise', name: 'Incline Calf Raise', url: '', bodyPart: 'Calves',
   aliases: ['Hands-supported incline calf raise', 'Leaning calf raise', 'Incline heel raise'], secondary: ['Feet and ankles'], equipment: ['Body weight', 'Box (hand support)'],
   mechanics: 'Isolation (ankle plantarflexion)',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['quads*', 'core', 'triceps*', 'serratus*'] },

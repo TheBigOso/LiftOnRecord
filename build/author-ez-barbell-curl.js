@@ -1,5 +1,5 @@
-// EZ Barbell Curl (GymVisual #1948 / #908, "EZ Barbell Curl"; page not readable here, movement from the name and the
-// library's barbell curls): standing tall, feet about hip width (planted), underhand grip on the outer cambers of an EZ curl
+// EZ Barbell Curl:
+// standing tall, feet about hip width (planted), underhand grip on the outer cambers of an EZ curl
 // bar (44 cm between the grip points), so the hands sit semi-supinated: the camber turns each hand's thumb-side axis 22
 // degrees from the bar axis toward the palm. The bar starts just off the front of the thighs; both arms curl it up about
 // pinned elbows (a small forward drift at the top), short squeeze, slow lower. The bar turns about its own axis with the

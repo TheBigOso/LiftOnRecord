@@ -1,13 +1,13 @@
-// Dumbbell Reverse grip Biceps Curl (GymVisual #5050; page not readable here, movement from the name and standard
-// coaching): standing tall, a dumbbell in each hand with an overhand grip (palms facing back). Both arms curl up together
+// Dumbbell Reverse grip Biceps Curl:
+// standing tall, a dumbbell in each hand with an overhand grip (palms facing back). Both arms curl up together
 // with the palms staying down, elbows by the sides, to about 130 degrees; short squeeze; slow lower to straight arms.
 // Bilateral. Arm channels as the batch 3 curls (b3-curls standing, axial = -plane keeps the elbow hinge sagittal).
-// (GymVisual #22557 "Dumbbell Biceps Curl Reverse" is the same movement and is not built separately.)
+//
 const L = require('./lib');
 const C = require('./families/b3-curls');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-reverse-grip-biceps-curl', name: 'Dumbbell Reverse grip Biceps Curl', url: 'https://gymvisual.com/videos/5050-dumbbell-reverse-grip-biceps-curl.html',
+  id: 'dumbbell-reverse-grip-biceps-curl', name: 'Dumbbell Reverse grip Biceps Curl', url: '',
   aliases: ['Dumbbell reverse curl', 'Overhand dumbbell curl', 'Pronated dumbbell curl', 'Dumbbell Biceps Curl Reverse'],
   bodyPart: 'Forearms (brachioradialis)', secondary: ['Upper arms (biceps, brachialis)'], equipment: ['Dumbbell (two)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

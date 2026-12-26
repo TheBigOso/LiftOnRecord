@@ -7,14 +7,6 @@
    "Overhand cable bar curl",
    "Pronated-grip cable curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19182",
-   "title": "Cable Standing Reverse Grip Curl (Straight bar)",
-   "url": "https://gymvisual.com/videos/19182-cable-standing-reverse-grip-curl-straight-bar.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (brachioradialis, wrist extensors)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19182, Cable Standing Reverse Grip Curl (Straight bar), video (movement reference)",
-    "url": "https://gymvisual.com/videos/19182-cable-standing-reverse-grip-curl-straight-bar.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

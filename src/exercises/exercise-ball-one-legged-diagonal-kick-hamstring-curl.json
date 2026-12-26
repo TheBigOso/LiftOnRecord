@@ -10,14 +10,6 @@
       "Single-leg stability ball curl with diagonal kick",
       "Swiss ball one-leg hamstring curl and kick"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13796",
-      "title": "Exercise Ball One Legged Diagonal Kick Hamstring Curl",
-      "url": "https://gymvisual.com/videos/13796-exercise-ball-one-legged-diagonal-kick-hamstring-curl.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings)",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13796, Exercise Ball One Legged Diagonal Kick Hamstring Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13796-exercise-ball-one-legged-diagonal-kick-hamstring-curl.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

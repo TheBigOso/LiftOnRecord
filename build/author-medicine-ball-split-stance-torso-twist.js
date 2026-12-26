@@ -1,5 +1,5 @@
-// Medicine Ball Split Stance Torso Twist (GymVisual #23064; page not readable here, movement from the name and standard
-// coaching): standing in a split stance (right foot forward, both feet flat and planted, knees soft), a medicine ball held
+// Medicine Ball Split Stance Torso Twist:
+// standing in a split stance (right foot forward, both feet flat and planted, knees soft), a medicine ball held
 // in both hands in front of the chest with the arms nearly straight. Keeping the hips mostly square and the feet planted,
 // rotate the trunk and the ball to the right, back through the middle, then to the left, and back. The rotation is
 // shared between the pelvis (a little) and the thoracic and lumbar spine (most); the arms are solved onto the ball each
@@ -14,7 +14,7 @@ const F = require('./families/b7-17');
 const ID = 'medicine-ball-split-stance-torso-twist', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Split Stance Torso Twist', url: 'https://gymvisual.com/videos/23064-medicine-ball-split-stance-torso-twist-male.html', refTitle: 'Medicine Ball Split Stance Torso Twist',
+  id: ID, name: 'Medicine Ball Split Stance Torso Twist', url: '', refTitle: 'Medicine Ball Split Stance Torso Twist',
   aliases: ['Split-stance med ball rotation', 'Staggered-stance ball twist', 'Standing medicine ball trunk rotation'], bodyPart: 'Waist (obliques)', secondary: ['Core', 'Shoulders'], equipment: ['Medicine ball'],
   mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['obliques*', 'core'], synergist: ['spinal_extensors*', 'ant_deltoid*', 'lat_deltoid*'], stabilizer: ['glute_max*', 'glute_med*', 'quads*', 'calves*', 'forearm_flexors*'] },

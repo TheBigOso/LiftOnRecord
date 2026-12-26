@@ -1,4 +1,4 @@
-// Cluster (GymVisual #11911; page not readable here, movement from the name and standard coaching): a squat clean
+// Cluster: a squat clean
 // into a thruster. From the floor, feet about hip width (toes out 15 degrees, planted; heels rise in the jump), overhand grip
 // just outside the shoulders (58 cm between the handle centres): first pull with the back angle held, jump and shrug, pull
 // under and catch the bar on the front of the shoulders in a full front squat, then drive straight out of the bottom and

@@ -7,14 +7,6 @@
    "Plate front raise with rotation",
    "Front raise steering wheel"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24299",
-   "title": "Weighted Plate Front Rotation Raise",
-   "url": "https://gymvisual.com/videos/24299-weighted-plate-front-rotation-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored holding a weight plate by its rim at 3 and 9 o'clock, raising it with straight arms to shoulder height, turning it like a steering wheel to one side and then the other, back to level and lowering it)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24299, Weighted Plate Front Rotation Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24299-weighted-plate-front-rotation-raise-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

@@ -10,14 +10,6 @@
       "Smith machine seated wrist curl",
       "Smith wrist curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22812",
-      "title": "Smith Seated Wrist Curl",
-      "url": "https://gymvisual.com/videos/22812-smith-seated-wrist-curl.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [],
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Seated Wrist Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22812-smith-seated-wrist-curl.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

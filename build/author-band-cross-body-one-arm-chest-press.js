@@ -1,5 +1,5 @@
-// Band Cross Body One Arm Chest Press (GymVisual 9447; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching). Staggered stance (right foot forward, knees soft, planted leg
+// Band Cross Body One Arm Chest Press.
+// Staggered stance (right foot forward, knees soft, planted leg
 // contacts) with the back to a rack; one band looped round the right upright at about shoulder height, the right hand
 // holding the other end beside the right chest (elbow back and out, palm down); the left hand on the hip. The right hand
 // presses forward and across the body until it is in front of the left side of the chest, arm nearly straight, then

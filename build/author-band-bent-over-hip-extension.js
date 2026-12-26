@@ -1,4 +1,4 @@
-// Band Bent over Hip Extension (GymVisual 9344; movement reference only, page not readable): standing on the left leg
+// Band Bent over Hip Extension: standing on the left leg
 // (planted contact, knee soft), hinged forward about 50 degrees from the hips with a flat back, both hands braced on a
 // box in front (planted hand contacts, palms down) holding the two ends of a band that is looped round the right foot
 // (band anchored to the moving foot, two strands up to the hands). The nearly straight right leg pushes back from the

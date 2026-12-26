@@ -1,5 +1,5 @@
-// Dumbbell Bicep Curl on Exercise Ball with Leg Raised (GymVisual #3589; page not readable here, movement from the name and
-// standard coaching): sitting tall on top of a 55 cm stability ball (gear pack stability_ball), left foot flat on the floor
+// Dumbbell Bicep Curl on Exercise Ball with Leg Raised:
+// sitting tall on top of a 55 cm stability ball (gear pack stability_ball), left foot flat on the floor
 // (planted leg contact), right leg lifted straight out in front at about seat height. Both dumbbells curl together, palms
 // forward, elbows by the sides; short squeeze, slow lower; the raised leg and the trunk stay still. The buttocks rest on
 // the ball (build/families/b8-45.js restOn). Arm states as author-dumbbell-biceps-curl.js. Authored with the right leg

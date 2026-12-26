@@ -1,4 +1,4 @@
-// Barbell Deadlift (GymVisual "Barbell Deadlift"): conventional deadlift from the floor. Feet about hip width under the
+// Barbell Deadlift: conventional deadlift from the floor. Feet about hip width under the
 // bar, toes out 8 degrees, both feet planted. Overhand grip, hands just outside the knees (54 cm between the handle
 // centres), arms straight. The rep starts with the plates resting on the floor (bar over mid-foot, shins just behind the
 // bar, hips above the knees, shoulders a little in front of the bar, flat back), pulls up with the bar sliding up the shins

@@ -7,14 +7,6 @@
    "Seated Russian twist",
    "Bodyweight Russian twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "068712",
-   "title": "Russian Twist",
-   "url": "https://gymvisual.com/videos/7448-russian-twist.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #068712, Russian Twist, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7448-russian-twist.html"
-   },
    {
     "id": "torso2015",
     "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)",

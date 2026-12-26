@@ -1,4 +1,4 @@
-// Lying Hyperextension Hold (GymVisual reference: page not readable here, movement from the name and standard coaching):
+// Lying Hyperextension Hold:
 // prone on a mat, fingertips behind the head; lift the chest and hold it (6 s shown), then lower.
 // Built by g3-benches.floorExt (prone lying pose of author-superman.js; pelvis fixed, chest lifts by spine extension).
 // Bilateral.

@@ -1,4 +1,4 @@
-// Barbell Seated Good morning (GymVisual "Barbell Seated Good morning", movement reference only): sitting tall on the end of
+// Barbell Seated Good morning: sitting tall on the end of
 // a flat bench (45 cm), feet wide and flat, toes turned out; a barbell across the upper traps as in a high-bar back squat
 // (fixed in the upper-trunk frame, so it rides with the trunk), hands 80 cm apart just outside the shoulders, elbows down,
 // shoulder blades squeezed back to make the shelf. Hinge forward from the hips with a flat back to a lean of about 50

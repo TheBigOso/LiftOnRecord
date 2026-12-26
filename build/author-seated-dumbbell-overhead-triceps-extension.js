@@ -1,4 +1,4 @@
-// Seated Dumbbell Overhead Triceps Extension (GymVisual #218812, Dumbbell Seated Triceps Extension): seated on an
+// Seated Dumbbell Overhead Triceps Extension: seated on an
 // adjustable bench with the back pad at 82 degrees, buttocks on the seat and the back on the pad, feet flat on the floor
 // (planted leg contacts). One dumbbell held overhead in both hands (grip 'end' on the right hand with an offset tuned on
 // the skinned mesh; the left hand mirrored on the other side of the handle, palms facing each other).

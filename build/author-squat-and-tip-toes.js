@@ -1,4 +1,4 @@
-// Squat and Tip Toes (GymVisual #18398; page not readable here, movement from the name and standard coaching): feet
+// Squat and Tip Toes: feet
 // about hip width, toes out 10 degrees, arms reaching forward at shoulder height. Squat to thighs about parallel, stand
 // up, and keep going up onto the balls of the feet (heels about 30 degrees up), pause, lower the heels. The balls of the
 // feet never move (each foot pivots about a fixed point under the ball, as author-standing-calf-raise.js). Bilateral.
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'squat-and-tip-toes', name: 'Squat and Tip Toes', url: 'https://gymvisual.com/videos/18398-squat-and-tip-toes-male.html',
+  id: 'squat-and-tip-toes', name: 'Squat and Tip Toes', url: '',
   aliases: ['Squat to calf raise', 'Squat with heel raise', 'Squat to tiptoe'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Calves', 'Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

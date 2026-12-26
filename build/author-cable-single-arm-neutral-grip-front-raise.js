@@ -1,4 +1,4 @@
-// Cable Single Arm Neutral Grip Front Raise (GymVisual; movement reference only, the page could not be read): standing tall
+// Cable Single Arm Neutral Grip Front Raise: standing tall
 // facing away from a low pulley set behind and a little out to the right, feet hip width (planted leg contacts), knees
 // soft, left hand on the hip. The right hand holds a D-handle in front of the right thigh with a neutral grip (palm facing
 // in, thumb forward). With the elbow soft and fixed the arm rises straight forward to shoulder height, the thumb leading
@@ -11,7 +11,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-single-arm-neutral-grip-front-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Single Arm Neutral Grip Front Raise', url: 'https://gymvisual.com/videos/14902-cable-single-arm-neutral-grip-front-raise.html',
+  id: ID, name: 'Cable Single Arm Neutral Grip Front Raise', url: '',
   aliases: ['One-arm cable front raise, thumb up', 'Single-arm cable hammer front raise', 'Cable neutral-grip front raise, one arm'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest', 'Serratus anterior', 'Trapezius'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Sagittal', uni: true,

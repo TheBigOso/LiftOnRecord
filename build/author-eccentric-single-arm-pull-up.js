@@ -1,4 +1,4 @@
-// Eccentric Single Arm Pull-up (GymVisual #23869; page not readable here, movement from the name and standard coaching):
+// Eccentric Single Arm Pull-up:
 // the one-arm negative. From a two-hand hang on a free-standing pull-up bar (right hand overhand near the middle, left
 // hand about 30 cm to its left), pull up with both arms until the chin clears the bar, let go with the left hand, then
 // lower as slowly as possible (about 4 s) on the right arm alone, free arm out to the side. At the bottom the left hand
@@ -11,7 +11,7 @@ const { B, PULL } = F;
 
 const ID = 'eccentric-single-arm-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Eccentric Single Arm Pull-up', url: 'https://gymvisual.com/videos/23869-eccentric-single-arm-pull-up-male.html',
+  id: ID, name: 'Eccentric Single Arm Pull-up', url: '',
   aliases: ['One-arm pull-up negative', 'Single-arm negative pull-up', 'One-arm eccentric pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core and obliques'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (two-arm pull, then unilateral eccentric shoulder flexion and elbow extension)', plane: 'Sagittal', side: 'right', cam: 'front',
   muscles: { target: ['lats_r', 'biceps_r'], synergist: ['lats_l', 'biceps_l', 'rhomboids_midtrap_r', 'post_deltoid_r', 'pec_r', 'forearm_flexors_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'triceps_r', 'infraspinatus_r', 'serratus_r', 'lat_deltoid_l'], lengthened: [] },

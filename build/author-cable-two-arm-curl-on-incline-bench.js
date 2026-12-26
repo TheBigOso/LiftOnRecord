@@ -1,4 +1,4 @@
-// Cable Two Arm Curl on Incline Bench (GymVisual #3582, movement reference only; the page could not be read): seated on an
+// Cable Two Arm Curl on Incline Bench: seated on an
 // adjustable bench with the back pad at 55 degrees, buttocks and upper back on the pad, feet flat, between two cable
 // towers whose low pulleys sit behind the bench, one on each side. A D-handle in each hand (palms forward); the cables run
 // back and down from the hands to the pulleys, past the sides of the bench. The arms hang behind the trunk line (long-head
@@ -13,7 +13,7 @@ const EQ = require('./families/equip');
 const M = require('./families/b7-05');
 const ID = 'cable-two-arm-curl-on-incline-bench';
 const meta = M.meta({
-  id: ID, name: 'Cable Two Arm Curl on Incline Bench', url: 'https://gymvisual.com/animated-gifs/3582-cable-two-arm-curl-on-incline-bench.html',
+  id: ID, name: 'Cable Two Arm Curl on Incline Bench', url: '',
   aliases: ['Incline bench cable curl', 'Two-arm incline cable curl (low pulleys behind)', 'Cable incline biceps curl'], bodyPart: 'Upper arms (biceps)', secondary: ['Forearm flexors (brachioradialis)', 'Front of the shoulders (isometric)'], equipment: ['Cable crossover (two low pulleys)', 'D-handle x2', 'Adjustable bench (incline)'],
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'front',
   muscles: { target: ['biceps_r', 'biceps_l'], synergist: ['forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['ant_deltoid_r', 'ant_deltoid_l', 'core'], lengthened: ['biceps_r', 'biceps_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

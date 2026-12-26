@@ -1,5 +1,5 @@
-// Standing Pelvic Lift (GymVisual #21740; page not readable here, movement from the name and standard coaching; authored as
-// the standing hip hike): stand tall on the left leg (planted), hands on the hips, right leg long and relaxed with the
+// Standing Pelvic Lift:
+// stand tall on the left leg (planted), hands on the hips, right leg long and relaxed with the
 // toes just off the floor. Lift the right side of the pelvis toward the ribs (about 10 degrees of pelvic tilt in the
 // frontal plane) so the right foot rises a few centimetres with the knee straight, pause, and lower back to level. The
 // trunk stays upright (the spine side-bends against the pelvis). Works the standing hip's gluteus medius and the lifting
@@ -9,7 +9,7 @@ const { L, V, r1, clone, H } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'standing-pelvic-lift', name: 'Standing Pelvic Lift', url: 'https://gymvisual.com/videos/21740-standing-pelvic-lift-male.html',
+  id: 'standing-pelvic-lift', name: 'Standing Pelvic Lift', url: '',
   aliases: ['Standing hip hike', 'Pelvic hike', 'Standing hip hitch'],
   bodyPart: 'Hips (gluteus medius)', secondary: ['Core (quadratus lumborum, obliques)', 'Balance'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Isolation (pelvic elevation)', plane: 'Frontal', laterality: 'Unilateral', side: 'right',

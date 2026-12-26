@@ -1,4 +1,4 @@
-// Triceps Dip (GymVisual #081413; page not readable here, movement from the name and standard coaching): supported on
+// Triceps Dip: supported on
 // parallel bars (gear pack dip_station, bars 52 cm apart at 125 cm), neutral grip with the palms down on top of the
 // bars and the hands closed round them (GYM-242) (hand contacts: constant wrist targets from gear-benches.dipHands, world-locked hand orientation). Arms
 // straight, trunk nearly upright (a few degrees forward, the triceps version), knees bent with the feet behind. The

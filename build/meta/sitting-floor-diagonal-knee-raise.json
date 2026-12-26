@@ -8,14 +8,6 @@
    "Floor diagonal knee-in",
    "Seated cross knee raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20661",
-   "title": "Sitting Floor Diagonal Knee Raise",
-   "url": "https://gymvisual.com/videos/20661-sitting-floor-diagonal-knee-raise.html",
-   "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -155,13 +147,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20661, Sitting Floor Diagonal Knee Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20661-sitting-floor-diagonal-knee-raise.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

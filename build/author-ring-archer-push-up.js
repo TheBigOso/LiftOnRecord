@@ -1,4 +1,4 @@
-// Ring Archer Push-up (GymVisual #17989; page not readable here, movement from the name and standard coaching): a push-up
+// Ring Archer Push-up: a push-up
 // with the hands in gymnastic rings hanging just off the floor, body straight on the balls of the feet. Lower the chest
 // toward the right ring, bending the right elbow, while the left arm stays straight and its ring slides out to the side;
 // press back up and draw the left ring back in. Right hand planted at its ring (arm contact; its strap hangs straight
@@ -17,7 +17,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-archer-push-up', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Archer Push-up', url: 'https://gymvisual.com/videos/17989-ring-archer-push-up-male.html', refTitle: 'Ring Archer Push-up',
+  id: ID, name: 'Ring Archer Push-up', url: '', refTitle: 'Ring Archer Push-up',
   aliases: ['Archer push-up on rings', 'Ring side-to-side push-up (one side)', 'Ring archer press'], bodyPart: 'Chest', secondary: ['Triceps', 'Shoulders', 'Core'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (horizontal press, one side)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['pec_r', 'triceps_r'], synergist: ['ant_deltoid_r', 'serratus_r', 'pec_l', 'lats_l'], stabilizer: ['core', 'obliques*', 'glute_max*', 'quads*', 'triceps_l', 'forearm_flexors*'] },

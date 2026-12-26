@@ -1,4 +1,4 @@
-// Suspender Reverse Fly Wake-up (GymVisual #14440; page not readable here, movement from the name and standard coaching):
+// Suspender Reverse Fly Wake-up:
 // read here as a suspension-strap reverse fly. Two straps hang from close anchors on a pull-up bar; the athlete leans back
 // with the body straight from heels to head, heels planted, a handle in each hand (palms facing), arms long in front at
 // chest height. With soft, nearly straight elbows, open the arms wide out to the sides into a T, "waking up" the upper
@@ -13,7 +13,7 @@ const ID = 'suspender-reverse-fly-wake-up', ENV = (k, d) => +(process.env[k] ?? 
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Reverse Fly Wake-up', url: 'https://gymvisual.com/videos/14440-suspender-reverse-fly-wake-up-female.html', refTitle: 'Suspender Reverse Fly Wake-up', equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender Reverse Fly Wake-up', url: '', refTitle: 'Suspender Reverse Fly Wake-up', equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
   aliases: ['Suspension reverse fly', 'TRX reverse fly', 'Suspension T fly'], bodyPart: 'Back (upper back)', secondary: ['Rear shoulders', 'Core'], mechanics: 'Isolation (horizontal abduction, straight arms)', plane: 'Transverse',
   labels: ['Arms long in front', 'Open wide', 'Hold the T', 'Bring the arms together', 'Arms long'], phaseIds: ['setup', 'open', 'top', 'close', 'reset'],
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*'], synergist: ['infraspinatus*', 'lat_deltoid*', 'upper_traps*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'triceps*'] },

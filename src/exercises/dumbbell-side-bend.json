@@ -11,14 +11,6 @@
       "Dumbbell lateral flexion",
       "Suitcase side bend"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "040712",
-      "title": "Dumbbell Side Bend",
-      "url": "https://gymvisual.com/videos/5053-dumbbell-side-bend.html",
-      "listing": "Video; data sheet: body part Waist, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #040712, Dumbbell Side Bend, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5053-dumbbell-side-bend.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

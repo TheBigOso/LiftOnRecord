@@ -1,5 +1,5 @@
-// Barbell Banded Bench Press (GymVisual #18277 "Barbell Banded Bench Press"; page not readable here, movement from the name
-// and standard coaching): a flat barbell bench press with a resistance band looped over each end of the bar (on the sleeve,
+// Barbell Banded Bench Press:
+// a flat barbell bench press with a resistance band looped over each end of the bar (on the sleeve,
 // just inside the plates) and anchored low on the base rails of the bench-press stands, so the band tension rises as the bar
 // goes up. Lying on a flat bench (the bench-press base: glutes on the seat, upper back and head on the pad, shoulder blades
 // drawn back and down, feet planted); overhand grip 78 cm between the handle centres; the bar lowers to the lower chest with

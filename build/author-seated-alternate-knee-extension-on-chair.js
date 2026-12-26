@@ -1,5 +1,5 @@
-// Seated Alternate Knee Extension on Chair (GymVisual #19750; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair, hands on the seat beside the hips, feet flat. Straighten the right
+// Seated Alternate Knee Extension on Chair:
+// sitting tall on the front half of a chair, hands on the seat beside the hips, feet flat. Straighten the right
 // knee until the leg is nearly straight and level with the thigh, squeeze the front of the thigh for a moment, lower the
 // foot back to the floor, then do the left. The thigh stays on the seat (hip angle unchanged). Both sides in one loop.
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'seated-alternate-knee-extension-on-chair';
 const meta = G.meta({
-  id: ID, name: 'Seated Alternate Knee Extension on Chair', url: 'https://gymvisual.com/videos/19750-seated-alternate-knee-extension-on-chair-male.html',
+  id: ID, name: 'Seated Alternate Knee Extension on Chair', url: '',
   aliases: ['Seated leg extension on a chair', 'Chair knee extension', 'Seated alternating leg straightening'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors'], equipment: ['Chair'],
   mechanics: 'Isolation (knee extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('quads'), synergist: G.both('hip_flexors'), stabilizer: ['core', ...G.both('forearm_flexors')], lengthened: G.both('hamstrings') },

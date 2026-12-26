@@ -1,5 +1,5 @@
-// Kettlebell Two Arm Row (GymVisual #11614; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): feet hip width, soft knees, hip hinge with a neutral spine (trunk about 40
+// Kettlebell Two Arm Row:
+// feet hip width, soft knees, hip hinge with a neutral spine (trunk about 40
 // degrees above the floor), a kettlebell in each hand held by the handle with a neutral grip (palms facing in), the bells
 // hanging under the shoulders. Row both bells to the lower ribs, elbows driving up and back close to the body, squeeze the
 // shoulder blades, lower slowly to straight arms. The hinge is held still; both feet planted. Bilateral. Built from the
@@ -8,7 +8,7 @@
 const B = require('./families/b8-39');
 const { D } = B;
 const meta = D.mkMeta('dumbbell-bent-over-row', {
-  id: 'kettlebell-two-arm-row', name: 'Kettlebell Two Arm Row', url: 'https://gymvisual.com/videos/11614-kettlebell-two-arm-row.html',
+  id: 'kettlebell-two-arm-row', name: 'Kettlebell Two Arm Row', url: '',
   aliases: ['Double kettlebell bent-over row', 'Kettlebell bent-over row (two arms)', 'Two-kettlebell row'],
   exercise: { equipment: ['Kettlebells (2)'] },
   labels: ['Hinge, arms hanging', 'Row', 'Squeeze', 'Lower slowly', 'Arms straight'],

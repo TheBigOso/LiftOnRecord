@@ -1,5 +1,5 @@
-// Standing Wrist Radial Deviation with an Asymmetrically Weighted Bar (GymVisual #25473; page not readable here,
-// movement from the name and standard coaching): standing tall, right arm straight by the side, the bar held at its
+// Standing Wrist Radial Deviation with an Asymmetrically Weighted Bar:
+// standing tall, right arm straight by the side, the bar held at its
 // unloaded end in a neutral grip with the loaded end pointing forward; only the wrist moves, tipping the loaded end up
 // (radial deviation) and lowering it past level (slight ulnar deviation); three reps. Left hand on the hip. Standing base,
 // planted feet and hand-on-hip from author-standing-alternate-glute-kickback.js; the bar is this package's gear plug-in

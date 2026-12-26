@@ -1,4 +1,4 @@
-// Dumbbell Pronate Grip Triceps Extension (GymVisual #9134; page not read, movement from the name): lying face up on a flat
+// Dumbbell Pronate Grip Triceps Extension: lying face up on a flat
 // 42 cm bench, head, upper back and buttocks on the pad, feet flat on the floor (planted). A dumbbell in each hand with an
 // overhand (pronated) grip: palms toward the feet at the top, the two handles in one line across the body. The upper arms
 // stay about vertical over the shoulders (constant shoulder channels) while only the elbows bend, lowering the dumbbells

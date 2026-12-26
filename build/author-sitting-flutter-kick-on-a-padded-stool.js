@@ -1,5 +1,5 @@
-// Sitting Flutter Kick on a padded stool (GymVisual #13053, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): seated on the front half of a padded stool, leaning back about 30
+// Sitting Flutter Kick on a padded stool:
+// seated on the front half of a padded stool, leaning back about 30
 // degrees on the hands gripping the stool edges behind the hips, both legs long and hovering. Flutter the straight legs
 // in small, quick, alternating up-and-down kicks (about a foot's height apart) while the trunk stays still in the lean.
 // Two kicks per leg in one loop. Built on the b8-51 stool base (hands planted on the stool top every key). Bilateral,
@@ -8,7 +8,7 @@ const F = require('./families/b8-51');
 const { H33, L, r1 } = F;
 const ID = 'sitting-flutter-kick-on-a-padded-stool';
 const m = F.meta({
-  id: ID, name: 'Sitting Flutter Kick on a padded stool', url: 'https://gymvisual.com/videos/13053-sitting-flutter-kick-on-a-padded-stool.html',
+  id: ID, name: 'Sitting Flutter Kick on a padded stool', url: '',
   aliases: ['Seated flutter kicks on a stool', 'Stool flutter kicks', 'Seated leaning flutter kick'],
   bodyPart: 'Waist (abdominals, hip flexors)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Padded stool'], difficulty: 'Beginner',
   mechanics: 'Isolation (alternating hip flexion; isometric trunk)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

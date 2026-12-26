@@ -1,5 +1,5 @@
-// Barbell Seated Behind Head Military Press (GymVisual #5001; page not readable here, movement from the name and standard
-// coaching): the free-barbell version of author-smith-behind-neck-press.js. Seated tall on a flat bench (the seated barbell
+// Barbell Seated Behind Head Military Press:
+// the free-barbell version of author-smith-behind-neck-press.js. Seated tall on a flat bench (the seated barbell
 // front raise base: feet planted), chin slightly tucked, wide overhand grip (78 cm between the bar grips). The bar is
 // lowered straight down behind the head along a vertical line 3 cm behind the back of the head to about the base of the
 // skull (the lowest height where it clears the head, neck and traps by 1 cm), elbows out under the bar, and pressed back up

@@ -1,4 +1,4 @@
-// Barbell Close Grip Bench Press (GymVisual #2936, Barbell Close Grip Bench Press): lying on a flat bench (the barbell bench
+// Barbell Close Grip Bench Press: lying on a flat bench (the barbell bench
 // press base: glutes on the seat, upper back and head on the pad, shoulder blades back and down, feet planted). Overhand
 // grip about shoulder width (36 cm between the handle centres, the hands just inside the shoulder joints). From straight
 // arms over the shoulders the bar lowers to the lower chest with the elbows tucked about 25 degrees from the trunk, touches

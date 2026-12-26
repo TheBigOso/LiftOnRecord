@@ -7,14 +7,6 @@
    "Quadruped kickback to hydrant",
    "Bent-leg back and side kick (kneeling)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10856",
-   "title": "Bent Knee Back to Side Kick",
-   "url": "https://gymvisual.com/videos/10856-bent-knee-back-to-side-kick-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10856, Bent Knee Back to Side Kick, video (movement reference)",
-    "url": "https://gymvisual.com/videos/10856-bent-knee-back-to-side-kick-male.html"
-   },
    {
     "id": "selkowitz2013",
     "title": "Selkowitz, Beneck & Powers 2013, which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Fine-wire EMG of 11 exercises (J Orthop Sports Phys Ther 43(2):54-64)",

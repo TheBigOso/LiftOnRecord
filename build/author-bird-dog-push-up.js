@@ -1,4 +1,4 @@
-// Bird Dog Push Up (GymVisual #21700, page not readable; movement from the name and standard coaching): a full push-up (high
+// Bird Dog Push Up: a full push-up (high
 // plank on the balls of the feet, hands a little wider than the shoulders, body in one line); at the top of each rep the
 // right arm reaches straight forward (thumb up) while the straight left leg lifts to about hip height (the bird dog), the
 // body shifting slightly onto the left hand and the right foot with the hips square; hold, return, then the next push-up
@@ -16,7 +16,7 @@ const ID = 'bird-dog-push-up';
 const T = { hold: 0.3, down: 1.3, pause: 0.1, up: 1.0, D: 2.8 }, A = 2.2, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Bird Dog Push Up', url: 'https://gymvisual.com/videos/21700-bird-dog-push-up.html',
+  id: ID, name: 'Bird Dog Push Up', url: '',
   aliases: ['Push-up to bird dog', 'Bird dog plank push-up', 'Push-up with opposite arm and leg reach'], laterality: 'Bilateral, alternating reaches',
   secondary: ['Upper Arms', 'Shoulders', 'Waist', 'Hips'], difficulty: 'Intermediate',
   breathing: ['Breathe in as you lower, out as you press; breathe steadily through the reach.', 'About 2.8 s per push-up plus 2.2 s per reach'],

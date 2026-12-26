@@ -6,14 +6,6 @@
    "Kneeling hamstring curl holding a chair",
    "Tall-kneeling heel to buttock"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23058",
-   "title": "Kneeling Bend Knee Chair Supported",
-   "url": "https://gymvisual.com/videos/23058-kneeling-bend-knee-chair-supported-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (hamstrings)",
   "secondaryBodyParts": [
@@ -128,13 +120,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23058, Kneeling Bend Knee Chair Supported, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23058-kneeling-bend-knee-chair-supported-male.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

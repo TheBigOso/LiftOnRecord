@@ -1,5 +1,5 @@
-// Band Bent Over Rear Lateral Raise (GymVisual #9240, Band bent over rear lateral raise; movement reference only, the page
-// could not be read here, so the movement follows the name): standing on the middle of the band, feet about hip width
+// Band Bent Over Rear Lateral Raise:
+// standing on the middle of the band, feet about hip width
 // (planted leg contacts), one band end under the ball of each foot; knees soft, hip hinge with a flat back until the trunk
 // is about 15-20 degrees above horizontal. The hands hang under the shoulders, palms facing each other; the arms sweep out
 // to the sides with soft elbows to about level with the back while the shoulder blades squeeze together, then lower

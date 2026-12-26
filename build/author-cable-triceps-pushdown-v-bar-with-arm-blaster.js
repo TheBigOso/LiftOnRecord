@@ -1,5 +1,5 @@
-// Cable Triceps Pushdown (V-bar) (with arm blaster) (GymVisual #5414; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): standing facing a high pulley, feet about hip width and planted,
+// Cable Triceps Pushdown (V-bar) (with arm blaster):
+// standing facing a high pulley, feet about hip width and planted,
 // knees soft, trunk nearly upright. A close-grip V-bar (drawn as a 16 cm cable 'bar' attachment between the fists, as in
 // build/families/b6-08.js vbarProp) is held with the hands 16 cm apart, palms turned in and down (about 50 degrees from
 // palms-down). An arm blaster, a rigid plate strapped across the front of the trunk, locks the elbows at the sides: the
@@ -15,7 +15,7 @@ const EQ = require('./families/equip');
 const C = require('./families/eq-cable');
 const B8 = require('./families/b8-29');
 const meta = B8.meta('cable-pushdown', {
-  id: 'cable-triceps-pushdown-v-bar-with-arm-blaster', name: 'Cable Triceps Pushdown (V-bar) (with arm blaster)', url: 'https://gymvisual.com/animated-gifs/5414-cable-triceps-pushdown-v-bar-with-arm-blaster.html',
+  id: 'cable-triceps-pushdown-v-bar-with-arm-blaster', name: 'Cable Triceps Pushdown (V-bar) (with arm blaster)', url: '',
   aliases: ['V-bar pushdown with arm blaster', 'Arm blaster triceps pushdown', 'Cable V-handle pushdown, elbows locked'],
   exercise: { equipment: ['Cable machine', 'V-bar attachment', 'Arm blaster (not drawn)'] },
   cues: [
@@ -30,7 +30,7 @@ const meta = B8.meta('cable-pushdown', {
 meta.exercise.safety.cautions = ['Stop if sharp pain in the elbow or shoulder, numbness or tingling occurs.', 'The cable load is user-chosen: pick a weight you can push without leaning over.', "Adjust the arm blaster's neck strap so it does not press on the neck.", 'Muscle glow colours and activation curves are illustrative, not measured EMG.'];
 const up = meta.exercise.kinematics.find((k) => k.measure === 'Upper arm'); if (up) { up.norm = 'The arm blaster holds the upper arms vertical against the trunk so the elbows cannot drift (clinical opinion)'; up.sources = []; }
 const gr = meta.exercise.kinematics.find((k) => k.measure === 'Grip'); if (gr) { gr.norm = 'Close neutral-ish grip on a V-bar, palms turned in (common coaching)'; gr.sources = []; }
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-triceps-pushdown-v-bar-with-arm-blaster.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-triceps-pushdown-v-bar-with-arm-blaster.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const ENV = (k, d) => +(process.env[k] ?? d);
 const LEAN = ENV('LEAN', -10), UA_FWD = ENV('UAF', 12), GZ = 8, TURN = ENV('TURN', 50) * Math.PI / 180, AXIAL = -60, TOP = 90, BOTTOM = ENV('BOT', 15);

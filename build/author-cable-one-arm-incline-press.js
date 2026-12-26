@@ -1,4 +1,4 @@
-// Cable One Arm Incline Press (GymVisual 3037; movement reference only, page not readable): back on an adjustable bench set
+// Cable One Arm Incline Press: back on an adjustable bench set
 // to about 40 degrees between cable towers, feet flat on the floor (planted leg contacts), left hand on the hip. The
 // right hand holds a D-handle (palm forward, overhand) on the cable from a low pulley out to the right and behind the
 // bench. From the handle beside the upper chest, elbow out and below the bench line, the hand presses up and slightly in
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-one-arm-incline-press';
 const meta = P.meta({
-  id: ID, name: 'Cable One Arm Incline Press', url: 'https://gymvisual.com/animated-gifs/3037-cable-one-arm-incline-press.html',
+  id: ID, name: 'Cable One Arm Incline Press', url: '',
   aliases: ['Single-arm incline cable press', 'One-arm cable incline chest press', 'Unilateral incline bench cable press'],
   bodyPart: 'Chest (upper pectoralis)', secondary: ['Shoulders (front)', 'Upper arms (triceps)'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Adjustable bench (about 40 degrees)'],
   mechanics: 'Compound (push)', plane: 'Sagittal', uni: true,

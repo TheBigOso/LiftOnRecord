@@ -1,5 +1,5 @@
-// Cable Lying Shrug (GymVisual 21844; movement reference only, the page could not be read, so the movement follows the name
-// and standard coaching): lying on the back on a mat, legs long, feet toward a low pulley. A straight cable bar is held
+// Cable Lying Shrug:
+// lying on the back on a mat, legs long, feet toward a low pulley. A straight cable bar is held
 // overhand with straight arms over the hips, hands a little wider than the shoulders; the cable runs from the bar over
 // the legs to the pulley. From the shoulders drawn down toward the feet by the cable, the athlete shrugs them up toward
 // the ears (scapular elevation) without bending the elbows, holds, and lets them back down under control. The arms

@@ -1,5 +1,5 @@
-// Rounded Back Extension (GymVisual #16204, movement reference only; page not readable, movement from the name and standard
-// coaching): a 45-degree back extension done with a rounded back to bias the spinal erectors over the hips. Soles on the
+// Rounded Back Extension:
+// a 45-degree back extension done with a rounded back to bias the spinal erectors over the hips. Soles on the
 // foot plate under the heel roller, legs straight, thighs on the pad just below the hip crease, arms crossed on the chest.
 // The trunk lowers by curling the spine down (chin and chest tucking toward the pad) with only a moderate hip bend, then
 // uncurls back up, vertebra by vertebra, to a straight line with the legs (no arching past it). Built by g3-benches.hyper45
@@ -8,7 +8,7 @@
 const M = require('./families/b8-54');
 const ID = 'rounded-back-extension';
 const meta = M.meta({
-  id: ID, name: 'Rounded Back Extension', url: 'https://gymvisual.com/videos/16204-rounded-back-extension.html',
+  id: ID, name: 'Rounded Back Extension', url: '',
   aliases: ['Rounded-back hyperextension', 'Spinal flexion back extension', 'Segmental 45-degree back extension'], bodyPart: 'Hips', secondary: ['Back (spinal erectors)', 'Thighs (hamstrings)'], equipment: ['45-degree back extension bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (spinal extension with hip extension)', camera: 'side',
   muscles: { target: ['spinal_extensors*'], synergist: ['glute_max*', 'hamstrings*'], stabilizer: ['core', 'calves*', 'rhomboids_midtrap*'], lengthened: ['spinal_extensors*', 'hamstrings*'] },

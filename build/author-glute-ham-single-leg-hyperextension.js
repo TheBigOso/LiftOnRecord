@@ -1,5 +1,5 @@
-// Glute Ham Single Leg Hyperextension (GymVisual #10951; page not readable here, movement from the name and standard
-// coaching): back extension on a glute-ham developer with one foot hooked. Face down, the right sole on the foot plate
+// Glute Ham Single Leg Hyperextension:
+// back extension on a glute-ham developer with one foot hooked. Face down, the right sole on the foot plate
 // (planted), the left leg held straight a little behind it, upper thighs on the round pad, arms crossed on the chest.
 // Hinge down at the hips to about 75 degrees and rise back to a straight body. Authored on the right leg (the player
 // mirrors). Built by build/families/b8-61.js ghd (mode 'ext', oneLeg).

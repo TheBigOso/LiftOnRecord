@@ -7,14 +7,6 @@
    "Standing bird dog elbow-to-knee at the wall",
    "Incline bird dog crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20011",
-   "title": "Standing Incline Bird Dog Crunch against Wall",
-   "url": "https://gymvisual.com/videos/20011-standing-incline-bird-dog-crunch-against-wall-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20011, Standing Incline Bird Dog Crunch against Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20011-standing-incline-bird-dog-crunch-against-wall-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

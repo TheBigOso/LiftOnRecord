@@ -1,4 +1,4 @@
-// Dumbbell Cross Body Hammer Curl (GymVisual #029812): standing, dumbbells at the sides with neutral palms (thumbs forward).
+// Dumbbell Cross Body Hammer Curl: standing, dumbbells at the sides with neutral palms (thumbs forward).
 // The right forearm curls up and across the body in a diagonal plane, thumb up the whole way, to the front of the left
 // chest; short squeeze; it lowers back along the same path. Then the left arm. The idle arm hangs still. One 8.4 s loop
 // holds one right and one left rep. Bilateral (both sides authored).

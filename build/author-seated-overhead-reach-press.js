@@ -1,4 +1,4 @@
-// Seated Overhead Reach Press (GymVisual #20127; page not readable here, movement from the name and standard coaching):
+// Seated Overhead Reach Press:
 // sitting tall on the end of a flat bench, feet flat, arms in a goalpost (upper arms out at shoulder height, elbows bent
 // 90 degrees, palms forward). The arms press up and reach overhead into a Y until the elbows are nearly straight (the
 // shoulder blades rotate up), then pull back down to the goalpost, drawing the shoulder blades down and back. Body

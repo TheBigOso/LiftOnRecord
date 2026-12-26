@@ -1,5 +1,5 @@
-// Sitting Floor Diagonal Knee Raise (GymVisual #20661; page not readable here, movement from the name and standard
-// coaching): the seated knee tuck with a diagonal path. Sit on the mat leaning back to about 50 degrees, balanced on the
+// Sitting Floor Diagonal Knee Raise:
+// the seated knee tuck with a diagonal path. Sit on the mat leaning back to about 50 degrees, balanced on the
 // buttocks, hands planted behind and beside the hips, feet just off the floor. Draw both knees in toward the left
 // shoulder, extend long and low again, then draw them in toward the right shoulder; the trunk stays at the same angle and
 // the legs stay together. Built from author-ab-tuck.js (same seated base and planted hands), the legs swung to each side
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const B = require('./families/b7-36');
 const { derive } = require('./families/b8-60');
 const meta = derive('ab-tuck', {
-  id: 'sitting-floor-diagonal-knee-raise', name: 'Sitting Floor Diagonal Knee Raise', url: 'https://gymvisual.com/videos/20661-sitting-floor-diagonal-knee-raise.html',
+  id: 'sitting-floor-diagonal-knee-raise', name: 'Sitting Floor Diagonal Knee Raise', url: '',
   aliases: ['Seated diagonal knee tuck', 'Seated oblique knee tuck', 'Floor diagonal knee-in', 'Seated cross knee raise'],
   muscles: { target: ['core', 'obliques_r', 'obliques_l', 'hip_flexors_r', 'hip_flexors_l'], synergist: ['quads_r', 'quads_l', 'adductors_r', 'adductors_l'], stabilizer: ['triceps_r', 'triceps_l', 'post_deltoid_r', 'post_deltoid_l'], lengthened: [] },
   rx: { reps: '8-12 per side', progression: 'Slower tempo, then hands off the floor' },

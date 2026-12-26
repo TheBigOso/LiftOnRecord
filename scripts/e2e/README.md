@@ -50,13 +50,13 @@ From the repo root, with local Postgres 16 (role claude/claude) and Node:
 CARGO_TARGET_DIR=/home/claude/cargo-target-e2e flock -o /tmp/gym-heavy.lock cargo build --manifest-path services/Cargo.toml -p gymbro-api
 scripts/e2e/stack.sh db          # fresh gym_e2e: roles, Auth's own migrations, repo migrations (push.sh), catalog seed
 scripts/e2e/stack.sh up          # starts Auth, PostgREST, gateway, api
-cd gymbro
+cd liftonrecord
 set -a; eval "$(../scripts/e2e/stack.sh env)"; set +a
 EXPO_PUBLIC_TEST_BUILD=1 flock -o /tmp/gym-heavy.lock npx expo export -p web --clear
 nohup node node_modules/expo/bin/cli serve --port 8244 > /tmp/serve-8244.log 2>&1 &
 cd ..
 GYM_BASE=http://127.0.0.1:8244 python3 scripts/e2e/check-e2e.py phone     # also tablet, desktop
-pkill -f "serve --port 8244"; scripts/e2e/stack.sh down --forget; rm -rf gymbro/dist
+pkill -f "serve --port 8244"; scripts/e2e/stack.sh down --forget; rm -rf liftonrecord/dist
 ```
 
 `stack.sh down` keeps the run folder (`/tmp/gym-e2e-run`: keys, passwords, logs `auth.log`, `rest.log`,

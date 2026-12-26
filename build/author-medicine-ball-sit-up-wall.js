@@ -1,4 +1,4 @@
-// Medicine Ball Sit-up (wall) (GymVisual #982; page not readable here, movement from the name and standard coaching):
+// Medicine Ball Sit-up (wall):
 // lying on the back facing a wall, knees bent and feet flat (anchored), a medicine ball held in both hands overhead behind
 // the head. Sit up with the arms long, bringing the ball up over the head, and at the top throw it forward against the
 // wall in front of the feet (arms finishing straight ahead at shoulder height); catch the rebound, take it back overhead
@@ -15,7 +15,7 @@ const F = require('./families/b7-17');
 const ID = 'medicine-ball-sit-up-wall', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Medicine Ball Sit-up (wall)', url: 'https://gymvisual.com/videos/982-medicine-ball-sit-up-wall.html', refTitle: 'Medicine Ball Sit-up (wall)',
+  id: ID, name: 'Medicine Ball Sit-up (wall)', url: '', refTitle: 'Medicine Ball Sit-up (wall)',
   aliases: ['Medicine ball sit-up wall throw', 'Sit-up and throw against the wall', 'Med ball wall sit-up toss'], bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Chest', 'Shoulders'], equipment: ['Medicine ball', 'Wall', 'Exercise mat'],
   mechanics: 'Compound (trunk flexion with an overhead throw)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['core', 'hip_flexors*'], synergist: ['obliques*', 'lats*', 'triceps*', 'pec*'], stabilizer: ['quads*', 'ant_deltoid*', 'serratus*', 'forearm_flexors*'] },

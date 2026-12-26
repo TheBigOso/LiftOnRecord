@@ -1,5 +1,5 @@
-// Weighted Plate Overhead March (GymVisual #13697, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): standing tall with a weight plate locked out overhead (hands on the rim at 3
+// Weighted Plate Overhead March:
+// standing tall with a weight plate locked out overhead (hands on the rim at 3
 // and 9 o'clock, arms by the ears). March in place: drive the right knee up to about hip height, pause, set the foot
 // down, then the left (the player mirrors the authored right side). The trunk stays tall and the plate stays over the
 // shoulders. Built on lunge.js through build/families/b7-33.js lungeSpecs (the right high-knee keys, standing on the
@@ -10,7 +10,7 @@ const { L, r1, clone, H33 } = F8;
 const { makeFamily } = require('./families/lunge');
 const ID = 'weighted-plate-overhead-march';
 const m = F8.meta({
-  id: ID, name: 'Weighted Plate Overhead March', url: 'https://gymvisual.com/animated-gifs/13697-weighted-plate-overhead-march.html',
+  id: ID, name: 'Weighted Plate Overhead March', url: '',
   aliases: ['Overhead plate march', 'Plate overhead high-knee march', 'Overhead marching with a plate'],
   bodyPart: 'Thighs', secondary: ['Hips (hip flexors)', 'Shoulders', 'Core'], equipment: ['Weight plate'], difficulty: 'Beginner',
   mechanics: 'Compound (hip flexion; isometric overhead hold)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

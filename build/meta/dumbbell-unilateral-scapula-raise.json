@@ -7,14 +7,6 @@
    "Dumbbell single-arm scap raise",
    "Prone scapula raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15354",
-   "title": "Dumbbell Unilateral Scapula Raise (male)",
-   "url": "https://gymvisual.com/videos/15354-dumbbell-unilateral-scapula-raise-male.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15354, Dumbbell Unilateral Scapula Raise, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/15354-dumbbell-unilateral-scapula-raise-male.html"
-   },
    {
     "id": "franke2015",
     "title": "de Azevedo Franke, Botton, Rodrigues, Pinto and Lima 2015, analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises (J Sports Med Phys Fitness 55(7-8):714-721)",

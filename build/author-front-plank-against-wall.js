@@ -1,6 +1,5 @@
-// Front Plank against Wall (GymVisual 17908, movement reference only; the page could not be read, so the movement is read
-// from the name, in line with its neighbours in the same series (crunch and heel touch "against wall" with the feet on a
-// wall): a forearm plank with the balls of the feet raised on a wall at about knee height). Elbows under the shoulders,
+// Front Plank against Wall.
+// Elbows under the shoulders,
 // forearms parallel, body in one line sloping down from the wall; hold with a steady brace (the head eases a few degrees
 // for the breathing settle). Planted forearms and feet; plank solved by b7-40 forearmPlankWall (b6-18 forearm plank with the
 // ankles at the wall height and the feet pointing onto the wall).

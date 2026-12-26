@@ -1,4 +1,4 @@
-// Dumbbell Rear Delt Row (GymVisual #037712): feet hip width (planted leg contacts), soft knees, hip hinge with a flat back
+// Dumbbell Rear Delt Row: feet hip width (planted leg contacts), soft knees, hip hinge with a flat back
 // until the trunk is about 20 degrees above horizontal; dumbbells hang under the shoulders with a pronated grip (palms
 // facing back). The elbows pull up and out wide, about 80 degrees from the trunk, until the upper arms are level with the
 // back and the elbows are bent about 90 degrees (forearms stay about vertical), with the shoulder blades squeezing together:

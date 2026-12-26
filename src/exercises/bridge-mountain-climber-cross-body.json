@@ -12,14 +12,6 @@
       "Supine bridge mountain climber",
       "Glute bridge knee-to-elbow"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22561",
-      "title": "Bridge Mountain Climber (Cross Body)",
-      "url": "https://gymvisual.com/videos/22561-bridge-mountain-climber-cross-body.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22561, Bridge Mountain Climber (Cross Body), video (movement reference)",
-        "url": "https://gymvisual.com/videos/22561-bridge-mountain-climber-cross-body.html"
-      },
       {
         "id": "lehecka2017",
         "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

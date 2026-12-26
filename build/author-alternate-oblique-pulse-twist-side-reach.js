@@ -1,5 +1,5 @@
-// Alternate Oblique Pulse Twist Side Reach (GymVisual #20082; page not readable here, movement from the name and standard
-// coaching). Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet flat (planted), arms
+// Alternate Oblique Pulse Twist Side Reach.
+// Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet flat (planted), arms
 // straight. Curl the head and shoulder blades off the mat and hold the curl; side-bend and turn to the right so the right
 // hand slides down toward the right heel and the left hand reaches across over the right knee, then pulse twice a little
 // further; sweep through the centre to the left side and pulse twice; lower. The pelvis and feet stay still.

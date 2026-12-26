@@ -1,12 +1,12 @@
-// Smith Machine Reverse Decline Close Grip Bench Press (GymVisual #22821; movement reference only, the page could not be
-// read): the Smith decline press set-up (20-degree decline board, head at the low end, feet under the ankle roller) with a
+// Smith Machine Reverse Decline Close Grip Bench Press:
+// the Smith decline press set-up (20-degree decline board, head at the low end, feet under the ankle roller) with a
 // close underhand grip (36 cm between the bar grips, about shoulder-joint width), palms toward the face, thumbs out; elbows
 // tucked tight to the ribs (about 15 degrees), the vertical rails through the lower chest 16 cm toward the feet from the
 // shoulder joints. Bilateral. Family b8-01.js declinePress (grip 'under').
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-machine-reverse-decline-close-grip-bench-press', name: 'Smith Machine Reverse Decline Close Grip Bench Press', base: 'smith-decline-close-grip-bench-press',
-  url: 'https://gymvisual.com/videos/22821-smith-machine-reverse-decline-close-grip-bench-press.html',
+  url: '',
   aliases: ['Smith decline reverse close-grip bench press', 'Smith decline underhand close-grip press'],
   addSources: ['lehman2005'],
   set: {

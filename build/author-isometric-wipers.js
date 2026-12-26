@@ -1,4 +1,4 @@
-// Isometric Wipers (GymVisual #14422, page not readable; movement from the name and standard coaching): a wide push-up
+// Isometric Wipers: a wide push-up
 // position (hands well outside the shoulders, feet a little wider than the hips, body in one line). Lower halfway, then,
 // staying low, shift the chest across toward the right hand (right elbow bends more, left arm straightens), then across to
 // the left hand, back to the right, return to the middle and press up. Bilateral. Palms and the balls of the feet planted
@@ -14,7 +14,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'isometric-wipers';
 const meta = F8.pushSpec({
-  id: ID, name: 'Isometric Wipers', url: 'https://gymvisual.com/videos/14422-isometric-wipers.html', camera: 'threeQuarter', difficulty: 'Advanced', plane: 'Frontal', laterality: 'Bilateral, alternating',
+  id: ID, name: 'Isometric Wipers', url: '', camera: 'threeQuarter', difficulty: 'Advanced', plane: 'Frontal', laterality: 'Bilateral, alternating',
   aliases: ['Push-up wipers', 'Low push-up side-to-side shifts', 'Windshield wiper push-up hold'], mechanics: 'Compound (low push-up hold with side-to-side weight shifts)',
   breathing: ['Breathe in as you lower, keep breathing slowly through the shifts, breathe out as you press up.', 'About 1.2 s per shift'],
   rx: ['3', '3-5 shifts each way', 'Slow shifts, low hold', '2-3 times a week', 'Lower hold, then archer push-ups'],

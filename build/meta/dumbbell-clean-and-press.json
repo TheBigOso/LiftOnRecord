@@ -7,14 +7,6 @@
    "Dumbbell clean to press",
    "Hang clean and press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "340012",
-   "title": "Dumbbell Clean and Press",
-   "url": "https://gymvisual.com/videos/7585-dumbbell-clean-and-press.html",
-   "listing": "Video; data sheet: body part Weightlifting, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Power and strength (clean plus overhead press)",
   "bodyPart": "Full body (hips, thighs and shoulders)",
   "secondaryBodyParts": [
@@ -188,11 +180,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #340012, Dumbbell Clean and Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7585-dumbbell-clean-and-press.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

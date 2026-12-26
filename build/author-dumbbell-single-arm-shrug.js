@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Shrug (GymVisual #23868 "Dumbbell Single Arm Shrug (male)"; page not readable here, movement from the
-// name and standard coaching): standing tall, feet hip width, one dumbbell in the right hand at the side (neutral grip), the
+// Dumbbell Single Arm Shrug:
+// standing tall, feet hip width, one dumbbell in the right hand at the side (neutral grip), the
 // free left arm hanging relaxed. Only the right shoulder girdle elevates straight up (sc elevate from -3 to +28 degrees),
 // hold 1 s, lower slowly to a slight stretch; the left girdle stays down and the trunk stays level. Arm stays long; both
 // feet planted. Authored right (the player mirrors). Built from author-dumbbell-shrug.js (b7-12).
@@ -44,7 +44,7 @@ poses.down = poses.e0; poses.up = poses[`e${N}`];
 const props = [B.heldProp('r', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 if (ex.activation.upper_traps_l) ex.activation.upper_traps_l = ex.activation.upper_traps_l.map(([t, v]) => [t, +(v * 0.3).toFixed(2)]);
 const held = [{ side: 'r', grip: 'handle', size: { length: SIZE[0], diameter: SIZE[1] } }];
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });

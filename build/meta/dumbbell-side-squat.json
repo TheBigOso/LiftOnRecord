@@ -7,14 +7,6 @@
       "Goblet side squat",
       "Side-to-side goblet squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12882",
-      "title": "Dumbbell Side Squat",
-      "url": "https://gymvisual.com/videos/12882-dumbbell-side-squat.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, adductors)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12882, Dumbbell Side Squat, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/12882-dumbbell-side-squat.html"
-      },
       {
         "id": "riemann2013",
         "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

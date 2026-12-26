@@ -11,14 +11,6 @@
       "Hinge back extension with shoulder blade squeeze",
       "Bent-over scapular retraction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20047",
-      "title": "Bent Over Back Extension Scapula Adduction (male)",
-      "url": "https://gymvisual.com/videos/20047-bent-over-back-extension-scapula-adduction-male.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20047, Bent Over Back Extension Scapula Adduction (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/20047-bent-over-back-extension-scapula-adduction-male.html"
-      },
       {
         "id": "oyama2010",
         "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)",

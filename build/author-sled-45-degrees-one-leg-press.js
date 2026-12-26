@@ -1,4 +1,4 @@
-// Sled 45 degrees One Leg Press (GymVisual; movement reference only, the page could not be read): single-leg press on a
+// Sled 45 degrees One Leg Press: single-leg press on a
 // 45-degree plate-loaded leg press sled (prop kind 'sled', type leg_press, src/gear/g3lower-sled.js). Seated with the hips
 // on the seat and the back on the pad (reclined 55 degrees from vertical), hands on the side handles. The right foot pushes
 // the middle of the footplate (plate turned 30 degrees from square to the rails, toes out 8 degrees); the left foot rests

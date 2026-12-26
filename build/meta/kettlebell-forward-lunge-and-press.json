@@ -7,14 +7,6 @@
    "Forward lunge with kettlebell press",
    "KB lunge and overhead press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10535",
-   "title": "Kettlebell Forward Lunge and Press",
-   "url": "https://gymvisual.com/animated-gifs/10535-kettlebell-forward-lunge-and-press-female.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips and thighs",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10535, Kettlebell Forward Lunge and Press, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10535-kettlebell-forward-lunge-and-press-female.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

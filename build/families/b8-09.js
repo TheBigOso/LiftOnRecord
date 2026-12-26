@@ -1,14 +1,14 @@
 // Batch 8 package b8-09 helpers. cloneMeta(src, id, o): copies build/meta/<src>.json to build/meta/<id>.json with
-// overrides (name, aliases, GymVisual reference, equipment, body part, cues by index, mistakes, kinematics rows, sources
-// kept), so an author built on another author's motion keeps the same phase ids and timeline. Writes and returns it.
+// overrides,
+// so an author built on another author's motion keeps the same phase ids and timeline. Writes and returns it.
 const fs = require('fs');
 const path = require('path');
 const G = require('./g3-meta');
 const META = path.join(__dirname, '../meta');
-const gv = (n, slug, title, kind = 'videos') => [String(n), `https://gymvisual.com/${kind}/${n}-${slug}.html`, title, false];
+const gv = (n, slug, title, kind = 'videos') => [String(n), '', title, false];
 function refBlock(ref) {
   const [productRef, url, title] = ref, gif = /animated-gifs/.test(url);
-  return { source: 'GymVisual', productRef, title, url, listing: `${gif ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
+  return { source: '', productRef, title, url, listing: `${gif ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
 }
 function cloneMeta(src, id, o = {}) {
   const m = JSON.parse(fs.readFileSync(path.join(META, `${src}.json`), 'utf8'));
@@ -18,8 +18,8 @@ function cloneMeta(src, id, o = {}) {
   if (o.aliases) e.aliases = o.aliases;
   if (o.ref) {
     e.reference = refBlock(o.ref);
-    const gsrc = { id: 'gymvisual', title: `GymVisual #${o.ref[0]}, ${o.ref[2]}, ${/animated-gifs/.test(o.ref[1]) ? 'animated GIF' : 'video'} (movement reference)`, url: o.ref[1] };
-    const i = e.sources.findIndex((s) => s.id === 'gymvisual'); if (i >= 0) e.sources[i] = gsrc; else e.sources.unshift(gsrc);
+    const gsrc = { id: 'movement-reference', title: `${o.ref[2]}, ${/animated-gifs/.test(o.ref[1]) ? 'animated GIF' : 'video'} (movement reference)`, url: o.ref[1] };
+    const i = e.sources.findIndex((s) => s.id === 'movement-reference'); if (i >= 0) e.sources[i] = gsrc; else e.sources.unshift(gsrc);
   }
   for (const k of ['bodyPart', 'secondaryBodyParts', 'equipment', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'type']) if (o[k] !== undefined) e[k] = o[k];
   if (o.cues) o.cues.forEach((t, i) => { if (t && e.cues[i]) e.cues[i].text = t; });
@@ -37,7 +37,7 @@ function cloneMeta(src, id, o = {}) {
   if (o.cameraPresets) Object.assign(m.camera.presets, o.cameraPresets);
   if (o.guides) m.guides = o.guides;
   if (o.checks) Object.assign(m.checks, o.checks);
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   fs.writeFileSync(path.join(META, `${id}.json`), txt);
   return m;

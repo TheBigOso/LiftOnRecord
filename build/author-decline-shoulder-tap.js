@@ -1,4 +1,4 @@
-// Decline Shoulder Tap (GymVisual #9011; page not readable here, movement from the name and standard coaching): a high
+// Decline Shoulder Tap: a high
 // plank with the balls of the feet on a 45 cm bench, hands on the floor under the shoulders, body in one straight line
 // sloping down toward the head. The right hand lifts and taps the left shoulder while the body shifts a little onto the
 // left hand, returns, then the left hand taps the right shoulder; the hips stay level. Bilateral, alternating (the left
@@ -12,7 +12,7 @@ const F20 = require('./families/b6-20');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'decline-shoulder-tap', name: 'Decline Shoulder Tap', url: 'https://gymvisual.com/videos/9011-decline-shoulder-tap.html',
+  id: 'decline-shoulder-tap', name: 'Decline Shoulder Tap', url: '',
   aliases: ['Feet-elevated plank shoulder tap', 'Decline plank shoulder taps', 'Feet-on-bench shoulder taps'],
   bodyPart: 'Chest', secondary: ['Core (anti-rotation)', 'Front of the shoulders', 'Triceps'], equipment: ['Body weight', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Isometric plank with alternating single-arm support', plane: 'Transverse', laterality: 'Bilateral, alternating', side: 'bilateral',

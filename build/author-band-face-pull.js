@@ -1,4 +1,4 @@
-// Band Face Pull (GymVisual, Band Face Pull; movement reference only): standing tall facing a power rack, feet about hip
+// Band Face Pull: standing tall facing a power rack, feet about hip
 // width (planted leg contacts), knees soft. A band is looped round the rack's upright at about face height, and the hands
 // hold the two strands, overhand, arms reaching toward the upright at a little above shoulder height. The elbows pull
 // back and out, high (about shoulder height), the forearms staying in line with the band, until the hands reach the

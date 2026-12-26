@@ -1,5 +1,5 @@
-// Dumbbell Standing Alternating Cross Raise (GymVisual #22001, page not readable here: movement from the name and standard
-// coaching). Standing tall, feet hip width (planted), knees soft, dumbbells in front of the thighs with the palms facing
+// Dumbbell Standing Alternating Cross Raise.
+// Standing tall, feet hip width (planted), knees soft, dumbbells in front of the thighs with the palms facing
 // them. The right arm rises forward and across the body, palm down and elbow soft, until the dumbbell is at shoulder
 // height in front of the left shoulder, then lowers back to the right thigh; then the left arm crosses to the right. A
 // cross-body front raise for the front deltoid and the upper (clavicular) chest. Bilateral, alternating.
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const { F, S } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-standing-alternating-cross-raise', name: 'Dumbbell Standing Alternating Cross Raise', url: 'https://gymvisual.com/videos/22001-dumbbell-standing-alternating-cross-raise.html',
+  id: 'dumbbell-standing-alternating-cross-raise', name: 'Dumbbell Standing Alternating Cross Raise', url: '',
   aliases: ['Alternating cross-body front raise', 'Standing cross-body dumbbell raise', 'Dumbbell cross front raise'],
   bodyPart: 'Chest (upper pectoralis)', secondary: ['Shoulders (front deltoid)', 'Upper back (trapezius)', 'Core'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder flexion with horizontal adduction)', plane: 'Multiplanar', laterality: 'Bilateral (alternating)', side: 'bilateral',

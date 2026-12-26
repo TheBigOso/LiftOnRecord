@@ -1,4 +1,4 @@
-// Cable Lying Extension Pullover (with rope attachment) (GymVisual 11493; movement reference only, page not readable):
+// Cable Lying Extension Pullover (with rope attachment):
 // lying face up on a flat 42 cm bench with the head toward a low pulley, head, upper back and buttocks on the pad, feet
 // flat on the floor (planted leg contacts). A rope (cable attachment 'rope') in both hands, palms facing, the hands about
 // shoulder width (kept constant: both arms move in their sagittal planes). From the arms straight up over the chest the

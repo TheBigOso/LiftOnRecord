@@ -7,14 +7,6 @@
    "Dumbbell hang power clean",
    "Hang clean with dumbbells"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "444912",
-   "title": "Dumbbell Hang Clean",
-   "url": "https://gymvisual.com/videos/24504-dumbbell-hang-clean.html",
-   "listing": "Video; data sheet: body part Weightlifting, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Power (Olympic lift variation)",
   "bodyPart": "Full body (hips and thighs)",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #444912, Dumbbell Hang Clean, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24504-dumbbell-hang-clean.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

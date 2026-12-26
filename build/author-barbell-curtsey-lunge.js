@@ -1,4 +1,4 @@
-// Barbell Curtsey Lunge (GymVisual "Barbell Curtsey Lunge"): high-bar barbell on the upper traps (fixed in the spine_t6
+// Barbell Curtsey Lunge: high-bar barbell on the upper traps (fixed in the spine_t6
 // frame, 80 cm overhand grip, elbows down); stand tall, step the right foot back and across, landing on its ball behind
 // and past the left heel with the hips square to the front; bend both knees until the front (left) knee is about 90
 // degrees, then drive through the left heel and step the right foot back beside the left. The left foot stays planted all
@@ -43,7 +43,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.85, pose: 'unload' }, { t: 4.1, pose: 'swingIn' }, { t: 4.3, pose: 'preLand' }, { t: 4.45, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [BB.barbellProp()], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = S5.NOTE;
+
 const SKIP = /^(hand|thumb|forearm)_|^traps_|^chest$|^neck$/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_l', 'toe_l'] });
 const rest = BB.sweep(ex, {}, 150).barBody, lim = S5.limits(ex);

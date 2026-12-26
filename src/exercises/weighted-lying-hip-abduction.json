@@ -11,14 +11,6 @@
       "Ankle-weight side leg raise",
       "Weighted side-lying leg lift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2318",
-      "title": "Weighted Lying Hip Abduction",
-      "url": "https://gymvisual.com/animated-gifs/2318-weighted-lying-hip-abduction.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (gluteus medius and minimus)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2318, Weighted Lying Hip Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2318-weighted-lying-hip-abduction.html"
-      },
       {
         "id": "distefano2009",
         "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

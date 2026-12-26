@@ -7,14 +7,6 @@
       "Single-leg lateral hop and stick",
       "Lateral hurdle hop and stick (single leg)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "906712",
-      "title": "4 Cone Single Foot Lateral Hops (male)",
-      "url": "https://gymvisual.com/videos/20329-4-cone-single-foot-lateral-hops-male.html",
-      "listing": "Video (35 s); data sheet: body part Plyometrics, equipment Body weight (plus 4 small cones), exercise type Aerobic",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Plyometric / agility",
     "bodyPart": "Legs (hopping leg)",
     "secondaryBodyParts": [
@@ -210,7 +202,6 @@
         "peak": "Unchanged",
         "norm": "Knee bent, foot lifted behind or beside the support leg",
         "sources": [
-          "gymvisual",
           "liveleantv"
         ]
       },
@@ -231,7 +222,6 @@
         "peak": "",
         "norm": "Four hops of one cone spacing each, then back to the start",
         "sources": [
-          "gymvisual",
           "nextlevel"
         ]
       },
@@ -250,17 +240,10 @@
         "setup": "",
         "peak": "",
         "norm": "Just high enough to clear the cone",
-        "sources": [
-          "gymvisual"
-        ]
+        "sources": []
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #906712: 4 Cone Single Foot Lateral Hops (male), video",
-        "url": "https://gymvisual.com/videos/20329-4-cone-single-foot-lateral-hops-male.html"
-      },
       {
         "id": "nextlevel",
         "title": "Next Level Rochester: Next Level Single Leg Stability, Lateral Hurdle Hop and Stick (video)",

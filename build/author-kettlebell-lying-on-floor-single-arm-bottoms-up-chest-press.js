@@ -1,5 +1,5 @@
-// Kettlebell Lying on Floor Single Arm Bottoms-up Chest Press (GymVisual #12362; movement reference only, the page could
-// not be read here, so the movement follows the name and standard coaching): lying on the mat, knees bent and feet flat
+// Kettlebell Lying on Floor Single Arm Bottoms-up Chest Press:
+// lying on the mat, knees bent and feet flat
 // (planted), the free left arm resting on the floor out to the side (planted). One kettlebell held upside down by the
 // handle in the right hand (bell balanced above the fist: a one-hand bell drawn past the knuckles, which with a vertical
 // forearm and a straight wrist is the bottoms-up position), palm facing in, crushing the handle. Lower with the elbow

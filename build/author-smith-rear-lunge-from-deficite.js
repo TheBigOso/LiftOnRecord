@@ -1,4 +1,4 @@
-// Smith Rear Lunge from Deficite (GymVisual #19851; movement reference only, the page could not be read): standing on a
+// Smith Rear Lunge from Deficite: standing on a
 // low step (10 cm) under the Smith bar with the bar on the upper traps (high-bar position, 80 cm overhand grip), step the
 // left foot back off the step onto the floor, lower until the back knee is just above the floor (the step adds range for
 // the front leg), drive up through the front heel and bring the foot back onto the step. The body motion of the authored
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3lower');
 const ID = 'smith-rear-lunge-from-deficite';
 X.meta({
   id: ID, name: 'Smith Rear Lunge from Deficite', base: 'dumbbell-reverse-lunge-from-deficit',
-  url: 'https://gymvisual.com/videos/19851-smith-rear-lunge-from-deficite-male.html',
+  url: '',
   aliases: ['Smith machine deficit reverse lunge', 'Smith reverse lunge from a step', 'Smith deficit rear lunge'],
   set: {
     'exercise.equipment': ['Smith machine', 'Step or low box (10 cm)'],

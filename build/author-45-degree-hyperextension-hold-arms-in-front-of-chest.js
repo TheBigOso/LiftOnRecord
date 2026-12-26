@@ -1,5 +1,5 @@
-// 45 degree Hyperextension Hold (arms in front of chest) (GymVisual #24116; page not readable here, movement from the name
-// and standard coaching): 45-degree back extension bench (gear pack hyperextension_bench), soles on the foot plate under the
+// 45 degree Hyperextension Hold (arms in front of chest):
+// 45-degree back extension bench (gear pack hyperextension_bench), soles on the foot plate under the
 // heel roller, legs straight, thighs on the hip pad just below the hip crease, arms crossed on the chest. One controlled
 // hinge down and back up to set the position, then an isometric hold with the body in one line along the bench (6 s
 // shown). Built by g3-benches.hyper45 (same body, pad fit and arm pose as
@@ -8,7 +8,7 @@ const F = require('./families/b7-29');
 const GB3 = require('./families/g3-benches');
 
 const meta = F.meta({
-  id: '45-degree-hyperextension-hold-arms-in-front-of-chest', name: '45 degree Hyperextension Hold (arms in front of chest)', url: 'https://gymvisual.com/videos/24116-45-degree-hyperextension-hold-arms-in-front-of-chest-male.html',
+  id: '45-degree-hyperextension-hold-arms-in-front-of-chest', name: '45 degree Hyperextension Hold (arms in front of chest)', url: '',
   aliases: ['45-degree back extension hold, arms crossed', 'Isometric Roman chair hold', 'Back extension iso-hold'],
   bodyPart: 'Hips (glutes)', secondary: ['Lower back (erector spinae)', 'Thighs (hamstrings)'], equipment: ['Hyperextension bench (45 degree)'],
   difficulty: 'Beginner', mechanics: 'Isometric (hip and spine extensors)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Cable Leaning Lateral Raise (GymVisual 14472; movement reference only, page not readable): standing side-on to a cable
+// Cable Leaning Lateral Raise: standing side-on to a cable
 // tower with the low pulley on the left, feet close together near its base (planted leg contacts). The left hand grips
 // the tower upright at about chest height and the body leans away to the right (the pelvis shifts right with a small
 // whole-body tilt plus side bend; the arm holds the lean). The right hand holds a D-handle in front of the hips, so the

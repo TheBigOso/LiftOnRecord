@@ -1,4 +1,4 @@
-// Cable Shoulder 90 degrees Internal Rotation (GymVisual 11818; movement reference only, the page could not be read):
+// Cable Shoulder 90 degrees Internal Rotation:
 // standing tall with the back to a cable tower, feet about hip width (planted leg contacts), knees soft, left hand on the
 // hip. The right upper arm is out to the side at shoulder height (10 degrees forward of the frontal plane), elbow bent 90
 // degrees, holding a D-handle on the cable from a pulley behind at about head height, which pulls the forearm back into
@@ -11,7 +11,7 @@ const M = K.M;
 const ID = 'cable-shoulder-90-degrees-internal-rotation';
 const meta = M.meta({
   id: ID, name: 'Cable Shoulder 90 degrees Internal Rotation', aliases: ['Standing cable 90/90 internal rotation', 'Cable internal rotation at 90 degrees abduction', 'Cable shoulder IR at 90/90'],
-  ref: K.ref('https://gymvisual.com/videos/11818-cable-shoulder-90-degrees-internal-rotation.html', 'Cable Shoulder 90 degrees Internal Rotation'),
+  ref: K.ref('', 'Cable Shoulder 90 degrees Internal Rotation'),
   bodyPart: 'Back (rotator cuff) and chest', secondary: ['Back (lats)', 'Shoulders (front deltoid)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (shoulder internal rotation at 90 degrees of abduction)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',
   equipment: ['Cable machine (pulley at about head height)', 'D-handle'],

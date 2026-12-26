@@ -11,14 +11,6 @@
       "Jumping plank jack",
       "Plank star jump"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "393012",
-      "title": "Plank Jack",
-      "url": "https://gymvisual.com/videos/9133-plank-jack.html",
-      "listing": "Video; data sheet: body part Hips; Waist, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #393012, Plank Jack, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9133-plank-jack.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

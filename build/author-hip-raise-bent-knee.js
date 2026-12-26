@@ -1,5 +1,5 @@
-// Hip Raise, bent knee (GymVisual #5062; page not readable here, movement from the name: the bent-knee hip raise of the
-// abdominal series, done through the full range from the floor). Bilateral: supine on a mat, arms by the sides palms down
+// Hip Raise, bent knee.
+// Bilateral: supine on a mat, arms by the sides palms down
 // (planted hands), knees bent with the feet resting flat on the mat. Lift the feet and bring the thighs to vertical, then
 // keep going by curling the pelvis up off the mat so the knees travel toward the chest; pause, roll the pelvis down slowly
 // and lower the feet until they just touch the mat. Unlike the reverse crunch (which stays at 90/90 between reps) each rep

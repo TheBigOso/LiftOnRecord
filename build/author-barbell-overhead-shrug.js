@@ -1,5 +1,5 @@
-// Barbell Overhead Shrug (GymVisual #11662, movement reference only; page not readable here, movement from the name and
-// standard coaching): standing tall, feet hip width and planted, the bar locked out overhead on straight arms with a wide
+// Barbell Overhead Shrug:
+// standing tall, feet hip width and planted, the bar locked out overhead on straight arms with a wide
 // grip (76 cm between the handle centres), bar over the shoulders and mid-foot. From shoulders relaxed (bar a little lower)
 // shrug straight up toward the ears so the bar rises a few cm, arms locked, hold 1 s, lower slowly. The bar is taken
 // overhead first (press or jerk, not shown). b6-02.js oly() kit

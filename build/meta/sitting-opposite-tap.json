@@ -7,14 +7,6 @@
    "Seated cross-body toe touch",
    "Seated twist toe tap"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15366",
-   "title": "Sitting Opposite Tap (male)",
-   "url": "https://gymvisual.com/videos/15366-sitting-opposite-tap-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -128,11 +120,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15366, Sitting Opposite Tap, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/15366-sitting-opposite-tap-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

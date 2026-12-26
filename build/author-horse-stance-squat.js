@@ -1,4 +1,4 @@
-// Horse Stance Squat (GymVisual #16702; page not readable here, movement from the name and standard coaching): a very wide
+// Horse Stance Squat: a very wide
 // stance (ankle centres about 72 cm apart, about twice shoulder width) with the toes pointing forward, arms straight out in
 // front at shoulder height. Sit straight down between the feet (knees pushed out over the feet, trunk upright) until the
 // thighs are about level, hold 1 s, stand. Both feet planted. Bilateral. Squat family (build/families/squat.js) as in

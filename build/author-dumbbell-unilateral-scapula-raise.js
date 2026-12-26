@@ -1,5 +1,5 @@
-// Dumbbell Unilateral Scapula Raise (GymVisual #15354 "Dumbbell Unilateral Scapula Raise (male)"; page not readable here,
-// movement from the name and standard coaching): lying face down on a raised flat bench (chest on the pad, chin just past
+// Dumbbell Unilateral Scapula Raise:
+// lying face down on a raised flat bench (chest on the pad, chin just past
 // its end, legs straddling the bench on the balls of the feet). The right arm hangs straight down beside the pad with a
 // dumbbell (neutral grip); the left arm hangs relaxed. Only the right shoulder blade moves: it lets the dumbbell sink
 // (protraction), then draws back toward the spine (retraction, clavicle +10 to -20 degrees), raising the dumbbell a few
@@ -72,7 +72,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);

@@ -1,5 +1,5 @@
-// Kettlebell Bottoms Up Clean From The Hang Position (GymVisual #2023; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): standing, one kettlebell in the right hand hanging in front
+// Kettlebell Bottoms Up Clean From The Hang Position:
+// standing, one kettlebell in the right hand hanging in front
 // of the thighs, left arm relaxed. Hinge to the hang (bell between the knees, flat back), drive the hips and legs, pull the
 // bell close and crush-grip the handle so it lands upside down (bottom up) above the fist at the shoulder: forearm vertical,
 // elbow tucked, wrist straight; absorb with the knees, stand tall and hold the bell balanced, then lower it back to the hang
@@ -13,7 +13,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-clean-and-push-press', {
-  id: 'kettlebell-bottoms-up-clean-from-the-hang-position', name: 'Kettlebell Bottoms Up Clean From The Hang Position', url: 'https://gymvisual.com/animated-gifs/2023-kettlebell-bottoms-up-clean-from-the-hang-position.html',
+  id: 'kettlebell-bottoms-up-clean-from-the-hang-position', name: 'Kettlebell Bottoms Up Clean From The Hang Position', url: '',
   aliases: ['Bottoms-up kettlebell hang clean', 'Kettlebell bottoms-up clean', 'Hang clean to bottoms-up hold'],
   exercise: { type: 'Power (hang clean with a bottoms-up catch)', bodyPart: 'Upper arms and grip (with hips)', secondaryBodyParts: ['Hips (glutes, hamstrings)', 'Shoulders (rotator cuff)', 'Forearms (grip)'],
     muscles: { target: ['forearm_flexors_r', 'biceps_r', 'glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], synergist: ['ant_deltoid_r', 'upper_traps_r', 'quads_r', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l', 'infraspinatus_r'], stabilizer: ['serratus_r', 'rhomboids_midtrap_r', 'core', 'obliques_r', 'obliques_l', 'forearm_extensors_r'] } },

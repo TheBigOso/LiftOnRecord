@@ -1,5 +1,5 @@
-// Front Plank to Side Plank (GymVisual 17114, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching). Forearm plank, elbows under the shoulders, feet hip width. The body turns as one piece
+// Front Plank to Side Plank.
+// Forearm plank, elbows under the shoulders, feet hip width. The body turns as one piece
 // onto the right forearm and the outer edge of the right foot into a side plank, the left arm reaching to the ceiling; hold,
 // turn back. Authored onto the right side (the player mirrors it). Turn method of author-push-up-to-side-plank.js: the whole
 // body rotates rigidly about the line through the support shoulder and the support foot's lowest point, so the shoulder

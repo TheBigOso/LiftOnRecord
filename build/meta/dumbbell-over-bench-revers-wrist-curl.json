@@ -7,14 +7,6 @@
    "Kneeling palms-down wrist curl over a bench",
    "Over-bench dumbbell wrist extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11588",
-   "title": "Dumbbell Over Bench Revers Wrist Curl",
-   "url": "https://gymvisual.com/videos/11588-dumbbell-over-bench-revers-wrist-curl.html",
-   "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11588, Dumbbell Over Bench Revers Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11588-dumbbell-over-bench-revers-wrist-curl.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

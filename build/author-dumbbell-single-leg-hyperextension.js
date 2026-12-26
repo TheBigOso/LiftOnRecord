@@ -1,5 +1,5 @@
-// Dumbbell Single Leg Hyperextension (GymVisual #23123, page not readable here: movement from the name and standard
-// coaching). On the 45-degree back extension bench (gear pack hyperextension_bench): only the right foot is on the foot
+// Dumbbell Single Leg Hyperextension.
+// On the 45-degree back extension bench (gear pack hyperextension_bench): only the right foot is on the foot
 // plate under the heel roller, the right leg straight, thighs on the hip pad just below the hip crease; the left leg is held
 // off the plate, knee bent, thigh still on the pad. A dumbbell is held upright against the chest under crossed forearms.
 // The trunk hinges down to nearly vertical and rises back to the leg line; the one-leg anchor makes the right glute and
@@ -12,7 +12,7 @@ const GB = require('./families/gear-benches');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-single-leg-hyperextension', name: 'Dumbbell Single Leg Hyperextension', url: 'https://gymvisual.com/videos/23123-dumbbell-single-leg-hyperextension-male.html',
+  id: 'dumbbell-single-leg-hyperextension', name: 'Dumbbell Single Leg Hyperextension', url: '',
   aliases: ['Single-leg 45-degree back extension with dumbbell', 'One-leg dumbbell hyperextension'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Lower back (erector spinae)'], equipment: ['Dumbbell', 'Hyperextension bench (45 degrees)'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip extension, single leg)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

@@ -1,5 +1,5 @@
-// One Arm Dip (GymVisual #22908, movement reference only; page not readable, movement from the name and standard
-// coaching): a one-arm bench dip. Sitting on the front edge of a flat bench, the right palm grips the edge just behind the
+// One Arm Dip:
+// a one-arm bench dip. Sitting on the front edge of a flat bench, the right palm grips the edge just behind the
 // right hip (fingers forward), knees bent and feet flat on the floor a little apart; the left arm reaches forward at about
 // shoulder height as a counterbalance. Slide the hips off the bench, then lower the body by bending the right elbow until
 // the upper arm is close to parallel with the floor, and press back up to a straight arm. Built from author-bench-dip.js
@@ -12,7 +12,7 @@ const T = require('./families/b3-triceps');
 const M = require('./families/b8-54');
 const ID = 'one-arm-dip';
 const meta = M.meta({
-  id: ID, name: 'One Arm Dip', url: 'https://gymvisual.com/videos/22908-one-arm-dip.html',
+  id: ID, name: 'One Arm Dip', url: '',
   aliases: ['One-arm bench dip', 'Single-arm bench dip', 'Single-arm triceps dip'], bodyPart: 'Upper Arms', secondary: ['Chest', 'Shoulders'], side: 'right', equipment: ['Flat bench'],
   difficulty: 'Advanced', mechanics: 'Compound (closed-chain elbow extension, one arm)', laterality: 'Unilateral (one arm; switch sides)', camera: 'threeQuarter',
   muscles: { target: ['triceps_r'], synergist: ['ant_deltoid_r', 'pec_r'], stabilizer: ['rhomboids_midtrap_r', 'lats_r', 'core', 'obliques*', 'quads*', 'ant_deltoid_l'] },

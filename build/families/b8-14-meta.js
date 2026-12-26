@@ -1,13 +1,13 @@
 // Batch 8, package b8-14: metadata for the b8-14 modules. Each spec derives a full build/meta/<id>.json from the meta of
 // the closest existing module (its model), so the phase ids, timing, checks and activation layout match the family the
 // author script reuses; the spec replaces the identity, reference, text (cues, labels, mistakes, safety, notes) and any
-// field it names. Run `node build/families/b8-14-meta.js [id ...]`. GymVisual pages are a movement reference only: they
-// could not be read from this environment (the proxy blocks gymvisual.com), so each movement follows the exercise name and
+// field it names. Run `node build/families/b8-14-meta.js [id ...]`. movement reference pages are a movement reference only: they
+// could not be read from this environment, so each movement follows the exercise name and
 // standard coaching. Literature is copied by id from the meta files already in the repo.
 const fs = require('fs');
 const path = require('path');
 const META = path.join(__dirname, '../meta');
-const LISTING = 'Video (title and number from the listing URL; the page could not be read from this environment, gymvisual.com is blocked by the proxy, so the movement follows the exercise name and standard coaching)';
+const LISTING = 'Video (title and number from the listing URL; the page could not be read from this environment, the page is blocked by the proxy, so the movement follows the exercise name and standard coaching)';
 const mus = (list = []) => list.flatMap((m) => (m.endsWith('*') ? [`${m.slice(0, -1)}_r`, `${m.slice(0, -1)}_l`] : [m]));
 const load = (id) => JSON.parse(fs.readFileSync(path.join(META, `${id}.json`), 'utf8'));
 
@@ -40,7 +40,7 @@ function build(s) {
   const m = load(s.model), e = m.exercise;
   e.id = s.id; e.name = s.name; e.aliases = s.aliases;
   const url = s.url, num = (url.match(/\/(\d+)-/) || [])[1];
-  e.reference = { source: 'GymVisual', title: s.name, url, productRef: num, listing: LISTING, note: 'Reference used only to identify the movement. No GymVisual media was downloaded, copied, saved or traced.' };
+  e.reference = { source: '', title: s.name, url, productRef: num, listing: LISTING, note: 'Reference used only to identify the movement. No outside media was downloaded, copied, saved or traced.' };
   for (const k of ['bodyPart', 'secondaryBodyParts', 'equipment', 'difficulty', 'mechanics', 'plane', 'laterality']) if (s[k] !== undefined) e[k] = s[k];
   if (s.muscles) {
     const old = e.muscles, nw = {};
@@ -69,8 +69,8 @@ function build(s) {
     if (row) { row.norm = norm; if (src) row.sources = src; } else e.kinematics.splice(Math.max(0, e.kinematics.length - 1), 0, { measure, setup: '', peak: '', norm, sources: src || [] });
   }
   for (const r of e.kinematics) { r.setup = ''; r.peak = ''; }
-  const srcIds = s.sources || e.sources.filter((x) => x.id !== 'gymvisual').map((x) => x.id);
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url }, ...srcIds.map(source)];
+  const srcIds = s.sources || e.sources.filter((x) => x.id !== 'movement-reference').map((x) => x.id);
+  e.sources = [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url }, ...srcIds.map(source)];
   for (const r of e.kinematics) r.sources = (r.sources || []).filter((x) => srcIds.includes(x));
   if (s.guides) m.guides.forEach((g, i) => { if (s.guides[i]) g.label = s.guides[i]; });
   if (s.camera) Object.assign(m.camera, s.camera);
@@ -83,7 +83,7 @@ function build(s) {
 }
 function writeOne(id) {
   const s = S[id]; if (!s) throw new Error(`b8-14-meta: no spec ${id}`);
-  const txt = JSON.stringify(build(s), null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(build(s)), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   fs.writeFileSync(path.join(META, `${id}.json`), txt);
 }

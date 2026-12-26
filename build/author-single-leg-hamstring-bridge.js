@@ -1,4 +1,4 @@
-// Single Leg Hamstring Bridge (GymVisual #20678; page not readable here, movement from the name and standard coaching):
+// Single Leg Hamstring Bridge:
 // the hamstring bridge set-up (author-hamstring-bridge.js: heel planted well past the knee, toes pulled up, knee about 45
 // degrees at the top) on the right leg only. The left leg is held straight up toward the ceiling (FK leg, kept at a
 // constant angle in space as the pelvis rises); drive through the right heel to lift the hips until knee, hip and
@@ -10,7 +10,7 @@ const X = require('./families/b6-14');
 const F = require('./families/b7-17');
 
 const meta = F.meta({
-  id: 'single-leg-hamstring-bridge', name: 'Single Leg Hamstring Bridge', url: 'https://gymvisual.com/videos/20678-single-leg-hamstring-bridge-male.html', refTitle: 'Single Leg Hamstring Bridge',
+  id: 'single-leg-hamstring-bridge', name: 'Single Leg Hamstring Bridge', url: '', refTitle: 'Single Leg Hamstring Bridge',
   aliases: ['Single-leg heel bridge', 'One-leg hamstring bridge', 'Single-leg long-lever bridge'], bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Core'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['hamstrings_r', 'glute_max_r'], synergist: ['adductors_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'obliques*', 'spinal_extensors*', 'hip_flexors_l'] },

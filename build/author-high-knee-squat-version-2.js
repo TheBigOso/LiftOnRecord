@@ -1,5 +1,5 @@
-// High Knee Squat (VERSION 2) (GymVisual #13446, animated GIF; page not readable here, movement from the name and
-// standard coaching): stand tall, feet hip width, hands together at the chest. Squat to about parallel, drive up onto the
+// High Knee Squat (VERSION 2):
+// stand tall, feet hip width, hands together at the chest. Squat to about parallel, drive up onto the
 // left leg and bring the right knee up to hip height (hip about 100 degrees, knee bent, toes up), set it down; squat again
 // and drive the left knee up. Built on b8-27 squatLeg (two-foot squat keys and gear-g3attach standLeg knee drives, left =
 // mirror); arms from the b6-12 chest clasp.

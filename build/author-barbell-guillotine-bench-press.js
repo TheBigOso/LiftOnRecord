@@ -1,4 +1,4 @@
-// Barbell Guillotine Bench Press (GymVisual #920; page not readable here, movement from the name and standard coaching): the
+// Barbell Guillotine Bench Press: the
 // neck press. Flat bench, feet planted; wide overhand grip (90 cm between the handle centres). The bar lowers toward the
 // base of the neck with the elbows flared out to the sides (upper arms about 85 degrees from the trunk), stopping a few
 // centimetres above the throat (it never touches), then presses straight back up over the shoulders. Light load and a

@@ -1,5 +1,5 @@
-// Single Leg Calf Raise from Deficit with Chair Supported (GymVisual #25753; page not readable here, movement from the name
-// and standard coaching): standing on the ball of the right foot on the edge of a step box (heel hanging off), left knee
+// Single Leg Calf Raise from Deficit with Chair Supported:
+// standing on the ball of the right foot on the edge of a step box (heel hanging off), left knee
 // bent with the foot lifted behind, both hands resting on the top of a chair backrest in front for balance (planted hand
 // contacts). From level, the heel lowers below the step into a calf stretch, pauses, then the foot rolls up onto the ball
 // as high as possible, pauses and returns to level; the foot pivots about a fixed point under the ball of the foot
@@ -13,7 +13,7 @@ const C = require('./families/b7-19-calf');
 const ID = 'single-leg-calf-raise-from-deficit-with-chair-supported';
 const meta = Y.meta({
   id: ID, name: 'Single Leg Calf Raise from Deficit with Chair Supported', aliases: ['Chair-supported single-leg deficit calf raise', 'One-leg step calf raise holding a chair', 'Single-leg heel raise off a step with chair support'],
-  ref: ['25753', 'https://gymvisual.com/videos/25753-single-leg-calf-raise-from-deficit-with-chair-supported-male.html', 'Single Leg Calf Raise from Deficit with Chair Supported', false],
+  ref: ['', '', 'Single Leg Calf Raise from Deficit with Chair Supported', false],
   bodyPart: 'Calves', secondary: [], equipment: ['Step box', 'Chair'], difficulty: 'Intermediate', mechanics: 'Isolation (ankle plantarflexion)', plane: 'Sagittal',
   laterality: 'Unilateral', side: 'right',
   muscles: { target: ['calves_r'], synergist: [], stabilizer: ['glute_med_r', 'quads_r', 'core', 'hamstrings_l'], lengthened: ['calves_r'] },

@@ -1,4 +1,4 @@
-// Suspender Hip Lift Knee Tuck (GymVisual #22551; page not readable here, movement from the name and standard coaching):
+// Suspender Hip Lift Knee Tuck:
 // lying on the back, heels in suspension foot cradles (one strap per foot from a pull-up bar above the feet), legs
 // straight, hips resting on the floor, palms on the floor beside the hips (planted hands). Lift the hips until the body is
 // straight from the shoulders to the heels (hip lift), then pull the knees in and the heels toward the buttocks while the

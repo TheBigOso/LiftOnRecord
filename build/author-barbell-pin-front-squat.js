@@ -1,4 +1,4 @@
-// Barbell Pin Front Squat (GymVisual #16197; page not readable here, movement from the name and standard coaching): a front
+// Barbell Pin Front Squat: a front
 // squat started from the bottom inside a power rack. The safety pins are set so the bar rests on them with the thighs about
 // parallel (knees about 105 degrees); the lifter sets up under it in the front rack (bar across the front delts against
 // the throat, in the fingers, hands a little wider than the shoulders, elbows high; b5-extra frontRack) with the feet a
@@ -35,7 +35,7 @@ ex.props = [RACK.prop(), EQ.rack({ x: RACK_X, depth: 120, hookY: HOOK_Y, height:
 let arms = { d: 1e9 };
 const sw = X.barSweep(ex, { grip: RACK.grip, skip: /^(hand|thumb|forearm)_|^deltoid_/, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W) => { const c = P5.shapesClear(W, ['upperarm_r', 'forearm_r'], ['thigh_r', 'quad_r', 'thigh_l', 'quad_l']); if (c.d < arms.d) arms = { d: +c.d.toFixed(2), a: c.a, b: c.b }; } });
 const rest = X.barSweep(ex, { grip: RACK.grip, n: 150 }).barBody;
-ex.exercise.reference.note = S5.NOTE;
+
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`, MID = -12 + 6;
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres, toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', d(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${d(r.knee[1])}; hip joints ${r1(Wb.knee_r.p[1] - Wb.hip_r.p[1])} cm below the knee joints; ankle dorsiflexion ${d(r.dorsi)}`);

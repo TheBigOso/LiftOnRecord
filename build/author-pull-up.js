@@ -1,4 +1,4 @@
-// Pull-up (GymVisual 1400, movement reference only): overhand grip a little wider than the shoulders on a free-standing
+// Pull-up: overhand grip a little wider than the shoulders on a free-standing
 // pull-up bar (EQ.pullupBar). From a dead hang (arms straight, shoulders up by the ears) set the shoulder blades down,
 // pull until the chin clears the bar with the chest toward it, hold briefly, lower under control to a full hang. Legs
 // hang with a slight knee bend. Bilateral. The hands are planted on the bar with arm contacts (fixed targets at the bar,

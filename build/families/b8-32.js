@@ -19,7 +19,7 @@ const EQ = require('./equip');
 const GB = require('./g3-benches');
 const GL3 = require('./gear-g3lower');
 
-const gv = (n, slug, title, kind = 'videos') => [String(n), `https://gymvisual.com/${kind}/${n}-${slug}.html`, title, false];
+const gv = (n, slug, title, kind = 'videos') => [String(n), '', title, false];
 const ARMJ = ['sc', 'shoulder', 'elbow', 'wrist'];
 
 function meta(spec, baseId = null) {
@@ -30,7 +30,7 @@ function meta(spec, baseId = null) {
   }
   const m = G.build(spec);
   if (spec.props) m.props = spec.props;
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 
@@ -38,7 +38,7 @@ function meta(spec, baseId = null) {
 function hipArm(p) { const q = H.handsOnHips(clone(p)); const out = {}; for (const j of ARMJ) out[`${j}_l`] = clone(q.ch[`${j}_l`]); return out; }
 
 function attach(ex, meta) {
-  ex.exercise = clone(meta.exercise); ex.exercise.reference.note = H.NOTE;
+  ex.exercise = clone(meta.exercise);
   ex.camera = meta.camera; ex.timeline = meta.timeline; ex.activation = meta.activation; ex.guides = meta.guides; ex.checks = clone(meta.checks);
   return ex;
 }

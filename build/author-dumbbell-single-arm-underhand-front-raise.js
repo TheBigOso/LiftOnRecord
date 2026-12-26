@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Underhand Front Raise (GymVisual #11821; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The dumbbell starts
+// Dumbbell Single Arm Underhand Front Raise:
+// standing tall, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The dumbbell starts
 // in front of the right thigh with an underhand grip (palm facing forward); the arm rises straight forward, palm up, elbow
 // soft, to shoulder height: 1.8 s up, 0.4 s pause, 2 s down. Authored right (the player mirrors). Same build as the
 // single-arm front raise (families b3-shoulders.js armKeys, b4-shoulders2.js) with the palm turned up.

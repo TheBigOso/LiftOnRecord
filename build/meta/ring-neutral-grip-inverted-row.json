@@ -7,14 +7,6 @@
    "Neutral grip ring row",
    "Ring inverted row (palms in)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18310",
-   "title": "Ring Neutral Grip Inverted Row",
-   "url": "https://gymvisual.com/videos/18310-ring-neutral-grip-inverted-row.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18310, Ring Neutral Grip Inverted Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18310-ring-neutral-grip-inverted-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

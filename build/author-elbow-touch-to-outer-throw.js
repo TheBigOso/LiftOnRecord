@@ -1,4 +1,4 @@
-// Elbow Touch to Outer Throw (GymVisual #19747, page not readable; movement from the name and standard coaching): standing
+// Elbow Touch to Outer Throw: standing
 // tall, feet hip width (planted leg contacts). Start with the elbows bent 90 degrees at shoulder height and the forearms and
 // palms pressed together in front of the face (elbows touching). Then throw the arms open: the elbows straighten as the arms
 // sweep out to the sides at shoulder height, palms forward, ending a little behind the body line with the chest open and the
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'elbow-touch-to-outer-throw';
 const meta = S.spec({
-  id: ID, name: 'Elbow Touch to Outer Throw', url: 'https://gymvisual.com/videos/19747-elbow-touch-to-outer-throw-male.html',
+  id: ID, name: 'Elbow Touch to Outer Throw', url: '',
   aliases: ['Elbow touch and fling', 'Elbow squeeze to arm opener', 'Elbow touch to T throw'], secondary: ['Shoulders', 'Upper Back'], plane: 'Transverse',
   mechanics: 'Compound (horizontal shoulder adduction and abduction with elbow extension)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'post_deltoid*', 'rhomboids_midtrap*'], stabilizer: ['lat_deltoid*', 'triceps*', 'core'] },

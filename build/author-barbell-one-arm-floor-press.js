@@ -1,4 +1,4 @@
-// Barbell One Arm Floor Press (GymVisual #21388; page not readable here, movement from the name and standard coaching):
+// Barbell One Arm Floor Press:
 // lying on the mat, knees bent and feet flat (planted leg contacts); the right hand holds a barbell by its middle (its
 // balance point, overhand, small 30 cm plates so they clear the floor and the free arm), the bar running across the body;
 // the free left arm rests on the floor about 40 degrees out from the side, palm down (planted hand contact). From the arm

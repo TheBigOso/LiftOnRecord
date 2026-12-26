@@ -1,5 +1,5 @@
-// Medicine Ball Horizontal Smash (GymVisual #22500, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): an explosive two-hand chest pass smashed horizontally into a wall. Standing
+// Medicine Ball Horizontal Smash:
+// an explosive two-hand chest pass smashed horizontally into a wall. Standing
 // square to a wall about 1.5 m away, feet a little wider than the hips (planted), knees soft, ball held at the chest with
 // the elbows out. Dip a little and pull the ball in tight, then punch both arms straight forward at chest height and smash
 // the ball into the wall, the trunk leaning slightly into the throw; catch the rebound with soft elbows and bring it back
@@ -9,7 +9,7 @@ const F = require('./families/b8-51');
 const { H33, r1 } = F;
 const ID = 'medicine-ball-horizontal-smash';
 const m = F.meta({
-  id: ID, name: 'Medicine Ball Horizontal Smash', url: 'https://gymvisual.com/videos/22500-medicine-ball-horizontal-smash.html',
+  id: ID, name: 'Medicine Ball Horizontal Smash', url: '',
   aliases: ['Medicine ball chest pass to wall', 'Med ball wall chest smash', 'Explosive chest pass'],
   bodyPart: 'Chest', secondary: ['Upper Arms', 'Shoulders', 'Core'], equipment: ['Medicine ball', 'Wall'], difficulty: 'Intermediate',
   mechanics: 'Compound (power)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

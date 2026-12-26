@@ -11,14 +11,6 @@
       "Lateral step squat",
       "Step-out squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19542",
-      "title": "Bodyweight Side Squat Step",
-      "url": "https://gymvisual.com/videos/19542-bodyweight-side-squat-step-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19542, Bodyweight Side Squat Step, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19542-bodyweight-side-squat-step-male.html"
-      },
       {
         "id": "escamilla1998",
         "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

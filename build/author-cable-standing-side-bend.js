@@ -1,4 +1,4 @@
-// Cable Standing Side Bend (GymVisual, Cable Standing Side Bend version 3; movement reference only). Authored on the
+// Cable Standing Side Bend. Authored on the
 // right: standing tall side-on to a low pulley on the right, feet hip width (planted), right hand holding a D-handle
 // (cable attachment 'handle') at the side with a neutral grip, arm long; left fingertips behind the head. Bend sideways
 // toward the pulley so the handle slides down the outside of the right thigh, then pull the trunk back up against the

@@ -1,5 +1,5 @@
-// Exercise Ball on the Wall Calf Raise (tennis ball between knees) (GymVisual #7016, movement reference only; the page
-// could not be read, so the movement follows the name and standard coaching): standing facing a wall, feet close and
+// Exercise Ball on the Wall Calf Raise (tennis ball between knees):
+// standing facing a wall, feet close and
 // toes forward, both hands pressing a 55 cm stability ball against the wall at chest height (planted hand contacts on
 // the ball), a tennis ball squeezed between the knees to keep the knees and ankles tracking straight. Both feet roll up
 // onto the balls of the feet, pause, and lower slowly. Foot pivot and keys as author-standing-calf-raise.js. Bilateral.
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const F8 = require('./families/b8-50');
 const { G, GA } = F8;
 const meta = F8.meta({
-  id: 'exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees', name: 'Exercise Ball on the Wall Calf Raise (tennis ball between knees)', url: 'https://gymvisual.com/animated-gifs/7016-exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees.html',
+  id: 'exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees', name: 'Exercise Ball on the Wall Calf Raise (tennis ball between knees)', url: '',
   aliases: ['Wall ball calf raise with knee squeeze', 'Stability ball wall calf raise', 'Calf raise with tennis ball between the knees'], bodyPart: 'Calves (gastrocnemius)', secondary: ['Adductors', 'Shoulders'], equipment: ['Stability ball', 'Tennis ball', 'Wall'],
   mechanics: 'Isolation (ankle plantarflexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: G.both('calves'), synergist: [], stabilizer: [...G.both('adductors'), 'core', ...G.both('ant_deltoid'), ...G.both('triceps')], lengthened: [] },

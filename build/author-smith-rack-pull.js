@@ -1,4 +1,4 @@
-// Smith Rack Pull (GymVisual #21197; movement reference only, the page could not be read): the authored free-barbell module
+// Smith Rack Pull: the authored free-barbell module
 // barbell-rack-pull turned into a Smith machine move (gear-g3lower.js smithify, mode 'arms'): the guide-rail line is fitted
 // to the free-bar path and every dense key is corrected so the hands' midpoint sits on the rail line. The Smith safety stops
 // replace the rack pins: they sit right under the lowest bar height (just below the knees), so each rep starts and ends
@@ -7,7 +7,7 @@ const G = require('./families/gear-g3lower');
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-rack-pull', name: 'Smith Rack Pull', base: 'barbell-rack-pull',
-  url: 'https://gymvisual.com/videos/21197-smith-rack-pull.html',
+  url: '',
   aliases: ['Smith machine rack pull', 'Smith pin pull', 'Smith partial deadlift'],
   set: {
     'exercise.equipment': ['Smith machine'],

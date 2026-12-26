@@ -1,4 +1,4 @@
-// Dumbbell Banded Single Leg Hip Thrust (GymVisual 22704; movement reference only, page not readable): upper back across
+// Dumbbell Banded Single Leg Hip Thrust: upper back across
 // the edge of a flat 45 cm bench, the right foot flat (planted leg contact), a mini band looped just above both knees
 // (gear-attach bandLoop) and one dumbbell across the right hip crease held at both ends. The left knee is lifted and held
 // (thigh about vertical at the top, pressing out against the band). The trunk pivots on the bench edge: hips drop toward

@@ -1,5 +1,5 @@
-// Bridge Hip Abduction (GymVisual #989; page not readable here, movement from the name: the glute bridge with knee
-// openings at the top, done without a band). Bilateral: supine on a mat, knees bent, feet flat hip width (planted), arms
+// Bridge Hip Abduction.
+// Bilateral: supine on a mat, knees bent, feet flat hip width (planted), arms
 // on the floor by the sides (planted). Roll the hips up into a bridge (knee-hip-shoulder line straight), then, holding the
 // hips high, open both knees out to the sides and bring them back together twice; the feet stay where they are and roll
 // onto their outer edges as the knees open. Lower the hips slowly. Bridge base from author-glute-bridge.js; while the knees

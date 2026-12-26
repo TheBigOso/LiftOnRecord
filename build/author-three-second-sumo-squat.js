@@ -1,4 +1,4 @@
-// 3 Sec Sumo Squat (GymVisual #735012): wide stance (about 1.5x shoulder width), toes out 30 degrees, hands clasped
+// 3 Sec Sumo Squat: wide stance (about 1.5x shoulder width), toes out 30 degrees, hands clasped
 // at the chest. Slow 3 s lowering with the hips sitting down between the heels to thighs about parallel, brief
 // pause, stand in about 1 s, reset. Both feet planted throughout (constant IK targets). Bilateral (one clip).
 const L = require('./lib');
@@ -153,7 +153,7 @@ set('Trunk inclination', 'peak', `≈${Math.round(trunkLean(Wb))}° forward`);
 set('Knee line', 'peak', `Knee ${line[1].toFixed(1)} cm outside the foot's long axis at the bottom; at most ${Math.abs(line[0]).toFixed(1)} cm inside it early in the descent (knee under 45°)`);
 set('Tempo', 'setup', 'Stand 1.0 s');
 set('Tempo', 'peak', '3.0 s down, 0.5 s pause, 1.1 s up, 2.4 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // rig v2: keep leg angles in (-180, 180] (the IK can land a full turn away)
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 L.write(ex);

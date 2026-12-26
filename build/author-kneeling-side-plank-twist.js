@@ -1,4 +1,4 @@
-// Kneeling Side Plank Twist (GymVisual #17400, page not readable; movement from the name and standard coaching): a bent-
+// Kneeling Side Plank Twist: a bent-
 // knee side plank on the right forearm (elbow under the shoulder, knees bent about 90 degrees with the shins behind, the
 // right knee and shin on the mat, the left leg stacked), hips up so shoulder, hip and knee line up. The top (left) arm
 // reaches up to the ceiling, then the chest turns toward the floor as the arm threads under the body, and turns back open
@@ -11,7 +11,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'kneeling-side-plank-twist';
 const meta = F8.spec({
-  id: ID, name: 'Kneeling Side Plank Twist', url: 'https://gymvisual.com/videos/17400-kneeling-side-plank-twist-female.html', camera: 'threeQuarter',
+  id: ID, name: 'Kneeling Side Plank Twist', url: '', camera: 'threeQuarter',
   aliases: ['Bent-knee side plank thread the needle', 'Modified side plank reach-through', 'Kneeling side plank rotation'], bodyPart: 'Waist (obliques)', secondary: ['Shoulders', 'Hips (glute medius)'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Compound (side plank hold with trunk rotation)', plane: 'Transverse', laterality: 'Unilateral (authored on the right forearm)', side: 'right',
   muscles: { target: ['obliques*', 'core'], synergist: ['glute_med*', 'serratus*', 'lat_deltoid*'], stabilizer: ['ant_deltoid*', 'rhomboids_midtrap*', 'adductors*', 'glute_max*'] },

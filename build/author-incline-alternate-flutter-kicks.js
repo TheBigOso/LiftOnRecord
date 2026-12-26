@@ -1,5 +1,5 @@
-// Incline Alternate Flutter Kicks (GymVisual #10954, animated GIF; page not readable here, movement from the name and
-// standard coaching): lying head-up on a 25-degree incline board (gear pack decline_bench), hands gripping the roller
+// Incline Alternate Flutter Kicks:
+// lying head-up on a 25-degree incline board (gear pack decline_bench), hands gripping the roller
 // behind the head (planted), legs straight and together just off the board. Lift both legs a little, then make small
 // alternating up-down kicks (one leg rises as the other lowers), bring the legs together and lower them. The low back
 // stays on the board. Built by g3-benches declineHeadUp (body on the board, hands on the roller; both legs set by one

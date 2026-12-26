@@ -1,5 +1,5 @@
-// Kettlebell Alternating Swing (GymVisual #21553; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a one-arm Russian swing that changes hands at the top of each swing.
+// Kettlebell Alternating Swing:
+// a one-arm Russian swing that changes hands at the top of each swing.
 // Feet a little wider than the hips, toes slightly out, both feet planted. The right hand hikes the bell back between the
 // thighs with a hip hinge and the hip snap floats it to chest height on a straight arm; at the float the left hand
 // takes the handle beside the right, the right lets go, and the left hand rides the bell down into the next hinge and up
@@ -13,7 +13,7 @@ const { clone, r1 } = L;
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('kettlebell-swing', {
-  id: 'kettlebell-alternating-swing', name: 'Kettlebell Alternating Swing', url: 'https://gymvisual.com/videos/21553-kettlebell-alternating-swing-male.html',
+  id: 'kettlebell-alternating-swing', name: 'Kettlebell Alternating Swing', url: '',
   aliases: ['Kettlebell hand-to-hand swing', 'Alternating one-arm kettlebell swing', 'KB switch swing'],
   exercise: { difficulty: 'Intermediate', laterality: 'Alternating (the bell changes hands at the top of each swing)',
     muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'glute_med_l', 'quads_r', 'quads_l', 'adductors_r', 'adductors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'ant_deltoid_r', 'ant_deltoid_l', 'forearm_flexors_r', 'forearm_flexors_l', 'lats_r', 'lats_l', 'serratus_r', 'serratus_l'] } },

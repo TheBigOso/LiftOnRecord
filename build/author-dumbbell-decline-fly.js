@@ -1,4 +1,4 @@
-// Dumbbell Decline Fly (GymVisual #001359; page not readable here, movement from the name and standard coaching): lying on
+// Dumbbell Decline Fly: lying on
 // a 25-degree decline bench (gear pack decline_bench), head low, feet hooked under the roller. Dumbbells over the lower
 // chest, palms facing, elbows slightly bent; the arms open in a wide arc in the plane of world vertical and the shoulder
 // line until the upper arms are about level with the body, palms turning up, then close. The hands follow the arc

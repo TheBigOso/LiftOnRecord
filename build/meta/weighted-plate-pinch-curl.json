@@ -14,14 +14,6 @@
    "Plate pinch curl",
    "Pinch-grip plate curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23127",
-   "title": "Weighted Plate Pinch Curl",
-   "url": "https://gymvisual.com/videos/23127-weighted-plate-pinch-curl-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "equipment": [
    "Weight plate"
   ],
@@ -136,11 +128,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23127, Weighted Plate Pinch Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23127-weighted-plate-pinch-curl-male.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

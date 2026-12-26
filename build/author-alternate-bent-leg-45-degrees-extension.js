@@ -1,5 +1,5 @@
-// Alternate Bent Leg 45 degrees extension (GymVisual 17833, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching). Supine, arms by the sides palms down (planted hands), hips and knees
+// Alternate Bent Leg 45 degrees extension.
+// Supine, arms by the sides palms down (planted hands), hips and knees
 // bent 90 degrees (tabletop). Straighten the right leg out until it points about 45 degrees above the floor, hold, bend it
 // back to tabletop; then the left leg. Pelvis and upper back stay down. Base from b6-19 supineHands (as the 90 degrees heel
 // touch), legs set by thigh angle / leg angle from the floor.

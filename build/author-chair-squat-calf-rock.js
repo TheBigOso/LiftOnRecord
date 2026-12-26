@@ -1,4 +1,4 @@
-// Chair Squat Calf Rock (GymVisual #20135; page not readable here, movement from the name and standard coaching): a chair
+// Chair Squat Calf Rock: a chair
 // squat hold, hips back hovering just above the seat of a chair behind, trunk leaning forward, arms reaching forward for
 // balance. Holding the squat, both feet rock forward onto the balls of the feet (heels up), back to flat, then back onto
 // the heels (toes up), and back to flat. The pelvis is held still (stillJoints pelvis); the rigid feet roll on the floor
@@ -13,7 +13,7 @@ const S = require('./families/b7-19-squat');
 const ID = 'chair-squat-calf-rock';
 const meta = Y.meta({
   id: ID, name: 'Chair Squat Calf Rock', aliases: ['Squat hold heel-toe rock', 'Chair squat rocker', 'Hover squat calf and shin rock'],
-  ref: ['20135', 'https://gymvisual.com/videos/20135-chair-squat-calf-rock-male.html', 'Chair Squat Calf Rock', false],
+  ref: ['', '', 'Chair Squat Calf Rock', false],
   bodyPart: 'Calves', secondary: ['Shins (tibialis anterior)', 'Quadriceps', 'Glutes'], equipment: ['Chair'], difficulty: 'Intermediate', mechanics: 'Isolation (ankle plantarflexion / dorsiflexion) in an isometric squat', plane: 'Sagittal',
   muscles: { target: ['calves*', 'quads*'], synergist: ['glute_max*'], stabilizer: ['core', 'spinal_extensors*', 'hamstrings*', 'ant_deltoid*'], lengthened: [] },
   notes: { calves: 'Lift the heels as the feet rock forward (tibialis anterior, not drawn, lifts the toes on the rock back).', quads: 'Hold the squat (isometric).', glute_max: 'Holds the hips back over the chair.', core: 'Braces the leaning trunk.', spinal_extensors: 'Keep the back flat in the lean.', hamstrings: 'Help hold the hips back.', ant_deltoid: 'Hold the arms forward for balance.' },

@@ -518,7 +518,7 @@ fn senders(m: &Mocks) -> Senders {
         email: Some(ResendClient::new(
             m.email.uri(),
             "re_test",
-            "gymbro <hello@example.com>",
+            "Lift On Record <hello@example.com>",
         )),
         push: Some(ExpoPushClient::new(m.push.uri(), None)),
         keep_pro_web_url: None,

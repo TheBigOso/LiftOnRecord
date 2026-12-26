@@ -1,4 +1,4 @@
-// Dumbbell Lateral Raise Hold (GymVisual #22052; page not readable here, movement from the name and standard coaching):
+// Dumbbell Lateral Raise Hold:
 // standing tall, knees soft, dumbbells beside the thighs, palms in. The arms rise out to the sides in the scapular plane to
 // about shoulder height (thumbs forward) and hold there isometrically for 4 s before lowering: 1.8 s up, 4 s hold, 2 s down.
 // Bilateral. Family b8-21-arms.js raise (same arm path as dumbbell-lateral-raise).

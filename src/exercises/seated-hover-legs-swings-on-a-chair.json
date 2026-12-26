@@ -11,14 +11,6 @@
       "Chair leg swings, feet off the floor",
       "Seated hover leg abduction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25383",
-      "title": "Seated Hover Legs Swings on a Chair",
-      "url": "https://gymvisual.com/videos/25383-seated-hover-legs-swings-on-a-chair-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hip abductors and adductors)",
     "secondaryBodyParts": [
@@ -147,13 +139,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25383, Seated Hover Legs Swings on a Chair, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25383-seated-hover-legs-swings-on-a-chair-male.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or cramping occurs.",

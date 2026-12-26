@@ -11,14 +11,6 @@
       "Double kettlebell alternating clean",
       "KB hang clean, alternating arms"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2016",
-      "title": "Kettlebell Alternating Hang Clean",
-      "url": "https://gymvisual.com/animated-gifs/2016-kettlebell-alternating-hang-clean.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power and strength (clean plus overhead press)",
     "bodyPart": "Upper arms and shoulders (clean pull)",
     "secondaryBodyParts": [
@@ -184,11 +176,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2016, Kettlebell Alternating Hang Clean, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2016-kettlebell-alternating-hang-clean.html"
-      },
       {
         "id": "nsca_clean",
         "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

@@ -1,5 +1,5 @@
-// Resistance Band Standing Lat Pulldown (GymVisual 24712; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): a band looped over a pull-up bar in front of the athlete, one end in
+// Resistance Band Standing Lat Pulldown:
+// a band looped over a pull-up bar in front of the athlete, one end in
 // each hand (two strands from the bar). Standing tall, feet hip width, arms long reaching up and forward toward the bar
 // with the shoulder blades lifted; the elbows drive down and back to the sides until the hands are beside the shoulders,
 // the shoulder blades drawn down and together, then the arms rise again under control. Bilateral (right arm solved, left

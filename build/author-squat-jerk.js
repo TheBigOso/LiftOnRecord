@@ -1,5 +1,5 @@
-// Squat Jerk (GymVisual #2269; movement reference only, the page could not be read here, so the movement follows the name
-// and standard coaching): the barbell in the front rack (grip just outside the shoulders), feet hip width. A short straight
+// Squat Jerk:
+// the barbell in the front rack (grip just outside the shoulders), feet hip width. A short straight
 // dip (knees about 20 degrees, trunk upright), drive up onto the balls of the feet so the bar leaves the shoulders, then
 // drop under it and catch it on locked arms over the shoulders in a full overhead squat (feet stay planted); stand up with
 // the bar overhead, then lower it back to the front of the shoulders. Bilateral. Built on the b6-02 oly() kit used by the
@@ -21,7 +21,7 @@ const tl = G.timeline(rows);
 const TT = [0, ...tl.phases.map((p) => p.end)];
 const lv = (a) => a; // levels at TT: start, setup end, dip, drive, catch, bottom, stand, top, lower, reset
 const meta = G.mkMeta('barbell-overhead-squat', {
-  id: 'squat-jerk', name: 'Squat Jerk', url: 'https://gymvisual.com/animated-gifs/2269-squat-jerk.html',
+  id: 'squat-jerk', name: 'Squat Jerk', url: '',
   aliases: ['Barbell squat jerk', 'Jerk caught in a full squat', 'Squat jerk from the front rack'],
   exercise: { equipment: ['Barbell', 'Squat rack (to unrack the bar)'], difficulty: 'Advanced', mechanics: 'Compound (Olympic lift)', bodyPart: 'Thighs', secondaryBodyParts: ['Shoulders', 'Hips', 'Core', 'Upper arms'],
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'ant_deltoid_r', 'ant_deltoid_l', 'triceps_r', 'triceps_l'], synergist: ['calves_r', 'calves_l', 'adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'forearm_flexors_r', 'forearm_flexors_l'] } },

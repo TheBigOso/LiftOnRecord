@@ -153,10 +153,9 @@ function spec(o) {
   if (!s.safety) s.safety = {};
   s.safety = Object.assign({ cautions: ['Stop if sharp pain, numbness or tingling occurs.'], modify: [], regressions: [], progressions: [] }, s.safety);
   const m = GM.build(s);
-  m.exercise.reference.listing = 'Video (title and number from the catalog listing; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)';
-  m.exercise.reference.note = H.NOTE;
+
   if (o.props) m.props = o.props;
-  require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(m, null, 1));
+  require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

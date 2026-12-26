@@ -8,14 +8,6 @@
    "Toes-up walk",
    "Heel walks"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22395",
-   "title": "Heel Walk",
-   "url": "https://gymvisual.com/videos/22395-heel-walk-male.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Lower legs (shins)",
   "secondaryBodyParts": [
@@ -134,11 +126,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22395, Heel Walk, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/22395-heel-walk-male.html"
-   },
    {
     "id": "docherty2005",
     "title": "Docherty et al. 2005, Functional-performance deficits in volunteers with functional ankle instability (J Athl Train)",

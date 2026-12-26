@@ -1,4 +1,4 @@
-// Standing Top Grab Front Grab (GymVisual 19150, movement reference only; page not readable at authoring time).
+// Standing Top Grab Front Grab.
 // Standing tall, feet planted. Straight arms in front at shoulder height, palms down, hands shoulder width: "grab" (close
 // the hands as if on a bar). Reach the straight arms up overhead and grab again (palms forward, arms by the ears), then
 // bring them back down to the front and grab. Bilateral, symmetric. The rig has no finger joints, so the grabs are shown

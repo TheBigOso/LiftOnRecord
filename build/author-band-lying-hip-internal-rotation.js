@@ -1,14 +1,14 @@
-// Band Lying Hip Internal Rotation (GymVisual #8238, movement reference only; page not readable, so the movement follows
-// the name and standard rehab coaching): lying face down on a mat, arms resting overhead, the right knee bent 90 degrees
+// Band Lying Hip Internal Rotation:
+// lying face down on a mat, arms resting overhead, the right knee bent 90 degrees
 // (shin vertical, foot flexed). A band looped round a rack upright on the left, at about mid-shin height, is cuffed round
 // the right shin just above the ankle; the strand runs over the resting left leg. Keeping the knee and pelvis on the
 // mat, the hip turns in: the foot swings out to the side to about 40 degrees, pause, and returns slowly against the band.
 // Authored on the right. Prone base: gear-g3attach proneLie; builder build/families/b8-37.js proneRot.
-// (GymVisual #2456 "Band Lying Hip Internal Rotatio" is the same movement and is not built separately.)
+//
 const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 const m = K.meta({
-  id: 'band-lying-hip-internal-rotation', name: 'Band Lying Hip Internal Rotation', url: 'https://gymvisual.com/animated-gifs/8238-band-lying-hip-internal-rotation-female.html',
+  id: 'band-lying-hip-internal-rotation', name: 'Band Lying Hip Internal Rotation', url: '',
   aliases: ['Prone banded hip internal rotation', 'Lying band hip IR', 'Prone hip internal rotation with band'], bodyPart: 'Hips (glute medius, minimus)', secondary: ['Thighs'],
   equipment: ['Resistance band', 'Rack upright (band anchor)', 'Mat'], mechanics: 'Isolation (hip internal rotation)', plane: 'Transverse', side: 'right', cam: 'back',
   muscles: { target: ['glute_med_r'], synergist: ['adductors_r', 'hip_flexors_r'], stabilizer: ['core', 'hamstrings_r', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['glute_max_r'] },

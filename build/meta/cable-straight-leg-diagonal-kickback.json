@@ -7,14 +7,6 @@
    "Standing cable kickback, straight leg, diagonal",
    "Ankle-strap diagonal hip extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19231",
-   "title": "Cable Straight Leg Diagonal Kickback",
-   "url": "https://gymvisual.com/videos/19231-cable-straight-leg-diagonal-kickback-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus and medius)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19231, Cable Straight Leg Diagonal Kickback, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19231-cable-straight-leg-diagonal-kickback-male.html"
-   },
    {
     "id": "macadam2019",
     "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

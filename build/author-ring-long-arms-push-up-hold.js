@@ -1,4 +1,4 @@
-// Ring Long Arms Push-up Hold (GymVisual #23873; page not readable here, movement from the name and standard coaching):
+// Ring Long Arms Push-up Hold:
 // the top of a push-up held with the hands in gymnastic rings hanging just off the floor: arms long and straight, rings
 // beside the chest under the shoulders (neutral grip, palms facing), body straight from head to heels on the balls of the
 // feet. Hold steady, pressing the rings down and slightly together and pushing the floor away (shoulder blades spread),
@@ -16,7 +16,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-long-arms-push-up-hold';
 
 const meta = F.meta({
-  id: ID, name: 'Ring Long Arms Push-up Hold', url: 'https://gymvisual.com/videos/23873-ring-long-arms-push-up-hold-male.html', refTitle: 'Ring Long Arms Push-up Hold',
+  id: ID, name: 'Ring Long Arms Push-up Hold', url: '', refTitle: 'Ring Long Arms Push-up Hold',
   aliases: ['Ring push-up top hold', 'Ring plank on straight arms', 'Ring support plank'], bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Isometric (shoulder and trunk stability)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['pec*', 'serratus*', 'core'], synergist: ['ant_deltoid*', 'triceps*', 'obliques*'], stabilizer: ['glute_max*', 'quads*', 'infraspinatus*', 'forearm_flexors*', 'spinal_extensors*'] },

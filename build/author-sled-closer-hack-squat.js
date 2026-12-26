@@ -1,17 +1,17 @@
-// Sled Closer Hack Squat (GymVisual 2224; movement reference only, the page could not be read): the sled hack squat with
+// Sled Closer Hack Squat: the sled hack squat with
 // a close stance. Back on the carriage pad reclined 30 degrees, shoulders under the shoulder pads, hands on the carriage
 // handles; the feet stand close together on the fixed platform (ankle centres 16 cm apart), toes nearly straight (5
 // degrees out), so the knees travel forward over the toes and the quadriceps do more of the work. The body slides down the
 // rails without tipping while the knees bend to about 100 degrees, then drives back up. Bilateral. Meta cloned from
 // sled-hack-squat and edited (build/families/b8-31.js metaVariant); body and sled from gear-g3lower.js hackAuthor.
 const K = require('./families/b8-31');
-const URL = 'https://gymvisual.com/animated-gifs/2224-sled-closer-hack-squat.html';
+const URL = '';
 K.metaVariant('sled-hack-squat', 'sled-closer-hack-squat', (m) => {
   const e = m.exercise;
   e.name = 'Sled Closer Hack Squat';
   e.aliases = ['Close-stance hack squat', 'Narrow-stance hack squat', 'Hack squat with feet together', 'Close-foot sled hack squat'];
   e.reference = K.refBlock(URL, 'Sled Closer Hack Squat');
-  e.sources = [K.gvSource(URL, 'Sled Closer Hack Squat'), ...e.sources.filter((s) => s.id !== 'gymvisual')];
+  e.sources = [K.gvSource(URL, 'Sled Closer Hack Squat'), ...e.sources.filter((s) => s.id !== 'movement-reference')];
   e.cues[0].text = 'Back and hips flat on the pad, shoulders under the shoulder pads, hands on the handles. Feet close together (a fist or two apart) low-to-middle on the platform, toes almost straight ahead; release the safety catches.';
   e.cues[2].text = 'Heels flat, knees travelling forward over the toes and staying in line with them, lower back still on the pad; no bounce.';
   e.mistakes[0] = { id: 'm1', mistake: 'Heels lifting as the knees travel forward', fix: 'Move the feet a little higher on the platform or shorten the depth; push through the whole foot.' };

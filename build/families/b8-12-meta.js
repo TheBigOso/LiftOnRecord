@@ -1,8 +1,8 @@
 // Batch 8, package b8-12: metadata for the package's modules. `node build/families/b8-12-meta.js [id ...]` writes
 // build/meta/<id>.json from the closest existing module's meta (b8-12.js meta -> b7-12.js derive); the authors fill the
-// measured kinematics rows and props. GymVisual links are movement references only (pages not readable here).
+// measured kinematics rows and props. movement reference links are movement references only (pages not readable here).
 const { meta, STOP, ILLU } = require('./b8-12');
-const GV = (n, slug, kind = 'videos') => `https://gymvisual.com/${kind}/${n}-${slug}.html`;
+const GV = (n, slug, kind = 'videos') => '';
 const S = {};
 module.exports = { S };
 const run = (ids) => { for (const id of ids.length ? ids : Object.keys(S)) { const [base, over] = S[id]; meta(base, id, over); console.log('meta', id); } };

@@ -7,14 +7,6 @@
    "Hands-to-knees crunch",
    "Crunch with knee touch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9304",
-   "title": "Knee Touch Crunch",
-   "url": "https://gymvisual.com/videos/9304-knee-touch-crunch.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9304, Knee Touch Crunch, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/9304-knee-touch-crunch.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

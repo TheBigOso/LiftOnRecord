@@ -1,5 +1,5 @@
-// Plank arm lifts (GymVisual #8666, movement reference only; page not readable, movement from the name and standard
-// coaching): a high plank on the hands (arms straight, hands under the shoulders, feet a little wider than hip width). The
+// Plank arm lifts:
+// a high plank on the hands (arms straight, hands under the shoulders, feet a little wider than hip width). The
 // right hand peels off the floor and the straight arm reaches forward to about shoulder level (thumb up), holds, and is
 // planted again; then the left arm. Pelvis and trunk stay still and square (root fixed), feet and the supporting hand
 // planted. Both sides in one loop. High-plank frame and the reaching arm as in
@@ -14,7 +14,7 @@ const M = require('./families/b8-54');
 const ID = 'plank-arm-lifts';
 
 const meta = M.meta({
-  id: ID, name: 'Plank arm lifts', url: 'https://gymvisual.com/videos/8666-plank-arm-lifts-female.html',
+  id: ID, name: 'Plank arm lifts', url: '',
   aliases: ['High plank arm lift', 'Push-up position alternating arm raise', 'Straight-arm plank reach'], bodyPart: 'Back', secondary: ['Waist', 'Shoulders'],
   difficulty: 'Intermediate', mechanics: 'Isometric trunk (anti-extension, anti-rotation) with shoulder flexion', plane: 'Multiplanar', laterality: 'Alternating (both sides in one loop)',
   muscles: { target: ['core', 'obliques*', 'serratus*'], synergist: ['ant_deltoid*', 'upper_traps*', 'spinal_extensors*', 'triceps*'], stabilizer: ['glute_max*', 'lats*', 'quads*', 'lat_deltoid*', 'pec*', 'rhomboids_midtrap*'] },

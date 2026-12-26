@@ -7,14 +7,6 @@
    "Forward and backward leg swings",
    "Pendulum leg swings"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12544",
-   "title": "Back Forward Leg Swings (male)",
-   "url": "https://gymvisual.com/videos/12544-back-forward-leg-swings-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Mobility / activation (dynamic warm-up)",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12544, Back Forward Leg Swings (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/12544-back-forward-leg-swings-male.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

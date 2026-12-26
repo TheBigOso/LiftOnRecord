@@ -1,4 +1,4 @@
-// 90 degrees Single Knee Crunch (GymVisual #14810; page not readable here, movement from the name and standard coaching).
+// 90 degrees Single Knee Crunch.
 // Unilateral (authored right; the player mirrors): supine on a mat with both legs in tabletop (hips and knees bent about
 // 90 degrees, shins level), fingertips behind the head with the elbows wide. Curl the head, shoulders and shoulder blades
 // off the mat while drawing the right knee in toward the chest; the left leg holds the tabletop. Squeeze, then lower the
@@ -13,7 +13,7 @@ const F = require('./families/b7-22');
 
 const ID = '90-degrees-single-knee-crunch';
 const meta = F.meta({
-  id: ID, name: '90 degrees Single Knee Crunch', url: 'https://gymvisual.com/videos/14810-90-degrees-single-knee-crunch-female.html',
+  id: ID, name: '90 degrees Single Knee Crunch', url: '',
   aliases: ['Tabletop single knee crunch', '90-90 crunch with knee pull', 'Single-leg tuck crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Obliques'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Compound (trunk flexion with one-leg hip flexion)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['core', 'hip_flexors_r'], synergist: F.both('obliques'), stabilizer: ['hip_flexors_l', 'quads_l', 'quads_r'], lengthened: [] },
@@ -36,7 +36,7 @@ const meta = F.meta({
   checks: { stillJoints: ['pelvis', 'hip_l', 'knee_l', 'ankle_l'] },
 });
 meta.props = [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [180, 0.6, 62] }];
-require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, `meta/${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 
 const lie0 = M.lie({ kneeFlex: 90, headRest: 'hands' });
 const lie = clone(lie0); delete lie.ik;

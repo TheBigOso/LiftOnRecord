@@ -11,14 +11,6 @@
       "PVC pipe upright row",
       "Stick upright row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20480",
-      "title": "Stick Standing Upright Row",
-      "url": "https://gymvisual.com/videos/20480-stick-standing-upright-row-male.html",
-      "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (lateral deltoid)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20480, Stick Standing Upright Row, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/20480-stick-standing-upright-row-male.html"
-      },
       {
         "id": "schoenfeld2011",
         "title": "Schoenfeld, Kolber & Haimes 2011, the upright row: implications for preventing subacromial impingement (Strength Cond J 33(5):25-28)",

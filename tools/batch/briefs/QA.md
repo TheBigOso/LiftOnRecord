@@ -4,7 +4,7 @@ Paths: the repo clone is /home/claude/gym, helper worktrees are /home/claude/wt-
 
 Your packages are listed in your task. Each one already has a worktree (/home/claude/wt-NN, branch b8-NN) with one commit, made by a helper who authored, exported and rendered it.
 
-The rules are the same as tools/batch/briefs/HELPER.md: shared files are off limits, browser commands go through tools/batch/heavy, no the section-sign symbol (U+00A7), and GymVisual is a link-only reference. Read that brief first.
+The rules are the same as tools/batch/briefs/HELPER.md: shared files are off limits, browser commands go through tools/batch/heavy, no the section-sign symbol (U+00A7), and no GymVisual name, link or media goes in an exercise. Read that brief first.
 
 ## Steps for each package
 1. List the package's exercises: `git -C /home/claude/wt-NN show --stat --name-only HEAD | grep src/exercises/`.

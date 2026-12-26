@@ -1,5 +1,5 @@
-// Dumbbell Reverse Grip Squeeze Bench Press (GymVisual #12352; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): lying on a flat bench, feet planted; two dumbbells held with an
+// Dumbbell Reverse Grip Squeeze Bench Press:
+// lying on a flat bench, feet planted; two dumbbells held with an
 // underhand (supinated) grip, palms toward the head and thumbs out, handles in one line across the body with the inner
 // ends pressed together over the lower chest. Lower together to just above the chest with the elbows tucked close to the
 // body, then press straight up while still squeezing the dumbbells together. Bilateral; the left arm mirrors the right.
@@ -12,7 +12,7 @@ const C = require('./families/b3-chest');
 const H = require('./families/hips');
 const G = require('./families/b8-42');
 const meta = G.mkMeta('dumbbell-squeeze-press', {
-  id: 'dumbbell-reverse-grip-squeeze-bench-press', name: 'Dumbbell Reverse Grip Squeeze Bench Press', url: 'https://gymvisual.com/animated-gifs/12352-dumbbell-reverse-grip-squeeze-bench-press.html',
+  id: 'dumbbell-reverse-grip-squeeze-bench-press', name: 'Dumbbell Reverse Grip Squeeze Bench Press', url: '',
   aliases: ['Reverse-grip dumbbell squeeze press', 'Underhand squeeze press', 'Supinated dumbbell squeeze bench press'],
   exercise: { bodyPart: 'Upper Arms', secondaryBodyParts: ['Chest', 'Shoulders'], difficulty: 'Intermediate',
     muscles: { target: ['triceps_r', 'triceps_l', 'pec_r', 'pec_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l'], stabilizer: ['biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'serratus_r', 'serratus_l', 'core'] } },
@@ -65,7 +65,7 @@ set('Knee flexion', 'setup', `${d(H.kneeOf(W0, 'r'))}, feet ${2 * foot[2]} cm ap
 set('Tempo', 'setup', `Top ${T.h} s`); set('Tempo', 'peak', `${r1(T.b - T.h)} s down, ${r1(T.p - T.b)} s pause, ${r1(T.r - T.p)} s up, ${r1(T.D - T.r)} s squeeze at the top`);
 const tf = V.angle(V.sub(W0.neck_c7.p, W0.pelvis.p), [0, 1, 0]);
 ex.checks.measure = { name: 'trunkFlexion', min: Math.floor(tf - 3), max: Math.ceil(tf + 3) };
-ex.exercise.reference.note = H.NOTE;
+
 const supin = L.Q.rot(Wt.wrist_r.q, [1, 0, 0])[0];
 console.log(`Dumbbell Reverse Grip Squeeze Bench Press: wrote ${L.write(ex)} palm-x ${supin.toFixed(2)}\n  x ${X} y ${r1(yBot)}..${yTop} costs ${costs} top elbow ${C.elbowFlexOf(Wt).toFixed(0)} bottom elbow ${C.elbowFlexOf(Wb).toFixed(0)} flare ${C.elbowFlare(Wb).toFixed(0)}\n  sweep ${JSON.stringify(sw)}`);
 if (sw.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

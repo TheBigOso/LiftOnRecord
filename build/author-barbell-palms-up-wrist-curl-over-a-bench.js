@@ -1,5 +1,5 @@
-// Barbell Palms Up Wrist Curl over a bench (GymVisual #18533; page not readable here, movement from the name and standard
-// coaching): kneeling on both knees behind a flat bench (toes tucked, thighs about vertical, both leg contacts planted),
+// Barbell Palms Up Wrist Curl over a bench:
+// kneeling on both knees behind a flat bench (toes tucked, thighs about vertical, both leg contacts planted),
 // trunk leaning forward so both forearms lie across the pad, palms up, the wrists a few cm past the far edge; a light
 // barbell in an underhand grip about shoulder width. The forearms stay still (one constant pose); only the wrists move:
 // from extension (bar lowered past the edge) to flexion (hands curled up), short squeeze, slow lower. The bench height

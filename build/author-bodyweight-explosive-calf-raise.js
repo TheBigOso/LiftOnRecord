@@ -1,4 +1,4 @@
-// Bodyweight Explosive Calf Raise (GymVisual #22390, page not readable; movement from the name and standard coaching):
+// Bodyweight Explosive Calf Raise:
 // standing tall, feet hip width, hands on the hips. Both heels drive up as fast as possible onto the balls of the feet
 // (about 0.3 s), a brief pause at the top, then a controlled 1 s lowering until the heels touch down; two reps per loop.
 // The feet stay on the floor (a fast rise, not a hop; the reading is flagged as uncertain). Each foot pivots about a fixed
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const S7 = require('./families/b7-25');
 const ID = 'bodyweight-explosive-calf-raise';
 const meta = S7.spec({
-  id: ID, name: 'Bodyweight Explosive Calf Raise', url: 'https://gymvisual.com/videos/22390-bodyweight-explosive-calf-raise-male.html', bodyPart: 'Calves',
+  id: ID, name: 'Bodyweight Explosive Calf Raise', url: '', bodyPart: 'Calves',
   aliases: ['Explosive calf raise', 'Fast heel raise', 'Power calf raise'], secondary: ['Feet and ankles'], difficulty: 'Beginner',
   mechanics: 'Isolation (ankle plantarflexion, fast concentric)',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['quads*', 'glute_med*', 'core'] },

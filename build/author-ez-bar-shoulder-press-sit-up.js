@@ -1,4 +1,4 @@
-// EZ-Bar Shoulder Press Sit-up (GymVisual #12442; page not readable here, movement from the name and standard coaching):
+// EZ-Bar Shoulder Press Sit-up:
 // lying on the back, knees bent about 90 degrees, feet flat (planted contacts), an EZ curl bar held overhand on the outer
 // cambers (44 cm between the grip points) at the upper chest, elbows by the sides. Curl up and keep curling into a full
 // sit-up with the bar at the chest; at the top press the bar overhead until the arms are long, lower it back to the chest,

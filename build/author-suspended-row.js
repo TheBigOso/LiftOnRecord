@@ -1,4 +1,4 @@
-// Suspended Row (GymVisual #2290, "Suspended Row"; page not readable here, movement from the name and standard coaching):
+// Suspended Row:
 // a suspension-trainer row. Two straps hang from one anchor on a pull-up bar; the athlete leans back under it with the body
 // straight from heels to head, heels planted on the floor (the pivot), arms long and a handle in each hand (neutral grip,
 // thumbs toward the head). Pull the chest up to the hands, elbows close to the body and shoulder blades squeezed, then

@@ -7,13 +7,6 @@
       "Triangle cone drill: sprint, shuffle, backpedal",
       "Three-cone triangle agility drill"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "598413",
-      "title": "123 Back Drill (male)",
-      "url": "https://gymvisual.com/animated-gifs/15256-123-back-drill-male.html",
-      "note": "Used only to identify the movement. Cone order and footwork confirmed from a Physitrack clinical exercise and a JMU strength and conditioning manual. This rig, artwork and animation are original."
-    },
     "type": "Agility / change-of-direction drill",
     "bodyPart": "Legs",
     "secondaryBodyParts": [
@@ -221,11 +214,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual: 123 Back Drill (male), ref. 598413",
-        "url": "https://gymvisual.com/animated-gifs/15256-123-back-drill-male.html"
-      },
       {
         "id": "physitrack",
         "title": "Physitrack: Agility, change of direction, acceleration/deceleration (side step, backwards, forwards, anticlockwise), triangle formation",

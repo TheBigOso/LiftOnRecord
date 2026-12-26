@@ -1,4 +1,4 @@
-// Smith Hip Raise (GymVisual #5086; movement reference only, the page could not be read): taken as a lying leg-hip raise
+// Smith Hip Raise: taken as a lying leg-hip raise
 // anchored on a Smith bar. Supine on the floor under the Smith machine with the head toward the rails, the bar locked low
 // on its pegs (30 cm) behind the head; both hands grip it overhand about shoulder width as a fixed handle. Legs straight
 // and together, heels just off the floor: raise the straight legs to vertical, then curl the pelvis up off the floor so
@@ -15,7 +15,7 @@ const X = require('./families/b8-01');
 const ID = 'smith-hip-raise';
 const meta = X.meta({
   id: ID, name: 'Smith Hip Raise', base: 'lying-leg-hip-raise-on-floor',
-  url: 'https://gymvisual.com/videos/5086-smith-hip-raise.html',
+  url: '',
   aliases: ['Smith machine lying leg-hip raise', 'Smith bar anchored leg raise', 'Lying hip raise holding a Smith bar'],
   set: {
     'exercise.equipment': ['Smith machine (bar locked low as a handle)', 'Exercise mat (optional)'],

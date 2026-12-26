@@ -1,4 +1,4 @@
-// Lying Arms Slide (GymVisual #20218; page not readable here, movement from the name and the common supine floor slide):
+// Lying Arms Slide:
 // lying on the back on a mat, knees bent, feet flat (planted), low back relaxed on the floor. The arms rest on the floor in a
 // "W" (upper arms out from the sides below shoulder level, elbows bent about 90 degrees, backs of the hands on the floor
 // beside the head) and slide along the floor overhead into a "Y" with nearly straight arms, then slide back down to the W,

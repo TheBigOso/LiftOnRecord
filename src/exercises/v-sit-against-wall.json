@@ -11,14 +11,6 @@
       "Back-to-wall V hold",
       "Seated straight-leg raise hold against a wall"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17914",
-      "title": "V Sit against Wall",
-      "url": "https://gymvisual.com/videos/17914-v-sit-against-wall-male.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17914, V Sit against Wall, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17914-v-sit-against-wall-male.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

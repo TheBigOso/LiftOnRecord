@@ -1,4 +1,4 @@
-// Half-Kneeling Single-Arm Dumbbell Shoulder Press (GymVisual #1101612): right knee down under the hip with the toes tucked,
+// Half-Kneeling Single-Arm Dumbbell Shoulder Press: right knee down under the hip with the toes tucked,
 // left foot flat in front (both knees about 90 degrees), trunk tall, left hand on the hip. One dumbbell in the right hand at
 // the shoulder (palm forward, forearm vertical, elbow a little in front of the body) pressed straight up over the shoulder
 // to a nearly straight arm: 1.4 s up, 0.4 s at the top, 2 s down. Authored right (the player mirrors).

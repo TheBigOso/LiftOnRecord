@@ -1,5 +1,5 @@
-// Dumbbell Hammer Strict Curl (GymVisual #14795, movement reference only; the page could not be read; the catalog title
-// spells it "Srtict"): the library's strict (wall) curl done with a neutral grip. Standing with the glutes, upper back and
+// Dumbbell Hammer Strict Curl:
+// the library's strict (wall) curl done with a neutral grip. Standing with the glutes, upper back and
 // head against a wall, the backs of the elbows touching the wall; both arms curl with the thumbs up, elbows staying on
 // the wall, short squeeze, slow lower. Bilateral. Body, wall and elbow path are the authored module's
 // (src/exercises/dumbbell-strict-curl.json, built by author-dumbbell-strict-curl.js); the forearms are turned to the
@@ -9,7 +9,7 @@ const { clone, r1 } = L;
 const b = base('dumbbell-strict-curl');
 
 const m = H.meta({
-  id: 'dumbbell-hammer-srtict-curl', name: 'Dumbbell Hammer Strict Curl', url: 'https://gymvisual.com/videos/14795-dumbbell-hammer-srtict-curl.html',
+  id: 'dumbbell-hammer-srtict-curl', name: 'Dumbbell Hammer Strict Curl', url: '',
   aliases: ['Dumbbell Hammer Srtict Curl (catalog spelling)', 'Wall hammer curl', 'Strict hammer curl against a wall'],
   bodyPart: 'Upper arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell (two)', 'Wall'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

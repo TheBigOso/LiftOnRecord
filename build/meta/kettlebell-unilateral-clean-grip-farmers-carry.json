@@ -7,14 +7,6 @@
    "One-arm front rack carry",
    "Kettlebell rack walk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24114",
-   "title": "Kettlebell Unilateral Clean Grip Farmers Carry",
-   "url": "https://gymvisual.com/videos/24114-kettlebell-unilateral-clean-grip-farmers-carry-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength (loaded carry)",
   "bodyPart": "Weightlifting (core and trunk stability)",
   "secondaryBodyParts": [
@@ -119,11 +111,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24114, Kettlebell Unilateral Clean Grip Farmers Carry, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24114-kettlebell-unilateral-clean-grip-farmers-carry-male.html"
-   },
    {
     "id": "mcgill2012",
     "title": "McGill & Marshall 2012, kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads (J Strength Cond Res)",

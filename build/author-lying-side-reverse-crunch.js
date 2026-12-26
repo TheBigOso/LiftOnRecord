@@ -1,4 +1,4 @@
-// Lying Side Reverse Crunch (GymVisual #18099; page not readable here, movement from the name and standard coaching): a
+// Lying Side Reverse Crunch: a
 // side-lying knee tuck. Lying on the left side on a mat, hips and legs stacked and long, the right (top) hand behind the
 // head, the left hand palm down on the mat in front of the chest for balance (planted). Draw both knees up toward the
 // chest, curling the pelvis a little, squeeze, then push the legs back out long. The bottom leg glides on the mat, the

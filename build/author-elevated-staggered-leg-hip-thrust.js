@@ -1,5 +1,5 @@
-// Elevated Staggered Leg Hip Thrust (GymVisual #18346; page not readable here, movement from the name and standard
-// coaching): lying on the back on the floor with both heels on top of a 40 cm flat bench in a staggered stance: the right
+// Elevated Staggered Leg Hip Thrust:
+// lying on the back on the floor with both heels on top of a 40 cm flat bench in a staggered stance: the right
 // (working) heel about 16 cm closer to the hips than the left, whose knee is straighter (about 90 degrees at the top), so
 // the right leg does most of the work. The hip rise is capped where the far hip reaches its extension limit. Arms on the floor by the sides (planted). Drive through the heels and lift the
 // pelvis until shoulders, hips and right knee line up, squeeze, lower slowly. Authored with the right leg working (the
@@ -13,7 +13,7 @@ const Bf = require('./families/b4-floorpush');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'elevated-staggered-leg-hip-thrust', name: 'Elevated Staggered Leg Hip Thrust', url: 'https://gymvisual.com/videos/18346-elevated-staggered-leg-hip-thrust-female.html',
+  id: 'elevated-staggered-leg-hip-thrust', name: 'Elevated Staggered Leg Hip Thrust', url: '',
   aliases: ['Feet-elevated staggered glute bridge', 'Bench staggered-stance hip lift', 'Elevated B-stance bridge'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Flat bench', 'Mat'],
   mechanics: 'Isolation (hip extension, staggered stance)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r', 'glute_max_l'], synergist: ['hamstrings_r', 'hamstrings_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'glute_med_l', 'adductors_r', 'adductors_l'], lengthened: ['hip_flexors_r', 'hip_flexors_l'] },

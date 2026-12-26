@@ -1,4 +1,4 @@
-// Dumbbell Goblet Sumo Squat (GymVisual #18130, movement reference only): one dumbbell held upright against the chest,
+// Dumbbell Goblet Sumo Squat: one dumbbell held upright against the chest,
 // both hands cupping the top plate, elbows down; wide stance (ankle centres 60 cm) with the toes turned out 30 degrees.
 // 2 s down to thighs about parallel with the knees pushed out over the toes and the trunk fairly upright, short pause,
 // 1.2 s up. Both feet planted. Bilateral. Built on author-dumbbell-goblet-squat.js with the sumo stance of
@@ -10,7 +10,7 @@ const B = require('./families/b3-legs');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-goblet-sumo-squat', name: 'Dumbbell Goblet Sumo Squat', url: 'https://gymvisual.com/videos/18130-dumbbell-goblet-sumo-squat-male.html',
+  id: 'dumbbell-goblet-sumo-squat', name: 'Dumbbell Goblet Sumo Squat', url: '',
   aliases: ['Goblet sumo squat', 'Wide-stance goblet squat', 'Goblet plie squat'],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)', 'Core', 'Upper back'], equipment: ['Dumbbell (one)'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

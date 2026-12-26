@@ -1,5 +1,5 @@
-// Bodyweight Single Leg Deadlift against Ball (GymVisual #24295, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching; the exact set-up is uncertain): standing on the left leg facing a
+// Bodyweight Single Leg Deadlift against Ball:
+// standing on the left leg facing a
 // wall, both hands on the sides of a 55 cm stability ball pinned against the wall at about chest height for support.
 // Keeping the back flat and the stance knee soft, hinge forward from the hip while the free right leg extends back in
 // line with the trunk; the hands roll the ball down the wall as the chest lowers. Drive the hip forward to stand tall
@@ -13,7 +13,7 @@ const GA = require('./families/gear-attach');
 const EQ = require('./families/equip');
 const ID = 'bodyweight-single-leg-deadlift-against-ball';
 const meta = G.meta({
-  id: ID, name: 'Bodyweight Single Leg Deadlift against Ball', url: 'https://gymvisual.com/videos/24295-bodyweight-single-leg-deadlift-against-ball-male.html', refTitle: 'Bodyweight Single Leg Deadlift against Ball',
+  id: ID, name: 'Bodyweight Single Leg Deadlift against Ball', url: '', refTitle: 'Bodyweight Single Leg Deadlift against Ball',
   aliases: ['Ball-supported single-leg RDL', 'Wall ball single-leg deadlift', 'Assisted single-leg hip hinge'], bodyPart: 'Hips', secondary: ['Thighs', 'Back'], equipment: ['Stability ball', 'Wall'],
   mechanics: 'Compound (hip hinge)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['glute_max_l', 'hamstrings_l'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'adductors_l', 'glute_max_r'], stabilizer: ['glute_med_l', 'core', 'calves_l', 'tibialis_l', 'hamstrings_r'], lengthened: ['hamstrings_l'] },

@@ -7,14 +7,6 @@
    "Wide-elbow dumbbell row",
    "Dumbbell rear deltoid row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "037712",
-   "title": "Dumbbell Rear Delt Row",
-   "url": "https://gymvisual.com/videos/5276-dumbbell-rear-delt-row.html",
-   "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #037712, Dumbbell Rear Delt Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5276-dumbbell-rear-delt-row.html"
-   },
    {
     "id": "franke2015",
     "title": "de Azevedo Franke, Botton, Rodrigues, Pinto and Lima 2015, analysis of anterior, middle and posterior deltoid activation during single and multijoint exercises (J Sports Med Phys Fitness 55(7-8):714-721)",

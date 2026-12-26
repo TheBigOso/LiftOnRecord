@@ -7,14 +7,6 @@
    "Box step-up knee raise",
    "Step-up to high knee"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22423",
-   "title": "High Knee Step-up",
-   "url": "https://gymvisual.com/videos/22423-high-knee-step-up-female.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -159,13 +151,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22423, High Knee Step-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22423-high-knee-step-up-female.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Use a stable box that cannot slide.",

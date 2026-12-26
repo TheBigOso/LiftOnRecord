@@ -1,5 +1,5 @@
-// Cable Standing Reverse Grip One Arm Overhead Tricep Extension (GymVisual #3739; movement reference only, the page could
-// not be read): standing tall with the back to a low pulley set behind and a little to the right, feet hip width
+// Cable Standing Reverse Grip One Arm Overhead Tricep Extension:
+// standing tall with the back to a low pulley set behind and a little to the right, feet hip width
 // (planted leg contacts), knees soft. One D-handle in the right hand with a reverse (underhand, supinated) grip, so the
 // palm faces up toward the head with the hand behind it and faces back with the arm straight. The cable runs up behind
 // the right shoulder. The right upper arm points up beside the head (about 15 degrees forward of vertical) and stays
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-reverse-grip-one-arm-overhead-tricep-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Reverse Grip One Arm Overhead Tricep Extension', url: 'https://gymvisual.com/animated-gifs/3739-cable-standing-reverse-grip-one-arm-overhead-tricep-extension.html', uni: true,
+  id: ID, name: 'Cable Standing Reverse Grip One Arm Overhead Tricep Extension', url: '', uni: true,
   aliases: ['Single-arm reverse-grip cable overhead extension', 'Underhand one-arm overhead cable triceps extension', 'Standing supinated single-arm cable French press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine (low pulley)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

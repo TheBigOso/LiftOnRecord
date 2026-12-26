@@ -1,5 +1,5 @@
-// Band Alternating Front Raise (GymVisual #25614, Band Alternating Front Raise; movement reference only, the page could not
-// be read here, so the movement follows the name): standing tall on the middle of the band, feet about hip width (planted
+// Band Alternating Front Raise:
+// standing tall on the middle of the band, feet about hip width (planted
 // leg contacts), knees soft, one band end under the ball of each foot. Hands in front of the thighs, palms facing the
 // thighs, elbows soft. The right arm rises straight forward, palms down, to shoulder height and lowers slowly while the
 // left hand stays at the thigh; then the left arm does the same. Both sides in one loop (bilateral, alternating). Arm path

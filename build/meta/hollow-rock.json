@@ -8,14 +8,6 @@
    "Dish rock",
    "Banana rock"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14054",
-   "title": "Hollow Rock",
-   "url": "https://gymvisual.com/videos/14054-hollow-rock-male.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14054, Hollow Rock, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/14054-hollow-rock-male.html"
-   },
    {
     "id": "drysdale2004",
     "title": "Drysdale, Earl and Hertel 2004, surface EMG of the abdominal muscles during pelvic-tilt and abdominal-hollowing exercises (J Athl Train 39(1):32-36)",

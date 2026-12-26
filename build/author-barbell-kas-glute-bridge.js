@@ -1,5 +1,5 @@
-// Barbell KAS Glute Bridge (GymVisual #23642 "Barbell KAS Glute Bridge (male)"; page not readable here, movement from the
-// name and standard coaching): the Kas glute bridge, a short-range hip thrust. Upper back across the edge of a 42 cm bench
+// Barbell KAS Glute Bridge:
+// the Kas glute bridge, a short-range hip thrust. Upper back across the edge of a 42 cm bench
 // (resting a little higher on the back than in a hip thrust), feet flat about hip width with the knees above the ankles at the
 // top, a barbell across the hip crease held overhand outside the hips (68 cm between the hands). The trunk barely moves on the
 // bench: the hips travel only from a little below level to level (about 20 degrees of trunk pivot on the edge), finishing with

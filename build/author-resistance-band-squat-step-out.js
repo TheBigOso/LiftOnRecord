@@ -1,4 +1,4 @@
-// Resistance Band Squat Step Out (GymVisual #18898, movement reference only; page not readable): a mini band just above
+// Resistance Band Squat Step Out: a mini band just above
 // both knees, feet hip width in a half squat (hips back, chest up), hands on the hips. Staying low, the right foot steps
 // out wide against the band into a wide squat, pauses, and steps back in; then the left foot steps out and back. Planted
 // feet are flat leg contacts; a stepping foot is lifted (contact weight 0) and set down flat (b7-08 stepOut, lunge-family
@@ -9,7 +9,7 @@ const H = require('./families/hips');
 const K = require('./families/b7-08');
 
 const m = K.meta({ band: false,
-  id: 'resistance-band-squat-step-out', name: 'Resistance Band Squat Step Out', url: 'https://gymvisual.com/videos/18898-resistance-band-squat-step-out-male.html',
+  id: 'resistance-band-squat-step-out', name: 'Resistance Band Squat Step Out', url: '',
   aliases: ['Banded squat step-out', 'Mini band squat with side step', 'Squat walk-out with knee band'], bodyPart: 'Hips (gluteus medius)', secondary: ['Thighs (quadriceps)', 'Glutes'],
   equipment: ['Resistance band (mini loop above the knees)'], mechanics: 'Compound (hip abduction in a squat)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: ['glute_med_r', 'glute_med_l'], synergist: ['glute_max_r', 'glute_max_l', 'quads_r', 'quads_l'], stabilizer: ['adductors_r', 'adductors_l', 'calves_r', 'calves_l', 'core'] },

@@ -1,5 +1,5 @@
-// Seated Marches (legs only) on a Chair (GymVisual #25384; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair, hands holding the seat beside the hips. Lift the right knee toward
+// Seated Marches (legs only) on a Chair:
+// sitting tall on the front half of a chair, hands holding the seat beside the hips. Lift the right knee toward
 // the chest so the foot rises about a hand's height off the floor, lower it, then lift the left: a seated march. The trunk
 // stays tall (no leaning back). Both sides in one loop.
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'seated-marches-legs-only-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Seated Marches (legs only) on a Chair', url: 'https://gymvisual.com/videos/25384-seated-marches-legs-only-on-a-chair-male.html',
+  id: ID, name: 'Seated Marches (legs only) on a Chair', url: '',
   aliases: ['Seated march', 'Chair march', 'Seated alternating knee lift'], bodyPart: 'Thighs (hip flexors)', secondary: ['Core'], equipment: ['Chair'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('hip_flexors'), synergist: G.both('quads'), stabilizer: ['core', ...G.both('obliques', 'forearm_flexors')], lengthened: [] },

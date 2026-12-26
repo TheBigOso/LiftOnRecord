@@ -1,5 +1,5 @@
-// Ring Wide Grip Inverted Row on floor (GymVisual #15634; page not readable here, movement from the name and standard
-// coaching): gymnastic rings hung low from a pull-up bar, anchored wide (one strap per ring). The athlete lies almost flat
+// Ring Wide Grip Inverted Row on floor:
+// gymnastic rings hung low from a pull-up bar, anchored wide (one strap per ring). The athlete lies almost flat
 // under them, heels on the floor, body straight, arms long, an overhand grip on the rings well outside the shoulders
 // (palms toward the feet). Pull the chest up between the rings with the elbows wide, squeeze the shoulder blades, lower
 // until the back is just off the floor. The body turns about the heels; each ring rides its strap sphere and is turned in
@@ -11,7 +11,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-wide-grip-inverted-row-on-floor', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Wide Grip Inverted Row on floor', url: 'https://gymvisual.com/videos/15634-ring-wide-grip-inverted-row-on-floor-male.html', refTitle: 'Ring Wide Grip Inverted Row on floor',
+  id: ID, name: 'Ring Wide Grip Inverted Row on floor', url: '', refTitle: 'Ring Wide Grip Inverted Row on floor',
   aliases: ['Wide-grip ring row from the floor', 'Low ring wide row', 'Ring inverted row, wide grip'], bodyPart: 'Back (upper back, lats)', equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'], plane: 'Transverse',
   muscles: { target: ['rhomboids_midtrap*', 'post_deltoid*', 'lats*'], synergist: ['infraspinatus*', 'biceps*', 'forearm_flexors*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'upper_traps*'] },
   notes: { rhomboids_midtrap: 'Draw the shoulder blades together at the top.', post_deltoid: 'Pulls the upper arm back and out (wide grip).', lats: 'Pull the upper arm down and back.', infraspinatus: 'Steadies the shoulder.', biceps: 'Bends the elbow.', forearm_flexors: 'Grip.', core: 'Braces the trunk so the body stays in one line.', spinal_extensors: 'Hold the spine long.', glute_max: 'Keeps the hips extended.', hamstrings: 'Help the glutes hold the hips up.', upper_traps: 'Steadies the shoulder girdle; should not shrug.' },

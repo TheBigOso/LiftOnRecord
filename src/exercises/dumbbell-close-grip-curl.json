@@ -18,14 +18,6 @@
       "Close-grip dumbbell curl",
       "Narrow-grip dumbbell curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "415212",
-      "title": "Dumbbell Close Grip Curl",
-      "url": "https://gymvisual.com/videos/9377-dumbbell-close-grip-curl.html",
-      "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "equipment": [
       "Dumbbell"
     ],
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #415212, Dumbbell Close Grip Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9377-dumbbell-close-grip-curl.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

@@ -1,4 +1,4 @@
-// Cable One Arm Lateral Bent over (GymVisual #4350, movement reference only; the page could not be read): bent well over,
+// Cable One Arm Lateral Bent over: bent well over,
 // trunk about 20 degrees above horizontal with a flat back, knees soft (planted leg contacts), beside a cable tower whose
 // low pulley is on the left. The right hand holds a D-handle (neutral grip) on that cable, which crosses under the body
 // in front of the shins; the left hand rests on the left hip. From the arm hanging under the shoulder, the arm sweeps out
@@ -10,7 +10,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-one-arm-lateral-bent-over';
 const meta = M.meta({
-  id: ID, name: 'Cable One Arm Lateral Bent over', url: 'https://gymvisual.com/videos/4350-cable-one-arm-lateral-bent-over.html',
+  id: ID, name: 'Cable One Arm Lateral Bent over', url: '',
   aliases: ["Bent-over one-arm cable lateral raise", "One-arm low-pulley bent-over rear delt raise", "Single-arm cable bent-over lateral"], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff', 'Lower back (isometric)'], equipment: ['Cable machine (low pulley)', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r', 'lat_deltoid_r'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'forearm_flexors_r'], lengthened: ['pec_r'] },

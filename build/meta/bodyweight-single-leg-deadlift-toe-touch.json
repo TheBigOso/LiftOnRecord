@@ -7,14 +7,6 @@
    "Single-leg deadlift reach",
    "One-leg hinge to toe touch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23833",
-   "title": "Bodyweight Single Leg Deadlift Toe Touch",
-   "url": "https://gymvisual.com/videos/23833-bodyweight-single-leg-deadlift-toe-touch.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and back of the thighs",
   "secondaryBodyParts": [
@@ -199,11 +191,6 @@
    "hamstrings_l": "Help lift and hold the back leg."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23833, Bodyweight Single Leg Deadlift Toe Touch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23833-bodyweight-single-leg-deadlift-toe-touch.html"
-   },
    {
     "id": "mausehund2019",
     "title": "Mausehund, Skard & Krosshaug 2019, muscle activation in unilateral barbell exercises: implications for strength training and rehabilitation (J Strength Cond Res 33(7S):S85-S94)",

@@ -1,4 +1,4 @@
-// Bodyweight Rear Lunge Front Raise (GymVisual #14104, movement reference only): stand tall, arms at the sides; step the
+// Bodyweight Rear Lunge Front Raise: stand tall, arms at the sides; step the
 // left foot back into a reverse lunge and, as you lower, raise both straight arms in front to shoulder height; lower the
 // arms as you drive up through the front heel and step back in. The right foot stays planted. Authored right leg working.
 const M = require('./families/b7-32');
@@ -7,7 +7,7 @@ const { r1 } = L;
 
 const LUNGE_MUSCLES = { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'ant_deltoid_r', 'ant_deltoid_l'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'upper_traps_r', 'upper_traps_l'], lengthened: ['hip_flexors_l'] };
 const meta = M.meta({
-  id: 'bodyweight-rear-lunge-front-raise', name: 'Bodyweight Rear Lunge Front Raise', url: 'https://gymvisual.com/videos/14104-bodyweight-rear-lunge-front-raise-male.html',
+  id: 'bodyweight-rear-lunge-front-raise', name: 'Bodyweight Rear Lunge Front Raise', url: '',
   aliases: ['Reverse lunge with front raise', 'Rear lunge with arm raise'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders'], equipment: ['Body weight'],
   side: 'alternating', muscles: LUNGE_MUSCLES,
   notes: { quads_r: 'Front-leg knee extensors control the lowering and drive the return; the reverse lunge loads the knee less than the forward lunge (PMC4641539).', glute_max_r: 'Front-leg hip extensor, working hardest out of the bottom.', adductors_r: 'Adductor magnus assists hip extension.', hamstrings_r: 'Assist hip extension and steady the knee.', calves_r: 'Steady the front shin.', ant_deltoid: 'Raise the straight arms to shoulder height (body weight of the arms only).', glute_med_r: 'Keeps the pelvis level on the narrow base.', core: 'Resists the arms pulling the trunk forward as they rise.', spinal_extensors: 'Keep the chest up while the arms are in front.', upper_traps: 'Steady the shoulder blades as the arms rise.', hip_flexors_l: 'Rear-leg hip flexors lengthen at the bottom.' },

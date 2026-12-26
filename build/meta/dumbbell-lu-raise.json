@@ -7,14 +7,6 @@
    "Lateral raise to overhead",
    "Full-range dumbbell lateral raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23695",
-   "title": "Dumbbell LU Raise (male)",
-   "url": "https://gymvisual.com/videos/23695-dumbbell-lu-raise-male.html",
-   "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (middle deltoid)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23695, Dumbbell LU Raise (male), video (movement reference only; page not read)",
-    "url": "https://gymvisual.com/videos/23695-dumbbell-lu-raise-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

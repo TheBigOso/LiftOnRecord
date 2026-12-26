@@ -1,4 +1,4 @@
-// Smith Staggered Stance Deadlift (GymVisual; movement reference only, the page could not be read): the B-stance
+// Smith Staggered Stance Deadlift: the B-stance
 // (kickstand) Romanian deadlift of the authored module dumbbell-staggered-stance-romanian-deadlift (right foot flat and
 // working, left foot back on the ball steadying) turned into a Smith machine move (build/families/gear-g3lower.js smithify,
 // mode 'arms'): the rail line is fitted to the hands' path (incline clamped to 8 degrees), and every dense key is corrected
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-staggered-stance-deadlift', name: 'Smith Staggered Stance Deadlift', base: 'dumbbell-staggered-stance-romanian-deadlift',
-  url: 'https://gymvisual.com/videos/25959-smith-staggered-stance-deadlift-male.html',
+  url: '',
   aliases: ['Smith machine B-stance Romanian deadlift', 'Smith kickstand deadlift', 'Smith staggered-stance RDL'],
   set: {
     'exercise.bodyPart': 'Hips', 'exercise.equipment': ['Smith machine'],

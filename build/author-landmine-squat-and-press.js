@@ -1,5 +1,5 @@
-// Landmine Squat and Press (GymVisual #11449; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing tall, feet about shoulder width and planted, facing a landmine pivot on
+// Landmine Squat and Press:
+// standing tall, feet about shoulder width and planted, facing a landmine pivot on
 // the floor; both hands hold the end of the bar's sleeve in front of the chest (right hand at the end, left hand just
 // behind it, one plate on the sleeve). Squat down with the chest up, the bar end riding down its arc in front of the
 // chest, to thighs about parallel; drive up, and as the legs straighten press the bar end up and forward with both arms

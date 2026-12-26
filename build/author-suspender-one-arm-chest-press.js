@@ -1,4 +1,4 @@
-// Suspender One Arm Chest Press (GymVisual #16245; page not readable here, movement from the name and standard coaching):
+// Suspender One Arm Chest Press:
 // the athlete faces away from a suspension anchor on a pull-up bar, one handle in the right hand (overhand, palm down),
 // the left hand on the hip, leaning forward on the balls of the feet with the body straight. From a long right arm in
 // front of the chest, lower the chest beside the hand (elbow about 45 degrees from the body) without letting the trunk
@@ -12,7 +12,7 @@ const F = require('./families/b7-17');
 const ID = 'suspender-one-arm-chest-press', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender One Arm Chest Press', url: 'https://gymvisual.com/videos/16245-suspender-one-arm-chest-press-female.html', refTitle: 'Suspender One Arm Chest Press',
+  id: ID, name: 'Suspender One Arm Chest Press', url: '', refTitle: 'Suspender One Arm Chest Press',
   aliases: ['Single-arm suspension chest press', 'TRX one-arm chest press', 'One-arm suspension push-up'], bodyPart: 'Chest', secondary: ['Triceps', 'Front shoulders', 'Core (anti-rotation)'],
   equipment: ['Suspension trainer (single strap with handle)', 'Pull-up bar (anchor)'], mechanics: 'Compound (shoulder and elbow, one side)', side: 'right', laterality: 'Unilateral', difficulty: 'Advanced',
   muscles: { target: ['pec_r'], synergist: ['triceps_r', 'ant_deltoid_r'], stabilizer: ['core', 'obliques*', 'serratus_r', 'glute_max*', 'quads*', 'forearm_flexors_r'] },

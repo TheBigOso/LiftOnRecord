@@ -1,5 +1,5 @@
-// Lying Reverse Push-up (GymVisual #16144; page not readable here, movement from the name and standard coaching: the
-// supine elbow press). Lying on the back on a mat, knees bent about 80 degrees with the feet flat (planted contacts), elbows
+// Lying Reverse Push-up.
+// Lying on the back on a mat, knees bent about 80 degrees with the feet flat (planted contacts), elbows
 // bent about 90 degrees beside the trunk with the upper arms on the mat and the forearms pointing up. Drive the elbows into
 // the mat and squeeze the shoulder blades together: the thoracic spine extends and the chest and upper back lift off the
 // mat; hold, lower. The pelvis stays down; the elbows stay on the same spots (each arm solved so the elbow joint holds its

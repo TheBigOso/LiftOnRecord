@@ -10,14 +10,6 @@
       "Skater squat with arm reach",
       "Single-leg skater squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10382",
-      "title": "Counterbalanced Skater Squat",
-      "url": "https://gymvisual.com/videos/10382-counterbalanced-skater-squat-male.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10382, Counterbalanced Skater Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/10382-counterbalanced-skater-squat-male.html"
-      },
       {
         "id": "muyor2020",
         "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

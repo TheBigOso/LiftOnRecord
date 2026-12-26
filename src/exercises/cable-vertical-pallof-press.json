@@ -11,14 +11,6 @@
       "Standing cable anti-rotation press, vertical",
       "Pallof press up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22792",
-      "title": "Cable Vertical Pallof Press",
-      "url": "https://gymvisual.com/videos/22792-cable-vertical-pallof-press.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core, anti-rotation)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22792, Cable Vertical Pallof Press, video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/22792-cable-vertical-pallof-press.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

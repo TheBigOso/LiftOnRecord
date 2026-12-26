@@ -1,5 +1,5 @@
-// Kettlebell Strict Press (GymVisual #11684; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing tall, feet about hip width, one kettlebell racked at the right shoulder
+// Kettlebell Strict Press:
+// standing tall, feet about hip width, one kettlebell racked at the right shoulder
 // (grip 'rack': handle in the palm, bell on the back of the forearm, elbow tucked), the left hand on the hip. No leg drive:
 // press the bell straight up, the forearm vertical under it and the elbow moving out as it passes the face, to lockout over
 // the shoulder with the biceps by the ear, pause, lower back to the rack under control. Legs and trunk stay still. Both

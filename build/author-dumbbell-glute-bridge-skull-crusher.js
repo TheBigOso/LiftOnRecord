@@ -1,4 +1,4 @@
-// Dumbbell Glute Bridge Skull Crusher (GymVisual #17968, movement reference only): supine on a mat, knees bent, feet flat
+// Dumbbell Glute Bridge Skull Crusher: supine on a mat, knees bent, feet flat
 // (planted leg contacts), a dumbbell in each hand held straight up over the shoulders with a neutral grip (palms facing).
 // Drive the hips up into a glute bridge and hold it; with the upper arms still and vertical, bend
 // the elbows to lower the dumbbells beside the head, then extend back up; lower the hips. Bilateral.
@@ -12,7 +12,7 @@ const H = require('./families/b7-15');
 const base = require('../src/exercises/dumbbell-glute-bridge-chest-press.json');
 
 const m = H.meta({
-  id: 'dumbbell-glute-bridge-skull-crusher', name: 'Dumbbell Glute Bridge Skull Crusher', url: 'https://gymvisual.com/videos/17968-dumbbell-glute-bridge-skull-crusher-male.html',
+  id: 'dumbbell-glute-bridge-skull-crusher', name: 'Dumbbell Glute Bridge Skull Crusher', url: '',
   aliases: ['Glute bridge triceps extension', 'Bridge hold skull crusher', 'Dumbbell bridge lying triceps extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Hips (glutes, isometric)', 'Hamstrings (isometric)', 'Core'], equipment: ['Dumbbell (two)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow extension) with an isometric bridge', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

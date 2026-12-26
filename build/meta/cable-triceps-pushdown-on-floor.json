@@ -7,14 +7,6 @@
    "Tall-kneeling triceps pushdown",
    "Floor-kneeling cable pressdown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14728",
-   "title": "Cable Triceps Pushdown on Floor",
-   "url": "https://gymvisual.com/videos/14728-cable-triceps-pushdown-on-floor.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14728, Cable Triceps Pushdown on Floor, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14728-cable-triceps-pushdown-on-floor.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

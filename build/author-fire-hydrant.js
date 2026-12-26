@@ -1,4 +1,4 @@
-// Fire Hydrant (GymVisual #303512, bent leg side kick kneeling): all fours on a mat (the bird dog's base). The bent right
+// Fire Hydrant: all fours on a mat (the bird dog's base). The bent right
 // leg (knee about 90 degrees) lifts out to the side by hip abduction with the hip flexed, shin kept level with the floor,
 // to the rig's 45-degree abduction limit; short pause, controlled lowering until the knee is just over the mat. Pelvis and
 // trunk stay still and square. authoredSide 'right'. Contacts as in the donkey kick (right leg weight 0 while lifted).

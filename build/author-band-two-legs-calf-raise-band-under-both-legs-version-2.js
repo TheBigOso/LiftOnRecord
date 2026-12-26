@@ -1,5 +1,5 @@
-// Band Two Legs Calf Raise - (Band under both legs) VERSION 2 (GymVisual 9238; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching). Standing on the middle of a band with both feet, hip
+// Band Two Legs Calf Raise - (Band under both legs) VERSION 2.
+// Standing on the middle of a band with both feet, hip
 // width, toes forward, knees straight but soft; a band end in each hand, arms hanging straight at the sides (each strand
 // runs from under the ball of its own foot up to the hand). Both heels rise together onto the balls of the feet (about
 // 1 s), pause, and lower slowly until the heels are back on the floor. Each foot pivots about a fixed point under its
@@ -15,7 +15,7 @@ const G = require('./families/b6-10');
 const B8 = require('./families/b8-36');
 const ID = 'band-two-legs-calf-raise-band-under-both-legs-version-2';
 const meta = B8.meta({
-  id: ID, name: 'Band Two Legs Calf Raise - (Band under both legs) VERSION 2', url: 'https://gymvisual.com/videos/9238-band-two-legs-calf-raise-band-under-both-legs-version-2.html',
+  id: ID, name: 'Band Two Legs Calf Raise - (Band under both legs) VERSION 2', url: '',
   aliases: ['Band standing calf raise', 'Resistance band calf raise', 'Banded double-leg calf raise'],
   bodyPart: 'Calves', secondary: [], equipment: ['Resistance band'], difficulty: 'Beginner',
   mechanics: 'Isolation (ankle plantarflexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

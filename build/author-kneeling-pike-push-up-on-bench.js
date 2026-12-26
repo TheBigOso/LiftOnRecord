@@ -1,5 +1,5 @@
-// Kneeling Pike Push-up (on Bench) (GymVisual #18690; page not readable here, movement from the name and standard
-// coaching): kneeling with both shins along a flat 42 cm bench (knees near its end, insteps down), hands shoulder width on
+// Kneeling Pike Push-up (on Bench):
+// kneeling with both shins along a flat 42 cm bench (knees near its end, insteps down), hands shoulder width on
 // the floor in front of it, hips high so the trunk points down toward the hands and the head sits between the arms. The
 // elbows bend back toward the bench and the top of the head lowers to just above the floor a little in front of the hands,
 // then press back up. Bilateral. Built from author-pike-push-up.js: every key solves the root (x, y, pitch) and the hip and

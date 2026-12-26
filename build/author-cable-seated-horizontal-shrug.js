@@ -1,4 +1,4 @@
-// Cable Seated Horizontal Shrug (GymVisual 10162, animated GIF; movement reference only, page not readable): seated on a
+// Cable Seated Horizontal Shrug: seated on a
 // box at a low-row station, feet braced on the foot plate (planted leg contacts), knees bent, trunk upright. A close-grip
 // V-handle (cable 'bar' 20 cm, neutral grip, grip points 16 cm apart) is held with the arms straight in front at about
 // stomach height. Without bending the elbows or leaning, the shoulder blades glide from fully forward (protracted, the

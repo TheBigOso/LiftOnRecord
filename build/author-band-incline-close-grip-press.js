@@ -1,5 +1,5 @@
-// Band Incline Close grip Press (GymVisual #25243; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): back pad at 30 degrees, glutes in the crease, upper back and head on
+// Band Incline Close grip Press:
+// back pad at 30 degrees, glutes in the crease, upper back and head on
 // the pad, feet planted (leg contacts). A rack stands behind the top of the pad with a band looped low around each upright
 // and a handle in each hand. Close grip: the hands press up close together over the upper chest with the elbows tucked
 // about 20-25 degrees from the sides (triceps emphasis), neutral-ish palms toward the feet. Bilateral. Built with the
@@ -15,7 +15,7 @@ const press = require('./author-dumbbell-bench-press');
 const ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = D.mkMeta('band-incline-bench-press', {
-  id: 'band-incline-close-grip-press', name: 'Band Incline Close grip Press', url: 'https://gymvisual.com/videos/25243-band-incline-close-grip-press-male.html',
+  id: 'band-incline-close-grip-press', name: 'Band Incline Close grip Press', url: '',
   aliases: ['Band incline close-grip press', 'Banded incline narrow press', 'Incline band triceps press'],
   exercise: { bodyPart: 'Upper arms (triceps) and chest', secondaryBodyParts: ['Chest (upper)', 'Shoulders'], muscles: { target: ['triceps_r', 'triceps_l', 'pec_r', 'pec_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'serratus_r', 'serratus_l'], stabilizer: ['biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'infraspinatus_r', 'infraspinatus_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'core'] } },
   labels: ['Arms straight, hands close', 'Lower, elbows tucked', 'Hands at the lower chest', 'Press up', 'Reset at the top'],

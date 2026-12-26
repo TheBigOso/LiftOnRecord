@@ -1,5 +1,5 @@
-// Barbell Seated Bradford Rocky Press (GymVisual #1581; page not readable here, movement from the name and standard
-// coaching): seated tall on the end of a flat 45 cm bench, feet flat and planted. Overhand grip wider than the shoulders
+// Barbell Seated Bradford Rocky Press:
+// seated tall on the end of a flat 45 cm bench, feet flat and planted. Overhand grip wider than the shoulders
 // (64 cm between the handle centres). The bar starts at the front of the shoulders, is pressed just high enough to clear
 // the head (elbows stay bent), lowered behind the neck toward the upper traps, then pressed back over the head to the front:
 // one front-to-back and back-to-front pass per rep, never locking out. b8-41.js bradford (half-ellipse bar path solved

@@ -1,5 +1,5 @@
-// Kettlebell Standing Behind Back Romanian Deadlift (GymVisual #24517; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): standing, feet hip width, one kettlebell held behind the
+// Kettlebell Standing Behind Back Romanian Deadlift:
+// standing, feet hip width, one kettlebell held behind the
 // body by the handle in both hands (palms facing back, elbows slightly bent and tucked, shoulders drawn back), the bell
 // hanging behind the buttocks. Hinge at the hips with soft knees and a flat back; the bell stays close, hanging behind the
 // hamstrings, and the load behind the body keeps the shoulder blades pinned back. Drive the hips forward to stand tall.
@@ -11,7 +11,7 @@ const { V, Q, r1, clone } = L;
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('dumbbell-romanian-deadlift', {
-  id: 'kettlebell-standing-behind-back-romanian-deadlift', name: 'Kettlebell Standing Behind Back Romanian Deadlift', url: 'https://gymvisual.com/videos/24517-kettlebell-standing-behind-back-romanian-deadlift.html',
+  id: 'kettlebell-standing-behind-back-romanian-deadlift', name: 'Kettlebell Standing Behind Back Romanian Deadlift', url: '',
   aliases: ['Kettlebell behind-the-back Romanian deadlift', 'Behind-the-back kettlebell RDL', 'Reverse-grip kettlebell RDL behind the body'],
   exercise: { equipment: ['Kettlebell'], secondaryBodyParts: ['Lower back', 'Upper back (shoulder blades held back)', 'Forearms (grip)'] },
   labels: ['Stand tall, bell behind the hips', 'Hinge back', 'Bottom: hamstrings stretched', 'Hips forward, stand', 'Tall, reset'],

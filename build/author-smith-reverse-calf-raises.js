@@ -1,4 +1,4 @@
-// Smith Reverse Calf Raises (GymVisual #7169; movement reference only, the page could not be read): taken, as triaged, as a
+// Smith Reverse Calf Raises: taken, as triaged, as a
 // standing calf raise with the Smith bar across the upper back (the authored module barbell-standing-leg-calf-raise turned
 // into a Smith machine move with gear-g3lower.js smithify, mode 'root': the body shifts fore-aft over the planted balls of
 // the feet so the bar rides straight up and down the rails). Feet hip width on the floor, knees straight but soft; both
@@ -7,7 +7,7 @@ const G = require('./families/gear-g3lower');
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-reverse-calf-raises', name: 'Smith Reverse Calf Raises', base: 'barbell-standing-leg-calf-raise',
-  url: 'https://gymvisual.com/videos/7169-smith-reverse-calf-raises.html',
+  url: '',
   aliases: ['Smith machine standing calf raise', 'Smith calf raise, bar on the back'],
   set: {
     'exercise.equipment': ['Smith machine'],

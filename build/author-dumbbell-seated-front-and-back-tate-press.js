@@ -1,5 +1,5 @@
-// Dumbbell Seated Front and Back Tate Press (GymVisual #10190, page not readable here: movement from the name and standard
-// coaching). Seated tall on the end of a flat bench (no back support), feet planted. Front tate press: arms straight in
+// Dumbbell Seated Front and Back Tate Press.
+// Seated tall on the end of a flat bench (no back support), feet planted. Front tate press: arms straight in
 // front at shoulder height, overhand grip, the dumbbells in a line with their inner ends close together; the elbows flare
 // out and bend so the inner ends come back toward the chest, then the arms straighten again. Back tate press: arms
 // straight overhead, the elbows flare out and bend so the dumbbells lower behind the head, inner ends first, then press
@@ -10,7 +10,7 @@ const B = require('./families/b8-43');
 const { F, S, DB } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-seated-front-and-back-tate-press', name: 'Dumbbell Seated Front and Back Tate Press', url: 'https://gymvisual.com/animated-gifs/10190-dumbbell-seated-front-and-back-tate-press.html',
+  id: 'dumbbell-seated-front-and-back-tate-press', name: 'Dumbbell Seated Front and Back Tate Press', url: '',
   aliases: ['Seated front and overhead tate press', 'Seated tate press, front and back'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (deltoids)', 'Core'], equipment: ['Dumbbell', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow extension with the elbows flared)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

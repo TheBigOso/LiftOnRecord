@@ -1,4 +1,4 @@
-// Bear Push-up (GymVisual 18007, movement reference only; page not readable at authoring time): bear position, hands
+// Bear Push-up: bear position, hands
 // shoulder width on the floor (planted, palm-down world orientation), hips high, knees bent about 50 degrees and on the
 // balls of the feet (planted leg contacts, heels raised) closer to the hands than in a pike; the elbows bend back toward
 // the feet and the head lowers to just above the floor a little in front of the hands, then press back up. Bilateral.

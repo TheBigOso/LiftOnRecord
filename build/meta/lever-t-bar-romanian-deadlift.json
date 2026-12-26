@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-t-bar-romanian-deadlift",
-  "name": "Lever T-bar Romanian Deadlift",
+  "name": "Machine T-bar Romanian Deadlift",
   "aliases": [
    "T-bar machine Romanian deadlift",
    "Plate-loaded lever RDL",
    "Landmine-style T-bar RDL"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12795",
-   "title": "Lever T-bar Romanian Deadlift",
-   "url": "https://gymvisual.com/animated-gifs/12795-lever-t-bar-romanian-deadlift.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, hamstrings)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12795, Lever T-bar Romanian Deadlift, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12795-lever-t-bar-romanian-deadlift.html"
-   },
    {
     "id": "lee2018",
     "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

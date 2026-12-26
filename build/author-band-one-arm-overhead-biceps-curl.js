@@ -1,4 +1,4 @@
-// Band One Arm Overhead Biceps Curl (GymVisual #14784, movement reference only; the page could not be read): standing
+// Band One Arm Overhead Biceps Curl: standing
 // side-on to a rack, feet hip width, knees soft (planted leg contacts), left hand on the hip. The band is looped round the
 // upright on the right above shoulder height. The right upper arm is held out to the side at shoulder height; the elbow
 // bends from nearly straight (palm up) to about 125 degrees, the hand curling toward the side of the head (G.curlPath with

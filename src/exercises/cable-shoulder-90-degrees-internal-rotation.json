@@ -11,14 +11,6 @@
       "Cable internal rotation at 90 degrees abduction",
       "Cable shoulder IR at 90/90"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11818",
-      "title": "Cable Shoulder 90 degrees Internal Rotation",
-      "url": "https://gymvisual.com/videos/11818-cable-shoulder-90-degrees-internal-rotation.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (rotator cuff) and chest",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11818, Cable Shoulder 90 degrees Internal Rotation, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11818-cable-shoulder-90-degrees-internal-rotation.html"
-      },
       {
         "id": "oyama2010",
         "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)",

@@ -1,11 +1,11 @@
-// Smith Back Wide Shrug (GymVisual #11370; movement reference only, the page could not be read): the behind-the-back
+// Smith Back Wide Shrug: the behind-the-back
 // Smith shrug with a wide overhand grip (78 cm between the bar grips, well outside the hips): standing tall with the bar
 // behind the thighs, arms long, the shoulders rise straight up (clavicle elevation about 22 degrees), hold, and lower
 // slowly; vertical rails behind the legs. Feet planted. Bilateral. Family b8-01.js behindShrug.
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-back-wide-shrug', name: 'Smith Back Wide Shrug', base: 'dumbbell-shrug',
-  url: 'https://gymvisual.com/videos/11370-smith-back-wide-shrug.html',
+  url: '',
   aliases: ['Smith machine wide-grip behind-the-back shrug', 'Smith wide behind-back shrug'],
   set: {
     'exercise.equipment': ['Smith machine'],

@@ -11,14 +11,6 @@
       "Wall sit alternating foot tap under",
       "Wall squat with alternate ankle taps"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20145",
-      "title": "Alternate Ankle Tap Under Sit against Wall",
-      "url": "https://gymvisual.com/videos/20145-alternate-ankle-tap-under-sit-against-wall-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips and thighs",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20145, Alternate Ankle Tap Under Sit against Wall, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20145-alternate-ankle-tap-under-sit-against-wall-male.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

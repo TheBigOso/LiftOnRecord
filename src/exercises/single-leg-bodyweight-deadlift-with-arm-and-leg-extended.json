@@ -11,14 +11,6 @@
       "Single-leg deadlift arms forward",
       "Airplane single-leg hinge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12526",
-      "title": "Single Leg Bodyweight Deadlift with Arm and Leg Extended (female)",
-      "url": "https://gymvisual.com/videos/12526-single-leg-bodyweight-deadlift-with-arm-and-leg-extended-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12526, Single Leg Bodyweight Deadlift with Arm and Leg Extended (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/12526-single-leg-bodyweight-deadlift-with-arm-and-leg-extended-female.html"
-      },
       {
         "id": "lee2018",
         "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

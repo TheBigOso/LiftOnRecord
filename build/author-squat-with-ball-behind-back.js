@@ -1,4 +1,4 @@
-// Squat with Ball behind Back (GymVisual #21731; page not read, movement from the name; the stability-ball wall squat): a
+// Squat with Ball behind Back: a
 // 65 cm stability ball pinned between the low back and a wall, feet planted hip width a little ahead of the hips, arms
 // reaching forward at shoulder height. Squat down until the thighs are about parallel (knees about 90 degrees), the back
 // staying on the ball, then stand back up. The low back keeps the same distance from the wall (its point midway between the

@@ -1,4 +1,4 @@
-// Kettlebell Seated Press (GymVisual 13776, movement reference only): sitting tall on the end of a flat bench, feet flat
+// Kettlebell Seated Press: sitting tall on the end of a flat bench, feet flat
 // a little wider than the hips, left hand on the hip. One kettlebell in the right hand racked at the shoulder (forearm
 // vertical, palm facing in and a little forward), pressed straight up over the shoulder to a nearly straight arm without
 // leaning back: 1.4 s up, 0.4 s at the top, 2 s down. Sitting removes the leg drive. Base: b4-shoulders3 seatedFlat; the

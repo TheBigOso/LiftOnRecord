@@ -31,4 +31,4 @@ The "before" picture is a test build with `?slim=off`, so it also shows the hidd
 - The mockups and the wire diagram still show the old page.
 
 ## How to undo it
-Each part is one line in `hiddenAreas` in `gymbro/src/slim/slim-loop.ts`: set it to false.
+Each part is one line in `hiddenAreas` in `liftonrecord/src/slim/slim-loop.ts`: set it to false.

@@ -1,5 +1,5 @@
-// Barbell Bent Over Wide Grip Row (GymVisual #14643, "Barbell Bent Over Wide Grip Row"; page not readable here, movement
-// from the name and standard coaching): feet hip width and planted, soft knees, hip hinge with a flat back until the trunk is
+// Barbell Bent Over Wide Grip Row:
+// feet hip width and planted, soft knees, hip hinge with a flat back until the trunk is
 // about 35 degrees above level; overhand grip well outside the shoulders (72 cm between the handle centres). The bar hangs
 // from straight arms in front of the knees, then is rowed to the lower chest with the elbows flaring out to the sides
 // (upper arms about 60-75 degrees from the trunk) and the shoulder blades squeezing together; pause, lower slowly. The

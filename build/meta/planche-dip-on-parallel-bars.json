@@ -7,14 +7,6 @@
    "Straight-body planche dip",
    "Parallel bar planche push"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17892",
-   "title": "Planche Dip on Parallel Bars",
-   "url": "https://gymvisual.com/videos/17892-planche-dip-on-parallel-bars-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core) and upper arms",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17892, Planche Dip on Parallel Bars, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17892-planche-dip-on-parallel-bars-male.html"
-   },
    {
     "id": "mckenzie2022",
     "title": "McKenzie, Crowley-McHattan, Meir, Whitting and Volschenk 2022, bench, bar, and ring dips: do kinematics and muscle activity differ? (Int J Environ Res Public Health 19(20):13211; PMC9603242)",

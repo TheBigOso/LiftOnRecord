@@ -1,4 +1,4 @@
-// Ring Extended Plank (GymVisual #18611; page not readable here, movement from the name and standard coaching): gymnastic
+// Ring Extended Plank: gymnastic
 // rings hang a hand's height above the floor (one strap per ring from a pull-up bar), well in front of the shoulders: a
 // long-lever plank with straight arms reaching forward to the rings (neutral grip), balls of the feet on the floor, body
 // straight. Brace (shoulder blades pushed forward, shoulders a little ahead of the hands), hold, ease off. Hands planted

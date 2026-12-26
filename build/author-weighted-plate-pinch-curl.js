@@ -1,4 +1,4 @@
-// Weighted Plate Pinch Curl (GymVisual #23127; movement reference only, the page could not be read): standing tall, a
+// Weighted Plate Pinch Curl: standing tall, a
 // small weight plate (28 cm) pinched by its rim between the fingers and the thumb of the right hand, arm at the side,
 // neutral (thumb-forward) wrist; curl the plate up with the elbow by the side, squeeze, lower slowly. The left arm hangs
 // relaxed. Authored on the right side (the player mirrors it). Family b3-curls.js (standing curl poses) with the plate

@@ -7,14 +7,6 @@
    "Thumbs-down scaption",
    "Supraspinatus empty can"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21132",
-   "title": "Dumbbell Empty Can Exercise",
-   "url": "https://gymvisual.com/videos/21132-dumbbell-empty-can-exercise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rotator cuff: supraspinatus)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21132, Dumbbell Empty Can Exercise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21132-dumbbell-empty-can-exercise-male.html"
-   },
    {
     "id": "reinold2007",
     "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

@@ -1,4 +1,4 @@
-// Seated Marching on a Chair (GymVisual #19328; page not readable here, movement from the name and standard coaching):
+// Seated Marching on a Chair:
 // sitting tall near the front of a chair, feet flat. Lift the right knee about 25-30 cm (hip flexion), set the foot
 // down softly, then the left; the opposite arm swings forward with the elbow bent, as in marching. Both legs are FK
 // (the feet leave the floor in turn). Bilateral, alternating. Chair: seat and backrest boxes (b7-20.js chair()).
@@ -7,7 +7,7 @@ const { r1 } = L;
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'seated-marching-on-a-chair', name: 'Seated Marching on a Chair', url: 'https://gymvisual.com/videos/19328-seated-marching-on-a-chair-male.html',
+  id: 'seated-marching-on-a-chair', name: 'Seated Marching on a Chair', url: '',
   aliases: ['Seated march', 'Chair marching', 'Seated knee lifts'], bodyPart: 'Hips (hip flexors)', secondary: ['Core', 'Thighs'], equipment: ['Chair'],
   mechanics: 'Isolation (hip flexion), alternating', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['hip_flexors_r', 'hip_flexors_l'], synergist: ['quads_r', 'quads_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

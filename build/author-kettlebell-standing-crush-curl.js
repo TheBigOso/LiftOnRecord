@@ -1,5 +1,5 @@
-// Kettlebell Standing Crush Curl (GymVisual #16232; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall, feet hip width, one kettlebell squeezed between the
+// Kettlebell Standing Crush Curl:
+// standing tall, feet hip width, one kettlebell squeezed between the
 // flat palms by the bell (handle up at the start, fingers pointing down), arms long in front of the hips, elbows by the
 // sides. Keep crushing the bell together and curl it up to the upper chest with the elbows fixed (the bell turns with the
 // forearms), squeeze at the top, lower slowly to long arms. Both feet planted. Bilateral. Both hands are solved around a

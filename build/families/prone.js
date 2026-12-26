@@ -155,5 +155,5 @@ function plank({ footY = 0 } = {}) {
   s.pose.ik = { arm_r: { target: [r1(W.wrist_r.p[0]), PALM, r1(W.wrist_r.p[2])], weight: 1 }, arm_l: { target: [r1(W.wrist_l.p[0]), PALM, r1(W.wrist_l.p[2])], weight: 1 } };
   return { pose: s.pose, contacts: P0.contacts };
 }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 module.exports = { qArr, shape, bottomOf, UA, FA, FOREARM_R, ELBOW_Y, kneeAngle, elbowAngle, fitArm, fitLeg, fitAll, forearm, sweep, head, NOTE, PALM, allFours, plank };

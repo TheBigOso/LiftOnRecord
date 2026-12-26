@@ -1,5 +1,5 @@
-// Dumbbell Single Leg Standing Shoulder Press (GymVisual #19481; page not readable here, movement from the name and
-// standard coaching): balance on the left leg (planted leg contact, knee soft) with the right knee lifted to hip height
+// Dumbbell Single Leg Standing Shoulder Press:
+// balance on the left leg (planted leg contact, knee soft) with the right knee lifted to hip height
 // (thigh about level, knee bent about 90 degrees, right leg free), dumbbells at the shoulders, palms forward. Press both
 // dumbbells overhead (about 1.5 s), short lockout, lower in about 2 s; the trunk and the lifted leg stay still. The press
 // path is the shared standing press (b4-shoulders2.js pressKeys). Authored standing on the left leg; the player mirrors.

@@ -7,14 +7,6 @@
    "Standing band horizontal triceps extension",
    "Single-arm band side extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2470",
-   "title": "Band side triceps extension",
-   "url": "https://gymvisual.com/animated-gifs/2470-band-side-triceps-extension.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2470, Band side triceps extension, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2470-band-side-triceps-extension.html"
-   },
    {
     "id": "kholinne2018",
     "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)",

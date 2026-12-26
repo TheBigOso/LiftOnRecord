@@ -1,5 +1,5 @@
-// 45 degrees Lean Back Alternate Knee Raise (GymVisual 19206, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching). Seated on a mat, knees bent with the heels on the floor, trunk leaning
+// 45 degrees Lean Back Alternate Knee Raise.
+// Seated on a mat, knees bent with the heels on the floor, trunk leaning
 // back about 45 degrees with a long back and the arms reaching forward. Lift the right knee toward the chest without leaning
 // further back, lower the heel to the floor, then the left. Trunk and pelvis still. Body from the b7-39 supine helpers
 // (trunk angle from the floor, legs by heel height or thigh angle).

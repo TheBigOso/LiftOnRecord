@@ -1,4 +1,4 @@
-// EZ Bar Standing Front Raise (GymVisual #13749; page not readable here, movement from the name and standard coaching):
+// EZ Bar Standing Front Raise:
 // standing tall, feet hip width and planted, soft knees (gear-g3-bars stance). Both hands hold an EZ curl bar overhand on
 // the outer cambers (44 cm between the grip points), arms long, the bar just in front of the thighs. With the elbows
 // nearly straight the arms rise forward in an arc to a little above shoulder height, pause, and lower to the thighs. Right arm solved onto the grip point on the arc and mirrored (b8-12.js ezPath).

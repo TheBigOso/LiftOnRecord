@@ -1,4 +1,4 @@
-// 3 Leg Dog Pose (GymVisual #588713): high plank -> down dog -> right leg up and back (hips square) -> down dog -> plank.
+// 3 Leg Dog Pose: high plank -> down dog -> right leg up and back (hips square) -> down dog -> plank.
 // Hands stay planted (hand contacts). The balls of both feet stay on the same spot: the feet roll from tucked toes
 // (plank) to heels reaching down (dog) with FK legs solved so the toes pivot in place, then the leg contacts take over
 // (weight 1) once the dog is reached. The right leg contact is released (weight 0) while the leg is lifted.

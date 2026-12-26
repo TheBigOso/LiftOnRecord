@@ -11,14 +11,6 @@
       "Forearm plank glute kick with mini band",
       "Plank kickback with band"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4747",
-      "title": "Resistance Band Front Plank With Kicked Leg",
-      "url": "https://gymvisual.com/animated-gifs/4747-resistance-band-front-plank-with-kicked-leg.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #4747, Resistance Band Front Plank With Kicked Leg, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/4747-resistance-band-front-plank-with-kicked-leg.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

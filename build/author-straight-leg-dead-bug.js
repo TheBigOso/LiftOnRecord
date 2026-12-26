@@ -1,5 +1,5 @@
-// Straight Leg Dead Bug (GymVisual #12356, animated GIF; page not readable here, movement from the name and standard
-// coaching): supine, low back flat, arms straight up over the shoulders and both legs straight up over the hips (knees
+// Straight Leg Dead Bug:
+// supine, low back flat, arms straight up over the shoulders and both legs straight up over the hips (knees
 // soft). Lower the left leg, kept straight, toward the floor while the right arm reaches overhead, both stopping just
 // above the mat; return; then the right leg with the left arm. The longer lever makes it harder than the bent-knee dead
 // bug. No planted contacts; the pelvis and trunk stay still (lying base and arm helpers of author-dead-bug.js, core-b).
@@ -8,7 +8,7 @@ const { L, V, R, r1, clone, keys, deg } = B;
 const C = require('./families/core-b');
 
 const meta = B.bm({
-  id: 'straight-leg-dead-bug', name: 'Straight Leg Dead Bug', url: 'https://gymvisual.com/animated-gifs/12356-straight-leg-dead-bug.html',
+  id: 'straight-leg-dead-bug', name: 'Straight Leg Dead Bug', url: '',
   aliases: ['Straight-leg dead bug', 'Long-lever dead bug', 'Dead bug with straight legs'], bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Shoulders'],
   difficulty: 'Intermediate', mechanics: 'Isometric anti-extension core with contralateral limb lowering', laterality: 'Bilateral, alternating', sources: ['mcgill2012'],
   muscles: { target: ['core'], synergist: ['obliques*', 'hip_flexors*'], stabilizer: ['ant_deltoid*', 'serratus*', 'quads*'], lengthened: [] },

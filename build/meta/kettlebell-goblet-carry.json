@@ -7,14 +7,6 @@
    "Kettlebell goblet walk",
    "Front-loaded kettlebell carry"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "6730",
-   "title": "Kettlebell Goblet Carry",
-   "url": "https://gymvisual.com/animated-gifs/6730-kettlebell-goblet-carry.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength and conditioning (loaded carry)",
   "bodyPart": "Thighs and core (front-loaded carry)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #6730, Kettlebell Goblet Carry, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/6730-kettlebell-goblet-carry.html"
-   },
    {
     "id": "winwood2014",
     "title": "Winwood, Cronin, Brown & Keogh 2014, a biomechanical analysis of the farmers walk, and comparison with the deadlift and unloaded walk (Int J Sports Sci Coach 9(5):1127-1143)",

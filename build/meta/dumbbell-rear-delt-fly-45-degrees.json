@@ -7,14 +7,6 @@
    "Incline prone reverse fly",
    "45-degree incline rear delt raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12440",
-   "title": "Dumbbell Rear Delt Fly (45 degrees)",
-   "url": "https://gymvisual.com/animated-gifs/12440-dumbbell-rear-delt-fly-45-degrees.html",
-   "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored lying chest-down on a 45-degree incline bench; the arms hang with the palms facing in and sweep out to the sides with soft elbows until about level with the back)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12440, Dumbbell Rear Delt Fly (45 degrees), animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12440-dumbbell-rear-delt-fly-45-degrees.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

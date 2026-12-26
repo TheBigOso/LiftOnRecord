@@ -1,4 +1,4 @@
-// Cable Standing Wood Chopper (GymVisual 18793; movement reference only, page not readable): high-to-low cable chop.
+// Cable Standing Wood Chopper: high-to-low cable chop.
 // Feet a little wider than the hips (planted leg contacts), side-on to a cable tower with the pulley set high on the
 // right. Both hands hold the D-handle (drawn as a short cable bar, hands 10 cm apart, arms long). From the handle up by
 // the pulley above the right shoulder, trunk turned to the right, the arms pull it down diagonally across the body to
@@ -15,7 +15,7 @@ const G = require('./families/b6-07');
 const K = require('./families/b7-06');
 
 const meta = K.writeMeta({
-  id: 'cable-standing-wood-chopper', name: 'Cable Standing Wood Chopper', url: 'https://gymvisual.com/videos/18793-cable-standing-wood-chopper-male.html',
+  id: 'cable-standing-wood-chopper', name: 'Cable Standing Wood Chopper', url: '',
   aliases: ['Cable wood chop (high to low)', 'Standing cable woodchopper', 'High-to-low cable chop'],
   bodyPart: 'Waist (obliques, core)', secondary: ['Shoulders', 'Hips (glutes)', 'Lats'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (rotation)', plane: 'Transverse', uni: true,

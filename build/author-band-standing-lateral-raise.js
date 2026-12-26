@@ -1,4 +1,4 @@
-// Band Standing Lateral Raise (GymVisual, Standing Lateral Raise with Band; movement reference only): standing tall on the
+// Band Standing Lateral Raise: standing tall on the
 // band, feet about hip width (planted leg contacts), knees soft. One band per hand, each looped under the ball of its own
 // foot (anchorJoint toe_r / toe_l). The hands start beside the front of the thighs, palms in, elbows soft; the arms rise
 // out to the sides in the scapular plane (30 degrees in front of the frontal plane) to about shoulder height with the

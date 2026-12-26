@@ -1,4 +1,4 @@
-// Front-Foot-Elevated Split Squat (GymVisual #778412, dumbbell version): the whole right foot flat on a 15 cm step, the
+// Front-Foot-Elevated Split Squat: the whole right foot flat on a 15 cm step, the
 // left foot back on its ball on the floor, a dumbbell hanging in each hand at the sides. The pelvis drops until the back knee
 // is just above the floor (below the level of the front foot), then rises. Both feet planted the whole loop (constant IK
 // targets). Authored right leg in front (the player mirrors). Built on the batch 2 split squat (build/families/lunge.js).
@@ -28,7 +28,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.3, pos
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: clone(meta.props), contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
 ex.props[0] = { id: 'step', kind: 'box', center: [FRONT + 6, 0, 9], size: [36, STEP_H, 30] };
-ex.exercise.reference.note = K.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r', 'ball_l'], box: ex.props[0] });
 const fr = F.report(ex), Wt = F.fk(poses.top), Wb = F.fk(poses.bottom);
 const shin = (W) => Math.atan2(W.knee_r.p[0] - W.ankle_r.p[0], W.knee_r.p[1] - W.ankle_r.p[1]) / R.DEG;

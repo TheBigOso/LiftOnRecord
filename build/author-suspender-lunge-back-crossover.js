@@ -1,10 +1,10 @@
-// Suspender Lunge Back Crossover (GymVisual #14435; page not readable here, movement from the name and standard
-// coaching): facing a suspension anchor on a pull-up bar, a handle in each hand with long arms and the straps taut. The
+// Suspender Lunge Back Crossover:
+// facing a suspension anchor on a pull-up bar, a handle in each hand with long arms and the straps taut. The
 // right leg steps back and across behind the left (a curtsy lunge): right foot on its ball behind and past the left foot,
 // left foot flat in front. Lower until the front knee is about 90 degrees with the hips square to the anchor, then drive
 // back up through the front foot. Drawn as a stationary crossover split stance (lunge family solve, geometry as
 // author-dumbbell-curtsy-lunge.js); each hand rides its own strap sphere (b8-48 strapLunge). Authored with the right leg
-// crossing back; the player mirrors it. "Suspender Side Cross Lunge" (GymVisual #2591) is the same crossover lunge.
+// crossing back; the player mirrors it. "Suspender Side Cross Lunge" is the same crossover lunge.
 const L = require('./lib');
 const { r1, clone } = L;
 const H = require('./families/hips');
@@ -14,7 +14,7 @@ const P = require('./families/b8-48');
 const ID = 'suspender-lunge-back-crossover', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Suspender Lunge Back Crossover', url: 'https://gymvisual.com/videos/14435-suspender-lunge-back-crossover-female.html', refTitle: 'Suspender Lunge Back Crossover',
+  id: ID, name: 'Suspender Lunge Back Crossover', url: '', refTitle: 'Suspender Lunge Back Crossover',
   aliases: ['Suspension curtsy lunge', 'TRX crossover lunge', 'Suspension crossing back lunge'], bodyPart: 'Thighs', secondary: ['Glutes', 'Hip abductors', 'Core'], equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (hip and knee extension, frontal-plane control)', plane: 'Multiplanar', side: 'left', laterality: 'Unilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['quads_l', 'glute_max_l'], synergist: ['glute_med_l', 'adductors_l', 'hamstrings_l'], stabilizer: ['core', 'obliques*', 'calves*', 'lats*', 'forearm_flexors*'] },

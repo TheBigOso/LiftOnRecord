@@ -1,5 +1,5 @@
-// Kettlebell Double Strict Press (GymVisual #21554; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall, feet about hip width, a kettlebell in each hand racked
+// Kettlebell Double Strict Press:
+// standing tall, feet about hip width, a kettlebell in each hand racked
 // at the shoulders (bell on the back of the forearm, fists in front of the collarbones, elbows down and in). Brace and press
 // both bells straight up to lockout overhead with the legs locked (no dip or leg drive: a strict press), biceps by the ears,
 // pause, lower under control back to the rack. Feet planted. Bilateral. Rack, mid-press and overhead keys from
@@ -12,7 +12,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-double-push-press', {
-  id: 'kettlebell-double-strict-press', name: 'Kettlebell Double Strict Press', url: 'https://gymvisual.com/videos/21554-kettlebell-double-strict-press.html',
+  id: 'kettlebell-double-strict-press', name: 'Kettlebell Double Strict Press', url: '',
   aliases: ['Double kettlebell strict press', 'Double kettlebell military press', 'Two-kettlebell overhead press'],
   exercise: { type: 'Strength (vertical press)', mechanics: 'Compound (shoulder flexion and abduction with elbow extension; legs locked, no dip)' },
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.8, to: 2.2, label: 'Straight up past the face' }],

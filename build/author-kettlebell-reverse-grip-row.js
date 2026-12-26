@@ -1,5 +1,5 @@
-// Kettlebell Reverse Grip Row (GymVisual #25037; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): feet hip width, soft knees, hip hinge with a neutral spine (trunk about 40
+// Kettlebell Reverse Grip Row:
+// feet hip width, soft knees, hip hinge with a neutral spine (trunk about 40
 // degrees above the floor), a kettlebell in each hand held by the handle with an underhand (supinated, palms forward)
 // grip, the bells hanging under the shoulders. Row the bells to the lower ribs with the elbows driving back close to the
 // body (more biceps and lower-lat emphasis than an overhand row), squeeze the shoulder blades, lower slowly. The hinge is
@@ -10,7 +10,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('dumbbell-palm-rotational-bent-over-row', {
-  id: 'kettlebell-reverse-grip-row', name: 'Kettlebell Reverse Grip Row', url: 'https://gymvisual.com/videos/25037-kettlebell-reverse-grip-row-male.html',
+  id: 'kettlebell-reverse-grip-row', name: 'Kettlebell Reverse Grip Row', url: '',
   aliases: ['Kettlebell underhand row', 'Kettlebell supinated bent-over row', 'Double kettlebell reverse-grip row'],
   exercise: { equipment: ['Kettlebells (2)'] },
   labels: ['Hinge, arms hanging, palms forward', 'Row', 'Squeeze', 'Lower slowly', 'Arms straight'],

@@ -11,14 +11,6 @@
       "Wall up-down",
       "Wall forearm to hand push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17067",
-      "title": "Forearms to Wide Grip Wall Push-up",
-      "url": "https://gymvisual.com/videos/17067-forearms-to-wide-grip-wall-push-up-male.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17067, Forearms to Wide Grip Wall Push-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17067-forearms-to-wide-grip-wall-push-up-male.html"
-      },
       {
         "id": "kim2016",
         "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

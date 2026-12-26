@@ -1,4 +1,4 @@
-// Dumbbell Crunch-up (GymVisual #12332; page not read, movement from the name): supine on a mat, knees bent about 90
+// Dumbbell Crunch-up: supine on a mat, knees bent about 90
 // degrees with the feet flat (planted), one dumbbell held by its ends in both hands with straight arms over the chest
 // (b7-14 wheelKey, palms on the plates). Curl the head, shoulders and shoulder blades off the mat, pushing the dumbbell up
 // toward the ceiling, squeeze, then lower with control. Crunch keys and lying base as author-medicine-ball-crunch.js

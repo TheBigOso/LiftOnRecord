@@ -7,14 +7,6 @@
    "Supine knee-drop rotation",
    "Windshield wipers (bent knee)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "363912",
-   "title": "Bent knee Lying Twist (male)",
-   "url": "https://gymvisual.com/videos/8654-bent-knee-lying-twist-male.html",
-   "listing": "Video; data sheet: body part Hips; Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #363912, Bent knee Lying Twist (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/8654-bent-knee-lying-twist-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

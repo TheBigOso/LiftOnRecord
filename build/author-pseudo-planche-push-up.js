@@ -1,4 +1,4 @@
-// Pseudo Planche Push-up (GymVisual #9009; page not readable here, movement from the name and standard coaching): a push-up
+// Pseudo Planche Push-up: a push-up
 // from a planche lean. Hands planted beside the lower ribs / waist with the fingers turned out and back, on the toes, body
 // in one line, shoulders protracted and leaning well ahead of the hands. Keeping the lean, bend the elbows straight back
 // along the body and lower the chest toward the floor, then press back up to straight arms. Bilateral. Palms planted
@@ -10,7 +10,7 @@ const { makePush } = require('./families/push');
 const P = require('./families/b8-64');
 const ID = 'pseudo-planche-push-up';
 const meta = P.derive('push-up', ID, {
-  url: 'https://gymvisual.com/videos/9009-pseudo-planche-push-up.html', name: 'Pseudo Planche Push-up',
+  url: '', name: 'Pseudo Planche Push-up',
   aliases: ['Planche lean push-up', 'PPPU', 'Pseudo planche press-up'], bodyPart: 'Chest, front shoulders and waist (core)', difficulty: 'Advanced',
   mechanics: 'Compound (elbow extension and shoulder flexion from a forward lean)',
   muscles: { target: ['ant_deltoid*', 'pec*', 'triceps*'], synergist: ['serratus*', 'biceps*', 'core'], stabilizer: ['obliques*', 'forearm_flexors*', 'glute_max*', 'quads*', 'spinal_extensors*'] },

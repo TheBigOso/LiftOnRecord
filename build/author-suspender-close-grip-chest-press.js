@@ -1,5 +1,5 @@
-// Suspender Close grip Chest Press (GymVisual #14740; page not readable here, movement from the name and standard
-// coaching): the athlete faces away from a suspension anchor on a pull-up bar, a handle in each hand (overhand) held close
+// Suspender Close grip Chest Press:
+// the athlete faces away from a suspension anchor on a pull-up bar, a handle in each hand (overhand) held close
 // together in front of the chest, and leans forward on the balls of the feet with the body straight. Lower the chest
 // toward the hands with the elbows tucked close to the ribs, press back out to long arms. The body turns about the planted
 // feet; each hand rides its strap sphere about the anchor behind (gear-g3-bars.js leanRow, press mode, as the suspender

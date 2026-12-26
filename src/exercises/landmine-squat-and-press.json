@@ -11,14 +11,6 @@
       "Landmine thruster",
       "Two-hand landmine squat press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11449",
-      "title": "Landmine Squat and Press",
-      "url": "https://gymvisual.com/videos/11449-landmine-squat-and-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength (compound: squat plus press)",
     "bodyPart": "Shoulders and thighs",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11449, Landmine Squat and Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11449-landmine-squat-and-press.html"
-      },
       {
         "id": "marshall2010",
         "title": "Marshall and McGill 2010, the role of axial torque in disc herniation (Clin Biomech 25:6-9), porcine model",

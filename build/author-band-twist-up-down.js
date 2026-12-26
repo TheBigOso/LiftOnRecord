@@ -1,5 +1,5 @@
-// Band Twist (Up-Down) (GymVisual 9028, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching: a high-to-low chop). Standing side-on to a rack upright, the band tied high on it on the
+// Band Twist (Up-Down).
+// Standing side-on to a rack upright, the band tied high on it on the
 // athlete's right (authored right; the player mirrors for the left). Feet a little wider than the hips, toes slightly out,
 // knees soft (planted leg contacts). Both hands on the band handle (two-hand band with an anchor), arms long. Start turned
 // toward the anchor with the hands up by it; pull down and across to outside the left hip as the pelvis (root yaw over the

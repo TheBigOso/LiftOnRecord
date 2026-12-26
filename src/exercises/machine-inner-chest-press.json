@@ -11,14 +11,6 @@
       "Narrow-grip chest press machine",
       "Inner chest press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22801",
-      "title": "Machine Inner Chest Press",
-      "url": "https://gymvisual.com/videos/22801-machine-inner-chest-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22801, Machine Inner Chest Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22801-machine-inner-chest-press.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

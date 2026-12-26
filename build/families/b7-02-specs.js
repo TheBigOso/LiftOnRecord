@@ -1,10 +1,10 @@
 // Batch 7, package b7-02: the meta specs (see b7-02-meta.js). One entry per exercise.
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}-male.html`;
+const GV = (n, slug) => '';
 const BELT_SAFETY = ['Fit the belt low on the hips and check the hook and chain before loading the lever.', 'Stop if sharp pain, numbness, tingling or giving-way occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.', 'Low-back pain: shorten the range and keep the spine neutral; seek advice if pain persists.'];
 
 module.exports = [
   {
-    id: 'lever-stack-seated-single-arm-chest-press', base: 'lever-single-arm-chest-press-plate-loaded', name: 'Lever Stack Seated Single Arm Chest Press',
+    id: 'lever-stack-seated-single-arm-chest-press', base: 'lever-single-arm-chest-press-plate-loaded', name: 'Machine Stack Seated Single Arm Chest Press',
     url: GV(23278, 'lever-stack-seated-single-arm-chest-press'),
     aliases: ['Selectorized single-arm chest press', 'One-arm machine chest press (weight stack)', 'Iso-lateral stack chest press, one arm'],
     equipment: ['Selectorized chest press (iso-lateral lever arms, weight stack)'],
@@ -13,7 +13,7 @@ module.exports = [
   },
   {
     kinFixed: { 'Lumbar motion': { setup: 'Neutral spine (lumbar channel 0°)', peak: 'Lumbar channel within 3° of neutral; the hinge comes from the hips' } },
-    id: 'lever-belt-deadlift', base: 'lever-belt-romanian-deadlift', name: 'Lever Belt Deadlift', url: GV(21713, 'lever-belt-deadlift'), timelineFrom: 'dumbbell-deadlift',
+    id: 'lever-belt-deadlift', base: 'lever-belt-romanian-deadlift', name: 'Machine Belt Deadlift', url: GV(21713, 'lever-belt-deadlift'), timelineFrom: 'dumbbell-deadlift',
     aliases: ['Belt squat machine deadlift', 'Hip belt deadlift', 'Belt deadlift (lever)'],
     bodyPart: 'Hips (glutes) and thighs', secondaryBodyParts: ['Thighs (hamstrings and quadriceps)', 'Lower back', 'Core'],
     cues: ['Hip belt snug and hooked to the lever, feet hip width under the hips, arms hanging; brace before you move.', 'Push the hips back and bend the knees together, chest forward, back flat, until the hands reach about mid-shin.', 'Shins nearly vertical, back flat, weight over mid-foot; the belt carries the load.', 'Drive the floor away and bring the hips through the belt to stand tall.', 'Stand tall without leaning back; breathe and repeat.'],
@@ -27,7 +27,7 @@ module.exports = [
   },
   {
     kinFixed: { 'Lumbar motion': { setup: 'Neutral spine (lumbar channel 0°)', peak: 'Lumbar channel within 3° of neutral; the hinge comes from the hips' } },
-    id: 'lever-belt-single-leg-romanian-deadlift', base: 'lever-belt-romanian-deadlift', name: 'Lever Belt Single Leg Romanian Deadlift', url: GV(24906, 'lever-belt-single-leg-romanian-deadlift'), timelineFrom: 'single-leg-dumbbell-romanian-deadlift',
+    id: 'lever-belt-single-leg-romanian-deadlift', base: 'lever-belt-romanian-deadlift', name: 'Machine Belt Single Leg Romanian Deadlift', url: GV(24906, 'lever-belt-single-leg-romanian-deadlift'), timelineFrom: 'single-leg-dumbbell-romanian-deadlift',
     aliases: ['Belt squat machine single-leg RDL', 'Hip belt single-leg Romanian deadlift', 'One-leg belt RDL'],
     laterality: 'Unilateral', authoredSide: 'right', mechanics: 'Compound (hip hinge), unilateral',
     secondaryBodyParts: ['Hips (glutes, gluteus medius)', 'Lower back', 'Ankle and foot (balance)'],
@@ -47,13 +47,13 @@ module.exports = [
     kin: { 'Foot position': { norm: 'Wide stance (wider than the shoulders) with the toes out shifts work toward the glutes and adductors (common coaching)' } },
   },
   {
-    id: 'lever-linear-hack-squat', base: 'sled-hack-squat', name: 'Lever Linear Hack Squat', url: GV(16333, 'lever-linear-hack-squat'),
+    id: 'lever-linear-hack-squat', base: 'sled-hack-squat', name: 'Machine Linear Hack Squat', url: GV(16333, 'lever-linear-hack-squat'),
     aliases: ['Linear hack squat machine', 'Plate-loaded linear hack squat', 'Linear hack press'],
     equipment: ['Linear hack squat machine (plate-loaded carriage on straight rails)'],
     cues: ['Back flat on the pad, shoulders under the shoulder pads, hands on the handles; feet hip width on the flat platform, toes a little out. Release the safety stops.', 'Brace and bend the knees: the carriage runs straight down its steep rails with you, the back staying on the pad.', 'Thighs about parallel to the platform, heels flat, knees over the toes; no bounce.', 'Push through the whole foot and drive the carriage back up the rails; breathe out past the hardest part.', 'Knees straight but soft; re-set the stops after the last rep.'],
   },
   {
-    id: 'lever-angled-leg-press', base: 'lever-seated-leg-press', name: 'Lever Angled Leg Press', url: GV(19285, 'lever-angled-leg-press'),
+    id: 'lever-angled-leg-press', base: 'lever-seated-leg-press', name: 'Machine Angled Leg Press', url: GV(19285, 'lever-angled-leg-press'),
     aliases: ['Angled lever leg press', 'Plate-loaded angled leg press (lever)', 'Incline lever leg press'],
     equipment: ['Angled leg press (plate-loaded lever)'],
     cues: ['Sit back on the reclined pad with the hips down and hold the side handles. Feet about hip width in the middle of the plate, toes out a little; press the plate out to nearly straight legs.', null, null, null, null],
@@ -70,7 +70,7 @@ module.exports = [
     checks: { measure: { name: 'kneeFlexion', min: 80, max: 110 } },
   },
   {
-    id: 'lever-lying-knee-flexion', base: 'lever-lying-single-leg-curl', name: 'Lever Lying Knee Flexion', url: GV(21247, 'lever-lying-knee-flexion'), bilateral: true,
+    id: 'lever-lying-knee-flexion', base: 'lever-lying-single-leg-curl', name: 'Machine Lying Knee Flexion', url: GV(21247, 'lever-lying-knee-flexion'), bilateral: true,
     aliases: ['Lying leg curl (machine)', 'Prone hamstring curl machine', 'Lever lying leg curl'],
     mechanics: 'Isolation (knee flexion)',
     cues: ['Lie face down with the knees just off the end of the pad, the knees lined up with the lever axis and the roller behind both lower calves; hold the front handles.', 'Breathe out and curl both heels toward the buttocks.', 'Squeeze the hamstrings with the knees well bent; hips stay on the bench.', 'Breathe in and lower under control until the legs are nearly straight.', 'Pause without letting the stack rest; go again.'],
@@ -79,7 +79,7 @@ module.exports = [
     replace: [[/right knee/g, 'knees'], [/the right /g, 'the ']],
   },
   {
-    id: 'lever-leg-extension-inward-toes', base: 'lever-leg-extension', name: 'Lever Leg Extension (Inward Toes)', url: GV(17781, 'lever-leg-extension-inward-toes'),
+    id: 'lever-leg-extension-inward-toes', base: 'lever-leg-extension', name: 'Machine Leg Extension (Inward Toes)', url: GV(17781, 'lever-leg-extension-inward-toes'),
     aliases: ['Leg extension, toes in', 'Machine leg extension with the toes turned in', 'Toes-in leg extension'],
     cues: ['Sit with your back on the pad, the knee joints lined up with the lever axis and the roller on the lower shins; turn the toes in a little and hold the side handles.', 'Breathe out and straighten both knees, keeping the toes turned in as the legs come up.', 'Squeeze the front of the thighs at the top with the toes still pointing in.', 'Breathe in and lower slowly under control until the knees are bent about 90 degrees.', null],
     mistakes: [['Twisting the knees hard to force the toes in', 'Turn the toes in only a little, from the hips, and keep it comfortable.'], ['Swinging the weight up', 'Lift smoothly and pause at the top.'], ['Hips lifting off the seat', 'Hold the handles and keep the hips down; lighten the stack.'], ['Dropping the weight', 'Take about 2 s to lower.']],
@@ -95,7 +95,7 @@ module.exports = [
     kin: { 'Heel block': { norm: 'Raising the heels lets the knees travel further forward and the trunk stay more upright for the same depth (common coaching)' } },
   },
   {
-    id: 'lever-leg-extension-inward-toes', base: 'lever-leg-extension', name: 'Lever Leg Extension (Inward Toes)', url: GV(17781, 'lever-leg-extension-inward-toes'),
+    id: 'lever-leg-extension-inward-toes', base: 'lever-leg-extension', name: 'Machine Leg Extension (Inward Toes)', url: GV(17781, 'lever-leg-extension-inward-toes'),
     aliases: ['Leg extension, toes in', 'Machine leg extension with the toes turned in', 'Toes-in leg extension'],
     cues: ['Sit with your back on the pad, the knee joints lined up with the lever axis and the roller on the lower shins; turn the toes in a little and hold the side handles.', 'Breathe out and straighten both knees, keeping the toes turned in as the legs come up.', 'Squeeze the front of the thighs at the top with the toes still pointing in.', 'Breathe in and lower slowly under control until the knees are bent about 90 degrees.', null],
     mistakes: [['Twisting the knees hard to force the toes in', 'Turn the toes in only a little, from the hips, and keep it comfortable.'], ['Swinging the weight up', 'Lift smoothly and pause at the top.'], ['Hips lifting off the seat', 'Hold the handles and keep the hips down; lighten the stack.'], ['Dropping the weight', 'Take about 2 s to lower.']],
@@ -111,7 +111,7 @@ module.exports = [
     kin: { 'Heel block': { norm: 'Raising the heels lets the knees travel further forward and the trunk stay more upright for the same depth (common coaching)' } },
   },
   {
-    id: 'lever-belt-deadlift-straight-bar', barText: true, base: 'barbell-deadlift', name: 'Lever Belt Deadlift (straight bar)', url: GV(21715, 'lever-belt-deadlift-straight-bar'),
+    id: 'lever-belt-deadlift-straight-bar', barText: true, base: 'barbell-deadlift', name: 'Machine Belt Deadlift (straight bar)', url: GV(21715, 'lever-belt-deadlift-straight-bar'),
     aliases: ['Belt squat machine deadlift with a straight bar', 'Lever deadlift, straight bar', 'Belt machine bar deadlift'],
     equipment: ['Belt squat machine (plate-loaded lever)', 'Short straight bar on the lever'],
     cues: ['Feet hip width under the hips, shins close to the bar on the lever end; hinge down and grip it just outside the knees, back flat, chest up.', 'Push the floor away: the bar rises close to the legs on the lever arc, hips and shoulders rising together; past the knees drive the hips forward.', 'Stand tall with the glutes squeezed, ribs down, shoulders over the bar; do not lean back.', 'Push the hips back and lower the bar along the legs under control, back flat.', 'Reset at mid-shin with a flat back, breathe and brace for the next rep.'],
@@ -122,7 +122,7 @@ module.exports = [
     phaseLabels: ['Set up: bar at mid-shin', null, null, null, 'Bar at mid-shin, reset'],
   },
   {
-    id: 'lever-belt-romanian-deadlift-straight-bar', barText: true, base: 'lever-belt-romanian-deadlift', name: 'Lever Belt Romanian Deadlift (straight bar)', url: GV(21724, 'lever-belt-romanian-deadlift-straight-bar'), timelineFrom: 'barbell-stiff-legged-deadlift',
+    id: 'lever-belt-romanian-deadlift-straight-bar', barText: true, base: 'lever-belt-romanian-deadlift', name: 'Machine Belt Romanian Deadlift (straight bar)', url: GV(21724, 'lever-belt-romanian-deadlift-straight-bar'), timelineFrom: 'barbell-stiff-legged-deadlift',
     aliases: ['Belt squat machine RDL with a straight bar', 'Lever Romanian deadlift, straight bar', 'Belt machine bar RDL'],
     equipment: ['Belt squat machine (plate-loaded lever)', 'Short straight bar on the lever'],
     cues: ['Stand tall holding the straight bar on the lever end in an overhand grip just outside the thighs, feet hip width, knees soft.', 'Push the hips back and let the bar slide down the thighs on the lever arc, back flat, knees fixed.', 'Stop at about mid-shin where the hamstrings are stretched with the back still flat.', 'Drive the hips forward to stand tall, the bar staying close to the legs.', 'Stand tall without leaning back; breathe and repeat.'],
@@ -133,7 +133,7 @@ module.exports = [
     checks: { measure: { name: 'hipFlexion', min: 80, max: 125 } },
   },
   {
-    id: 'lever-belt-sumo-deadlift-v-bar', barText: true, base: 'lever-belt-romanian-deadlift', name: 'Lever Belt Sumo Deadlift (V bar)', url: GV(24189, 'lever-belt-sumo-deadlift-v-bar'), timelineFrom: 'dumbbell-sumo-deadlift',
+    id: 'lever-belt-sumo-deadlift-v-bar', barText: true, base: 'lever-belt-romanian-deadlift', name: 'Machine Belt Sumo Deadlift (V bar)', url: GV(24189, 'lever-belt-sumo-deadlift-v-bar'), timelineFrom: 'dumbbell-sumo-deadlift',
     aliases: ['Belt squat machine sumo deadlift with a V-handle', 'Lever sumo deadlift, V-grip', 'Belt machine sumo pull'],
     equipment: ['Belt squat machine (plate-loaded lever)', 'Close neutral-grip handle (V-handle) on the lever'],
     bodyPart: 'Hips (glutes) and thighs', secondaryBodyParts: ['Inner thighs (adductors)', 'Thighs (quadriceps, hamstrings)', 'Lower back', 'Forearms (grip)'],
@@ -147,7 +147,7 @@ module.exports = [
     safety: { cautions: ['Check that the handle is hooked securely to the lever and the plates are collared before lifting.', 'Stop if sharp pain, numbness, tingling or giving-way occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.', 'Groin or hip discomfort: narrow the stance a little.'], modify: ['Tight hips: narrow the stance and turn the toes out less.'], regressions: ['Lighter load.', 'Shorter range.', 'Bodyweight sumo squat.'], progressions: ['Heavier load.', 'Pause with the handle low.'] },
   },
   {
-    id: 'lever-standing-pec-fly', base: 'lever-pec-deck-fly', name: 'Lever Standing Pec Fly', url: GV(20742, 'lever-standing-pec-fly'),
+    id: 'lever-standing-pec-fly', base: 'lever-pec-deck-fly', name: 'Machine Standing Pec Fly', url: GV(20742, 'lever-standing-pec-fly'),
     aliases: ['Standing machine chest fly', 'Standing pec deck fly', 'Standing lever fly'],
     equipment: ['Standing fly machine (two lever arms with handles swinging about overhead axles)'],
     cues: ['Stand tall between the lever arms, feet hip width; arms out to the sides at shoulder height, elbows softly bent, hands on the handles.', 'Breathe out and hug the handles together in front of the chest, arms at shoulder height.', 'Squeeze the chest with the hands together; shoulders down, chest up.', 'Breathe in and let the arms open slowly until the hands are in line with the shoulders.', 'Feel the stretch across the chest without letting the shoulders roll forward; go again.'],
@@ -155,7 +155,7 @@ module.exports = [
     checks: { measure: { name: 'kneeFlexion', min: 0, max: 15 } },
   },
   {
-    id: 'lever-side-seated-single-arm-rear-delt-fly', base: 'lever-seated-reverse-fly', name: 'Lever Side Seated Single Arm Rear Delt Fly', url: GV(20177, 'lever-side-seated-single-arm-rear-delt-fly'),
+    id: 'lever-side-seated-single-arm-rear-delt-fly', base: 'lever-seated-reverse-fly', name: 'Machine Side Seated Single Arm Rear Delt Fly', url: GV(20177, 'lever-side-seated-single-arm-rear-delt-fly'),
     aliases: ['Side-seated one-arm reverse pec deck', 'Single-arm machine rear delt fly, sitting sideways', 'One-arm reverse fly (side-on)'],
     laterality: 'Unilateral', authoredSide: 'right', mechanics: 'Isolation (horizontal abduction), unilateral',
     equipment: ['Rear-delt / pec deck machine (one lever arm with a handle on an overhead axle)'],
@@ -165,7 +165,7 @@ module.exports = [
     muscles: { target: ['post_deltoid_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r'], stabilizer: ['core', 'upper_traps_r'] },
   },
   {
-    id: 'lever-standing-viking-press', base: 'lever-military-press-plate-loaded', name: 'Lever Standing Viking Press', url: GV(19892, 'lever-standing-viking-press'),
+    id: 'lever-standing-viking-press', base: 'lever-military-press-plate-loaded', name: 'Machine Standing Viking Press', url: GV(19892, 'lever-standing-viking-press'),
     aliases: ['Viking press machine', 'Standing lever shoulder press, neutral grip', 'Plate-loaded viking press'],
     equipment: ['Viking press machine (plate-loaded iso-lateral levers, neutral handles)', 'Weight plates'],
     secondaryBodyParts: ['Triceps', 'Upper chest', 'Core (standing brace)'],
@@ -175,7 +175,7 @@ module.exports = [
     safety: { modify: ['Shoulder discomfort: press through a shorter, pain-free range.', 'Low back discomfort: brace harder, use a split stance, or press seated.'] },
   },
   {
-    id: 'lever-glute-abductors-press', base: 'lever-seated-hip-abduction', name: 'Lever Glute Abductors Press', url: GV(16545, 'lever-glute-abductors-press'),
+    id: 'lever-glute-abductors-press', base: 'lever-seated-hip-abduction', name: 'Machine Glute Abductors Press', url: GV(16545, 'lever-glute-abductors-press'),
     aliases: ['Leaning-forward hip abduction machine', 'Glute abduction machine, trunk forward', 'Seated hip abduction, forward lean'],
     bodyPart: 'Hips (glutes)',
     muscles: { target: ['glute_med_r', 'glute_med_l', 'glute_max_r', 'glute_max_l'] },
@@ -184,7 +184,7 @@ module.exports = [
     checks: { measure: { name: 'hipFlexion', min: 95, max: 130 }, stillJoints: ['pelvis'] },
   },
   {
-    id: 'lever-wrist-curl', base: 'dumbbell-wrist-curl', name: 'Lever Wrist Curl', url: GV(24247, 'lever-wrist-curl'),
+    id: 'lever-wrist-curl', base: 'dumbbell-wrist-curl', name: 'Machine Wrist Curl', url: GV(24247, 'lever-wrist-curl'),
     aliases: ['Machine wrist curl', 'Plate-loaded seated wrist curl', 'Lever palms-up wrist curl'],
     equipment: ['Wrist curl lever (handle bar on a short lever pivoting at the wrists)', 'Flat bench'],
     cues: ['Sit on the end of the bench, feet flat, forearms along the thighs, palms up on the lever handle, wrists just past the knees and lined up with the lever pivot.', 'Breathe out and curl the handle up toward you, bending only at the wrists.', 'Squeeze at the top; the forearms stay flat on the thighs.', 'Breathe in and lower slowly until the wrists are bent back.', 'Keep a firm grip at the bottom; repeat.'],
@@ -192,7 +192,7 @@ module.exports = [
     kin: { Lever: { norm: 'With the pivot on the wrist axis the resistance stays even through the range (machine design)' } },
   },
   {
-    id: 'lever-glute-press', base: 'band-kneeling-rear-kick', name: 'Lever Glute Press', url: GV(16529, 'lever-glute-press'),
+    id: 'lever-glute-press', base: 'band-kneeling-rear-kick', name: 'Machine Glute Press', url: GV(16529, 'lever-glute-press'),
     aliases: ['Glute press machine', 'Kneeling glute kickback machine', 'Glute kickback machine'],
     equipment: ['Glute press machine (kneeling, foot pad on a lever, weight stack)'],
     bodyPart: 'Hips (glutes)',
@@ -205,7 +205,7 @@ module.exports = [
     edit: (m) => { m.exercise.equipment = ['Glute press machine (kneeling, foot pad on a lever, weight stack)']; m.timeline.phases.forEach((p) => { if (p.label === 'All fours, band on') p.label = 'Kneel on the machine'; }); },
   },
   {
-    id: 'lever-pure-rear-kick', base: 'resistance-band-standing-balance-glute-kickback', name: 'Lever Pure Rear Kick', url: GV(23652, 'lever-pure-rear-kick'),
+    id: 'lever-pure-rear-kick', base: 'resistance-band-standing-balance-glute-kickback', name: 'Machine Pure Rear Kick', url: GV(23652, 'lever-pure-rear-kick'),
     aliases: ['Standing rear kick machine', 'Standing glute kick machine', 'Lever standing glute kickback'],
     equipment: ['Standing rear kick machine (foot pad on a plate-loaded lever behind the athlete)'],
     bodyPart: 'Hips (glutes)',
@@ -217,7 +217,7 @@ module.exports = [
     edit: (m) => { m.exercise.equipment = ['Standing rear kick machine (foot pad on a plate-loaded lever behind the athlete)']; },
   },
   {
-    id: 'lever-bench-leg-press', base: 'lever-seated-leg-press', name: 'Lever Bench Leg Press', url: GV(21596, 'lever-bench-leg-press'),
+    id: 'lever-bench-leg-press', base: 'lever-seated-leg-press', name: 'Machine Bench Leg Press', url: GV(21596, 'lever-bench-leg-press'),
     aliases: ['Lying lever leg press', 'Reclined bench leg press (lever)', 'Plate-loaded lying leg press'],
     equipment: ['Lying leg press (steeply reclined bench, plate-loaded lever)'],
     cues: ['Lie back on the bench with the hips down on the seat and hold the side handles. Feet about hip width in the middle of the plate above you, toes out a little; press the plate up to nearly straight legs.', 'Breathe in and let the plate come down toward you under control, the knees tracking over the toes.', 'Stop when the knee is bent about 90 degrees, before the hips start to roll up off the seat.', 'Breathe out and press the plate up and away through the whole foot.', null],

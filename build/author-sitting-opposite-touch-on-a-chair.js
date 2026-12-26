@@ -1,5 +1,5 @@
-// Sitting Opposite Touch on a Chair (GymVisual #19030; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair, hands resting on the thighs. Lift the left knee while the trunk
+// Sitting Opposite Touch on a Chair:
+// sitting tall on the front half of a chair, hands resting on the thighs. Lift the left knee while the trunk
 // curls and turns to the left, and touch the right hand to the top of the left knee; return, then lift the right knee and
 // touch it with the left hand. The other arm opens out to the side. Both sides in one loop.
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'sitting-opposite-touch-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Sitting Opposite Touch on a Chair', url: 'https://gymvisual.com/videos/19030-sitting-opposite-touch-on-a-chair-male.html',
+  id: ID, name: 'Sitting Opposite Touch on a Chair', url: '',
   aliases: ['Seated cross-body knee touch', 'Chair opposite hand to knee', 'Seated cross crunch'], bodyPart: 'Waist (obliques)', secondary: ['Hip flexors', 'Abdominals'], equipment: ['Chair'],
   mechanics: 'Compound (trunk rotation and flexion, hip flexion)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: 40, pitch: 14, label: '3/4' } },

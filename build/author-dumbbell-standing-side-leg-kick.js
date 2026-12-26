@@ -1,5 +1,5 @@
-// Dumbbell Standing Side Leg Kick (GymVisual #24298; page not readable here, movement from the name and standard
-// coaching): stand tall on the left leg (planted contact), the left hand on the hip, the right hand pressing one
+// Dumbbell Standing Side Leg Kick:
+// stand tall on the left leg (planted contact), the left hand on the hip, the right hand pressing one
 // dumbbell against the outside of the right thigh (palm toward the thigh, handle front to back). Kick the straight right
 // leg out to the side to about 38 degrees of hip abduction, toes forward, pause, and lower it slowly until the feet are
 // almost together; the dumbbell rides on the thigh. Stance from gear-g3attach.js standLeg / rep; the right arm is solved

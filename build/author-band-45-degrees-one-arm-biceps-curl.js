@@ -1,5 +1,5 @@
-// Band 45 degrees One Arm Biceps Curl (GymVisual #14803; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall, feet about hip width (planted leg contacts), the band
+// Band 45 degrees One Arm Biceps Curl:
+// standing tall, feet about hip width (planted leg contacts), the band
 // under the ball of the right foot (anchorJoint toe_r), handle in the right hand. The right upper arm is held raised about
 // 45 degrees out to the side (between the side and the front) and stays there; only the elbow bends, curling the
 // supinated hand up toward the head, short squeeze, slow lower. The left hand rests at the side. Unilateral, right side
@@ -12,7 +12,7 @@ const L = require('./lib');
 const ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = D.mkMeta('band-standing-hammer-curl', {
-  id: 'band-45-degrees-one-arm-biceps-curl', name: 'Band 45 degrees One Arm Biceps Curl', url: 'https://gymvisual.com/videos/14803-band-45-degrees-one-arm-biceps-curl-male.html',
+  id: 'band-45-degrees-one-arm-biceps-curl', name: 'Band 45 degrees One Arm Biceps Curl', url: '',
   aliases: ['Band 45-degree curl', 'One-arm band curl, arm raised 45 degrees', 'Band raised-arm curl'],
   oneSide: true,
   exercise: { bodyPart: 'Upper arms (biceps)', secondaryBodyParts: ['Shoulders', 'Forearms'], laterality: 'Unilateral (right arm authored; switch sides)', authoredSide: 'right', plane: 'Sagittal', muscles: { target: ['biceps_r'], synergist: ['forearm_extensors_r', 'forearm_flexors_r'], stabilizer: ['lat_deltoid_r', 'ant_deltoid_r', 'upper_traps_r', 'core'] } },

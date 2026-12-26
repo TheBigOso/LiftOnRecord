@@ -1,4 +1,4 @@
-// Barbell Reverse Grip Bent Over Row (GymVisual "Barbell Reverse Grip Bent Over Row", movement reference only): feet hip
+// Barbell Reverse Grip Bent Over Row: feet hip
 // width and planted, soft knees, hip hinge with a flat back until the trunk is about 35 degrees above level; underhand grip
 // (palms forward) with the hands 46 cm apart (handle centres, about shoulder width). The bar hangs from straight arms just
 // in front of the knees, then is rowed to the lower belly with the elbows driving back close to the sides and the shoulder

@@ -7,14 +7,6 @@
    "Chair knee extension",
    "Seated alternating leg straightening"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19750",
-   "title": "Seated Alternate Knee Extension on Chair",
-   "url": "https://gymvisual.com/videos/19750-seated-alternate-knee-extension-on-chair-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19750, Seated Alternate Knee Extension on Chair, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19750-seated-alternate-knee-extension-on-chair-male.html"
-   },
    {
     "id": "escamilla1998",
     "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

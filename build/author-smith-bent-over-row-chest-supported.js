@@ -1,4 +1,4 @@
-// Smith Bent Over Row (chest supported) (GymVisual #25311; movement reference only, the page could not be read): an
+// Smith Bent Over Row (chest supported): an
 // adjustable bench at 40 degrees set under the Smith bar, straddling the seat with the chest on the pad, chin just over the
 // top, the balls of the feet planted behind (the body solve of author-chest-supported-dumbbell-row.js, b6-02.js
 // inclineRow). Overhand grip a little wider than the shoulders (56 cm between the bar grips); the bar hangs from straight
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3lower');
 const ID = 'smith-bent-over-row-chest-supported';
 const meta = X.meta({
   id: ID, name: 'Smith Bent Over Row (chest supported)', base: 'barbell-reverse-grip-incline-bench-row',
-  url: 'https://gymvisual.com/videos/25311-smith-bent-over-row-chest-supported.html',
+  url: '',
   aliases: ['Smith machine chest-supported row', 'Smith incline bench row', 'Smith prone incline row'],
   set: {
     'exercise.equipment': ['Smith machine', 'Adjustable bench'],

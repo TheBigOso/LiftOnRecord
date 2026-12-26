@@ -1,6 +1,6 @@
 // Batch 7, package b7-01 (mostly lever and Smith work): shared helpers.
 //   metaFrom(baseId, spec)  writes build/meta/<id>.json from the closest existing module's meta (same phases, timeline,
-//                           activation, camera and checks), replacing the identity, the GymVisual reference and whatever
+//                           activation, camera and checks), replacing the identity, the movement reference reference and whatever
 //                           the spec overrides (dotted paths). Literature stays the base meta's (already in the repo).
 //   run(spec)               metaFrom + write, then returns the meta (authors call it first, so meta and module stay in step)
 const fs = require('fs');
@@ -8,7 +8,7 @@ const path = require('path');
 const META = path.join(__dirname, '../meta');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-const LISTING = 'Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)';
+const LISTING = 'Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read and the movement follows the exercise name and standard coaching)';
 
 function setPath(obj, p, v) {
   const ks = p.split('.'); let o = obj;
@@ -21,10 +21,10 @@ function setPath(obj, p, v) {
 //         phaseLabels: [label per phase] (optional), mirror: 'right' | 'bilateral' (sets laterality / authoredSide) }
 function metaFrom(spec) {
   const m = clone(require(path.join(META, `${spec.base}.json`)));
-  const e = m.exercise, productRef = spec.url.match(/\/(\d+)-/)[1];
+  const e = m.exercise, productRef = (spec.url.match(/\/(\d+)-/) || [])[1];
   e.id = spec.id; e.name = spec.name; e.aliases = spec.aliases || [];
-  e.reference = { source: 'GymVisual', productRef, title: spec.name, url: spec.url, listing: LISTING, note: '' };
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${spec.name}, video (movement reference)`, url: spec.url }, ...e.sources.filter((s) => s.id !== 'gymvisual')];
+  e.reference = { source: '', productRef, title: spec.name, url: spec.url, listing: LISTING, note: '' };
+  e.sources = [{ id: 'movement-reference', title: `${spec.name}, video (movement reference)`, url: spec.url }, ...e.sources.filter((s) => s.id !== 'movement-reference')];
   for (const k of e.kinematics) { k.setup = ''; k.peak = ''; }
   if (spec.cues) spec.cues.forEach((t, i) => { if (t) e.cues[i].text = t; });
   if (spec.phaseLabels) spec.phaseLabels.forEach((t, i) => { if (t) m.timeline.phases[i].label = t; });
@@ -44,7 +44,7 @@ function metaFrom(spec) {
     e.authoredSide = 'right'; e.laterality = spec.laterality || 'Unilateral';
   }
   for (const x of spec.addStab || []) if (!m.activation[x]) { const c = m.activation.core || Object.values(m.activation)[0]; m.activation[x] = clone(c); }
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${spec.id}: section symbol`);
   fs.writeFileSync(path.join(META, `${spec.id}.json`), txt);
   delete require.cache[require.resolve(path.join(META, `${spec.id}.json`))];

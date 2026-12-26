@@ -11,14 +11,6 @@
       "HSPU",
       "Wall-supported handstand press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11591",
-      "title": "Handstand Push-up",
-      "url": "https://gymvisual.com/videos/11591-handstand-push-up.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11591, Handstand Push-up (movement reference only)",
-        "url": "https://gymvisual.com/videos/11591-handstand-push-up.html"
-      },
       {
         "id": "marcolin2015",
         "title": "Marcolin, Petrone, Moro, Battaglia, Bianco and Paoli 2015, selective activation of shoulder, trunk and arm muscles: a comparative analysis of different push-up variants (J Athl Train 50(11):1126-1132)",

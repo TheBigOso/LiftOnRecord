@@ -1,4 +1,4 @@
-// Bodyweight Standing Good Morning (GymVisual #21710, page not readable; movement from the name and standard coaching): feet
+// Bodyweight Standing Good Morning: feet
 // hip width, knees soft, fingertips lightly behind the head with the elbows wide. Push the hips back and tip the trunk
 // forward with a flat back until it is close to level (hamstrings on stretch), then drive the hips forward to stand tall.
 // Unloaded; both feet planted. Bilateral. Hinge from b3-back.hinge (lunge-family stance, balance over the mid-foot) as the
@@ -15,7 +15,7 @@ const P = require('./families/b8-56');
 const ID = 'bodyweight-standing-good-morning';
 
 const meta = P.meta({
-  id: ID, name: 'Bodyweight Standing Good Morning', url: 'https://gymvisual.com/videos/21710-bodyweight-standing-good-morning-female.html',
+  id: ID, name: 'Bodyweight Standing Good Morning', url: '',
   aliases: ['Prisoner good morning', 'Bodyweight good morning', 'Hands-behind-head hip hinge'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Lower back'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (hip hinge, unloaded)', laterality: 'Bilateral, symmetric',
@@ -50,7 +50,7 @@ for (const p of Object.values(poses)) delete p.__armCost;
 const T = HG.phaseT(meta);
 const keyframes = [{ t: 0, pose: 'h0' }, ...HG.easedKeys('h', FS, T.lower[0], T.lower[1]), { t: T.bottom[1], pose: 'h4' }, ...HG.easedKeys('h', FS, T.rise[0], T.rise[1], true).slice(1), { t: 4.7, pose: 'h0' }];
 const ex = HG.makeEx(meta, { poses, keyframes, props: [], contacts: F.contacts });
-ex.exercise.reference.note = H.NOTE;
+
 const rep = H.loopReport(ex, { planted: ['leg_r', 'leg_l'] });
 // hands stay at the head; elbows clear of the head
 const Wt = L.fk(poses.h0, F.contacts), Wb = L.fk(poses.h4, F.contacts);

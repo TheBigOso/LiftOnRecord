@@ -11,14 +11,6 @@
       "Lockout shrug",
       "Overhead scapular elevation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11662",
-      "title": "Barbell Overhead Shrug",
-      "url": "https://gymvisual.com/videos/11662-barbell-overhead-shrug.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (upper trapezius)",
     "secondaryBodyParts": [
@@ -136,11 +128,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Overhead Shrug, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11662-barbell-overhead-shrug.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

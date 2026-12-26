@@ -1,4 +1,4 @@
-// Cable Triceps Pushdown on Floor (GymVisual 14728; movement reference only, page not readable): tall kneeling on the
+// Cable Triceps Pushdown on Floor: tall kneeling on the
 // floor facing a high pulley, knees hip width with the toes tucked (planted leg contacts, b5-cablearms tallKneel), hips
 // extended and the trunk leaning slightly forward. A straight bar (cable 'bar', 50 cm) held overhand about 36 cm wide.
 // The upper arms stay pinned at the sides while the elbows straighten from about 95 degrees to nearly straight and bend

@@ -1,5 +1,5 @@
-// Pulsing Squat Step Back (GymVisual #21201, movement reference only; page not readable, movement from the name and
-// standard coaching): hands on the hips, feet hip width. Sit down into a squat to about thighs-parallel, pulse twice (rise a
+// Pulsing Squat Step Back:
+// hands on the hips, feet hip width. Sit down into a squat to about thighs-parallel, pulse twice (rise a
 // few centimetres and sink again), stand up, then step the left foot straight back into a reverse lunge (front knee about
 // 90 degrees, back knee just above the floor), drive back up and step in. Squat keys from the single-leg family balance
 // (centre of mass between the feet), lunge keys from the lunge family as in author-bodyweight-rear-lunge.js; the right foot
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const M = require('./families/b8-54');
 const ID = 'pulsing-squat-step-back';
 const meta = M.meta({
-  id: ID, name: 'Pulsing Squat Step Back', url: 'https://gymvisual.com/videos/21201-pulsing-squat-step-back-female.html',
+  id: ID, name: 'Pulsing Squat Step Back', url: '',
   aliases: ['Pulse squat to reverse lunge', 'Squat pulse and step back', 'Squat pulses with rear lunge'], bodyPart: 'Hips', secondary: ['Thighs', 'Calves'], side: 'right',
   difficulty: 'Beginner', mechanics: 'Compound (squat with pulses, then a reverse lunge)', laterality: 'Bilateral squat, then a reverse lunge stepping back with the left (switch sides)', camera: 'threeQuarter',
   muscles: { target: ['glute_max*', 'quads*'], synergist: ['adductors*', 'hamstrings*', 'calves*'], stabilizer: ['glute_med*', 'core', 'spinal_extensors*'] },

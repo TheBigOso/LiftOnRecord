@@ -137,7 +137,7 @@ def apply_changes(X):
     def hide(c, a):
         if c['state'] in ('to_remove', 'hidden'): return False   # already off the diagram, leave it as it is
         c['does'] = clean('Hidden on %s by %s, not deleted. %s %s It is still in the code, behind one switch '
-            '(gymbro/src/slim/slim-loop.ts, area "%s"), its tickets stay open, and turning it back on is one line. Before: %s'
+            '(liftonrecord/src/slim/slim-loop.ts, area "%s"), its tickets stay open, and turning it back on is one line. Before: %s'
             % (day, joined(a['tickets']), a['title'] + '.', a['why'], a['area'], c['does']))
         c['was_state'], c['state'], c['hidden_area'] = c['state'], 'hidden', a['area']
         touch(c, day, a['tickets'])

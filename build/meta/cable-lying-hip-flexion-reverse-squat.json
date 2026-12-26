@@ -7,14 +7,6 @@
    "Supine cable double knee drive",
    "Lying ankle-strap knees to chest"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19957",
-   "title": "Cable Lying Hip Flexion (Reverse Squat)",
-   "url": "https://gymvisual.com/videos/19957-cable-lying-hip-flexion-reverse-squat-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19957, Cable Lying Hip Flexion (Reverse Squat), video (movement reference)",
-    "url": "https://gymvisual.com/videos/19957-cable-lying-hip-flexion-reverse-squat-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-one-leg-curl",
-  "name": "Lever Seated One Leg Curl",
+  "name": "Machine Seated One Leg Curl",
   "aliases": [
    "Single-leg seated leg curl",
    "One-leg seated hamstring curl",
    "Unilateral seated leg curl machine"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12479",
-   "title": "Lever Seated One Leg Curl",
-   "url": "https://gymvisual.com/videos/12479-lever-seated-one-leg-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (hamstrings)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12479, Lever Seated One Leg Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/12479-lever-seated-one-leg-curl.html"
-   },
    {
     "id": "mcallister2014",
     "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

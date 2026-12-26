@@ -1,4 +1,4 @@
-// Dumbbell Cuban Press, version 2 (GymVisual #5145, movement reference only; the page could not be read): standing, feet
+// Dumbbell Cuban Press, version 2: standing, feet
 // hip width, light dumbbells hanging in front of the thighs with the knuckles forward. Three linked parts: (1) upright
 // row: the elbows lift out to the sides to shoulder height with the forearms hanging (90/90); (2) the upper arms turn out
 // until the forearms point straight up (external rotation); (3) press overhead. Then the same path back down. Bilateral.
@@ -16,7 +16,7 @@ const PRESS = { sh: { plane: 14, elev: 160, axial: -88 }, el: 14, wr: { pron: 92
 const arms = { down: DOWN, row1: Y.lerpArm(DOWN, ROW, 0.5), row: ROW, mid: MID, up: UP, p1: Y.lerpArm(UP, PRESS, 0.5), press: PRESS, press2: { ...PRESS, sc: { ...PRESS.sc, elevate: 13 } } };
 const humFromDown = (W) => L.V.angle(L.V.sub(W.elbow_r.p, W.shoulder_r.p), [0, -1, 0]);
 B.standArms({
-  id: 'dumbbell-cuban-press-version-2', name: 'Dumbbell Cuban Press (version 2)', url: 'https://gymvisual.com/videos/5145-dumbbell-cuban-press-version-2.html',
+  id: 'dumbbell-cuban-press-version-2', name: 'Dumbbell Cuban Press (version 2)', url: '',
   aliases: ['Standing dumbbell Cuban press', 'Cuban rotation press', 'Upright row, rotate and press'],
   bodyPart: 'Shoulders (deltoids, rotator cuff)', secondary: ['Upper back (trapezius)', 'Upper arms (triceps)'], equipment: ['Dumbbell (two, light)'], difficulty: 'Intermediate',
   mechanics: 'Compound (shoulder abduction, external rotation and overhead press)', plane: 'Frontal', laterality: 'Bilateral, symmetric', side: 'bilateral',

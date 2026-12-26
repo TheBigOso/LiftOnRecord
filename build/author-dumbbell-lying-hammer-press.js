@@ -1,4 +1,4 @@
-// Dumbbell Lying Hammer Press (GymVisual #930; page not readable here, movement from the name): lying on a flat bench, glutes
+// Dumbbell Lying Hammer Press: lying on a flat bench, glutes
 // on the seat, upper back and head on the pad, feet planted (leg contacts). Neutral grip (palms facing, handles along the
 // trunk), elbows tucked about 30 degrees from the trunk with the forearms vertical; the dumbbells lower beside the lower chest
 // and press straight up over the shoulders. Bilateral; the left arm mirrors the right. Family b6-04.js (benchPress).

@@ -1,4 +1,4 @@
-// Cable Low Fly (GymVisual, Cable Low Fly; movement reference only, the page could not be read): low-to-high fly standing
+// Cable Low Fly: low-to-high fly standing
 // between two cable towers with the pulleys at the bottom. Feet about hip width (planted leg contacts), knees soft, a
 // slight forward lean. One D-handle in each hand, each on its own cable from its own low pulley (tower_r on the right,
 // tower_l on the left, 25 cm behind the hips). From the hands together in front of the upper chest (palms up) the arms

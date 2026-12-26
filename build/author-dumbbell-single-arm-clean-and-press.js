@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Clean and Press (GymVisual #19190, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing with one dumbbell in the right hand at the side (neutral
+// Dumbbell Single Arm Clean and Press:
+// standing with one dumbbell in the right hand at the side (neutral
 // grip), the left arm relaxed. Hinge to the hang (dumbbell just above the knee), extend the hips, knees and ankles
 // explosively (heels up), pull the elbow up and out, turn it under and catch the dumbbell on the right shoulder in a
 // quarter squat; stand tall, press it overhead to a straight arm, lower it to the shoulder and then back to the side.
@@ -13,7 +13,7 @@ const G = require('./families/gear-g3attach');
 require('./families/b7-16');
 const ID = 'dumbbell-single-arm-clean-and-press';
 const meta = G.meta({
-  id: ID, name: 'Dumbbell Single Arm Clean and Press', url: 'https://gymvisual.com/videos/19190-dumbbell-single-arm-clean-and-press-male.html', refTitle: 'Dumbbell Single Arm Clean and Press',
+  id: ID, name: 'Dumbbell Single Arm Clean and Press', url: '', refTitle: 'Dumbbell Single Arm Clean and Press',
   aliases: ['One-arm dumbbell clean and press', 'Single dumbbell clean to press', 'DB one-arm clean and press'], bodyPart: 'Weightlifting', secondary: ['Shoulders', 'Hips', 'Thighs'], equipment: ['Dumbbell'],
   mechanics: 'Compound (power)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r', 'glute_max_l', 'ant_deltoid_r', 'quads_r', 'quads_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'upper_traps_r', 'triceps_r', 'lat_deltoid_r', 'calves_r', 'calves_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'serratus_r'], lengthened: [] },

@@ -1,4 +1,4 @@
-// Jab Crosses (GymVisual #9099; page not readable here, movement from the name and standard coaching): shadow boxing
+// Jab Crosses: shadow boxing
 // one-two. Standing, feet planted about hip width, knees soft, fists up at the chin in a guard, elbows in. Jab: the left
 // fist punches straight forward at shoulder height (palm turning down), the left shoulder coming forward with a small
 // trunk turn, and snaps back to the guard; cross: the right fist punches straight forward with the trunk turning the
@@ -11,7 +11,7 @@ const F = require('./families/b7-22');
 
 const ID = 'jab-crosses';
 const meta = F.meta({
-  id: ID, name: 'Jab Crosses', url: 'https://gymvisual.com/videos/9099-jab-crosses.html',
+  id: ID, name: 'Jab Crosses', url: '',
   aliases: ['Jab-cross', 'One-two punches', 'Shadow boxing jab and cross'], bodyPart: 'Chest and shoulders', secondary: ['Shoulders (front deltoids, serratus)', 'Triceps', 'Core (obliques)'],
   equipment: ['Body weight'], difficulty: 'Beginner', mechanics: 'Compound (shoulder flexion, elbow extension, trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: F.both('ant_deltoid', 'pec', 'serratus'), synergist: [...F.both('triceps', 'obliques'), 'core'], stabilizer: F.both('rhomboids_midtrap', 'glute_med', 'quads'), lengthened: [] },

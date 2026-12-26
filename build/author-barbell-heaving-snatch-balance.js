@@ -1,4 +1,4 @@
-// Barbell Heaving Snatch Balance (GymVisual #3387; page not readable here, movement from the name and standard coaching):
+// Barbell Heaving Snatch Balance:
 // the bar on the upper back behind the neck with a wide snatch grip (86 cm between the handle centres), feet planted at
 // about hip-to-shoulder width, toes out. Dip (knees bend, trunk upright), drive up onto the balls of the feet so the bar
 // leaves the back, then push yourself down under it and catch it on locked arms overhead in a deep squat, feet staying in

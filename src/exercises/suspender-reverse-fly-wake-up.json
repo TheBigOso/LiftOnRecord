@@ -11,14 +11,6 @@
       "TRX reverse fly",
       "Suspension T fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14440",
-      "title": "Suspender Reverse Fly Wake-up",
-      "url": "https://gymvisual.com/videos/14440-suspender-reverse-fly-wake-up-female.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (upper back)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14440, Suspender Reverse Fly Wake-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14440-suspender-reverse-fly-wake-up-female.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

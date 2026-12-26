@@ -1,5 +1,5 @@
-// Lying Knee Flexion and Extension on Exercise Ball (GymVisual #22022, movement reference only; the page could not be
-// read, so the movement follows the name and standard coaching): lying on the back on a mat, arms on the floor by the
+// Lying Knee Flexion and Extension on Exercise Ball:
+// lying on the back on a mat, arms on the floor by the
 // sides (planted), both heels on top of a 55 cm exercise ball with the legs nearly straight. Bend both knees and draw the
 // ball in toward the buttocks with the heels (knees to about 95 degrees), then roll it back out until the legs are long;
 // the pelvis stays on the mat (a rehab-style knee flexion / extension, not a hip-lift curl). Bilateral.
@@ -14,7 +14,7 @@ const G = require('./families/gear-g3attach');
 require('./families/b7-16');
 const ID = 'lying-knee-flexion-and-extension-on-exercise-ball';
 const meta = G.meta({
-  id: ID, name: 'Lying Knee Flexion and Extension on Exercise Ball', url: 'https://gymvisual.com/videos/22022-lying-knee-flexion-and-extension-on-exercise-ball-female.html', refTitle: 'Lying Knee Flexion and Extension on Exercise Ball',
+  id: ID, name: 'Lying Knee Flexion and Extension on Exercise Ball', url: '', refTitle: 'Lying Knee Flexion and Extension on Exercise Ball',
   aliases: ['Supine ball heel roll-in', 'Exercise ball knee bends lying', 'Swiss ball heel slide'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves', 'Core'], equipment: ['Exercise ball', 'Mat'],
   mechanics: 'Isolation (knee flexion and extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: G.both('hamstrings'), synergist: G.both('calves'), stabilizer: ['core', ...G.both('hip_flexors'), ...G.both('adductors')] },

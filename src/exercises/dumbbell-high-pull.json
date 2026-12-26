@@ -11,14 +11,6 @@
       "DB high pull",
       "Hang high pull (dumbbells)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "566613",
-      "title": "Dumbbell High Pull",
-      "url": "https://gymvisual.com/animated-gifs/14155-dumbbell-high-pull.html",
-      "listing": "Animated GIF; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power",
     "bodyPart": "Shoulders and upper back (trapezius, deltoids)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #566613, Dumbbell High Pull, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/14155-dumbbell-high-pull.html"
-      },
       {
         "id": "suchomel2014",
         "title": "Suchomel, Wright, Kernozek and Kline 2014, kinetic comparison of the power development between power clean variations (J Strength Cond Res 28(2):350-360)",

@@ -7,14 +7,6 @@
    "Active shoulder flexion",
    "Full-range bodyweight front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13831",
-   "title": "Standing Shoulders Full Flexion",
-   "url": "https://gymvisual.com/videos/13831-standing-shoulders-full-flexion-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as an active full-range shoulder flexion: both straight arms rise forward from the sides to overhead and lower again)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13831, Standing Shoulders Full Flexion, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13831-standing-shoulders-full-flexion-male.html"
-   },
    {
     "id": "soucie2011",
     "title": "Soucie, Wang, Forsyth, Funk, Denney, Roach, Boone and the Hemophilia Treatment Center Network 2011, range of motion measurements: reference values and a database for comparison studies (Haemophilia 17(3):500-507); values from the CDC Joint Range of Motion Study page",

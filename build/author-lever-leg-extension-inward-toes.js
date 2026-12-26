@@ -1,4 +1,4 @@
-// Lever Leg Extension (Inward Toes) (GymVisual; movement reference only, the page could not be read): the seated lever leg
+// Machine Leg Extension (Inward Toes): the seated lever leg
 // extension (prop kind 'lever_machine', type leg_extension, pivot on the knee axis, roller on the front of the lower shins,
 // hands on the side handles) with the toes turned in. The rig has no tibial rotation, so the toes turn in through hip
 // internal rotation that grows as the knees straighten (4 degrees with the knees bent, 14 degrees near straight), which
@@ -52,4 +52,4 @@ set('Hip', 'setup', `Seated, back on the ${M.P.back.angle}° pad, hips ${d(base.
 const toeIn = (W) => r1(Math.atan2(W.ankle_r.p[2] - W.toe_r.p[2], Math.hypot(W.toe_r.p[0] - W.ankle_r.p[0], W.toe_r.p[1] - W.ankle_r.p[1])) / L.R.DEG);
 set('Toe angle', 'setup', `Hip internal rotation ${ROT0}°, toes turned in about ${toeIn(Wb)}° from the shin plane`); set('Toe angle', 'peak', `Hip internal rotation ${ROT1}°, toes turned in about ${toeIn(Wt)}° at the top`);
 set('Tempo', 'setup', 'Pause 0.5 s with the knees bent'); set('Tempo', 'peak', '1.2 s up, 0.6 s squeeze, 2.3 s down');
-console.log(`Lever Leg Extension (Inward Toes): wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Leg Extension (Inward Toes): wrote ${L.write(ex)}\n  fit ${JSON.stringify(st.fit)} pivot ${M.P.pivot} end ${M.P.end} off ${shinOff}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

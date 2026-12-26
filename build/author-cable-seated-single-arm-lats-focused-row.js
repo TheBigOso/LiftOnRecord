@@ -1,4 +1,4 @@
-// Cable Seated Single Arm Lats Focused Row (GymVisual 22153; movement reference only, page not readable): seated on a box
+// Cable Seated Single Arm Lats Focused Row: seated on a box
 // facing a low pulley, feet braced on a foot plate (planted leg contacts), left hand on the hip. The right hand holds a
 // D-handle with a neutral grip (palm in). From a reach toward the pulley with the trunk inclined forward about 15
 // degrees and the shoulder blade drawn forward, the elbow sweeps down and back close to the side in an arc toward the
@@ -9,7 +9,7 @@ const { K, L, V, B, r1 } = P;
 
 const ID = 'cable-seated-single-arm-lats-focused-row';
 const meta = P.meta({
-  id: ID, name: 'Cable Seated Single Arm Lats Focused Row', url: 'https://gymvisual.com/videos/22153-cable-seated-single-arm-lats-focused-row.html',
+  id: ID, name: 'Cable Seated Single Arm Lats Focused Row', url: '',
   aliases: ['Seated one-arm cable row to the hip', 'Single-arm lat row (seated cable)', 'Unilateral seated cable row, elbow tucked'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Shoulders (rear)'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Box seat and foot plate'],
   mechanics: 'Compound (pull)', plane: 'Sagittal', uni: true,

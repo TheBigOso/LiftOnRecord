@@ -1,5 +1,5 @@
-// Smith Bent Over Narrow Pronated Grip Row (GymVisual #11553; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): feet hip width and planted, soft knees, hip hinge with a flat back to
+// Smith Bent Over Narrow Pronated Grip Row:
+// feet hip width and planted, soft knees, hip hinge with a flat back to
 // about 35 degrees above level; overhand grip with the hands close together, narrower than the shoulders (32 cm between
 // the handle centres), on the Smith bar. The bar hangs from straight arms in front of the knees and is rowed up the rails
 // to the upper belly with the elbows travelling back close to the sides, shoulder blades squeezing; pause, lower slowly.
@@ -7,7 +7,7 @@
 // grip) turned into a Smith move (build/families/b8-29.js smithRow on gear-g3lower smithify, mode 'arms'). Bilateral.
 const F = require('./families/b8-29');
 F.smithRow({
-  id: 'smith-bent-over-narrow-pronated-grip-row', name: 'Smith Bent Over Narrow Pronated Grip Row', url: 'https://gymvisual.com/animated-gifs/11553-smith-bent-over-narrow-pronated-grip-row.html',
+  id: 'smith-bent-over-narrow-pronated-grip-row', name: 'Smith Bent Over Narrow Pronated Grip Row', url: '',
   aliases: ['Smith close-grip overhand row', 'Smith machine narrow-grip bent-over row', 'Smith narrow pronated row'], gw: 32, ez: 6, up: 0.5,
   pathLabel: 'Bar to the upper belly',
   cues: [

@@ -1,5 +1,5 @@
-// Inverted Wide to Narrow Row (GymVisual #11313, animated GIF; page not readable; movement from the name and standard
-// coaching): lying under a fixed low bar, heels on the floor, body straight from the heels to the head. One row with a
+// Inverted Wide to Narrow Row:
+// lying under a fixed low bar, heels on the floor, body straight from the heels to the head. One row with a
 // wide overhand grip (chest to the bar, squeeze, lower), then at the bottom the hands move in one at a time to a close
 // grip, one row with the close grip, and the hands move back out. Bilateral, body weight. Each grip is a gear-g3-bars.js
 // leanRow (style 'fixed': hands fixed on the bar, the body turning about the planted heels, as author-inverted-row-under-
@@ -16,7 +16,7 @@ const F8 = require('./families/b8-63');
 const ID = 'inverted-wide-to-narrow-row';
 const ph = { setup: 0.5, pull: 1.7, top: 2.1, lower: 4.1, switchIn: 5.5, pull2: 6.7, top2: 7.1, lower2: 9.1, switchOut: 10.5 };
 const meta = F8.spec({
-  id: ID, name: 'Inverted Wide to Narrow Row', url: 'https://gymvisual.com/animated-gifs/11313-inverted-wide-to-narrow-row.html', camera: 'threeQuarter',
+  id: ID, name: 'Inverted Wide to Narrow Row', url: '', camera: 'threeQuarter',
   aliases: ['Wide and close grip inverted row', 'Body row, wide then narrow grip', 'Alternating-grip inverted row'], bodyPart: 'Back', secondary: ['Rear shoulders', 'Upper Arms (biceps)', 'Core'],
   equipment: ['Fixed bar (Smith machine, rack or low bar)'], difficulty: 'Intermediate', mechanics: 'Compound (horizontal pull, body weight, two grip widths)',
   muscles: { target: ['lats*', 'rhomboids_midtrap*', 'biceps*'], synergist: ['post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'glute_max*', 'hamstrings*', 'spinal_extensors*'] },

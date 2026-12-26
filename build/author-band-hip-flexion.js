@@ -1,5 +1,5 @@
-// Band Hip Flexion (GymVisual #14281, movement reference only; page not readable, so the movement follows the name and
-// standard coaching): standing tall on the left leg (planted contact), hands on the hips, back to a rack. A band looped
+// Band Hip Flexion:
+// standing tall on the left leg (planted contact), hands on the hips, back to a rack. A band looped
 // low round the rack upright behind is cuffed round the right shin just above the ankle. From the right leg a little
 // behind the body, the leg swings forward and up with the knee almost straight to about 50 degrees of hip flexion,
 // pause, then returns slowly against the band. The trunk stays tall. The band version of author-cable-standing-hip-
@@ -13,7 +13,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-hip-flexion', name: 'Band Hip Flexion', url: 'https://gymvisual.com/videos/14281-band-hip-flexion.html',
+  id: 'band-hip-flexion', name: 'Band Hip Flexion', url: '',
   aliases: ['Standing band hip flexion', 'Banded straight-leg raise, standing', 'Band front leg raise'], bodyPart: 'Hips (hip flexors)', secondary: ['Thighs (quadriceps)', 'Core'],
   equipment: ['Resistance band', 'Rack upright (low band anchor behind)'], mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r'], stabilizer: ['glute_med_l', 'core', 'quads_l', 'calves_l'], lengthened: ['hamstrings_r', 'glute_max_r'] },

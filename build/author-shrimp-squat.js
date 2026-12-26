@@ -1,4 +1,4 @@
-// Shrimp Squat (GymVisual #14602, movement reference only): balance on the right foot with the left knee bent fully so the
+// Shrimp Squat: balance on the right foot with the left knee bent fully so the
 // left heel is up toward the glutes (hands-free version: both arms reach forward as a counterweight; the rig shoulder cannot
 // extend far enough to hold the foot behind in the deep lean). Sit the hips back and down on the right leg until the left
 // knee is just above the floor, then stand tall. Authored on the
@@ -9,7 +9,7 @@ const { r1 } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 
 const meta = M.meta({
-  id: 'shrimp-squat', name: 'Shrimp Squat', url: 'https://gymvisual.com/videos/14602-shrimp-squat-male.html',
+  id: 'shrimp-squat', name: 'Shrimp Squat', url: '',
   aliases: ['Hands-free shrimp squat', 'Shrimp pistol'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Body weight'], difficulty: 'Advanced',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'ant_deltoid_r', 'ant_deltoid_l', 'hamstrings_l'], lengthened: ['quads_l', 'hip_flexors_l'] },
   notes: { quads_r: 'Single-leg knee extensors lower and raise the whole body through a deep range.', glute_max_r: 'Hip extensor out of the bottom.', adductors_r: 'Adductor magnus assists hip extension.', hamstrings_r: 'Co-contract around the knee.', calves_r: 'Steady the shin over the foot.', glute_med_r: 'Keeps the pelvis level and the knee over the toes on one leg (Muyor 2020).', core: 'Keeps the trunk steady over the single foot.', spinal_extensors: 'Hold the back flat in the forward lean.', ant_deltoid: 'Hold both arms forward as a counterweight.', hamstrings_l: 'Hold the free heel up toward the glutes.', quads_l: 'The held leg’s quadriceps are stretched with the knee fully bent.', hip_flexors_l: 'Stretched as the held thigh stays back.' },

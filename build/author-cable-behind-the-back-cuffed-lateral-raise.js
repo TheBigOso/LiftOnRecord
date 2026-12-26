@@ -1,4 +1,4 @@
-// Cable Behind The Back Cuffed Lateral Raise (GymVisual 22716; movement reference only, page not readable): standing
+// Cable Behind The Back Cuffed Lateral Raise: standing
 // side-on to a low pulley on the left, feet hip width (planted leg contacts), knees soft, left hand on the hip. A cuff
 // (the gear-pack ankle-strap cuff, worn on the right forearm just above the wrist) is clipped to the cable, which runs
 // BEHIND the body from the pulley to the right wrist, so the hand starts a little behind the hip and the hand stays open.
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-behind-the-back-cuffed-lateral-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Behind The Back Cuffed Lateral Raise', url: 'https://gymvisual.com/videos/22716-cable-behind-the-back-cuffed-lateral-raise-male.html',
+  id: ID, name: 'Cable Behind The Back Cuffed Lateral Raise', url: '',
   aliases: ['Behind-the-back cable lateral raise with a cuff', 'Cuffed cable Y-raise behind the back', 'Single-arm cuffed cable side raise'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper back (trapezius)', 'Core'], equipment: ['Cable machine', 'Wrist cuff (ankle strap)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Frontal', uni: true,

@@ -1,5 +1,5 @@
-// Exercise Ball Supine Triceps Extension (GymVisual #3758; page not readable here, movement from the name and standard
-// coaching): upper back and head supported on a 55 cm stability ball (gear pack stability_ball), hips lifted about level
+// Exercise Ball Supine Triceps Extension:
+// upper back and head supported on a 55 cm stability ball (gear pack stability_ball), hips lifted about level
 // with the knees, feet flat (planted leg contacts) - build/families/b8-45.js ballBridge. A dumbbell in each hand, palms
 // facing; the upper arms stay vertical over the shoulders while only the elbows bend, lowering the dumbbells back beside
 // the head, then straighten. Arm set-up as author-dumbbell-skull-crusher.js (b3-triceps upperArm / wristTo).

@@ -1,4 +1,4 @@
-// StrongMan Crucifix Hold (GymVisual #25702; page not read, movement from the name and the strongman crucifix event):
+// StrongMan Crucifix Hold:
 // standing tall, feet hip width (planted), knees soft, a dumbbell in each hand at the sides. Raise both straight arms out to
 // the sides (frontal plane) to shoulder height with the palms down, hold the cross for 5 s (longer in practice) with small
 // settling motions, then lower under control. Arms keyed with b7-14 chain (arm direction plus palm), right solved, left

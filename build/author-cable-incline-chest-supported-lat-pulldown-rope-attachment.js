@@ -1,5 +1,5 @@
-// Cable Incline Chest Supported Lat Pulldown (rope attachment) (GymVisual 25890; movement reference only, page not
-// readable): straddling an adjustable bench with the back pad at about 45 degrees, chest down on the pad, balls of the
+// Cable Incline Chest Supported Lat Pulldown (rope attachment):
+// straddling an adjustable bench with the back pad at about 45 degrees, chest down on the pad, balls of the
 // feet planted behind (planted leg contacts), facing a high pulley set ahead of and above the head. Both hands hold the
 // ends of a rope (neutral grip, palms facing). From the arms long, reaching forward and up along the cable with the
 // shoulder blades lifted, the elbows drive down toward the ribs and the rope comes to the front of the head and the upper
@@ -11,7 +11,7 @@ const C2 = require('./families/b4-curls2');
 
 const ID = 'cable-incline-chest-supported-lat-pulldown-rope-attachment';
 const meta = P.meta({
-  id: ID, name: 'Cable Incline Chest Supported Lat Pulldown (rope attachment)', url: 'https://gymvisual.com/videos/25890-cable-incline-chest-supported-lat-pulldown-rope-attachment.html',
+  id: ID, name: 'Cable Incline Chest Supported Lat Pulldown (rope attachment)', url: '',
   aliases: ['Chest-supported rope pulldown', 'Prone incline cable pulldown (rope)', 'Incline bench rope lat pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Shoulders (rear)'], equipment: ['Cable machine (high pulley)', 'Rope attachment', 'Adjustable bench (back pad about 45 degrees)'],
   mechanics: 'Compound (pull)', plane: 'Sagittal',

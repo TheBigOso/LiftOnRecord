@@ -1,5 +1,5 @@
-// Dumbbell Incline Shoulder Raise (GymVisual #26039; page not readable here, movement from the name and standard
-// coaching; an incline serratus raise): lying face up on an adjustable bench with the back pad at 30 degrees, glutes in
+// Dumbbell Incline Shoulder Raise:
+// lying face up on an adjustable bench with the back pad at 30 degrees, glutes in
 // the crease, upper back and head on the pad, feet planted (leg contacts). Dumbbells held straight up over the shoulders
 // (arms vertical, elbows soft, palms in). The shoulder blades protract (clavicle
 // protraction 0 to 26 degrees) so the dumbbells rise toward the ceiling (each key re-solves the arm to stay vertical), hold, and sink back. Bench and body from

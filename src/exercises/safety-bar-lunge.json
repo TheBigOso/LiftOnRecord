@@ -11,14 +11,6 @@
       "SSB forward lunge",
       "Safety bar step lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25631",
-      "title": "Safety Bar Lunge",
-      "url": "https://gymvisual.com/videos/25631-safety-bar-lunge.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Safety Bar Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25631-safety-bar-lunge.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

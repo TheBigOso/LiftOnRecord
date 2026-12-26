@@ -1,5 +1,5 @@
-// Resistance Band Standing Shoulder Internal Rotation (GymVisual #19259, movement reference only; page not readable, so
-// the movement follows the name and standard rehab coaching: the elbow-at-the-side version). Standing tall, feet hip width
+// Resistance Band Standing Shoulder Internal Rotation.
+// Standing tall, feet hip width
 // (planted leg contacts), side-on to a rack: the band is looped round the upright on the athlete's right at elbow height,
 // the right hand holds the other end. The right upper arm stays by the side (elbow a fist's width from the ribs, bent 90
 // degrees, thumb up); the forearm swings in about the upper arm from about 45 degrees out to the side to across the front
@@ -15,7 +15,7 @@ const G10 = require('./families/b6-10');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'resistance-band-standing-shoulder-internal-rotation', name: 'Resistance Band Standing Shoulder Internal Rotation', url: 'https://gymvisual.com/videos/19259-resistance-band-standing-shoulder-internal-rotation-male.html',
+  id: 'resistance-band-standing-shoulder-internal-rotation', name: 'Resistance Band Standing Shoulder Internal Rotation', url: '',
   aliases: ['Band internal rotation', 'Standing banded shoulder internal rotation', 'Elbow-at-side band internal rotation'], bodyPart: 'Shoulders (rotator cuff, subscapularis)', secondary: ['Chest'],
   equipment: ['Resistance band', 'Rack (band anchor)'], mechanics: 'Isolation (shoulder internal rotation)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['pec_r', 'ant_deltoid_r'], synergist: ['lats_r'], stabilizer: ['infraspinatus_r', 'rhomboids_midtrap_r', 'forearm_flexors_r', 'core'] },

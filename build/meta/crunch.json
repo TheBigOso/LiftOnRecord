@@ -7,14 +7,6 @@
    "Abdominal crunch",
    "Curl-up (hands behind head)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "027412",
-   "title": "Crunch Floor (male)",
-   "url": "https://gymvisual.com/videos/7988-crunch-floor-male.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #027412, Crunch Floor (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/7988-crunch-floor-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

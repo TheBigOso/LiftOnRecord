@@ -1,4 +1,4 @@
-// Knee Touch Crunch (GymVisual #9304, movement reference only; page not readable here). Bilateral: supine on a mat, knees
+// Knee Touch Crunch. Bilateral: supine on a mat, knees
 // bent about 90 degrees with the feet flat (planted), palms resting on the front of the thighs. Curl the head, shoulders
 // and shoulder blades off the mat, sliding the hands up the thighs until the fingertips touch the knees; squeeze, then
 // lower with the hands sliding back: shoulder blades first, head last. Low back and pelvis stay down. Built on core-a /

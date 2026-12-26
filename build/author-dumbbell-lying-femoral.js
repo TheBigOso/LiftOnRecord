@@ -1,4 +1,4 @@
-// Dumbbell Lying Femoral (GymVisual #9291, movement reference only): the prone dumbbell leg curl. Lying face down on a flat
+// Dumbbell Lying Femoral: the prone dumbbell leg curl. Lying face down on a flat
 // bench with the knees just past its end, hands holding the bench legs below the front end, a dumbbell held upright
 // between the feet (handle squeezed between the arches, feet flexed). Both knees curl the dumbbell up until the shins are
 // past vertical (about 100 degrees), pause, and lower slowly to nearly straight. Hips stay pressed into the bench. Bilateral.
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'dumbbell-lying-femoral', name: 'Dumbbell Lying Femoral', url: 'https://gymvisual.com/videos/9291-dumbbell-lying-femoral.html',
+  id: 'dumbbell-lying-femoral', name: 'Dumbbell Lying Femoral', url: '',
   aliases: ['Prone dumbbell leg curl', 'Dumbbell lying leg curl', 'Lying femoral curl with dumbbell'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Dumbbell (between the feet)', 'Flat bench'],
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: G.both('hamstrings'), synergist: G.both('calves'), stabilizer: [...G.both('glute_max'), 'core', ...G.both('forearm_flexors')], lengthened: G.both('quads') },

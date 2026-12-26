@@ -1,5 +1,5 @@
-// Barbell Standing Wide Military Press (GymVisual #2960, movement reference only; page not readable here, movement from
-// the name and standard coaching): the standing strict press with a wide overhand grip (78 cm between the handle centres,
+// Barbell Standing Wide Military Press:
+// the standing strict press with a wide overhand grip (78 cm between the handle centres,
 // well outside the shoulders, forearms angled out at the bottom): feet hip width and planted, knees straight, glutes
 // and trunk braced. The bar starts at the front of the shoulders, is pressed past the face
 // (chin back a little) to straight arms overhead with the bar over the shoulders and mid-foot, held 0.4 s, and lowered

@@ -1,4 +1,4 @@
-// Smith Decline Close Grip Bench Press (GymVisual; movement reference only, the page could not be read): the Smith decline
+// Smith Decline Close Grip Bench Press: the Smith decline
 // press set-up of author-smith-decline-bench-press.js (20-degree decline board, head at the low end, feet hooked under the
 // ankle roller, lying base from b4-core2.js lie moved onto the board with gear-benches.boardFrame) with a close grip: 36 cm
 // between the bar grips (about shoulder-joint width), elbows tucked about 25 degrees from the trunk at the bottom, the
@@ -8,7 +8,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-decline-close-grip-bench-press', name: 'Smith Decline Close Grip Bench Press', base: 'smith-decline-bench-press',
-  url: 'https://gymvisual.com/videos/20743-smith-decline-close-grip-bench-press-male.html',
+  url: '',
   aliases: ['Smith machine decline close-grip bench press', 'Smith decline close-grip press'],
   set: {
     'exercise.muscleNotes.triceps_r': 'Main elbow extensor: triceps activity was higher with a narrow barbell grip than a wide one (Saeterbakken 2021).',

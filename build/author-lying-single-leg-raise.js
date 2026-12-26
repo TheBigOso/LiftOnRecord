@@ -1,4 +1,4 @@
-// Lying Single Leg Raise (GymVisual #23830, movement reference only; page not readable here). Supine on a mat, arms by the
+// Lying Single Leg Raise. Supine on a mat, arms by the
 // sides palms down (planted hands), both legs straight. The left leg rests on the mat; the straight right leg lifts from
 // a hover to about vertical, pauses, and lowers slowly back to the hover. Pelvis and the resting leg stay still. Authored
 // on the right leg; the player mirrors it. Built on core-a (as lying-leg-raise).

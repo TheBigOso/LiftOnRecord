@@ -1,5 +1,5 @@
-// Sitting Twist Knee Raise on a Padded Stool (GymVisual #16209; page not readable here, movement from the name and
-// standard coaching): sitting tall on a padded stool (no backrest), fingertips behind the head with the elbows wide, feet
+// Sitting Twist Knee Raise on a Padded Stool:
+// sitting tall on a padded stool (no backrest), fingertips behind the head with the elbows wide, feet
 // flat. Lift the right knee while the ribcage turns to the right and curls a little, bringing the left elbow toward the
 // right knee; lower the foot as you turn back to the middle; then the left knee with the right elbow. The buttocks stay
 // on the stool. Both sides in one loop. Built as the sitting air bike on a chair (core-b cradle arms, b7-21 seated, loop),

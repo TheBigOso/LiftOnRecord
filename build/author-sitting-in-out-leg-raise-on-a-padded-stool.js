@@ -1,5 +1,5 @@
-// Sitting In Out Leg Raise on a Padded Stool (GymVisual #13056; page not readable here, movement from the name and
-// standard coaching): sitting on the front half of a padded stool (no backrest), leaning back a little, hands gripping the
+// Sitting In Out Leg Raise on a Padded Stool:
+// sitting on the front half of a padded stool (no backrest), leaning back a little, hands gripping the
 // stool top beside the hips, feet lifted with the knees tucked in toward the chest. Push both legs out together straight
 // ahead until nearly straight, then pull the knees back in: a seated in-and-out. Hands planted on the stool (arm
 // contacts); the pelvis is still and the legs are channel-driven (b7-22-chair seated, handsOnSeat, loop). The stool is

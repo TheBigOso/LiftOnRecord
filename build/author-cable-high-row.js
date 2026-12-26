@@ -1,4 +1,4 @@
-// Cable High Row (GymVisual 16301, Cable High Row; movement reference only, page not readable): seated tall on a box
+// Cable High Row: seated tall on a box
 // facing a pulley set above head height, feet flat on the floor (planted leg contacts). A straight bar (cable attachment
 // 'bar', 100 cm, overhand grip with 62 cm between the grip points) is rowed from the arms long, reaching up toward the
 // pulley with the shoulder blades forward, to the upper chest with the elbows high (about shoulder height) and out to the

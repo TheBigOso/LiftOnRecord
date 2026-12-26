@@ -1,4 +1,4 @@
-// Kettlebell Arm Bar (GymVisual #17963; page not readable here, movement from the name and standard coaching): lying on the
+// Kettlebell Arm Bar: lying on the
 // back with a kettlebell pressed up over the right shoulder (grip 'rack', bell on the back of the forearm, elbow locked),
 // right knee bent and foot flat, left leg long, left arm overhead on the floor. Keeping the right arm vertical, the right leg
 // crosses over and the body rolls onto the left side (a pure roll about the body's long axis: root yaw 90, pitch 90 - a,

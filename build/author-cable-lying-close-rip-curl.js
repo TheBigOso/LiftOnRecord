@@ -1,5 +1,5 @@
-// Cable Lying Close Grip Curl (catalogue title "Cable Lying Close ?rip Curl"; GymVisual 1675; movement reference only, page
-// not readable): lying face up on a mat, legs long, feet toward a low pulley (pulley about 35 cm high so the cable runs
+// Cable Lying Close Grip Curl:
+// lying face up on a mat, legs long, feet toward a low pulley (pulley about 35 cm high so the cable runs
 // above the legs). Both hands hold a straight cable bar with a close underhand grip (hands about 16 cm apart). The upper
 // arms rest on the floor at the sides and stay still while the elbows bend, bringing the bar from just above the thighs
 // up over the chest, then lowering under control. Lying down takes any swing out of the curl. Bilateral (right arm solved
@@ -10,7 +10,7 @@ const CA = require('./families/core-a');
 
 const ID = 'cable-lying-close-rip-curl';
 const meta = P.meta({
-  id: ID, name: 'Cable Lying Close Grip Curl', url: 'https://gymvisual.com/animated-gifs/1675-cable-lying-close-rip-curl.html',
+  id: ID, name: 'Cable Lying Close Grip Curl', url: '',
   aliases: ['Cable Lying Close ?rip Curl (catalogue title)', 'Supine close-grip cable curl', 'Lying cable bar curl, narrow grip'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Cable machine (low pulley)', 'Straight cable bar', 'Mat'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal',

@@ -1,4 +1,4 @@
-// Dumbbell Incline Powell Raise (GymVisual #17629; page not read, movement from the name): side-lying on an incline bench,
+// Dumbbell Incline Powell Raise: side-lying on an incline bench,
 // set up exactly as author-dumbbell-incline-one-arm-lateral-raise.js (whose bench / body code this copies): the adjustable
 // bench is turned across the athlete (rotY -90, back pad at 45 degrees rising toward the athlete's left); the athlete sits
 // side-saddle on the seat, leans the left side of the trunk on the pad, left arm hooked over the top of the pad, both feet

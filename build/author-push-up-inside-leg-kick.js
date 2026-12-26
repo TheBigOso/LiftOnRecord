@@ -1,4 +1,4 @@
-// Push-up Inside Leg Kick (GymVisual #21333, page not readable; movement from the name and standard coaching): a full
+// Push-up Inside Leg Kick: a full
 // push-up on the floor, and at the top the right knee drives forward and in under the body toward the midline, then the
 // leg kicks straight back and up behind (knee straightening, hip extending past the body line) and the foot returns to its
 // spot; the next rep ends with the left leg. The hips rise a little to make room under the body. Push-up keys from push.js makePush (all four contacts
@@ -11,7 +11,7 @@ const F8 = require('./families/b8-63');
 const ID = 'push-up-inside-leg-kick';
 const T = { hold: 0.4, down: 1.4, pause: 0.15, up: 1.0, D: 2.95 }, A = 1.9, ph = F8.twoRepPh(T, A);
 const meta = F8.pushSpec({
-  id: ID, name: 'Push-up Inside Leg Kick', url: 'https://gymvisual.com/videos/21333-push-up-inside-leg-kick.html', camera: 'threeQuarter', bodyPart: 'Hips (hip flexors, glutes)', secondary: ['Chest', 'Upper Arms', 'Waist (abdominals)'],
+  id: ID, name: 'Push-up Inside Leg Kick', url: '', camera: 'threeQuarter', bodyPart: 'Hips (hip flexors, glutes)', secondary: ['Chest', 'Upper Arms', 'Waist (abdominals)'],
   aliases: ['Push-up with knee-in and back kick', 'Push-up knee drive to kick', 'Push-up inside knee kick'], laterality: 'Bilateral, alternating kicks',
   muscles: { target: ['hip_flexors*', 'glute_max*', 'pec*', 'triceps*'], synergist: ['adductors*', 'obliques*', 'core', 'ant_deltoid*', 'quads*', 'hamstrings*'], stabilizer: ['serratus*', 'glute_med*', 'rhomboids_midtrap*'] },
   notes: { hip_flexors: 'Drive the knee forward under the body.', adductors: 'Carry the knee in toward the midline.', quads: 'Straighten the knee for the kick.', hamstrings: 'Help extend the hip on the kick.', obliques: 'Turn the pelvis a little as the leg crosses and hold the trunk steady.', core: 'Keeps the body in one line on three points.', pec: 'Main mover of the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs.', glute_med: 'Holds the pelvis level over the support leg.', glute_max: 'Drives the straight leg back and up on the kick.', rhomboids_midtrap: 'Control the shoulder blades as the body lowers.' },

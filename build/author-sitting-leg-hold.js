@@ -1,4 +1,4 @@
-// Sitting Leg Hold (GymVisual #21236, page not readable; movement from the name and standard coaching): long sitting on
+// Sitting Leg Hold: long sitting on
 // the mat, chest tall and nearly upright, hands planted beside the hips (fingers forward). Both straight legs lift a hand's
 // height off the mat (toes pointed) and are held there for about 5 s with steady breathing, then lowered. An isometric
 // hip-flexor and abdominal hold (an L-sit preparation, with the seat staying on the mat). Hands: arm contacts (constant
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'sitting-leg-hold';
 const meta = F8.spec({
-  id: ID, name: 'Sitting Leg Hold', url: 'https://gymvisual.com/videos/21236-sitting-leg-hold-male.html', camera: 'side',
+  id: ID, name: 'Sitting Leg Hold', url: '', camera: 'side',
   aliases: ['Seated straight-leg lift hold', 'Seated leg raise hold', 'L-sit prep hold (seat down)'], bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Intermediate', mechanics: 'Isometric (hip flexion hold with straight legs)',
   muscles: { target: ['hip_flexors*', 'core'], synergist: ['quads*', 'obliques*'], stabilizer: ['triceps*', 'lats*', 'serratus*', 'adductors*'] },

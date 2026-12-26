@@ -1,4 +1,4 @@
-// Barbell Seated Overhead Triceps Extension (GymVisual #2939): seated tall on the end of a flat 45 cm bench (the seated
+// Barbell Seated Overhead Triceps Extension: seated tall on the end of a flat 45 cm bench (the seated
 // front raise base: buttocks on the seat, trunk upright, feet flat and planted). The bar is held overhead with straight
 // arms, overhand, 30 cm between the handle centres (a little narrower than the shoulders). The upper arms stay still beside
 // the head, pointing up and a little forward and in (elbows about head width apart); only the elbows bend, lowering the bar

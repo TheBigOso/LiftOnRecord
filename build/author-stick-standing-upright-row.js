@@ -1,4 +1,4 @@
-// Stick Standing Upright Row (GymVisual #20480; page not read, movement from the name and standard coaching): standing
+// Stick Standing Upright Row: standing
 // tall, feet hip width (planted), knees soft, a light stick (dowel) held in front of the thighs with an overhand grip
 // about shoulder width (palms facing the body). Pull the stick straight up close to the body, elbows leading up and out,
 // until it reaches the lower chest with the elbows at about shoulder height; short pause, lower it to the thighs. Bilateral.
@@ -9,7 +9,7 @@ const L = require('./lib');
 const { V, r1, clone } = L;
 const B = require('./families/b7-31');
 const meta = require('./families/b8-28-meta').derive('stick-standing-front-raise', {
-  id: 'stick-standing-upright-row', name: 'Stick Standing Upright Row', url: 'https://gymvisual.com/videos/20480-stick-standing-upright-row-male.html',
+  id: 'stick-standing-upright-row', name: 'Stick Standing Upright Row', url: '',
   aliases: ['Dowel upright row', 'PVC pipe upright row', 'Stick upright row'],
   ex: { bodyPart: 'Shoulders (lateral deltoid)', secondaryBodyParts: ['Upper trapezius', 'Arms (biceps)', 'Anterior deltoid'], mechanics: 'Compound (shoulder abduction with elbow flexion)', plane: 'Frontal',
     muscles: { target: ['lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'biceps_r', 'biceps_l', 'serratus_r', 'serratus_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l'] },

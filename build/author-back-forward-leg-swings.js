@@ -1,4 +1,4 @@
-// Back Forward Leg Swings (GymVisual #12544; page not readable here, movement from the name and standard coaching).
+// Back Forward Leg Swings.
 // Stand tall on the left leg (planted, knee soft), hands on the hips. The right leg swings like a pendulum: forward and up
 // (hip flexion building over three swings to about 70 degrees), back behind (about 18 degrees of hip extension, rig limit
 // 20), with the knee nearly straight and a little bend as the foot passes under the hip so it clears the floor. The
@@ -61,7 +61,7 @@ set('Hip extension', 'setup', 'Neutral'); set('Hip extension', 'peak', `≈${Mat
 set('Knee', 'setup', `Standing knee ≈${Math.round(H.kneeOf(Ws, 'l'))}°`); set('Knee', 'peak', `Swinging knee ≈${Math.round(H.kneeOf(Wf, 'r'))}-${Math.round(Math.max(...['m1', 'm3', 'm5'].map((n) => poses[n].ch.knee_r.flex)))}° (bends a little as the foot passes under the hip)`);
 set('Trunk', 'setup', 'Tall'); set('Trunk', 'peak', `Within ≈${Math.round(trunkMax)}° of vertical`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Three swings of about 1.6 s, building the range');
-ex.exercise.reference.note = B.NOTE;
+
 const lim = CA.scan(ex).limits;
 console.log(`Back Forward Leg Swings: wrote ${L.write(ex)}  measure=${JSON.stringify(ex.checks.measure)}\n  ${JSON.stringify(rep)} footMin ${footMin.toFixed(2)} trunkMax ${trunkMax.toFixed(1)} mid knees ${['m1', 'm2', 'm5'].map((n) => poses[n].ch.knee_r.flex)} limits ${lim.length}`);
 if (rep.slide > 0.05 || rep.floor < -0.5 || footMin < -0.3 || lim.length) { console.error('FAIL back-forward-leg-swings', lim.slice(0, 4)); process.exitCode = 1; }

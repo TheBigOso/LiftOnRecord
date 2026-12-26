@@ -1,5 +1,5 @@
-// Lying Bench Crunch with Leg Adduction (GymVisual #21733; page not readable here, movement from the name and standard
-// coaching): lying on the back along a flat bench, fingertips lightly behind the head with the elbows wide, hips and knees
+// Lying Bench Crunch with Leg Adduction:
+// lying on the back along a flat bench, fingertips lightly behind the head with the elbows wide, hips and knees
 // bent about 90 degrees (tabletop) with the knees opened wide. Curl the head, shoulders and shoulder blades up while the
 // knees squeeze together (hip adduction); squeeze briefly, then lower and let the knees open again. The low back and
 // pelvis stay on the pad. Bilateral. The crunch is author-crunch-on-bench.js (core-a lie / spine / cradle, lifted onto a

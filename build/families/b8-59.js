@@ -1,6 +1,6 @@
 // Batch 8 package b8-59 helpers. Meta comes from a compact spec through build/families/g3-meta.js (sources copied by id
 // from metas already in the repo) via b7-15's assemble / scan / finish; this file only adds a URL-to-reference step that
-// also accepts GymVisual animated-GIF links and "female" titles. GymVisual is a movement reference only: the pages could
+// also accepts movement reference animated-GIF links and "female" titles. The outside reference is a movement reference only: the pages could
 // not be read here, so each movement follows the exercise name and standard coaching. Shared helpers are imported, never
 // edited.
 const H = require('./b7-15');
@@ -11,13 +11,13 @@ const COMMON = ['Stop if sharp pain, numbness or giving-way occurs.'];
 
 function meta(spec) {
   const s = Object.assign({}, spec);
-  const num = s.url.match(/(?:videos|animated-gifs)\/(\d+)-/)[1];
+  const num = (s.url.match(/(?:videos|animated-gifs)\/(\d+)-/) || [])[1];
   const female = /-female\.html$/.test(s.url);
   s.ref = [num, s.url, `${s.name}${female ? ' (female)' : ''}`, false];
   s.safety = Object.assign({}, s.safety || {});
   s.safety.cautions = [...(s.safety.cautions || []), ...COMMON.filter((c) => !(s.safety.cautions || []).includes(c))];
   const m = G.build(s);
-  m.exercise.reference.note = NOTE;
+
   return m;
 }
 

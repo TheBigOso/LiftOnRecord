@@ -11,14 +11,6 @@
       "Kettlebell pullover single-leg hip bridge",
       "One-leg bridge pullover"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14463",
-      "title": "Kettlebell Single Leg Glute Bridge Pullover",
-      "url": "https://gymvisual.com/videos/14463-kettlebell-single-leg-glute-bridge-pullover.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14463, Kettlebell Single Leg Glute Bridge Pullover, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14463-kettlebell-single-leg-glute-bridge-pullover.html"
-      },
       {
         "id": "lehecka2017",
         "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

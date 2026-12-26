@@ -7,14 +7,6 @@
    "Band squat press (continuous)",
    "Banded thruster"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14457",
-   "title": "Band Thruster",
-   "url": "https://gymvisual.com/videos/14457-band-thruster.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -204,11 +196,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14457, Band Thruster, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14457-band-thruster.html"
-   },
    {
     "id": "crossfit2019",
     "title": "CrossFit 2019, The Thruster (CrossFit Essentials, coaching article, 12 April 2019)",

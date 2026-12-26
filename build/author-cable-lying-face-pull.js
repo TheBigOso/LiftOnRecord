@@ -1,4 +1,4 @@
-// Cable Lying Face Pull (GymVisual #18172, movement reference only; the page could not be read): lying face up on a flat
+// Cable Lying Face Pull: lying face up on a flat
 // bench, head, upper back and hips on the pad, feet flat on the floor (planted leg contacts), the head toward a cable
 // tower with the pulley set high beyond the head. Both hands hold a rope (overhand on the rope ends, thumbs toward the
 // head). From the arms reaching up and back toward the pulley, the rope is pulled toward the forehead with the elbows
@@ -16,7 +16,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-face-pull';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Face Pull', url: 'https://gymvisual.com/videos/18172-cable-lying-face-pull-male.html',
+  id: ID, name: 'Cable Lying Face Pull', url: '',
   aliases: ['Supine rope face pull', 'Lying cable rope face pull on a bench', 'Bench face pull'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff (infraspinatus)'], equipment: ['Cable machine (high pulley)', 'Rope attachment', 'Flat bench'],
   mechanics: 'Compound (horizontal abduction, external rotation, elbow flexion)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], synergist: ['infraspinatus_r', 'infraspinatus_l', 'biceps_r', 'biceps_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['core', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

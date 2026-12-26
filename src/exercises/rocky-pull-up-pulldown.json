@@ -11,14 +11,6 @@
       "Front and behind-the-neck pull-up",
       "Alternating front and back pull-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16053",
-      "title": "Rocky Pull-up Pulldown",
-      "url": "https://gymvisual.com/videos/16053-rocky-pull-up-pulldown.html",
-      "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats, upper back)",
     "secondaryBodyParts": [
@@ -196,11 +188,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 16053, Rocky Pull-up Pulldown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16053-rocky-pull-up-pulldown.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

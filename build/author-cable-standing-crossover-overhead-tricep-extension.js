@@ -1,4 +1,4 @@
-// Cable Standing Crossover Overhead Tricep Extension (GymVisual 13840; movement reference only, page not readable):
+// Cable Standing Crossover Overhead Tricep Extension:
 // standing tall facing away from a cable crossover station, feet hip width (planted leg contacts). Both pulleys are set
 // a little above head height behind the athlete and the cables cross behind the head: the right hand holds the D-handle
 // from the left pulley and the left hand the one from the right, palms facing in. The upper arms point up beside the
@@ -10,7 +10,7 @@ const { L, V, r1, clone, K } = X;
 
 const ID = 'cable-standing-crossover-overhead-tricep-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Crossover Overhead Tricep Extension', url: 'https://gymvisual.com/animated-gifs/13840-cable-standing-crossover-overhead-tricep-extension.html',
+  id: ID, name: 'Cable Standing Crossover Overhead Tricep Extension', url: '',
   aliases: ['Crossover overhead triceps extension', 'Crossed-cable overhead extension', 'Standing dual-cable overhead extension, cables crossed'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (isometric)', 'Core (isometric)'], equipment: ['Cable crossover (two pulleys above head height)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

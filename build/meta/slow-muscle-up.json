@@ -7,14 +7,6 @@
    "Tempo muscle-up",
    "Controlled muscle-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23862",
-   "title": "Slow Muscle Up",
-   "url": "https://gymvisual.com/videos/23862-slow-muscle-up.html",
-   "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats) and arms (triceps)",
   "secondaryBodyParts": [
@@ -169,11 +161,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23862, Slow Muscle Up, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/23862-slow-muscle-up.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

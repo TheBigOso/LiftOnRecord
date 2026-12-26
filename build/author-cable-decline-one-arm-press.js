@@ -1,5 +1,5 @@
-// Cable Decline One Arm Press (GymVisual 3032, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): lying on a 25-degree decline bench (gear pack decline_bench) beside a
+// Cable Decline One Arm Press:
+// lying on a 25-degree decline bench (gear pack decline_bench) beside a
 // cable tower, feet hooked under the roller. The right hand holds a D-handle on the cable from a pulley at bench height
 // beside the head end; the left hand rests on the hip. From the arm straight over the lower chest the handle lowers to
 // beside the lower chest (elbow about 45 degrees from the trunk), then presses up and slightly in again, the trunk kept

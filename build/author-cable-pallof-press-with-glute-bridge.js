@@ -1,4 +1,4 @@
-// Cable Pallof Press with Glute Bridge (GymVisual #10229; movement reference only, the page could not be read): lying face
+// Cable Pallof Press with Glute Bridge: lying face
 // up on a mat side-on to a cable tower (pulley low on the athlete's right, level with the chest), knees bent, feet flat
 // and hip width (planted leg contacts). Both hands hold one D-handle together over the middle of the chest (attach
 // wrist_r with wrist_l). The hips drive up into a glute bridge (knees, hips and shoulders in one line), then, holding the
@@ -67,7 +67,7 @@ add('lie', 0, 0); add('u33', 0.33, 0); add('u67', 0.67, 0); add('br', 1, 0);
 for (const [i, f] of [[1, 0.2], [2, 0.4], [3, 0.6], [4, 0.8], [5, 1]]) add(`p${i}`, 1, f);
 poses.hold = clone(poses.p5);
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Pallof Press with Glute Bridge', url: 'https://gymvisual.com/animated-gifs/10229-cable-pallof-press-with-glute-bridge.html',
+  id: ID, name: 'Cable Pallof Press with Glute Bridge', url: '',
   aliases: ['Glute bridge Pallof press', 'Supine bridge cable anti-rotation press', 'Bridge hold with cable Pallof press'],
   bodyPart: 'Waist (core, obliques)', secondary: ['Hips (glutes)', 'Hamstrings', 'Shoulders'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (anti-rotation hold)', plane: 'Transverse', camera: 'threeQuarter',

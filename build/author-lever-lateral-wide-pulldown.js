@@ -1,4 +1,4 @@
-// Lever Lateral Wide Pulldown (GymVisual #5620; movement reference only, the page could not be read): seated, thighs under
+// Machine Lateral Wide Pulldown: seated, thighs under
 // the roller, in a lever pulldown whose two arms swing in the frontal plane (prop kind 'lever_machine' with params.axis 'x',
 // src/gear/g3-machines-frontal.js: each arm on a fore-aft axle above and outside its shoulder). The handles start high and
 // wide, the arms long in a wide V overhead, and travel down and out on their arcs to beside the shoulders, palms forward,
@@ -13,7 +13,7 @@ const GL = require('./families/gear-lever');
 const G3 = require('./families/gear-g3m');
 const F = require('./families/b8-06');
 const meta = F.meta({
-  id: 'lever-lateral-wide-pulldown', name: 'Lever Lateral Wide Pulldown', base: 'lever-cross-lat-pulldown', url: F.gv('videos', 5620, 'lever-lateral-wide-pulldown'),
+  id: 'lever-lateral-wide-pulldown', name: 'Machine Lateral Wide Pulldown', base: 'lever-cross-lat-pulldown', url: F.gv('videos', 5620, 'lever-lateral-wide-pulldown'),
   aliases: ['Wide lateral machine pulldown', 'Frontal-plane lever pulldown, wide', 'Iso-lateral wide pulldown'],
   equipment: ['Lever pulldown machine with frontal-plane arms and a thigh roller'],
   cues: ['Sit with the thighs under the roller; reach up and out and take the handles, which start high and wide over the head, palms forward.', 'Breathe out and pull the handles down on their arcs to the sides, elbows driving down toward the hips.', null, 'Breathe in and let the handles swing back up and out into the wide V.', 'Let the lats stretch with the arms long and wide overhead, shoulders not shrugged.'],
@@ -50,4 +50,4 @@ set('Grip', 'setup', 'Palms forward on horizontal handles'); set('Grip', 'peak',
 set('Lever', 'setup', `Axles ${r1(piv[1] - S[1])} cm above and ${r1(piv[2] - S[2])} cm outside the shoulders`); set('Lever', 'peak', `Arms swing ${Math.abs(A1)}°; hands within ${Math.max(rep.arms.arm_r.offArc, rep.arms.arm_l.offArc)} cm of the arc`);
 set('Tempo', 'setup', 'Pause 0.5 s with the arms long'); set('Tempo', 'peak', '1.3 s down, 0.4 s squeeze, 2 s up');
 G3.fillDash(ex);
-console.log(`Lever Lateral Wide Pulldown: wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Lateral Wide Pulldown: wrote ${L.write(ex)}\n  pivot ${piv} A1 ${A1} grip ${arms.worstGrip}\n  ${JSON.stringify({ floor: rep.floor, slide: rep.slide, arms: rep.arms, clear: rep.clear })}`);

@@ -1,4 +1,4 @@
-// Ring Pike (GymVisual #15624; page not readable here, movement from the name and standard coaching): feet in suspension
+// Ring Pike: feet in suspension
 // foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands planted under the shoulders:
 // a high plank with the feet about 50 cm off the floor. Lift the hips high with straight legs into a pike; the feet swing
 // forward in the straps toward the hands, the shoulders stay over the hands and the head drops between the arms; hold,

@@ -1,5 +1,5 @@
-// Single Leg Hip Bridge (straight leg) (GymVisual #8421, animated GIF; page not readable here, movement from the name and
-// standard coaching): supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), hands on
+// Single Leg Hip Bridge (straight leg):
+// supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), hands on
 // the floor beside the hips (planted). The left leg is held straight with its thigh in line with the right thigh. Press
 // through the right heel and lift the pelvis until the right knee, hip and shoulder line up, squeeze, and lower with the
 // left leg staying in line. Authored on the right (working) leg. Bridge solve: b6-14 makeBridge (as
@@ -9,7 +9,7 @@ const { L, r1, H, X } = F;
 const G = require('./families/gear-g3attach');
 
 const meta = F.meta({
-  id: 'single-leg-hip-bridge-straight-leg', name: 'Single Leg Hip Bridge (straight leg)', url: 'https://gymvisual.com/animated-gifs/8421-single-leg-hip-bridge-straight-leg-male.html',
+  id: 'single-leg-hip-bridge-straight-leg', name: 'Single Leg Hip Bridge (straight leg)', url: '',
   aliases: ['Single-leg glute bridge', 'One-leg hip bridge, straight leg', 'Unilateral glute bridge'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension), single leg', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

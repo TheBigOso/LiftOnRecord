@@ -1,5 +1,5 @@
-// Elbow Prayer Push Circle Draw (GymVisual #18301, page not readable; movement from the name and the neighbouring standing
-// bodyweight chest drills in the same series): standing tall, feet hip width (planted leg contacts), forearms and palms
+// Elbow Prayer Push Circle Draw:
+// standing tall, feet hip width (planted leg contacts), forearms and palms
 // pressed together in front of the face with the elbows touching at chest height (an elbow prayer). Keeping the forearms
 // squeezed together, the joined hands draw slow circles in front of the face (up, across, down, back), two circles per loop,
 // the elbows following on a smaller circle. Bilateral: each arm is solved on its own from the same right-arm solver with a
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'elbow-prayer-push-circle-draw';
 const meta = S.spec({
-  id: ID, name: 'Elbow Prayer Push Circle Draw', url: 'https://gymvisual.com/videos/18301-elbow-prayer-push-circle-draw-male.html',
+  id: ID, name: 'Elbow Prayer Push Circle Draw', url: '',
   aliases: ['Elbow prayer circles', 'Forearm squeeze circles', 'Prayer elbows circle draw'], secondary: ['Shoulders'], plane: 'Multiplanar',
   mechanics: 'Isolation (isometric horizontal adduction with small circling shoulder movements)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['lat_deltoid*', 'serratus*', 'core', 'forearm_flexors*'] },

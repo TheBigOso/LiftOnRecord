@@ -1,5 +1,5 @@
-// Vertical Leg Raise (on parallel bars) (GymVisual #13494; page not readable here, movement from the name and standard
-// coaching): support position on a dip station, arms straight, hands on the parallel bars (neutral grip), shoulders
+// Vertical Leg Raise (on parallel bars):
+// support position on a dip station, arms straight, hands on the parallel bars (neutral grip), shoulders
 // pressed down, body hanging straight with the feet off the floor. Raise the straight legs together to about horizontal
 // (the pelvis tilting back a little at the top), pause, lower under control without swinging. Bilateral. Dip station and
 // bar hands from the gear pack (gear-benches dipStation / dipHands, as g3-benches dips); the upper trunk is held still

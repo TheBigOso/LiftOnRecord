@@ -1,7 +1,7 @@
 // Batch 7, package b7-14: metadata for the b7-14 dumbbell modules (build/meta/<id>.json). Run
 // `node build/families/b7-14-meta.js [id ...]` to (re)write the meta files; the author scripts fill the measured kinematics
 // rows and the props. Literature is cited only from sources already used in the repo (titles and links copied from the
-// existing meta files). GymVisual links are movement references only (the pages could not be read here).
+// existing meta files). movement reference links are movement references only (the pages could not be read here).
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
 
@@ -9,7 +9,7 @@ const both = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`
 const right = (...ids) => ids.flatMap((i) => (i === 'core' ? ['core'] : [`${i}_r`]));
 const SRC = (() => {
   const out = {};
-  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
+  for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !out[s.id]) out[s.id] = s; } catch (e) { /* skip */ } }
   return out;
 })();
 const CAM = (yaw = 50, pitch = 14) => ({ default: 'threeQuarter', presets: { threeQuarter: { yaw, pitch, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 0, pitch: 6, label: 'Side' }, back: { yaw: -120, pitch: 18, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } });
@@ -59,12 +59,12 @@ function make(s) {
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), lv = s.act[m] || s.act[base]; if (!lv) throw new Error(`${s.id}: no activation for ${m}`); activation[m] = curve(phases, lv); }
   const muscleNotes = {};
   for (const m of all) { const base = m.replace(/_[rl]$/, ''), n = (s.notes || {})[m] || (s.notes || {})[base] || NOTE[base]; if (n) muscleNotes[m] = n; }
-  const url = s.url, productRef = url.match(/\/(\d+)-/)[1], gif = /animated-gifs/.test(url);
+  const url = s.url, productRef = (url.match(/\/(\d+)-/) || [])[1], gif = /animated-gifs/.test(url);
   const work = phases.find((p) => p.id === s.pathPhase) || phases[1];
   return {
     exercise: {
       id: s.id, name: s.name, aliases: s.aliases,
-      reference: { source: 'GymVisual', productRef, title: s.name, url, listing: `${gif ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice${s.interp ? `; ${s.interp}` : ''})`, note: '' },
+      reference: { source: '', productRef, title: s.name, url, listing: `${gif ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice${s.interp ? `; ${s.interp}` : ''})`, note: '' },
       type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty || 'Beginner', mechanics: s.mechanics, plane: s.plane,
       laterality: s.uni ? 'Unilateral' : 'Bilateral (both arms together)', authoredSide: s.uni ? 'right' : 'bilateral',
       muscles: s.muscles,
@@ -73,7 +73,7 @@ function make(s) {
       cues: phases.map((p) => ({ id: p.cue, phase: p.id, text: p.text })),
       mistakes: s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix })),
       kinematics: s.kin.map(([measure, norm, sources = []]) => ({ measure, setup: '', peak: '', norm, sources })),
-      sources: [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, ${gif ? 'animated GIF' : 'video'} (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
+      sources: [{ id: 'movement-reference', title: `${s.name}, ${gif ? 'animated GIF' : 'video'} (movement reference)`, url }, ...s.sources.map((id) => { if (!SRC[id]) throw new Error(`${s.id}: unknown source ${id}`); return SRC[id]; })],
       safety: { cautions: [...DB_CAUTION, ...(s.safety.cautions || []), ...TAIL], modify: s.safety.modify, regressions: s.safety.regressions, progressions: s.safety.progressions },
       muscleNotes,
     },
@@ -100,7 +100,7 @@ const DB_PROGRESS = ['Slower 3 s lowering.', 'Add a 1-2 s pause at the top.'];
 
 const SPECS = [
   {
-    id: 'dumbbell-bent-arm-lateral-raise', name: 'Dumbbell Bent Arm Lateral Raise', url: 'https://gymvisual.com/videos/21373-dumbbell-bent-arm-lateral-raise-male.html',
+    id: 'dumbbell-bent-arm-lateral-raise', name: 'Dumbbell Bent Arm Lateral Raise', url: '',
     aliases: ['Bent-arm lateral raise', 'Dumbbell 90-degree lateral raise', 'L lateral raise'],
     bodyPart: 'Shoulders (middle deltoid)', secondary: ['Upper trapezius', 'Rotator cuff (supraspinatus)'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder abduction)', plane: 'Frontal',
@@ -123,7 +123,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-bent-over-reverse-fly-to-hammer-curl', name: 'Dumbbell Bent Over Reverse Fly to Hammer Curl', url: 'https://gymvisual.com/videos/17973-dumbbell-bent-over-reverse-fly-to-hammer-curl-male.html',
+    id: 'dumbbell-bent-over-reverse-fly-to-hammer-curl', name: 'Dumbbell Bent Over Reverse Fly to Hammer Curl', url: '',
     aliases: ['Rear delt fly to hammer curl', 'Bent-over reverse fly and hammer curl combo', 'Reverse fly hammer curl complex'],
     bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Biceps and brachioradialis', 'Hamstrings (hinge hold)'], equipment: ['Dumbbell'],
     difficulty: 'Intermediate', mechanics: 'Isolation combo (shoulder horizontal abduction, then elbow flexion)', plane: 'Multiplanar',
@@ -147,7 +147,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 15, max: 32 } },
   },
   {
-    id: 'dumbbell-empty-can-exercise', name: 'Dumbbell Empty Can Exercise', url: 'https://gymvisual.com/videos/21132-dumbbell-empty-can-exercise-male.html',
+    id: 'dumbbell-empty-can-exercise', name: 'Dumbbell Empty Can Exercise', url: '',
     aliases: ['Empty can raise', 'Thumbs-down scaption', 'Supraspinatus empty can'],
     bodyPart: 'Shoulders (rotator cuff: supraspinatus)', secondary: ['Middle and front deltoid'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder elevation in the scapular plane)', plane: 'Frontal',
@@ -170,7 +170,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-face-down-lying-shoulder-press', name: 'Dumbbell Face Down Lying Shoulder Press', url: 'https://gymvisual.com/videos/14485-dumbbell-face-down-lying-shoulder-press-male.html',
+    id: 'dumbbell-face-down-lying-shoulder-press', name: 'Dumbbell Face Down Lying Shoulder Press', url: '',
     aliases: ['Prone incline dumbbell press', 'Chest-supported prone overhead press', 'Face-down Y press'],
     bodyPart: 'Shoulders (lower trapezius, middle deltoid)', secondary: ['Rotator cuff', 'Triceps'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'],
     difficulty: 'Intermediate', mechanics: 'Compound (shoulder elevation and elbow extension)', plane: 'Frontal',
@@ -194,7 +194,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'dumbbell-full-front-raise-catch', name: 'Dumbbell Full Front Raise Catch', url: 'https://gymvisual.com/videos/23071-dumbbell-full-front-raise-catch-male.html',
+    id: 'dumbbell-full-front-raise-catch', name: 'Dumbbell Full Front Raise Catch', url: '',
     aliases: ['Full front raise', 'Dumbbell front raise to overhead', 'Full-range front raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest', 'Serratus anterior', 'Upper trapezius'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder flexion, full range)', plane: 'Sagittal',
@@ -218,7 +218,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-half-kneeling-single-arm-clean-press', name: 'Dumbbell Half Kneeling Single Arm Clean Press', url: 'https://gymvisual.com/videos/22155-dumbbell-half-kneeling-single-arm-clean-press-male.html',
+    id: 'dumbbell-half-kneeling-single-arm-clean-press', name: 'Dumbbell Half Kneeling Single Arm Clean Press', url: '',
     aliases: ['Half-kneeling dumbbell clean and press', 'Half-kneeling curl and press (one arm)', 'Tall half-kneeling clean to press'],
     bodyPart: 'Shoulders (anterior and middle deltoid)', secondary: ['Triceps', 'Biceps (the clean)', 'Core and hips (half-kneeling stance)'], equipment: ['Dumbbell', 'Mat (knee pad)'],
     difficulty: 'Intermediate', mechanics: 'Compound (elbow flexion to the rack, then a single-arm press)', plane: 'Multiplanar', uni: true,
@@ -244,7 +244,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 75, max: 110 } },
   },
   {
-    id: 'dumbbell-incline-powell-raise', name: 'Dumbbell Incline Powell Raise', url: 'https://gymvisual.com/videos/17629-dumbbell-incline-powell-raise-male.html',
+    id: 'dumbbell-incline-powell-raise', name: 'Dumbbell Incline Powell Raise', url: '',
     aliases: ['Incline side-lying Powell raise', 'Incline side-lying rear delt raise', 'Incline Powell raise (one arm)'],
     bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Rotator cuff (infraspinatus, teres minor)', 'Middle trapezius'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'],
     difficulty: 'Intermediate', mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', uni: true,
@@ -268,7 +268,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 60, max: 120 } },
   },
   {
-    id: 'dumbbell-learning-front-raise', name: 'Dumbbell Learning Front Raise', url: 'https://gymvisual.com/videos/17193-dumbbell-learning-front-raise-male.html',
+    id: 'dumbbell-learning-front-raise', name: 'Dumbbell Learning Front Raise', url: '',
     aliases: ['Dumbbell leaning front raise', 'Hinged front raise', 'Incline-trunk front raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Lower trapezius and serratus', 'Upper chest'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder flexion)', plane: 'Sagittal',
@@ -292,7 +292,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 25, max: 45 } },
   },
   {
-    id: 'dumbbell-powell-raise', name: 'Dumbbell Powell Raise', url: 'https://gymvisual.com/videos/22537-dumbbell-powell-raise-male.html',
+    id: 'dumbbell-powell-raise', name: 'Dumbbell Powell Raise', url: '',
     aliases: ['Side-lying bench rear delt raise', 'Powell raise (flat bench)', 'Side-lying horizontal abduction on a bench'],
     bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Rotator cuff (infraspinatus, teres minor)', 'Middle trapezius'], equipment: ['Dumbbell', 'Flat bench'],
     mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', uni: true,
@@ -316,7 +316,7 @@ const SPECS = [
     checks: { plantedContacts: [], measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'dumbbell-prone-full-can-exercise', name: 'Dumbbell Prone Full Can Exercise', url: 'https://gymvisual.com/videos/15722-dumbbell-prone-full-can-exercise-male.html',
+    id: 'dumbbell-prone-full-can-exercise', name: 'Dumbbell Prone Full Can Exercise', url: '',
     aliases: ['Prone full can', 'Prone scaption, thumbs up', 'Incline prone full can raise'],
     bodyPart: 'Shoulders (rotator cuff: supraspinatus)', secondary: ['Lower and middle trapezius', 'Middle deltoid'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'],
     mechanics: 'Isolation (shoulder elevation in the scapular plane)', plane: 'Frontal',
@@ -340,7 +340,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'dumbbell-prone-w-raise', name: 'Dumbbell Prone W Raise', url: 'https://gymvisual.com/videos/18431-dumbbell-prone-w-raise-male.html',
+    id: 'dumbbell-prone-w-raise', name: 'Dumbbell Prone W Raise', url: '',
     aliases: ['Prone W', 'Incline prone W raise', 'W raise with external rotation'],
     bodyPart: 'Upper back (middle and lower trapezius, rhomboids)', secondary: ['Rotator cuff (infraspinatus)', 'Posterior deltoid'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'],
     mechanics: 'Isolation (scapular retraction with shoulder external rotation)', plane: 'Transverse',
@@ -364,7 +364,7 @@ const SPECS = [
     checks: { measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'dumbbell-seated-reverse-arnold-press', name: 'Dumbbell Seated Reverse Arnold Press', url: 'https://gymvisual.com/videos/15770-dumbbell-seated-reverse-arnold-press-male.html',
+    id: 'dumbbell-seated-reverse-arnold-press', name: 'Dumbbell Seated Reverse Arnold Press', url: '',
     aliases: ['Reverse Arnold press', 'Seated reverse Arnold', 'Palms-forward-to-in Arnold press'],
     bodyPart: 'Shoulders (anterior and middle deltoid)', secondary: ['Triceps', 'Upper trapezius'], equipment: ['Dumbbell', 'Adjustable bench (85 degrees)'],
     difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow)', plane: 'Multiplanar',
@@ -388,7 +388,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 70, max: 100 } },
   },
   {
-    id: 'dumbbell-side-lying-lateral-raise', name: 'Dumbbell Side Lying Lateral Raise', url: 'https://gymvisual.com/videos/19485-dumbbell-side-lying-lateral-raise-male.html',
+    id: 'dumbbell-side-lying-lateral-raise', name: 'Dumbbell Side Lying Lateral Raise', url: '',
     aliases: ['Side-lying lateral raise', 'Lying side raise', 'Floor side-lying abduction raise'],
     bodyPart: 'Shoulders (middle deltoid)', secondary: ['Rotator cuff (supraspinatus)', 'Upper trapezius'], equipment: ['Dumbbell', 'Mat'],
     mechanics: 'Isolation (shoulder abduction)', plane: 'Frontal', uni: true,
@@ -411,7 +411,7 @@ const SPECS = [
     checks: { plantedContacts: [], measure: { name: 'trunkFlexion', min: 0, max: 180 } },
   },
   {
-    id: 'dumbbell-standing-cross-clean', name: 'Dumbbell Standing Cross Clean', url: 'https://gymvisual.com/videos/22135-dumbbell-standing-cross-clean-male.html',
+    id: 'dumbbell-standing-cross-clean', name: 'Dumbbell Standing Cross Clean', url: '',
     aliases: ['Cross-body dumbbell clean', 'Diagonal single-arm clean', 'Single-arm cross clean'],
     bodyPart: 'Shoulders (anterior and middle deltoid, trapezius)', secondary: ['Biceps', 'Obliques', 'Glutes and quadriceps (dip and drive)'], equipment: ['Dumbbell'],
     difficulty: 'Intermediate', mechanics: 'Compound (diagonal pull with a hip and knee drive)', plane: 'Multiplanar', uni: true,
@@ -436,7 +436,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 18, max: 45 } },
   },
   {
-    id: 'dumbbell-standing-driver', name: 'Dumbbell Standing Driver', url: 'https://gymvisual.com/videos/15726-dumbbell-standing-driver-male.html',
+    id: 'dumbbell-standing-driver', name: 'Dumbbell Standing Driver', url: '',
     aliases: ['Dumbbell steering wheel', 'Dumbbell driver', 'Front-hold dumbbell steering turn'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Rotator cuff', 'Forearms', 'Obliques'], equipment: ['Dumbbell'],
     mechanics: 'Isometric hold with rotation (shoulders hold, forearms and cuff turn)', plane: 'Frontal',
@@ -461,7 +461,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-straight-arm-bicep-swing', name: 'Dumbbell Straight Arm Bicep Swing', url: 'https://gymvisual.com/videos/23872-dumbbell-straight-arm-bicep-swing-male.html',
+    id: 'dumbbell-straight-arm-bicep-swing', name: 'Dumbbell Straight Arm Bicep Swing', url: '',
     aliases: ['Straight-arm supinated front raise', 'Dumbbell straight-arm curl swing', 'Palms-up front raise swing'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Biceps (long head)', 'Upper chest'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder flexion with the elbows straight)', plane: 'Sagittal',
@@ -485,7 +485,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-drive-front-raise', name: 'Dumbbell Drive Front Raise', url: 'https://gymvisual.com/videos/19621-dumbbell-drive-front-raise-male.html',
+    id: 'dumbbell-drive-front-raise', name: 'Dumbbell Drive Front Raise', url: '',
     aliases: ['Front raise with steering turn', 'Dumbbell front raise driver', 'Two-hand front raise and turn'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Rotator cuff', 'Forearms', 'Upper chest'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder flexion) with a rotation at the top', plane: 'Multiplanar',
@@ -511,7 +511,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-front-raise-shoulders-press-combo', name: 'Dumbbell Front Raise Shoulders Press Combo', url: 'https://gymvisual.com/videos/23232-dumbbell-front-raise-shoulders-press-combo-male.html',
+    id: 'dumbbell-front-raise-shoulders-press-combo', name: 'Dumbbell Front Raise Shoulders Press Combo', url: '',
     aliases: ['Front raise to shoulder press', 'Dumbbell raise and press complex', 'Front raise press combo'],
     bodyPart: 'Shoulders (anterior and middle deltoid)', secondary: ['Triceps', 'Upper trapezius', 'Upper chest'], equipment: ['Dumbbell'],
     difficulty: 'Intermediate', mechanics: 'Isolation then compound (front raise, then overhead press)', plane: 'Multiplanar',
@@ -536,7 +536,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'dumbbell-wide-squat', name: 'Dumbbell Wide Squat', url: 'https://gymvisual.com/videos/16530-dumbbell-wide-squat-male.html',
+    id: 'dumbbell-wide-squat', name: 'Dumbbell Wide Squat', url: '',
     aliases: ['Wide-stance dumbbell squat', 'Dumbbell wide-stance squat (dumbbells at the shoulders)', 'Wide squat with dumbbells'],
     bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Glutes', 'Core'], equipment: ['Dumbbell'],
     mechanics: 'Compound (hip and knee)', plane: 'Sagittal',
@@ -567,7 +567,7 @@ if (require.main === module) {
   for (const s of SPECS) {
     if (only.size && !only.has(s.id)) continue;
     const m = make(s), f = path.join(META, `${s.id}.json`);
-    fs.writeFileSync(f, JSON.stringify(m, null, 1) + '\n');
+    fs.writeFileSync(f, JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
     console.log(`wrote ${path.relative(process.cwd(), f)}`);
   }
 }

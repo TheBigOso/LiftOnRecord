@@ -1,4 +1,4 @@
-// Dumbbell Straight-Arm Pullover (GymVisual #043312): lying along a flat bench with the head near its end, glutes on the
+// Dumbbell Straight-Arm Pullover: lying along a flat bench with the head near its end, glutes on the
 // seat, feet planted (leg contacts). One dumbbell over the chest, both palms cupping the top plate, arms straight (elbows at
 // a fixed 4 degrees of flexion). The dumbbell lowers in a long arc behind the head until the arms are about in line with the
 // body, pauses in the stretch, and is pulled back over the chest with straight arms. Bilateral. Family b4-benchpress.js.

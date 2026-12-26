@@ -11,14 +11,6 @@
       "Kneeling rainbow leg arc",
       "All-fours leg half circle"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "469312",
-      "title": "Kneeling Leg Half Circle (male)",
-      "url": "https://gymvisual.com/videos/10857-kneeling-leg-half-circle-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #469312, Kneeling Leg Half Circle (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/10857-kneeling-leg-half-circle-male.html"
-      },
       {
         "id": "selkowitz2013",
         "title": "Selkowitz, Beneck & Powers 2013, which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Fine-wire EMG of 11 exercises (J Orthop Sports Phys Ther 43(2):54-64)",

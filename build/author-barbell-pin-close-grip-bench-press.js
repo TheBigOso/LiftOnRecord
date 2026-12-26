@@ -1,5 +1,5 @@
-// Barbell Pin Close Grip Bench Press (GymVisual #12372; page not readable here, movement from the name and standard
-// coaching): close-grip flat bench press inside a power rack with the safety pins set so the bar rests 5 cm above the lower
+// Barbell Pin Close Grip Bench Press:
+// close-grip flat bench press inside a power rack with the safety pins set so the bar rests 5 cm above the lower
 // chest. Lying on the bench (glutes on the seat, upper back and head on the pad, shoulder blades set, feet planted);
 // overhand grip about shoulder width (36 cm between the handle centres), elbows tucked about 22 degrees from the trunk.
 // Each rep lowers under control onto the pins, settles there for a dead stop and presses back to straight arms. Bilateral.

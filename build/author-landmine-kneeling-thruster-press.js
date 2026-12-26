@@ -1,5 +1,5 @@
-// Landmine Kneeling Thruster Press (GymVisual #12883; page not readable here, movement from the name and standard
-// coaching): tall kneeling on a pad facing a landmine pivot, both hands on the end of the sleeve (right hand at the end,
+// Landmine Kneeling Thruster Press:
+// tall kneeling on a pad facing a landmine pivot, both hands on the end of the sleeve (right hand at the end,
 // left hand just behind it) in front of the chest. Sit the hips back toward the heels (thighs tilting back about 32 degrees
 // over the planted knees, the trunk leaning a little forward), then drive the hips forward to tall kneeling and use that
 // drive to press the bar end up and forward along its arc to long arms; lower it back to the chest.

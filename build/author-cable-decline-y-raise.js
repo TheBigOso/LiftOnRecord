@@ -1,5 +1,5 @@
-// Cable Decline Y Raise (GymVisual 24319; movement reference only, the page could not be read, so the set-up follows the
-// name and standard coaching): chest-down on an adjustable bench with the back pad at 45 degrees (straddling the seat,
+// Cable Decline Y Raise:
+// chest-down on an adjustable bench with the back pad at 45 degrees (straddling the seat,
 // chin just over the top, balls of the feet planted behind), so the trunk declines toward the head end. Each hand holds a
 // D-handle on a cable from a low pulley on the floor beside the front of the bench, just outside and below the hand.
 // From the arms hanging straight down, thumbs forward, the straight arms (soft elbows) rise forward and up into a Y about
@@ -16,7 +16,7 @@ const M = K.M;
 const ID = 'cable-decline-y-raise';
 const meta = M.meta({
   id: ID, name: 'Cable Decline Y Raise', aliases: ['Chest-supported cable Y raise', 'Prone incline-bench cable Y raise', 'Cable Y raise lying face down on an incline bench'],
-  ref: K.ref('https://gymvisual.com/videos/24319-cable-decline-y-raise.html', 'Cable Decline Y Raise'),
+  ref: K.ref('', 'Cable Decline Y Raise'),
   bodyPart: 'Shoulders (deltoids, lower trapezius)', secondary: ['Upper back (trapezius)', 'Serratus anterior'], difficulty: 'Intermediate',
   mechanics: 'Isolation (shoulder)', plane: 'Frontal', laterality: 'Bilateral', side: 'bilateral',
   equipment: ['Cable machine (two low pulleys)', 'Two D-handles', 'Adjustable bench (45 degrees)'],

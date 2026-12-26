@@ -1,4 +1,4 @@
-// Seated Single Leg Knee Extension (GymVisual #23052, movement reference only): seated tall at the end of a flat bench
+// Seated Single Leg Knee Extension: seated tall at the end of a flat bench
 // (chair height), hands on the bench beside the hips, left foot flat on the floor. Straighten the right knee until the leg
 // is almost straight (thigh stays on the seat), squeeze the quadriceps for a moment, and lower the foot slowly back toward
 // the floor. Body weight of the shank only (a common knee rehab exercise). Authored on the right; seat base from
@@ -9,7 +9,7 @@ const { r1, clone } = L;
 const G = require('./families/gear-g3attach');
 
 const meta = M.meta({
-  id: 'seated-single-leg-knee-extension', name: 'Seated Single Leg Knee Extension', url: 'https://gymvisual.com/videos/23052-seated-single-leg-knee-extension-male.html',
+  id: 'seated-single-leg-knee-extension', name: 'Seated Single Leg Knee Extension', url: '',
   aliases: ['Seated knee extension (no weight)', 'Sitting leg straightening', 'Long arc quad'], bodyPart: 'Thighs (quadriceps)', equipment: ['Body weight', 'Bench or chair'],
   mechanics: 'Isolation (knee extension)', cam: 'side',
   muscles: { target: ['quads_r'], synergist: ['hip_flexors_r'], stabilizer: ['core'], lengthened: ['hamstrings_r'] },

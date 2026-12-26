@@ -1,4 +1,4 @@
-// Standing Side Bend (bent arm) (GymVisual #9278; page not readable here, movement from the name and standard coaching):
+// Standing Side Bend (bent arm):
 // standing tall, feet hip width and planted, knees soft, both hands behind the head with the elbows bent and wide. Bend
 // the trunk sideways to the right about 30 degrees (no twisting or leaning forward), come back up, then bend to the
 // left; the pelvis shifts a little away from each bend. Bilateral (both sides in one loop). Standing base and cradle from

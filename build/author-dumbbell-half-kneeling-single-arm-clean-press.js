@@ -1,4 +1,4 @@
-// Dumbbell Half Kneeling Single Arm Clean Press (GymVisual #22155; page not read, movement from the name): half kneeling
+// Dumbbell Half Kneeling Single Arm Clean Press: half kneeling
 // as author-kneeling-single-arm-dumbbell-shoulder-press.js (b4-shoulders3 halfKneel: right knee down on a pad under the hip,
 // toes tucked, left foot flat in front, both knees about 90 degrees, trunk tall, left hand on the hip). The dumbbell hangs
 // in the right hand beside the hip, palm in. Strict clean: the elbow bends and lifts the dumbbell close to the body, then

@@ -7,14 +7,6 @@
    "Side-lying leg raise",
    "Lying side leg lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "218012",
-   "title": "Hip abduction",
-   "url": "https://gymvisual.com/videos/12492-hip-abduction.html",
-   "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #218012, Hip abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/12492-hip-abduction.html"
-   },
    {
     "id": "distefano2009",
     "title": "Distefano et al. 2009, gluteal muscle activation during common therapeutic exercises (J Orthop Sports Phys Ther 39(7):532-540)",

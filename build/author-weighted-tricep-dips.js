@@ -1,4 +1,4 @@
-// Weighted Tricep Dips (GymVisual #3767; page not readable here, movement from the name and standard coaching):
+// Weighted Tricep Dips:
 // parallel bar triceps dip loaded with a dip belt. Supported on a dip station (bars 52 cm apart) with straight arms, a
 // dip belt round the hips with its chain holding a plate between the slightly parted thighs, knees bent with the feet
 // behind. Stay fairly upright, lower until the upper arms are about parallel to the floor, press back to straight arms.
@@ -11,7 +11,7 @@ const EQ = require('./families/equip');
 const T3 = require('./families/b3-triceps');
 const PLATE_D = 30, DROP = 36;
 const meta = derive('deep-dip', {
-  id: 'weighted-tricep-dips', name: 'Weighted Tricep Dips', url: 'https://gymvisual.com/animated-gifs/3767-weighted-tricep-dips.html',
+  id: 'weighted-tricep-dips', name: 'Weighted Tricep Dips', url: '',
   aliases: ['Weighted dip', 'Dip belt triceps dip', 'Weighted parallel bar dip', 'Loaded triceps dip'],
   bodyPart: 'Upper arms (triceps)', secondaryBodyParts: ['Chest (lower pecs)', 'Front shoulders', 'Core'],
   equipment: ['Dip station (parallel bars)', 'Dip belt', 'Weight plate'], difficulty: 'Advanced', mechanics: 'Compound (elbow extension, shoulder flexion)',

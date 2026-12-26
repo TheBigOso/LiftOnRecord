@@ -1,5 +1,5 @@
-// Kettlebell Single Rack Pistol Squat (GymVisual #21556; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): one kettlebell racked at the right shoulder (grip 'rack', elbow
+// Kettlebell Single Rack Pistol Squat:
+// one kettlebell racked at the right shoulder (grip 'rack', elbow
 // tucked; b7-10 rackRight), the left arm reaching forward at shoulder height for balance. Standing on the right foot with
 // the left leg held straight out in front, sit down on one leg to a full-depth pistol, hold briefly, stand back up on the
 // same leg. The free leg rises as the hips drop and stays off the floor; the centre of mass stays over the middle of the

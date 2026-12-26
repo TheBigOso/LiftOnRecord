@@ -1,5 +1,5 @@
-// Cable Neutral Grip Wide Pulldown (GymVisual 14014, Cable Neutral Grip Wide Pulldown, version 2; movement reference only,
-// page not readable): seated on a box under a high pulley, feet flat on the floor (planted leg contacts). A wide
+// Cable Neutral Grip Wide Pulldown:
+// seated on a box under a high pulley, feet flat on the floor (planted leg contacts). A wide
 // neutral-grip lat bar (parallel handles, palms facing each other, 60 cm between the grip points) hangs from the pulley.
 // The schema has no parallel-handle bar, so it is drawn as two D-handles on the same pulley, held at a constant width
 // (the grip points stay 60 cm apart all through the loop, as on the rigid bar). From the arms long overhead (shoulders

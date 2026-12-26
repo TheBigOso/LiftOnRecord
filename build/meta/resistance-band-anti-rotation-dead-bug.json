@@ -7,14 +7,6 @@
    "Anti-rotation dead bug with band",
    "Banded dead bug (side anchor)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23151",
-   "title": "Resistance Band Anti Rotation Dead Bug",
-   "url": "https://gymvisual.com/videos/23151-resistance-band-anti-rotation-dead-bug.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core, anti-rotation)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Anti Rotation Dead Bug, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23151-resistance-band-anti-rotation-dead-bug.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

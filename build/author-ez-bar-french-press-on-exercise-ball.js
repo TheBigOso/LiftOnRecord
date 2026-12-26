@@ -1,5 +1,5 @@
-// EZ Bar French Press on Exercise Ball (GymVisual #3759; page not readable here, movement from the name and standard
-// coaching): a lying EZ-bar triceps extension (French press / skull crusher) in a table-top bridge on a stability ball: the
+// EZ Bar French Press on Exercise Ball:
+// a lying EZ-bar triceps extension (French press / skull crusher) in a table-top bridge on a stability ball: the
 // upper back and shoulders on the ball, hips lifted level with the shoulders (glutes holding the bridge), knees bent about
 // 85 degrees, feet planted. Overhand grip on the inner cambers of an EZ curl bar (30 cm between the grip points). The upper
 // arms stay still, tilted about 8 degrees back from vertical; only the elbows bend, until the bar is about 3 cm above the

@@ -11,14 +11,6 @@
       "One-leg leg press calf raise",
       "Unilateral sled calf press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21831",
-      "title": "Sled One Leg Calf Press on Leg Press",
-      "url": "https://gymvisual.com/videos/21831-sled-one-leg-calf-press-on-leg-press.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Lower legs (calves)",
     "secondaryBodyParts": [],
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21831, Sled One Leg Calf Press on Leg Press, video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/21831-sled-one-leg-calf-press-on-leg-press.html"
-      },
       {
         "id": "kinoshita2023",
         "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

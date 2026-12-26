@@ -1,5 +1,5 @@
-// Barbell Dimel Deadlift (GymVisual #17140 "Barbell Dimel Deadlift (male)"; page not readable here, movement from the name
-// and standard coaching): a fast, high-rep partial Romanian deadlift for the glutes and hamstrings (named after Matt
+// Barbell Dimel Deadlift:
+// a fast, high-rep partial Romanian deadlift for the glutes and hamstrings (named after Matt
 // Dimel). Stand tall with the bar against the thighs, overhand grip just outside the legs, feet hip width, both feet
 // planted. With a soft knee bend (about 20 degrees at the bottom) the hips push back with a flat back and the bar slides
 // down the thighs to just below the knees, then the hips snap forward explosively to stand tall; no pause at the bottom,

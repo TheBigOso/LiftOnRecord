@@ -1,4 +1,4 @@
-// Cable Single Arm High to Low Woodchopper (GymVisual; movement reference only, the page could not be read): high-to-low
+// Cable Single Arm High to Low Woodchopper: high-to-low
 // one-arm cable chop. Feet a little wider than the hips (planted leg contacts), side-on to a cable tower with the pulley
 // set high on the right. The right hand alone holds a D-handle (cable attachment 'handle'), arm long; the left arm hangs
 // relaxed at the side. From the handle up by the pulley above the right shoulder, trunk turned to the right, the arm pulls it
@@ -15,7 +15,7 @@ const G = require('./families/b6-07');
 const K = require('./families/b7-06');
 
 const meta = K.writeMeta({
-  id: 'cable-single-arm-high-to-low-woodchopper', name: 'Cable Single Arm High to Low Woodchopper', url: 'https://gymvisual.com/videos/19403-cable-single-arm-high-to-low-woodchopper-male.html',
+  id: 'cable-single-arm-high-to-low-woodchopper', name: 'Cable Single Arm High to Low Woodchopper', url: '',
   aliases: ['One-arm cable wood chop (high to low)', 'Single-arm cable chop', 'One-hand high-to-low woodchopper'],
   bodyPart: 'Waist (obliques, core)', secondary: ['Shoulders', 'Hips (glutes)', 'Lats'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Compound (rotation)', plane: 'Transverse', uni: true,

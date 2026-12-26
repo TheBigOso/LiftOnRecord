@@ -18,14 +18,6 @@
       "Supine cable bar curl",
       "Floor cable curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3571",
-      "title": "Cable Lying Bicep Curl",
-      "url": "https://gymvisual.com/animated-gifs/3571-cable-lying-bicep-curl.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "difficulty": "Intermediate",
     "equipment": [
       "Cable machine (low pulley)",
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3571, Cable Lying Bicep Curl, video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/3571-cable-lying-bicep-curl.html"
-      },
       {
         "id": "attarieh2025",
         "title": "Attarieh, Nunes, Khani, Negahdar, Goli, Nazarirad, Nazarirad, Mojtahedi, Nosaka and Soori 2025, shoulder flexed versus extended elbow-flexion training: preacher versus Bayesian cable curls, regional hypertrophy and strength (Eur J Sport Sci 25(4):e12279; PMC11906226)",

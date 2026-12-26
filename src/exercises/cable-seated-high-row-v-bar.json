@@ -12,14 +12,6 @@
       "Seated high pulley row",
       "V-bar high row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5024",
-      "title": "Cable Seated High Row (V-bar)",
-      "url": "https://gymvisual.com/videos/5024-cable-seated-high-row-v-bar.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the movement was taken from the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats and mid-back)",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Seated High Row (V-bar), video (movement reference)",
-        "url": "https://gymvisual.com/videos/5024-cable-seated-high-row-v-bar.html"
-      },
       {
         "id": "lehman2004",
         "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

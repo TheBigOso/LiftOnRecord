@@ -1,4 +1,4 @@
-// T-Twist Knee Drive (GymVisual #13317; page not readable here, movement from the name and standard coaching): a quick,
+// T-Twist Knee Drive: a quick,
 // springy standing knee drive with a trunk twist and the arms held out in a T. Standing tall, feet hip width, arms
 // straight out to the sides at shoulder height. Shift onto the left foot and drive the right knee up and slightly across
 // to hip height while the chest and the T of the arms turn toward the knee; step it back down, then drive the left knee
@@ -13,7 +13,7 @@ const BP = require('./families/b6-18');
 const C20 = require('./families/b7-20');
 const X = require('./families/b6-14');
 const meta = G.meta({
-  id: 't-twist-knee-drive', name: 'T-Twist Knee Drive', url: 'https://gymvisual.com/videos/13317-t-twist-knee-drive-male.html',
+  id: 't-twist-knee-drive', name: 'T-Twist Knee Drive', url: '',
   aliases: ['Standing twist knee drive (arms in a T)', 'T-arm rotational knee drive', 'Twisting high knee drive'], bodyPart: 'Plyometrics (hip flexors and obliques)', secondary: ['Waist (obliques)', 'Shoulders (holding the T)', 'Calves'], equipment: ['Body weight'],
   mechanics: 'Compound (hip flexion with trunk rotation)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: [...G.both('hip_flexors'), ...G.both('obliques')], synergist: ['core', ...G.both('quads'), ...G.both('lat_deltoid')], stabilizer: [...G.both('glute_med'), ...G.both('calves'), ...G.both('upper_traps')] },
@@ -69,7 +69,7 @@ set('Trunk rotation', 'setup', 'Square'); set('Trunk rotation', 'peak', `≈${RO
 set('Arms', 'setup', 'Straight out in a T at shoulder height'); set('Arms', 'peak', 'Unchanged; the T turns with the chest');
 set('Tempo', 'setup', '0.5 s stand'); set('Tempo', 'peak', '0.45 s up, 0.55 s down per side');
 X.fitMeasure(ex, 'hipFlexion', 4);
-ex.exercise.reference.note = H.NOTE;
+
 console.log(`T-Twist Knee Drive: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} footMin ${r1(footMin)} legGap ${r1(legGap)}`);
 X.finishChecks(ex, 't-twist-knee-drive', { slide: rep.slide, floor: rep.floor });
 if (footMin < -0.3) { console.error('FAIL: moving foot goes into the floor'); process.exitCode = 1; }

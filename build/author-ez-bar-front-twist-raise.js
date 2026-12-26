@@ -1,5 +1,5 @@
-// EZ bar Front Twist Raise (GymVisual #10074; page not readable here, movement from the name and standard coaching; the EZ
-// bar version of the dumbbell standing front raise twist): standing tall, feet hip width (planted), overhand grip on the
+// EZ bar Front Twist Raise:
+// standing tall, feet hip width (planted), overhand grip on the
 // outer cambers of an EZ curl bar (44 cm between the grip points), the bar in front of the thighs. Straight arms raise the
 // bar to shoulder height; holding it there, the trunk turns about 40 degrees to the right (hips square), back through the
 // middle to 40 degrees left, back to the middle, and the bar is lowered. Both arms are solved on the bar's cambers

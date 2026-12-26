@@ -1,4 +1,4 @@
-// Dumbbell Incline Squeeze Press (GymVisual #11797; page not readable here, movement from the name): back pad at 30 degrees,
+// Dumbbell Incline Squeeze Press: back pad at 30 degrees,
 // glutes in the crease, upper back and head on the pad, feet planted (leg contacts). Two dumbbells held with a neutral grip
 // (palms facing) and pressed together, plates touching, over the upper chest; they lower together to just above the chest with
 // the elbows close to the body, then press straight up while still squeezing. Bilateral; the left arm mirrors the right. As

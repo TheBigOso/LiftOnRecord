@@ -11,14 +11,6 @@
       "Wide leg extension crunch",
       "Seated V-leg tuck crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17422",
-      "title": "Leg Extension Star Crunch",
-      "url": "https://gymvisual.com/videos/17422-leg-extension-star-crunch-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17422, Leg Extension Star Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17422-leg-extension-star-crunch-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

@@ -11,14 +11,6 @@
       "Band pull apart",
       "Banded horizontal pull-apart"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "",
-      "title": "Band Pull Apart",
-      "url": "https://gymvisual.com/videos/12477-band-pull-apart.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (posterior deltoid)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Pull Apart, video (movement reference)",
-        "url": "https://gymvisual.com/videos/12477-band-pull-apart.html"
-      },
       {
         "id": "reinold2007",
         "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

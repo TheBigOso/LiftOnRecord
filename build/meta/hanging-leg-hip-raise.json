@@ -8,14 +8,6 @@
    "Hanging leg and hip raise",
    "Hanging leg lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5137",
-   "title": "Hanging Leg Hip Raise",
-   "url": "https://gymvisual.com/videos/5137-hanging-leg-hip-raise.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, title from the link)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -169,11 +161,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 5137, Hanging Leg Hip Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5137-hanging-leg-hip-raise.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

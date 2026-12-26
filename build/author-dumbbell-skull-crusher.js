@@ -1,4 +1,4 @@
-// Dumbbell Skull Crusher (GymVisual #035112, Dumbbell Lying Triceps Extension): lying face up on a flat 45 cm bench,
+// Dumbbell Skull Crusher: lying face up on a flat 45 cm bench,
 // head, upper back and buttocks on the pad, feet flat on the floor (planted leg contacts). A dumbbell in each hand,
 // palms facing each other (handle grip, neutral). The upper arms stay vertical over the shoulders (constant shoulder
 // channels, still trunk) while only the elbows bend, lowering the dumbbells back beside the head, then straighten.

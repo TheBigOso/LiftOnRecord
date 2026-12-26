@@ -1,4 +1,4 @@
-// Band Incline Hammer Press (GymVisual, Band Incline Hammer Press; movement reference only): back pad at 30 degrees, seat
+// Band Incline Hammer Press: back pad at 30 degrees, seat
 // flat, glutes in the crease, upper back and head on the pad, feet planted (leg contacts). A rack stands behind the top
 // of the pad with a band looped low around each upright; a handle in each hand with a neutral grip (palms facing each
 // other), elbows tucked about 30 degrees from the trunk with the forearms vertical. The hands lower beside the upper

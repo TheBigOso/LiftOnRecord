@@ -1,5 +1,5 @@
-// Stability Ball Reverse Hyperextension (off a bench) (GymVisual #8772; page not readable here, movement from the name and
-// standard coaching): face down with the hips on top of a 65 cm stability ball, forearms resting on the end of a flat
+// Stability Ball Reverse Hyperextension (off a bench):
+// face down with the hips on top of a 65 cm stability ball, forearms resting on the end of a flat
 // bench in front (elbows under the shoulders, planted) so the trunk is about level, legs long with the toes on the floor
 // behind. Squeeze the glutes and lift both straight legs until they are in line with the body, hold, then lower until the
 // toes touch the floor. Prone pose: b8-49.js proneBall (pelvis on the ball top, shoulders one upper-arm length above the

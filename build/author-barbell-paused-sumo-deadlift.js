@@ -1,4 +1,4 @@
-// Barbell Paused Sumo Deadlift (GymVisual #14011; page not readable here, movement from the name and standard coaching):
+// Barbell Paused Sumo Deadlift:
 // sumo deadlift from the floor with a one-second pause when the bar is just below the knees. Wide stance (ankle centres 80
 // cm apart), toes out 40 degrees, knees pushed out, shins close to the bar; overhand grip with the hands inside the knees
 // (34 cm between the handle centres), arms straight. Pull the plates off the floor, stop and hold with the bar just under

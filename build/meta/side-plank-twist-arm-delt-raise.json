@@ -7,14 +7,6 @@
    "Side plank thread the needle",
    "Side plank rotation with arm raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18583",
-   "title": "Side Plank Twist Arm Delt Raise (male)",
-   "url": "https://gymvisual.com/videos/18583-side-plank-twist-arm-delt-raise-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18583, Side Plank Twist Arm Delt Raise, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/18583-side-plank-twist-arm-delt-raise-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-single-arm-shoulder-press",
-  "name": "Lever Seated Single Arm Shoulder Press",
+  "name": "Machine Seated Single Arm Shoulder Press",
   "aliases": [
    "One-arm machine shoulder press",
    "Iso-lateral shoulder press, one arm",
    "Single-arm seated machine press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19790",
-   "title": "Lever Seated Single Arm Shoulder Press",
-   "url": "https://gymvisual.com/videos/19790-lever-seated-single-arm-shoulder-press.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19790, Lever Seated Single Arm Shoulder Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19790-lever-seated-single-arm-shoulder-press.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

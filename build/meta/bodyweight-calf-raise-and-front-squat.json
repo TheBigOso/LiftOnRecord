@@ -6,14 +6,6 @@
    "Squat to calf raise",
    "Front squat with heel raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22900",
-   "title": "Bodyweight Calf Raise and Front Squat",
-   "url": "https://gymvisual.com/videos/22900-bodyweight-calf-raise-and-front-squat-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22900, Bodyweight Calf Raise and Front Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22900-bodyweight-calf-raise-and-front-squat-male.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

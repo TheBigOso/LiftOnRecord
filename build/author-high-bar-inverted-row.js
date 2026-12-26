@@ -1,4 +1,4 @@
-// High Bar Inverted Row (GymVisual #11319; page not readable here, movement from the name and standard coaching): an
+// High Bar Inverted Row: an
 // inverted row under a bar set high (about chest height when standing), so the body hangs at a steep angle and the row is
 // easier than at hip height. Heels on the floor, body straight from the heels to the head, overhand grip a little wider
 // than the shoulders. Pull the chest up to the bar with the elbows about 45 degrees from the body, squeeze the shoulder
@@ -7,7 +7,7 @@
 const F = require('./families/b8-29');
 const B23 = require('./families/b7-23');
 const m = F.g3meta({
-  id: 'high-bar-inverted-row', name: 'High Bar Inverted Row', url: 'https://gymvisual.com/animated-gifs/11319-high-bar-inverted-row.html',
+  id: 'high-bar-inverted-row', name: 'High Bar Inverted Row', url: '',
   aliases: ['Incline inverted row', 'High-bar body row', 'Steep-angle inverted row'],
   bodyPart: 'Back (latissimus dorsi, rhomboids, middle trapezius) and biceps', secondary: ['Rear shoulders', 'Core'], equipment: ['Fixed bar (set at about chest height)'],
   mechanics: 'Compound (horizontal pull, body weight)', plane: 'Sagittal', laterality: 'Bilateral',

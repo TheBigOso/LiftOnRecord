@@ -1,12 +1,12 @@
-// Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension (GymVisual #3750, page not readable here: movement from
-// the name and standard coaching). Seated tall on the end of a flat bench, feet flat, the left hand resting on the left
+// Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension.
+// Seated tall on the end of a flat bench, feet flat, the left hand resting on the left
 // thigh. One dumbbell in the right hand overhead with a reverse (supinated) grip: palm facing back at the top, turning up
 // as the forearm drops behind the head. The upper arm stays still beside the head, elbow pointing up; the elbow bends,
 // lowering the dumbbell behind the head, then straightens. Copied from the single-arm overhead triceps extension author
 // with the palm turned back. authoredSide 'right'.
 const B8 = require('./families/b8-44');
 const meta = B8.meta({
-  id: 'dumbbell-seated-reverse-grip-one-arm-overhead-tricep-extension', name: 'Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension', url: 'https://gymvisual.com/animated-gifs/3750-dumbbell-seated-reverse-grip-one-arm-overhead-tricep-extension.html',
+  id: 'dumbbell-seated-reverse-grip-one-arm-overhead-tricep-extension', name: 'Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension', url: '',
   aliases: ['Seated one-arm supinated overhead extension', 'Reverse-grip single-arm French press', 'Seated one-arm underhand overhead triceps extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (stabilizers)'], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow extension)', plane: 'Sagittal',

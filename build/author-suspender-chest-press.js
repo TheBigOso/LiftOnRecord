@@ -1,4 +1,4 @@
-// Suspender Chest Press (GymVisual #14234; page not readable here, movement from the name and standard coaching): the
+// Suspender Chest Press: the
 // athlete faces away from a suspension anchor on a pull-up bar, a handle in each hand (overhand, palms down), and leans
 // forward on the balls of the feet with the body straight. From long arms in front of the chest, lower the chest between
 // the hands (elbows about 45 degrees from the body) and press back out. The body turns about the planted feet: forward and

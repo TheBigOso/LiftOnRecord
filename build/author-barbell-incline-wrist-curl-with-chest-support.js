@@ -1,5 +1,5 @@
-// Barbell Incline Wrist Curl with Chest Support (GymVisual #10075; page not readable here, movement from the name and
-// standard coaching): back pad set low (30 degrees); lying chest-down high on the pad, shoulders at the top edge, balls of
+// Barbell Incline Wrist Curl with Chest Support:
+// back pad set low (30 degrees); lying chest-down high on the pad, shoulders at the top edge, balls of
 // the feet planted behind (b4-curls2.js chestOnPad). A barbell held underhand (palms forward), 42 cm between the handle
 // points, arms hanging straight down in front of the pad's top edge and kept still. Only the wrists move: from about 45
 // degrees of extension (bar hanging back in the fingers' line) the wrists curl to about 55 degrees of flexion, the bar

@@ -1,5 +1,5 @@
-// Dumbbell Super Rom Lateral Raise (GymVisual #23229; page not readable here, movement from the name and standard
-// coaching): standing tall, feet hip width (planted leg contacts), light dumbbells at the sides, palms in, elbows soft.
+// Dumbbell Super Rom Lateral Raise:
+// standing tall, feet hip width (planted leg contacts), light dumbbells at the sides, palms in, elbows soft.
 // The arms sweep out to the sides in the scapular plane to shoulder height, then the palms turn up (humeral external
 // rotation) and the arms keep rising until the dumbbells are over the head (about 160 degrees), then sweep back down the
 // same arc. Bilateral, a dumbbell in each hand (handle grip). Arm channels set directly (b8-22.js armCh), mirrored.

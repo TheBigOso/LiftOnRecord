@@ -1,5 +1,5 @@
-// Stability Ball Kneeling Rollout to Wall (GymVisual #24288, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): kneeling on a mat facing a wall (knees planted, toes tucked), a 55 cm
+// Stability Ball Kneeling Rollout to Wall:
+// kneeling on a mat facing a wall (knees planted, toes tucked), a 55 cm
 // stability ball pinned against the wall at chest height by both forearms (forearms vertical, little-finger side on the
 // ball). Brace and roll the ball up the wall: the arms rise overhead and the body leans in toward the wall in one line
 // from the knees to the shoulders (an anti-extension rollout against the wall); pause, then roll it back down. The ball
@@ -12,7 +12,7 @@ const { V, R, r1, clone } = L;
 const GA = require('./families/gear-attach');
 const ID = 'stability-ball-kneeling-rollout-to-wall';
 const meta = G.meta({
-  id: ID, name: 'Stability Ball Kneeling Rollout to Wall', url: 'https://gymvisual.com/videos/24288-stability-ball-kneeling-rollout-to-wall-male.html', refTitle: 'Stability Ball Kneeling Rollout to Wall',
+  id: ID, name: 'Stability Ball Kneeling Rollout to Wall', url: '', refTitle: 'Stability Ball Kneeling Rollout to Wall',
   aliases: ['Kneeling wall ball rollout', 'Swiss ball wall roll-up on knees', 'Stability ball wall rollout'], bodyPart: 'Waist', secondary: ['Shoulders', 'Back'], equipment: ['Stability ball', 'Wall', 'Mat'],
   mechanics: 'Compound (anti-extension core)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['core', ...G.both('obliques')], synergist: [...G.both('serratus'), ...G.both('lats'), ...G.both('ant_deltoid')], stabilizer: [...G.both('glute_max'), ...G.both('upper_traps'), ...G.both('triceps')], lengthened: [] },

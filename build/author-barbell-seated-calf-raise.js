@@ -1,4 +1,4 @@
-// Barbell Seated Calf Raise (GymVisual #947): seated on the end of a flat 45 cm bench, trunk tall with a slight forward lean,
+// Barbell Seated Calf Raise: seated on the end of a flat 45 cm bench, trunk tall with a slight forward lean,
 // the balls of the feet on a low step (8 cm) with the heels hanging off its back edge, shins about vertical, feet about hip
 // width. A barbell rests across the lower thighs just behind the knees (the shaft on both thighs, plates outside the
 // knees), held in place by both hands overhand just outside the thighs (64 cm between the handle centres). From a stretch

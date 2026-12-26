@@ -1,13 +1,13 @@
 // Batch 7, package b7-11: metadata for the b7-11 modules (build/meta/<id>.json). Run `node build/families/b7-11-meta.js
 // [id ...]` to (re)write the meta files; the author scripts fill the measured kinematics rows and the check measure.
 // Built on build/families/g3-meta.js (compact spec -> full meta; literature copied by id from the meta files already in
-// the repo, so every citation is one the library already uses). GymVisual pages are a movement reference only: they could
+// the repo, so every citation is one the library already uses). movement reference pages are a movement reference only: they could
 // not be read from this environment, so each movement follows the exercise name and standard coaching.
 const fs = require('fs');
 const path = require('path');
 const G = require('./g3-meta');
 
-const GV = (n, slug, title) => [String(n), `https://gymvisual.com/videos/${n}-${slug}-male.html`, title, false];
+const GV = (n, slug, title) => [String(n), '', title, false];
 const EMG = 'Muscle glow colours and activation curves are illustrative, not measured EMG.';
 const STOP = 'Stop if sharp pain, numbness, tingling or giving-way occurs.';
 
@@ -392,7 +392,7 @@ function writeOne(id) {
   const s = BY[id]; if (!s) throw new Error(`b7-11-meta: no spec ${id}`);
   const m = G.build(s);
   Object.assign(m.exercise.prescription, s.rxExtra || {});
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), txt);
   return m;

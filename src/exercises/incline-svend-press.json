@@ -11,14 +11,6 @@
       "Incline bench Svend press",
       "Incline plate-squeeze press (dumbbell)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11798",
-      "title": "Incline Svend Press",
-      "url": "https://gymvisual.com/videos/11798-incline-svend-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored lying back on a bench inclined about 35 degrees, feet flat, one dumbbell held horizontally across the body and squeezed between flat palms over the upper chest (fingers pointing up and away); squeezing hard, the hands press out from the chest until the arms are almost straight, then return (the load is squeezed between the palms as in the library's Svend presses; the plate gear is only held by the rim))",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (upper pectorals)",
     "secondaryBodyParts": [
@@ -144,11 +136,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11798, Incline Svend Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11798-incline-svend-press.html"
-      },
       {
         "id": "saeterbakken2011",
         "title": "Saeterbakken, van den Tillaar and Fimland 2011, a comparison of muscle activity and 1-RM strength of three chest-press exercises with different stability requirements (J Sports Sci 29(5):533-538; PubMed 21225489)",

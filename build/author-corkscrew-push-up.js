@@ -1,4 +1,4 @@
-// Corkscrew Push up (GymVisual #1754; page not readable here, movement from the name and standard coaching): a push-up,
+// Corkscrew Push up: a push-up,
 // then at the top the right knee drives under the body and across toward the left elbow while the hips and trunk twist
 // (corkscrew), and returns; next rep the left knee goes across. High plank on the balls of the feet, hands a little wider
 // than the shoulders. Push-up keys from push.js makePush (palms and the support foot planted); the knee drive solves the
@@ -14,7 +14,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'corkscrew-push-up';
 const meta = F.meta({
-  id: ID, name: 'Corkscrew Push up', url: 'https://gymvisual.com/animated-gifs/1754-corkscrew-push-up.html',
+  id: ID, name: 'Corkscrew Push up', url: '',
   aliases: ['Corkscrew push-up', 'Push-up with cross-body knee drive', 'Twisting knee push-up'], bodyPart: 'Waist (obliques, abdominals) and chest', secondary: ['Chest', 'Triceps', 'Hip flexors'],
   equipment: ['Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (push-up with a rotational knee drive)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: [...F.both('obliques', 'pec', 'triceps'), 'core'], synergist: F.both('hip_flexors', 'ant_deltoid', 'serratus'), stabilizer: F.both('glute_med', 'glute_max', 'quads'), lengthened: [] },

@@ -1,5 +1,5 @@
-// Cable Single Arm Low Row with Rope Attachment (GymVisual #22871; page not readable here, movement from the name and
-// standard coaching): seated on a box facing a low pulley, feet braced on a foot plate (planted leg contacts), chest tall
+// Cable Single Arm Low Row with Rope Attachment:
+// seated on a box facing a low pulley, feet braced on a foot plate (planted leg contacts), chest tall
 // and square to the pulley. The right hand holds one end of a tricep rope (src/gear/g3-bars.js single rope 'rope1':
 // cable attachment 'handle' with params.attachment 'rope1'), thumb up. From a long arm with the shoulder blade forward
 // and the trunk about 12 degrees forward, row the rope to the side of the stomach, elbow close to the body, shoulder blade

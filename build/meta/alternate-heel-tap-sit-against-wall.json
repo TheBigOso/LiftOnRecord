@@ -7,14 +7,6 @@
    "Wall sit single heel lifts",
    "Alternating heel taps in a wall sit"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20144",
-   "title": "Alternate Heel Tap Sit against Wall (male)",
-   "url": "https://gymvisual.com/videos/20144-alternate-heel-tap-sit-against-wall-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [
@@ -139,11 +131,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20144, Alternate Heel Tap Sit against Wall (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/20144-alternate-heel-tap-sit-against-wall-male.html"
-   },
    {
     "id": "goldring2014",
     "title": "Goldring, Wiles and Coleman 2014, isometric wall squat: intensity set by knee angle, heart rate and blood pressure responses (J Sports Sci 32:129-136)",

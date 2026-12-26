@@ -7,14 +7,6 @@
    "Hip hinge with lateral leg lift",
    "Bodyweight good morning and abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17933",
-   "title": "Good Morning Side Leg Lift",
-   "url": "https://gymvisual.com/videos/17933-good-morning-side-leg-lift-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes, hamstrings)",
   "secondaryBodyParts": [
@@ -178,11 +170,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17933, Good Morning Side Leg Lift, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17933-good-morning-side-leg-lift-female.html"
-   },
    {
     "id": "boren2011",
     "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

@@ -11,14 +11,6 @@
       "High plank plate pull-through",
       "Plank plate transfer"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16522",
-      "title": "Plank Prone Plate Switch",
-      "url": "https://gymvisual.com/videos/16522-plank-prone-plate-switch-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored in a high plank on the hands and the balls of the feet with a small plate lying flat on the floor outside the right hand; the right hand takes the plate by the rim and slides it across the floor in front of the hands to the left side, lets it rest, and slides it back, while the hips stay level (the player mirrors the other side))",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core, anti-rotation)",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16522, Plank Prone Plate Switch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16522-plank-prone-plate-switch-male.html"
-      },
       {
         "id": "calatayud2015",
         "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

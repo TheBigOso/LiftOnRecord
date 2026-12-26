@@ -5,20 +5,12 @@
   },
   "exercise": {
     "id": "lever-stagged-stance-hip-thrust-plate-loaded",
-    "name": "Lever Stagged Stance Hip Thrust (plate loaded)",
+    "name": "Machine Stagged Stance Hip Thrust (plate loaded)",
     "aliases": [
       "Staggered-stance machine hip thrust",
       "Plate-loaded hip thrust, staggered stance",
       "Lever hip thrust (B-stance)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24188",
-      "title": "Lever Stagged Stance Hip Thrust (plate loaded)",
-      "url": "https://gymvisual.com/videos/24188-lever-stagged-stance-hip-thrust-plate-loaded-female.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24188, Lever Stagged Stance Hip Thrust (plate loaded), video (movement reference)",
-        "url": "https://gymvisual.com/videos/24188-lever-stagged-stance-hip-thrust-plate-loaded-female.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

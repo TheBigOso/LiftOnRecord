@@ -1,4 +1,4 @@
-// Standing Dumbbell Overhead Triceps Extension (GymVisual #043012, Dumbbell Standing Triceps Extension): standing tall,
+// Standing Dumbbell Overhead Triceps Extension: standing tall,
 // feet about hip width (planted leg contacts), one dumbbell held overhead in both hands, palms up under the top plate
 // (grip 'end' on the right hand with the seated version's offset tuned on the skinned mesh; the left hand mirrored on
 // the other side of the handle). The upper arms stay still beside the head, elbows pointing up (constant upper-arm

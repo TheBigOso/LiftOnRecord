@@ -1,4 +1,4 @@
-// Ring Planche (GymVisual #17997; page not readable here, movement from the name and standard coaching): gymnastic rings
+// Ring Planche: gymnastic rings
 // at about hip height (wrists 100 cm) on a frame. Full planche: straight arms, neutral-to-turned-out ring grip, the body
 // straight and horizontal with the feet off the floor, shoulders protracted and leaning well ahead of the hands. Set up,
 // lean a little further and brace, hold, ease back. Hands planted on the rings (arm contacts at the grips); each key

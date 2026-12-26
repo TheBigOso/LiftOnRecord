@@ -1,4 +1,4 @@
-// Single-Arm Dumbbell Shoulder Press (GymVisual #036012): standing tall, feet about hip width (planted leg contacts), knees
+// Single-Arm Dumbbell Shoulder Press: standing tall, feet about hip width (planted leg contacts), knees
 // soft, left hand on the hip. One dumbbell at the right shoulder, palm forward, elbow under the wrist and a little in front
 // (scapular plane); press up and slightly in to a nearly straight arm (about 1.5 s), short pause, lower in about 2 s.
 // Authored right (the player mirrors), one dumbbell (handle grip). Press path from family b4-shoulders2.js.

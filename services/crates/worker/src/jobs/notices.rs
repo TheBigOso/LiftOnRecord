@@ -225,7 +225,7 @@ fn days_words(point: i64) -> String {
 
 pub fn email_for(to: &str, ends_on: &str, point: i64, link: Option<&str>) -> Email {
     let line = format!(
-        "Your gymbro Pro ends on {ends_on}, in {}.",
+        "Your Lift On Record Pro ends on {ends_on}, in {}.",
         days_words(point)
     );
     let keep = "Keep Pro by turning renewal back on where you bought it.";
@@ -234,7 +234,10 @@ pub fn email_for(to: &str, ends_on: &str, point: i64, link: Option<&str>) -> Ema
             format!("<p><a href=\"{0}\">Keep Pro</a></p>", escape_html(url)),
             format!("Keep Pro: {url}"),
         ),
-        None => (String::new(), "Open gymbro and tap Keep Pro.".to_string()),
+        None => (
+            String::new(),
+            "Open Lift On Record and tap Keep Pro.".to_string(),
+        ),
     };
     Email {
         to: vec![to.to_string()],

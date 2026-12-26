@@ -1,5 +1,5 @@
-// Seated External Shoulder Rotation on Chair (GymVisual #22964; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat (planted). Elbows bent 90 degrees and tucked in at the
+// Seated External Shoulder Rotation on Chair:
+// sitting tall near the front of a chair, feet flat (planted). Elbows bent 90 degrees and tucked in at the
 // sides, forearms pointing forward, thumbs up. Keeping the elbows against the sides, both forearms swing outward (upper arm
 // external rotation) as far as is comfortable while the shoulder blades draw back, pause, and return to the front. Only the
 // upper arm's axial rotation and the shoulder blades move. Bilateral, no load (a band or light dumbbells progress it).
@@ -10,7 +10,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-external-shoulder-rotation-on-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated External Shoulder Rotation on Chair', aliases: ['Chair shoulder external rotation', 'Seated elbows-in external rotation', 'Seated W rotation'],
-  ref: ['22964', 'https://gymvisual.com/videos/22964-seated-external-shoulder-rotation-on-chair-male.html', 'Seated External Shoulder Rotation on Chair', false],
+  ref: ['', '', 'Seated External Shoulder Rotation on Chair', false],
   bodyPart: 'Back', secondary: ['Shoulders (rotator cuff)'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder external rotation)', plane: 'Transverse',
   muscles: { target: ['infraspinatus*'], synergist: ['post_deltoid*', 'rhomboids_midtrap*'], stabilizer: ['lat_deltoid*', 'serratus*', 'core'], lengthened: [] },
   notes: { infraspinatus: 'Turns the upper arm out (infraspinatus and teres minor).', post_deltoid: 'Helps turn the arm out.', rhomboids_midtrap: 'Draws the shoulder blades back as the forearms open.', lat_deltoid: 'Holds the elbows at the sides.', serratus: 'Steadies the shoulder blades.', core: 'Keeps the trunk tall.' },

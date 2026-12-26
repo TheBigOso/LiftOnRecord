@@ -1,5 +1,5 @@
-// Dumbbell Lying Floor Squeeze Press (GymVisual #22003; page not readable here, movement from the name and standard
-// coaching): lying on a mat, knees bent and feet flat (planted leg contacts). Two dumbbells held with a neutral grip (palms
+// Dumbbell Lying Floor Squeeze Press:
+// lying on a mat, knees bent and feet flat (planted leg contacts). Two dumbbells held with a neutral grip (palms
 // facing each other) and pressed together, plates touching, over the chest; they lower together with the elbows tucked
 // close to the body until the plates are just above the chest (the floor stops the upper arms just below), pause, then press straight up while still
 // squeezing them together. author-dumbbell-squeeze-press.js (b3-chest.js dumbbell arm solve, centres 13.4 cm apart on a

@@ -1,4 +1,4 @@
-// Negative Push-up (GymVisual #17498; page not readable here, movement from the name and standard coaching): the
+// Negative Push-up: the
 // eccentric-only push-up. High plank, hands a little wider than the shoulders, body in one straight line on the balls of
 // the feet. Lower as one piece as slowly as possible (about 4 s) until the chest is just above the floor, pause, then get
 // back to the top the easiest way (a knee push-up or a quick press); the animation shows a quick press back up. The push-up

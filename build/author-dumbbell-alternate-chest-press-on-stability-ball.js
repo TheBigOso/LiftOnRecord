@@ -1,5 +1,5 @@
-// Dumbbell Alternate Chest Press on Stability Ball (GymVisual #12350; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): upper back and shoulders resting on a 55 cm stability
+// Dumbbell Alternate Chest Press on Stability Ball:
+// upper back and shoulders resting on a 55 cm stability
 // ball, hips lifted level with the shoulders (table top), feet flat about hip width with the shins vertical, head in line
 // with the trunk. Both dumbbells pressed up over the chest, palms toward the feet; one arm at a time lowers to the side of
 // the chest (elbow about 50 degrees from the body, forearm vertical) and presses back up while the other holds straight,
@@ -27,7 +27,7 @@ const on = (lo, bo, pr) => [lo, bo, pr], hold = (v) => [v, v, v];
 const act = (base, r, l, end) => [base, base, ...r, ...l, end ?? base];
 const both = (id) => [`${id}_r`, `${id}_l`];
 const meta = G.mkMeta('dumbbell-squeeze-press', {
-  id: 'dumbbell-alternate-chest-press-on-stability-ball', name: 'Dumbbell Alternate Chest Press on Stability Ball', url: 'https://gymvisual.com/animated-gifs/12350-dumbbell-alternate-chest-press-on-stability-ball.html',
+  id: 'dumbbell-alternate-chest-press-on-stability-ball', name: 'Dumbbell Alternate Chest Press on Stability Ball', url: '',
   aliases: ['Alternating dumbbell press on a Swiss ball', 'Stability ball alternating chest press', 'Exercise ball alternate dumbbell bench press'],
   exercise: { bodyPart: 'Chest', secondaryBodyParts: ['Shoulders', 'Upper arms', 'Hips', 'Core'], equipment: ['Dumbbells', 'Stability ball (55 cm)'], mechanics: 'Compound (press)', laterality: 'Alternating', authoredSide: 'bilateral', difficulty: 'Intermediate',
     muscles: { target: both('pec'), synergist: [...both('triceps'), ...both('ant_deltoid')], stabilizer: ['core', ...both('obliques'), ...both('glute_max'), ...both('hamstrings'), ...both('serratus'), ...both('spinal_extensors')], lengthened: both('pec') } },

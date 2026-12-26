@@ -11,14 +11,6 @@
       "Band rotational incline punch",
       "Alternating low-to-high band press with trunk turn"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8346",
-      "title": "Band Alternate Incline Chest Press with Twist",
-      "url": "https://gymvisual.com/animated-gifs/8346-band-alternate-incline-chest-press-with-twist.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (upper, clavicular fibres)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Alternate Incline Chest Press with Twist, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8346-band-alternate-incline-chest-press-with-twist.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

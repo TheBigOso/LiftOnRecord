@@ -1,4 +1,4 @@
-// Side Plank Lift on a Padded Stool (GymVisual #19377; page not read, movement from the name): forearm side plank on the
+// Side Plank Lift on a Padded Stool: forearm side plank on the
 // right forearm with the forearm on a padded stool 45 cm high and the feet stacked on the floor (the body inclined), top arm
 // resting along the side. The hips lower toward the floor (about 12 cm, the trunk side-bending toward the floor) and lift
 // back to a straight line. The right forearm and both feet stay planted. Authored right side down (the player mirrors). The

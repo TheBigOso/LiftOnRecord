@@ -7,14 +7,6 @@
    "Incline bench hip raise",
    "Bent-knee incline leg hip raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20302",
-   "title": "Incline Hip Raise",
-   "url": "https://gymvisual.com/videos/20302-incline-hip-raise-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -136,11 +128,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Incline Hip Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20302-incline-hip-raise-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

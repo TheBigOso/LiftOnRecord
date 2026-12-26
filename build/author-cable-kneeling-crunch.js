@@ -1,4 +1,4 @@
-// Cable Kneeling Crunch (GymVisual, Cable Kneeling Crunch; movement reference only): kneeling tall on both knees facing a
+// Cable Kneeling Crunch: kneeling tall on both knees facing a
 // high pulley, knees about hip width, toes tucked (planted leg contacts; the hips stay over the knees). A rope (cable
 // attachment 'rope', two hands) is held beside the head, hands at the temples, so the rope's knot sits just above the
 // forehead. Starting with the trunk leaning a little forward, the spine curls down (lumbar and thoracic flexion, the

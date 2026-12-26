@@ -7,14 +7,6 @@
    "Supported sissy squat",
    "Knee-forward squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "148912",
-   "title": "Sissy Squat Bodyweight",
-   "url": "https://gymvisual.com/videos/11245-sissy-squat-bodyweight.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #148912, Sissy Squat Bodyweight, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11245-sissy-squat-bodyweight.html"
-   },
    {
     "id": "lee2022",
     "title": "Lee, Kim, Heo, Park & Chang 2022, differences in the muscle activities of the quadriceps femoris and hamstrings while performing various squat exercises (BMC Sports Sci Med Rehabil 14:12)",

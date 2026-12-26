@@ -11,14 +11,6 @@
       "Smith stiff-legged deadlift",
       "Smith machine straight-leg deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13925",
-      "title": "Smith Stiff Legged Deadlift",
-      "url": "https://gymvisual.com/videos/13925-smith-stiff-legged-deadlift.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back of the thighs (hamstrings) and hips",
     "secondaryBodyParts": [
@@ -213,11 +205,6 @@
       "calves_l": "Keep the feet pressed flat."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Stiff Legged Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13925-smith-stiff-legged-deadlift.html"
-      },
       {
         "id": "lee2018",
         "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

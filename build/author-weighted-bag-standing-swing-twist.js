@@ -1,5 +1,5 @@
-// Weighted Bag Standing Swing Twist (GymVisual #15885; page not readable here, movement from the name and standard
-// coaching): standing with the feet a little wider than the hips, knees soft, a sandbag held by its two carry handles in
+// Weighted Bag Standing Swing Twist:
+// standing with the feet a little wider than the hips, knees soft, a sandbag held by its two carry handles in
 // front of the hips with the arms long. Rotate the trunk to the left, swinging the bag across and out to the left side,
 // then swing it back through the middle and across to the right; the hips turn a little with the trunk, the feet stay
 // planted. Bilateral, alternating. Legs: lunge family stance (root yaw for the hip turn, both feet planted); trunk turn:
@@ -12,7 +12,7 @@ const S = require('./families/b8-55');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'weighted-bag-standing-swing-twist', name: 'Weighted Bag Standing Swing Twist', url: 'https://gymvisual.com/videos/15885-weighted-bag-standing-swing-twist.html',
+  id: 'weighted-bag-standing-swing-twist', name: 'Weighted Bag Standing Swing Twist', url: '',
   aliases: ['Sandbag standing twist', 'Sandbag rotational swing', 'Standing sandbag side-to-side swing'],
   bodyPart: 'Waist (obliques)', secondary: ['Core', 'Shoulders', 'Hips'], equipment: ['Sandbag (weighted bag with handles)'],
   difficulty: 'Beginner', mechanics: 'Compound (trunk rotation with a held load)', plane: 'Transverse', laterality: 'Bilateral, alternating', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Dumbbell High Curl (GymVisual #14591, movement reference only; the page could not be read): standing, feet hip width,
+// Dumbbell High Curl: standing, feet hip width,
 // both upper arms raised out to the sides to shoulder height (slightly forward of the frontal plane) and held there, palms
 // up. Both forearms curl the dumbbells in toward the ears (a "double biceps" curl) with the elbows fixed at shoulder
 // height, short squeeze, slow return to nearly straight arms. Bilateral. Standing base: b3-shoulders standing; the arm
@@ -12,7 +12,7 @@ const BOT = ARM(12), TOP = ARM(118), SQ = ARM(121, 11);
 const arms = { bot: BOT, c1: Y.lerpArm(BOT, TOP, 0.33), c2: Y.lerpArm(BOT, TOP, 0.66), top: TOP, sq: SQ, down: ARM(4, 6), hang: { sh: { plane: 5, elev: 14, axial: 0 }, el: 8, wr: { pron: 88 }, sc: { protract: 0, elevate: 0 } } };
 arms.lift = Y.lerpArm(arms.hang, BOT, 0.5);
 B.standArms({
-  id: 'dumbbell-high-curl', name: 'Dumbbell High Curl', url: 'https://gymvisual.com/videos/14591-dumbbell-high-curl.html',
+  id: 'dumbbell-high-curl', name: 'Dumbbell High Curl', url: '',
   aliases: ['High dumbbell curl', 'Double biceps dumbbell curl', 'Arms-raised dumbbell curl', 'Overhead-position curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Shoulders (side deltoids, isometric)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion with the shoulder held abducted)', plane: 'Frontal', laterality: 'Bilateral, symmetric', side: 'bilateral',

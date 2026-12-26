@@ -1,5 +1,5 @@
-// Side Lying Cycle Oblique Tuck (GymVisual #19468; page not readable here, movement from the name and standard
-// coaching): lying on the left side on a mat, legs long and stacked, the right (top) hand behind the head with the elbow
+// Side Lying Cycle Oblique Tuck:
+// lying on the left side on a mat, legs long and stacked, the right (top) hand behind the head with the elbow
 // pointing toward the hips, the left hand palm down on the mat in front of the chest (planted). Drive the top knee up
 // toward the chest while the trunk side-bends and curls so the top elbow comes down to meet it (oblique tuck), then
 // cycle the leg out long and slightly behind, and back in line. Authored on the right (lying on the left side; the
@@ -13,7 +13,7 @@ const K = require('./families/b7-37');
 const F = require('./families/b6-20');
 const MM = require('./families/b8-26');
 const meta = MM.metaFrom('lying-side-reverse-crunch', {
-  id: 'side-lying-cycle-oblique-tuck', name: 'Side Lying Cycle Oblique Tuck', url: 'https://gymvisual.com/videos/19468-side-lying-cycle-oblique-tuck-male.html',
+  id: 'side-lying-cycle-oblique-tuck', name: 'Side Lying Cycle Oblique Tuck', url: '',
   breathing: { pattern: 'Breathe out on each tuck, in as the leg cycles out.', cadence: 'About 1 s tuck, 1.2 s out' },
   rx: { tempo: 'Tuck 1 s, cycle out 1.2 s', progression: 'Hold the tuck 2 s, then an ankle weight' },
   mechanics: 'Isolation (trunk lateral flexion with hip flexion)', plane: 'Multiplanar',

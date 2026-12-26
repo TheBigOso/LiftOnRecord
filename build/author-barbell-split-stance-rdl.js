@@ -1,4 +1,4 @@
-// Barbell Split Stance RDL (GymVisual #22008; page not readable here, movement from the name and standard coaching): the
+// Barbell Split Stance RDL: the
 // staggered-stance (B-stance) Romanian deadlift with a barbell. Right foot flat and working, left foot back with its toes
 // about level with the right heel and the heel up (steadying only); overhand grip just outside the thighs, front knee
 // soft. Hips push back with a flat back while the bar slides down the front of the legs to about mid-shin, then the right

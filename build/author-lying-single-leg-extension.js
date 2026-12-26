@@ -1,4 +1,4 @@
-// Lying Single Leg Extension (GymVisual #21234; page not readable here, movement from the name and standard coaching):
+// Lying Single Leg Extension:
 // lying on the back on a mat, low back flat, arms resting on the mat beside the body, the left knee bent with the foot
 // flat (hook lying). The right leg starts in tabletop (thigh vertical, shin level) and straightens out to about 45
 // degrees above the mat (hip and knee extending together), holds, and bends back to tabletop. No planted contacts: the
@@ -8,7 +8,7 @@ const L = require('./lib');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'lying-single-leg-extension', name: 'Lying Single Leg Extension', url: 'https://gymvisual.com/videos/21234-lying-single-leg-extension-male.html',
+  id: 'lying-single-leg-extension', name: 'Lying Single Leg Extension', url: '',
   aliases: ['Supine single leg extension', 'Lying leg press-out', 'Supine leg extension'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors', 'Core'], equipment: ['Mat'], difficulty: 'Beginner',
   mechanics: 'Compound (hip and knee)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

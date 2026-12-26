@@ -4,13 +4,13 @@
 //  - meta(spec): b7-17.js meta (compact spec -> build/meta/<id>.json, sources copied by id from the library)
 //  - fit(ex, name, pad): checks.measure band around the loop peak (as verify computes it)
 //  - headProbe: least clearance of the bar shaft from the head / jaw / nose / neck (BB.sweep probe)
-// GymVisual is a movement reference only: the pages could not be read here (the proxy refuses the site).
+// The outside reference is a movement reference only: the pages could not be read here (the proxy refuses the site).
 const { derive } = require('./b7-36-meta');
 const M17 = require('./b7-17');
 const EQ = require('./equip');
 const BB = require('./barbell');
 
-const gv = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}.html`;
+const gv = (n, slug) => '';
 const headProbe = (W, pz, t, o) => {
   const g = EQ.barGeometry(EQ.barAt(W, BB.GRIP)); let hd = 1e9;
   for (const [a, b, r] of g.caps.slice(0, 1)) for (const id of ['head', 'jaw', 'nose', 'neck']) { const c = EQ.segmentClear(W, a, b, r, { skip: new RegExp(`^(?!${id}$)`) }); hd = Math.min(hd, c.d); }

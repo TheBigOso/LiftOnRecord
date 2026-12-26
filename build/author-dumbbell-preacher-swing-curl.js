@@ -1,4 +1,4 @@
-// Dumbbell Preacher Swing Curl (GymVisual #19931, movement reference only; the page could not be read): one-arm dumbbell
+// Dumbbell Preacher Swing Curl: one-arm dumbbell
 // curl over a preacher bench pad in which the dumbbell swings round as it rises: it starts in a neutral (thumb-up) grip
 // with the arm nearly straight on the pad and the forearm turns palm-up through the curl, finishing fully supinated at
 // the top; it turns back to neutral on the slow way down. The left hand rests on the pad. Authored on the right.
@@ -10,7 +10,7 @@ const H = require('./families/b7-15');
 const G = require('./families/g3-benches');
 
 const m = H.meta({
-  id: 'dumbbell-preacher-swing-curl', name: 'Dumbbell Preacher Swing Curl', url: 'https://gymvisual.com/videos/19931-dumbbell-preacher-swing-curl-male.html',
+  id: 'dumbbell-preacher-swing-curl', name: 'Dumbbell Preacher Swing Curl', url: '',
   aliases: ['One-arm preacher curl with a supinating swing', 'Preacher hammer-to-supinated curl', 'Rotating preacher curl'],
   bodyPart: 'Upper arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell (one)', 'Preacher bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion with forearm supination)', plane: 'Sagittal', laterality: 'Unilateral (switch arms)', side: 'right',

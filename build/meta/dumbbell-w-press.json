@@ -8,14 +8,6 @@
    "W to overhead press",
    "Standing low-elbow dumbbell press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1939",
-   "title": "Dumbbell W Press",
-   "url": "https://gymvisual.com/animated-gifs/1939-dumbbell-w-press.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1939, Dumbbell W Press, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1939-dumbbell-w-press.html"
-   },
    {
     "id": "campos2020",
     "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

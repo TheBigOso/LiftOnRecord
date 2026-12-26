@@ -8,14 +8,6 @@
    "Box step-up and split squat",
    "Step-up reverse split squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8040",
-   "title": "Dumbbell Step up Split Squat",
-   "url": "https://gymvisual.com/animated-gifs/8040-dumbbell-step-up-split-squat.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, glutes)",
   "secondaryBodyParts": [
@@ -198,11 +190,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8040, Dumbbell Step up Split Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8040-dumbbell-step-up-split-squat.html"
-   },
    {
     "id": "simenz2012",
     "title": "Simenz, Garceau, Lutsch, Suchomel & Ebben 2012, electromyographical analysis of lower extremity muscle activation during variations of the loaded step-up exercise (J Strength Cond Res 26(12):3398-3405)",

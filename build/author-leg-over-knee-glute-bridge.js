@@ -1,4 +1,4 @@
-// Leg Over Knee Glute Bridge (GymVisual #10854, page not readable; movement from the name): figure-4 single-leg bridge,
+// Leg Over Knee Glute Bridge: figure-4 single-leg bridge,
 // authored on the right (the player mirrors). Supine, right foot flat (planted leg contact), left outer ankle resting on the
 // right thigh just above the knee (left hip flexed, abducted and turned out). Press through the right heel and lift the
 // pelvis until the right knee, hip and shoulder line up, squeeze, lower. Pelvis kept level. The author-glute-bridge.js
@@ -77,7 +77,7 @@ const lc = poses.top.ch;
 set('Crossed leg', 'setup', `Left hip flex ${Math.round(poses.lie.ch.hip_l.flex)}°, abduction ${Math.round(poses.lie.ch.hip_l.abd)}°, rotation ${Math.round(poses.lie.ch.hip_l.rot)}°, knee ${Math.round(poses.lie.ch.knee_l.flex)}°`); set('Crossed leg', 'peak', `At the top: hip flex ${Math.round(lc.hip_l.flex)}°, abduction ${Math.round(lc.hip_l.abd)}°, rotation ${Math.round(lc.hip_l.rot)}°, knee ${Math.round(lc.knee_l.flex)}°; shin resting on the right thigh (gap ${gap[0].toFixed(1)} to ${gap[1].toFixed(1)} cm)`);
 set('Hip height', 'setup', `Hip joint ${r1(Wl.hip_r.p[1])} cm above the floor`); set('Hip height', 'peak', `${r1(Wt.hip_r.p[1])} cm (+${r1(Wt.hip_r.p[1] - Wl.hip_r.p[1])} cm)`);
 set('Tempo', 'setup', 'Lying 0.8 s'); set('Tempo', 'peak', '1.5 s up, 1.0 s squeeze, 2.0 s down, 0.7 s reset');
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'rootTravel', 2);
 console.log(`Leg Over Knee Glute Bridge: feet x ${Bq.AX}, roll ${Bq.DP_TOP}° wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} shank-thigh gap ${gap.map((v) => v.toFixed(2))} quad gap min ${qg.toFixed(2)} travel ${pk.toFixed(1)}\n  costs ${JSON.stringify(costs)}\n  lie L ${JSON.stringify({ h: poses.lie.ch.hip_l, k: poses.lie.ch.knee_l, a: poses.lie.ch.ankle_l })} top L ${JSON.stringify({ h: lc.hip_l, k: lc.knee_l, a: lc.ankle_l })}`);
 X.finishChecks(ex, 'leg-over-knee-glute-bridge', rep);

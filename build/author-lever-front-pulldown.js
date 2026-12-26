@@ -1,4 +1,4 @@
-// Lever Front Pulldown (GymVisual; movement reference only, the page could not be read): seated in a plate-loaded
+// Machine Front Pulldown: seated in a plate-loaded
 // iso-lateral pulldown (prop kind 'lever_machine', type pulldown: arms hanging from a pivot high behind the athlete), thighs
 // under the roller pad, feet flat. Palms forward on horizontal handles a little wider than the shoulders: from the arms
 // long overhead the handles ride the lever arc down and slightly back to beside the upper chest, then rise again.
@@ -21,4 +21,4 @@ const R = G3.arcPress(meta, {
   partSkip: { seat: /^(hand|thumb|forearm)_/, pad0: /^(hand|thumb|forearm)_/ },
 });
 G3.kinPress(R, { grip: 'Palms forward on horizontal handles', top: 'with the arms long overhead', bottom: 'with the hands beside the upper chest', rows: { Shoulder: [`Arms overhead (elevation ${G3.deg(R.poses.top.ch.shoulder_r.elev)})`, `Upper arms down beside the trunk (${G3.deg(R.poses.bottom.ch.shoulder_r.elev)})`] }, tempo: ['Pause 0.5 s with the arms long', '1.3 s down, 0.4 s squeeze, 2 s up'] });
-console.log(G3.summary('Lever Front Pulldown', R));
+console.log(G3.summary('Machine Front Pulldown', R));

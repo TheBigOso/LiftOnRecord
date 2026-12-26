@@ -1,4 +1,4 @@
-// Power Sled Rear Drag (GymVisual; movement reference only, the page could not be read): facing a power sled (prop kind
+// Power Sled Rear Drag: facing a power sled (prop kind
 // 'sled', type power_sled, style drag: strap handles to the sled's front ring) and walking backward to drag it. Hips sat
 // back, knees bent, trunk upright to slightly back, arms long holding the handles at a constant height (waist level, 38 cm ahead of the shoulders).
 // The steps are a forward walk (b4-power.js gait) played backward in time, which gives short backward steps landing on the

@@ -7,14 +7,6 @@
    "TRX crossover lunge",
    "Suspension crossing back lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14435",
-   "title": "Suspender Lunge Back Crossover",
-   "url": "https://gymvisual.com/videos/14435-suspender-lunge-back-crossover-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs",
   "secondaryBodyParts": [
@@ -139,11 +131,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14435, Suspender Lunge Back Crossover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14435-suspender-lunge-back-crossover-female.html"
-   },
    {
     "id": "muyor2020",
     "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

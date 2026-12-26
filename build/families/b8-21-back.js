@@ -18,7 +18,7 @@ const inv = (y) => { let a = 0, b = 1; for (let k = 0; k < 40; k++) { const m = 
 const exOf = (meta, contacts, poses, keyframes, props) => {
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
     timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-  ex.exercise.reference.note = B.NOTE; return ex;
+ return ex;
 };
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const fail = (id, list) => { const bad = list.filter(([ok]) => !ok).map(([, m]) => m); if (bad.length) { console.error(`FAIL ${id}: ${bad.join('; ')}`); process.exitCode = 1; } };

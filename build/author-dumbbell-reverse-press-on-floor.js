@@ -1,4 +1,4 @@
-// Dumbbell Reverse Press on Floor (GymVisual #15698; page not readable here, movement from the name and standard coaching):
+// Dumbbell Reverse Press on Floor:
 // lying on the mat, knees bent and feet flat (planted leg contacts), a dumbbell in each hand with an underhand (supinated)
 // grip: palms toward the head, handles across the body. Elbows tight (about 22 degrees from the trunk); the dumbbells lower
 // until the upper arms rest on the floor, pause, press straight up. Bilateral. Family b6-04.js floorPress (AX.supinated).

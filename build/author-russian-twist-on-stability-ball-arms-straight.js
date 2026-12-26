@@ -1,5 +1,5 @@
-// Russian Twist (on stability ball, arms straight) (GymVisual #998, movement reference only; the page could not be read,
-// so the movement follows the name and standard coaching): upper back and shoulders on a 65 cm stability ball, hips up in
+// Russian Twist (on stability ball, arms straight):
+// upper back and shoulders on a 65 cm stability ball, hips up in
 // a table-top bridge, feet flat on the floor (planted), arms straight up over the chest with the hands together. The
 // trunk rotates to one side so the body rolls onto that shoulder on the ball while the hips stay up, returns through the
 // middle and turns to the other side. Bilateral (both sides in one loop).
@@ -8,7 +8,7 @@ const F = require('./families/b8-50');
 const { L, G, B7 } = F;
 const ID = 'russian-twist-on-stability-ball-arms-straight';
 const meta = F.meta({
-  id: ID, name: 'Russian Twist (on stability ball arms straight)', url: 'https://gymvisual.com/videos/998-russian-twist-on-stability-ball-arms-straight.html',
+  id: ID, name: 'Russian Twist (on stability ball arms straight)', url: '',
   aliases: ['Stability ball Russian twist', 'Swiss ball torso twist', 'Ball bridge rotation'], bodyPart: 'Waist (obliques)', secondary: ['Glutes', 'Core'], equipment: ['Stability ball'],
   mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: G.both('obliques'), synergist: ['core'], stabilizer: [...G.both('glute_max'), ...G.both('hamstrings'), ...G.both('spinal_extensors'), ...G.both('ant_deltoid')], lengthened: [] },

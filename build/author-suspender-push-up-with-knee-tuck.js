@@ -1,5 +1,5 @@
-// Suspender Push-up with Knee Tuck (GymVisual #25239; page not readable here, movement from the name and standard
-// coaching): feet in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands
+// Suspender Push-up with Knee Tuck:
+// feet in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands
 // planted under the shoulders: a high plank with the feet about 50 cm off the floor. One push-up (the chest lowers toward
 // the floor, elbows about 45 degrees from the body, then press back), then a knee tuck: both knees drive in under the
 // chest as the feet ride forward in the straps, then the legs push back to the plank. Push-up keys solve root x / y /

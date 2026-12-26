@@ -1,4 +1,4 @@
-// Dumbbell Gorilla Row (GymVisual #1124112): wide stance (ankles 80 cm apart, toes out 30 degrees, knees pushed out
+// Dumbbell Gorilla Row: wide stance (ankles 80 cm apart, toes out 30 degrees, knees pushed out
 // over the toes), hips back and low, back flat and close to level, a dumbbell on the floor under each
 // shoulder between the feet, hands on the handles (neutral grip). Row the right dumbbell up inside the knee to the side of the lower ribs while the left hand
 // presses its dumbbell into the floor (left hand planted: constant IK target and orientation), lower it back to rest on the

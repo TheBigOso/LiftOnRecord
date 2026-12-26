@@ -11,14 +11,6 @@
       "Single-leg band deadlift with one-arm row",
       "Band one-leg hinge and row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21098",
-      "title": "Band Single Stiff Leg Deadlift with Single Arm Row",
-      "url": "https://gymvisual.com/videos/21098-band-single-stiff-leg-deadlift-with-single-arm-row.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, hamstrings)",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Single Stiff Leg Deadlift with Single Arm Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21098-band-single-stiff-leg-deadlift-with-single-arm-row.html"
-      },
       {
         "id": "lee2018",
         "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

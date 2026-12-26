@@ -1,5 +1,5 @@
-// Lever Alternating Supinated Grip Seated Row (GymVisual #26004; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): seated on a plate-loaded iso-lateral row machine (prop kind
+// Machine Alternating Supinated Grip Seated Row:
+// seated on a plate-loaded iso-lateral row machine (prop kind
 // 'lever_machine', type seated_row re-fitted as in author-lever-seated-single-arm-row.js: one lever per side hanging from a
 // pivot high above, chest pad), feet flat, chest against the pad, an underhand (palms-up) grip on horizontal handles. One
 // arm at a time: the right handle is rowed back along its lever arc to beside the lower ribs, elbow close to the body, and
@@ -13,7 +13,7 @@ const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const F = require('./families/b8-29');
 const ov = {
-  id: 'lever-alternating-supinated-grip-seated-row', name: 'Lever Alternating Supinated Grip Seated Row', url: 'https://gymvisual.com/videos/26004-lever-alternating-supinated-grip-seated-row.html',
+  id: 'lever-alternating-supinated-grip-seated-row', name: 'Machine Alternating Supinated Grip Seated Row', url: '',
   aliases: ['Alternating underhand machine row', 'Iso-lateral seated row, alternating, palms up', 'Plate-loaded alternating reverse-grip row'],
   exercise: { equipment: ['Plate-loaded seated row machine (iso-lateral lever arms, chest pad, horizontal handles)', 'Weight plates'], laterality: 'Bilateral (alternating)' },
   cues: [
@@ -38,7 +38,7 @@ base.exercise.kinematics = [
   { measure: 'Tempo', setup: '', peak: '', norm: 'About 1.2 s back and 2 s forward per arm (clinical opinion)', sources: [] },
 ];
 base.checks.measure = { name: 'hipFlexion', min: 70, max: 100 };
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-supinated-grip-seated-row.json'), JSON.stringify(base, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-supinated-grip-seated-row.json'), JSON.stringify(require('./clean-meta')(base), null, 1));
 delete require.cache[require.resolve('./meta/lever-alternating-supinated-grip-seated-row.json')];
 const meta = require('./meta/lever-alternating-supinated-grip-seated-row.json');
 let padX = 0, RR = null;
@@ -68,7 +68,7 @@ const am = F.altMeta(clone(meta));
 ex.timeline = Object.assign({}, ex.timeline, { phases: am.timeline.phases }); ex.activation = am.activation;
 ex.guides = [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.5, to: 1.8, label: 'Right handle back along its arc' }];
 const mm = clone(meta); mm.timeline = ex.timeline; mm.activation = ex.activation; mm.guides = ex.guides;
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-supinated-grip-seated-row.json'), JSON.stringify(mm, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/lever-alternating-supinated-grip-seated-row.json'), JSON.stringify(require('./clean-meta')(mm), null, 1));
 G3.fillDash && G3.fillDash(ex);
 console.log(`  arc: ${JSON.stringify({ arms: rep.arms, clear: rep.clear })}`);
-F.finishVariant(ex, 'Lever Alternating Supinated Grip Seated Row');
+F.finishVariant(ex, 'Machine Alternating Supinated Grip Seated Row');

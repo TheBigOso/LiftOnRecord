@@ -3,14 +3,6 @@
   "id": "band-bicycle-crunch",
   "name": "Band Bicycle Crunch",
   "aliases": ["Banded bicycle crunch", "Band air bike", "Resisted bicycle crunch"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9443",
-   "title": "Band Bicycle Crunch",
-   "url": "https://gymvisual.com/videos/9443-band-bicycle-crunch.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read and the band set-up could not be confirmed; authored with the band anchored low behind the head and held by the ears)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, obliques)",
   "secondaryBodyParts": ["Hip flexors"],
@@ -63,7 +55,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Slow pedalling (ACE 2001: \"slowly pedal\")", "sources": ["ace2001"]}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Band Bicycle Crunch, video (movement reference)", "url": "https://gymvisual.com/videos/9443-band-bicycle-crunch.html"},
    {"id": "ace2001", "title": "ACE-sponsored study, Francis and Davis (San Diego State University Biomechanics Lab) 2001, best and worst abdominal exercises, 30 adults, EMG relative to the traditional crunch", "url": "https://www.acefitness.org/getfit/studies/BestWorstAbExercises.pdf"},
    {"id": "oliva2020", "title": "Oliva-Lozano and Muyor 2020, core muscle activity during physical fitness exercises: a systematic review (Int J Environ Res Public Health 17(12):4306)", "url": "https://www.mdpi.com/1660-4601/17/12/4306"},
    {"id": "marshall2010", "title": "Marshall and McGill 2010, the role of axial torque in disc herniation (Clin Biomech 25:6-9), porcine model", "url": "https://pubmed.ncbi.nlm.nih.gov/19815318/"}

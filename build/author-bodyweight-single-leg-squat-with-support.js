@@ -1,4 +1,4 @@
-// Bodyweight Single Leg Squat with Support (GymVisual #18144, movement reference only): the authored bodyweight single-leg
+// Bodyweight Single Leg Squat with Support: the authored bodyweight single-leg
 // squat (balance on the right foot, left foot held just off the floor in front, hips sit back and down to about 80 degrees
 // of knee flexion) done holding suspension strap handles in front for support instead of reaching the arms forward. Both
 // straps hang from one anchor on a pull-up bar in front of the athlete (rings held items, style 'handle', src/gear/bars.js);
@@ -13,7 +13,7 @@ const GB = require('./families/gear-bars');
 const EQ = require('./families/equip');
 
 const meta = M.meta({
-  id: 'bodyweight-single-leg-squat-with-support', name: 'Bodyweight Single Leg Squat with Support', url: 'https://gymvisual.com/videos/18144-bodyweight-single-leg-squat-with-support-male.html',
+  id: 'bodyweight-single-leg-squat-with-support', name: 'Bodyweight Single Leg Squat with Support', url: '',
   aliases: ['Assisted single-leg squat', 'Supported pistol squat', 'Single-leg squat holding straps'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Body weight', 'Suspension straps (anchored on a bar)'],
   difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'hip_flexors_l'], stabilizer: ['glute_med_r', 'core', 'lats_r', 'lats_l'] },

@@ -1,4 +1,4 @@
-// Cable Seated Twist on Floor (GymVisual 5458; movement reference only, page not readable): seated on a mat side-on to a
+// Cable Seated Twist on Floor: seated on a mat side-on to a
 // cable tower, the pulley at chest height on the athlete's right (authored right; the player mirrors), knees bent and
 // feet flat (planted leg contacts), trunk tall and leaning back about 20 degrees. Both hands hold one D-handle with the
 // arms long in front of the breastbone. From turned toward the pulley, the ribs and shoulders rotate away from it (the
@@ -11,7 +11,7 @@ const B38 = require('./families/b7-38');
 
 const ID = 'cable-seated-twist-on-floor';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Seated Twist on Floor', url: 'https://gymvisual.com/videos/5458-cable-seated-twist-on-floor-female.html',
+  id: ID, name: 'Cable Seated Twist on Floor', url: '',
   aliases: ['Floor-seated cable rotation', 'Seated cable trunk twist', 'Cable seated Russian twist (pulley at chest height)'],
   bodyPart: 'Waist (obliques)', secondary: ['Core (rectus abdominis, isometric)', 'Hips (isometric)'], equipment: ['Cable machine (pulley at chest height)', 'D-handle', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', uni: true,

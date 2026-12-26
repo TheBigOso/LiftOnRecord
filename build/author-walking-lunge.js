@@ -1,4 +1,4 @@
-// Walking Lunge (GymVisual #381112): hands on hips; step forward with the right foot into a lunge (back heel rolls up
+// Walking Lunge: hands on hips; step forward with the right foot into a lunge (back heel rolls up
 // onto the ball), rise and bring the back foot through to stand beside the front foot, then lunge with the left leg and
 // step through again. Two steps forward per loop (the loop restarts at the start mark). Bilateral (one clip).
 const L = require('./lib');
@@ -51,6 +51,6 @@ set('Step length', 'setup', 'Feet together (hip width)'); set('Step length', 'pe
 set('Front knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'r'))}°`); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`); set('Tempo', 'peak', 'Each step: 0.8 s step, 0.7 s down, 0.2 s pause, 0.5 s up, about 1 s step through');
 set('Travel', 'peak', `${2 * STEP} cm forward per loop`);
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Walking Lunge: ${keyframes.length} keys, wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

@@ -79,7 +79,7 @@ function loopCheck(ex, { sides = ['r', 'l'], benchBox = null, skip = [], n = 600
   return out;
 }
 const dumbbells = (sides) => sides.map((s) => ({ id: s === 'r' ? 'dbR' : 'dbL', kind: 'dumbbell', size: [32, 12, 12], attach: { joint: `wrist_${s}`, grip: 'handle' } }));
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 module.exports = { setArm, mixArm, shapeDist, bodyClearance, elbowFlex, palmDir, upperArmFromTrunk, loopCheck, dumbbells, NOTE };
 
 // Standing curls: feet planted about hip width (leg IK contacts with constant targets), trunk tall, eyes level.
@@ -105,7 +105,7 @@ module.exports.standing = standing;
 function assemble(meta, { contacts, poses, keyframes, props }) {
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: props || meta.props, contacts,
     timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-  ex.exercise.reference.note = NOTE;
+
   return ex;
 }
 const phase = (meta, id) => meta.timeline.phases.find((p) => p.id === id);

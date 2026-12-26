@@ -1,4 +1,4 @@
-// Barbell Deadlift from Deficit (GymVisual "Barbell Deadlift from Deficit", movement reference only): conventional deadlift
+// Barbell Deadlift from Deficit: conventional deadlift
 // standing on a solid 5 cm platform, so the bar starts lower relative to the feet. The platform (60 cm wide) fits between
 // the plates, which rest on the floor at the start of every rep. Feet about hip width, toes out 8 degrees, planted on the
 // platform. Overhand grip just outside the knees (54 cm between the handle centres), arms straight. Start: plates on the

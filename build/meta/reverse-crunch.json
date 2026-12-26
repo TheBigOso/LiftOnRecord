@@ -7,14 +7,6 @@
    "Lying hip curl",
    "Pelvic curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "087212",
-   "title": "Reverse Crunch",
-   "url": "https://gymvisual.com/videos/914-reverse-crunch.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #087212, Reverse Crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/914-reverse-crunch.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

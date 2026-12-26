@@ -7,14 +7,6 @@
    "Split-stance anti-rotation band press",
    "Staggered band Pallof press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22490",
-   "title": "Resistance Band Alternating Split Stance Pallof Press",
-   "url": "https://gymvisual.com/videos/22490-resistance-band-alternating-split-stance-pallof-press.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques, anti-rotation)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Alternating Split Stance Pallof Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22490-resistance-band-alternating-split-stance-pallof-press.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,5 +1,5 @@
-// Resistance Band Speed Step (GymVisual #19955, movement reference only; page not readable, so the movement follows the
-// name and standard band-agility coaching): a mini band around both ankles, athletic quarter-squat stance, hands on the
+// Resistance Band Speed Step:
+// a mini band around both ankles, athletic quarter-squat stance, hands on the
 // hips. Quick short steps: the right foot taps out to the side against the band and straight back in, then the left,
 // staying low and light on the feet. Planted
 // feet are flat leg contacts; a stepping foot is lifted (contact weight 0) and set down flat (b7-08 stepOut, lunge-family
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const K = require('./families/b7-08');
 
 const m = K.meta({ band: false,
-  id: 'resistance-band-speed-step', name: 'Resistance Band Speed Step', url: 'https://gymvisual.com/videos/19955-resistance-band-speed-step-male.html',
+  id: 'resistance-band-speed-step', name: 'Resistance Band Speed Step', url: '',
   aliases: ['Banded quick side steps', 'Mini band speed step-outs', 'Band ankle tap-outs'], bodyPart: 'Hips (gluteus medius)', secondary: ['Thighs (quadriceps)', 'Calves'],
   equipment: ['Resistance band (mini loop around the ankles)'], mechanics: 'Compound (quick hip abduction steps)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: ['glute_med_r', 'glute_med_l'], synergist: ['glute_max_r', 'glute_max_l', 'quads_r', 'quads_l'], stabilizer: ['adductors_r', 'adductors_l', 'calves_r', 'calves_l', 'core'] },

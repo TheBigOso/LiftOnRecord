@@ -1,5 +1,5 @@
-// Barbell Spoto Press (GymVisual #24301; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): a bench press that stops short of the chest: lying on a flat bench, shoulder blades
+// Barbell Spoto Press:
+// a bench press that stops short of the chest: lying on a flat bench, shoulder blades
 // pinched, lower the bar under control toward the lower chest and stop it about 2-3 cm above the chest (no touch), hold it
 // there still and tight for about a second, then press back up to straight arms over the shoulders. Bilateral. Built from the
 // barbell bench press author (lying base on the bench, planted feet, J-shaped bar path in fine steps): the lowering stops one
@@ -8,7 +8,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('barbell-bench-press', {
-  id: 'barbell-spoto-press', name: 'Barbell Spoto Press', url: 'https://gymvisual.com/videos/24301-barbell-spoto-press.html',
+  id: 'barbell-spoto-press', name: 'Barbell Spoto Press', url: '',
   aliases: ['Spoto press', 'Bench press with a pause above the chest', 'No-touch paused bench press'],
   exercise: { difficulty: 'Intermediate' },
   cues: [

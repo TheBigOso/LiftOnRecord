@@ -1,4 +1,4 @@
-// Bench Dip with Legs on Bench (GymVisual #25935; page not readable here, movement from the name and standard coaching):
+// Bench Dip with Legs on Bench:
 // palms planted on the edge of a flat 42 cm bench behind the hips, fingers forward (arm contacts: constant targets), legs
 // long with both heels resting on a second flat bench in front (planted leg contacts, toes up). The trunk stays upright
 // with the buttocks just clear of the bench face; the body lowers until the upper arms are about parallel to the floor,

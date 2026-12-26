@@ -11,14 +11,6 @@
       "Single-arm lat row (seated cable)",
       "Unilateral seated cable row, elbow tucked"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22153",
-      "title": "Cable Seated Single Arm Lats Focused Row",
-      "url": "https://gymvisual.com/videos/22153-cable-seated-single-arm-lats-focused-row.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22153, Cable Seated Single Arm Lats Focused Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22153-cable-seated-single-arm-lats-focused-row.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

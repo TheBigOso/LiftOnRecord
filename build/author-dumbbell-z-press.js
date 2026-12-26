@@ -1,4 +1,4 @@
-// Dumbbell Z Press (GymVisual #689012): seated on the floor (a mat) with the legs straight in front, about hip width, heels
+// Dumbbell Z Press: seated on the floor (a mat) with the legs straight in front, about hip width, heels
 // down and toes up (planted leg contacts), trunk tall over the sit bones with no back support. Dumbbells at shoulder height,
 // palms forward, elbows under the wrists and a little in front (scapular plane); press up and slightly in to nearly straight
 // arms (about 1.6 s), short pause, lower in about 2.1 s. Bilateral, handle grip. Press path from family b4-shoulders2.js;

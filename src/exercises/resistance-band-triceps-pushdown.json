@@ -11,14 +11,6 @@
       "Band pushdown",
       "Banded triceps pressdown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11419",
-      "title": "Resistance Band Triceps Pushdown",
-      "url": "https://gymvisual.com/videos/11419-resistance-band-triceps-pushdown.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Triceps Pushdown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11419-resistance-band-triceps-pushdown.html"
-      },
       {
         "id": "kholinne2018",
         "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)",

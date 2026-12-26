@@ -157,7 +157,7 @@ function sweep(ex, opt = {}, n = 1200) {
   if (!opt.boxes) { delete out.dbBox; delete out.bodyBox; delete out.bodyBoxAt; }
   return out;
 }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const heldProp = (side, grip = 'handle', size = [32, 12, 12]) => ({ id: side === 'r' ? 'dbR' : 'dbL', kind: 'dumbbell', size, attach: { joint: `wrist_${side}`, grip } });
 module.exports = { qArr, kneeOf, trunkLean, elbowOf, holdArm, mirrorArm, comX, shapeDist, dbBody, dbFloor, boxDist, benchBoxes, bodyBoxClear, dbBoxClear, sweep, NOTE, heldProp };
 

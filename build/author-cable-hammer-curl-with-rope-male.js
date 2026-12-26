@@ -1,4 +1,4 @@
-// Cable Hammer Curl (with rope) male (GymVisual 1658; movement reference only, the page could not be read): standing tall
+// Cable Hammer Curl (with rope) male: standing tall
 // facing a low pulley, feet about hip width (planted leg contacts), knees soft. A rope (cable attachment 'rope') in both
 // hands with a neutral (hammer) grip, palms facing each other, hands about a hand's width either side of the midline. The
 // upper arms stay pinned at the sides (elbow position held: only the elbows bend) while the forearms curl the rope ends up
@@ -19,7 +19,7 @@ const M = K.M;
 const ID = 'cable-hammer-curl-with-rope-male';
 const meta = M.meta({
   id: ID, name: 'Cable Hammer Curl (with rope)', aliases: ['Cable rope hammer curl', 'Rope hammer curl', 'Low-pulley neutral-grip rope curl'],
-  ref: ['1658', 'https://gymvisual.com/animated-gifs/1658-cable-hammer-curl-with-rope-male.html', 'Cable Hammer Curl (with rope) male', false],
+  ref: ['', '', 'Cable Hammer Curl (with rope) male', false],
   bodyPart: 'Upper Arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',
   equipment: ['Cable machine (low pulley)', 'Rope attachment'],

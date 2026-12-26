@@ -11,14 +11,6 @@
       "Dumbbell eccentric step-down",
       "Heel-tap step-down"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1173712",
-      "title": "Dumbbell Step Down (male)",
-      "url": "https://gymvisual.com/videos/25259-dumbbell-step-down-male.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, step, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1173712, Dumbbell Step Down (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/25259-dumbbell-step-down-male.html"
-      },
       {
         "id": "lewis2015",
         "title": "Lewis, Foch, Luko, Loverro & Khuu 2015, differences in lower extremity and trunk kinematics between single leg squat and step down tasks (PLoS ONE 10(5):e0126258)",

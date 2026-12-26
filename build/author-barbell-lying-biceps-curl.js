@@ -1,5 +1,5 @@
-// Barbell Lying Biceps Curl (GymVisual #22098 "Barbell Lying Biceps Curl (male)"; page not readable here, movement from the
-// name and standard coaching): lying on the back on a mat, knees bent and feet flat. The upper arms rest on the floor along
+// Barbell Lying Biceps Curl:
+// lying on the back on a mat, knees bent and feet flat. The upper arms rest on the floor along
 // the sides of the trunk, elbows on the mat; underhand grip about shoulder width (40 cm between the handle centres). From
 // the bottom, with the bar just clear of the hips (forearms angled down toward the feet), both forearms curl the bar up
 // about the elbows, which stay on the floor, until the bar is over the chest and the forearms point back past vertical;

@@ -8,14 +8,6 @@
    "Single-leg heel raise off a step",
    "Step-edge calf raise (one leg)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11782",
-   "title": "Single Leg Calf Raise Off Step",
-   "url": "https://gymvisual.com/videos/11782-single-leg-calf-raise-off-step.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [],
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11782, Single Leg Calf Raise Off Step, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11782-single-leg-calf-raise-off-step.html"
-   },
    {
     "id": "heberlosier2017",
     "title": "Hébert-Losier, Wessman, Alricsson & Svantesson 2017, updated reliability and normative values for the standing heel-rise test in healthy adults (Physiotherapy; doi 10.1016/j.physio.2017.03.002; PubMed 28886865)",

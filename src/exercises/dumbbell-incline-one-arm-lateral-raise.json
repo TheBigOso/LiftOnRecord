@@ -11,14 +11,6 @@
       "Lean-on-bench one-arm lateral raise",
       "Side-lying incline lateral raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1368",
-      "title": "Dumbbell Incline One Arm Lateral Raise",
-      "url": "https://gymvisual.com/videos/1368-dumbbell-incline-one-arm-lateral-raise.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (middle deltoid)",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1368, Dumbbell Incline One Arm Lateral Raise, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/1368-dumbbell-incline-one-arm-lateral-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

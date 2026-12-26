@@ -1,4 +1,4 @@
-// Pike Hold (GymVisual #23858, page not readable; movement from the name and standard coaching): an inverted V held
+// Pike Hold: an inverted V held
 // isometrically: hands shoulder width on the floor, arms straight and in line with the trunk, hips high, legs straight on
 // the balls of the feet, head between the arms; the shoulders push the floor away. Hold with slow breathing. Bilateral.
 // Palms and feet planted (arm and leg contacts); the top pose is solved as in author-pike-push-up.js (root x / y / pitch:
@@ -11,7 +11,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'pike-hold';
 const meta = F8.spec({
-  id: ID, name: 'Pike Hold', url: 'https://gymvisual.com/videos/23858-pike-hold.html', camera: 'side',
+  id: ID, name: 'Pike Hold', url: '', camera: 'side',
   aliases: ['Pike plank hold', 'Downward-dog hold on the toes', 'Inverted V hold'], bodyPart: 'Shoulders', secondary: ['Upper Arms (triceps)', 'Waist (abdominals)', 'Upper back'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Isometric (overhead shoulder support in a pike)',
   muscles: { target: ['ant_deltoid*', 'lat_deltoid*'], synergist: ['triceps*', 'serratus*', 'upper_traps*'], stabilizer: ['core', 'quads*', 'forearm_flexors*', 'calves*'] },

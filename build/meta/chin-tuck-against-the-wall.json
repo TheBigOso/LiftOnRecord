@@ -7,14 +7,6 @@
    "Standing cervical retraction against a wall",
    "Wall head retraction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15972",
-   "title": "Chin Tuck against the Wall (male)",
-   "url": "https://gymvisual.com/videos/15972-chin-tuck-against-the-wall-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Neck (deep neck flexors)",
   "secondaryBodyParts": [
@@ -134,13 +126,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15972, Chin Tuck against the Wall (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/15972-chin-tuck-against-the-wall-male.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or tingling occurs.",

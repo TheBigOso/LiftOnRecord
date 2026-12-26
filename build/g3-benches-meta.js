@@ -3,7 +3,7 @@
 const G = require('./families/g3-meta');
 const S = {};
 const add = (spec) => { S[spec.id] = spec; };
-const gv = (n, slug, title, gif = false) => [String(n).padStart(6, '0').slice(-6), `https://gymvisual.com/${gif ? 'animated-gifs' : 'videos'}/${n}-${slug}.html`, title, false];
+const gv = (n, slug, title, gif = false) => [String(n).padStart(6, '0').slice(-6), '', title, false];
 
 /* ---------------- 45-degree back extensions ---------------- */
 const HYPER_PH = (hold) => [
@@ -226,7 +226,7 @@ add(DEC({ id: 'barbell-decline-pullover', name: 'Barbell Decline Pullover', alia
   mistakes: [['Bending the elbows a lot (turns into a triceps extension)', 'Keep a small fixed elbow bend.'], ['Going too deep', 'Stop with the upper arms about level with the floor.'], ['Arching the back off the bench', 'Keep the ribs down.'], ['Too heavy a bar', 'Start with an empty bar.']],
   kin: [['Shoulder flexion', 'From arms vertical to arms about level with the floor overhead (clinical opinion)'], ['Elbow', 'Small fixed bend (clinical opinion)'], ['Muscles', 'Pectoralis and latissimus both active in the pullover (Campos 2014)', ['campos2014']]],
   sources: ['campos2014', 'washif2016'], safety: DEC_SAFE({ cautions: DEC_SAFE().cautions.concat(['Shoulder: the overhead stretch loads the shoulder joint; skip with a history of instability (clinical opinion).']), regressions: ['Dumbbell pullover on a flat bench.'], progressions: ['Slower lowering.'] }) }));
-add(DEC({ id: 'band-decline-close-grip-press', name: 'Band Decline Close Grip Press', aliases: ['Banded decline close-grip press', 'Decline close-grip band press'], ref: [ '025241', 'https://gymvisual.com/videos/25241-band-decline-close-grip-press-male.html', 'Band Decline Close grip Press', false ], bodyPart: 'Upper arms and chest (triceps, chest)', equipment: ['Decline bench', 'Resistance bands with handles'], mechanics: 'Compound (elbow extension, shoulder flexion)',
+add(DEC({ id: 'band-decline-close-grip-press', name: 'Band Decline Close Grip Press', aliases: ['Banded decline close-grip press', 'Decline close-grip band press'], ref: [ '025241', '', 'Band Decline Close grip Press', false ], bodyPart: 'Upper arms and chest (triceps, chest)', equipment: ['Decline bench', 'Resistance bands with handles'], mechanics: 'Compound (elbow extension, shoulder flexion)',
   muscles: { target: ['triceps*', 'pec*'], synergist: ['ant_deltoid*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },
   notes: { triceps: 'A close grip shifts pressing work toward the triceps (Saeterbakken 2021 on grip width).', pec: 'The decline biases the lower chest (Rodriguez-Ridao 2020).' },
   phases: DEC_PH('Lie on the decline bench, feet hooked under the roller; a band handle in each hand at the lower chest, hands close, bands tied to a rack beyond the head end.', 'Breathe in and lower the handles to the lower chest, elbows close to the sides.', 'Pause just above the chest.', 'Breathe out and press straight up until the arms are straight, hands close.', 'Arms straight, not locked; repeat.'),
@@ -357,7 +357,7 @@ add({ id: 'lying-neck-flexion', name: 'Lying Neck Flexion', aliases: ['Supine ne
   guides: [{ id: 'headPath', kind: 'path', joint: 'head_c1', from: 0.8, to: 2.2, label: 'Head path' }] });
 
 /* ---------------- kneeling curls over a pad / ball ---------------- */
-add(PRE({ id: 'band-kneeling-preacher-curl', name: 'Band Kneeling Preacher Curl', aliases: ['Kneeling banded preacher curl', 'Band preacher curl, kneeling'], ref: [ '009456', 'https://gymvisual.com/videos/9456-band-kneeling-preacher-curl-male.html', 'Band Kneeling Preacher Curl', false ], equipment: ['Preacher pad (kneeling)', 'Resistance band'],
+add(PRE({ id: 'band-kneeling-preacher-curl', name: 'Band Kneeling Preacher Curl', aliases: ['Kneeling banded preacher curl', 'Band preacher curl, kneeling'], ref: [ '009456', '', 'Band Kneeling Preacher Curl', false ], equipment: ['Preacher pad (kneeling)', 'Resistance band'],
   muscles: BIC2, notes: { biceps: 'The band adds load as it stretches, most near the top; the pad fixes the upper arms in shoulder flexion (Attarieh 2025).' },
   phases: PRE_PH('Kneel on the low cushion behind the preacher pad, armpits on its top, upper arms flat on it; hold the band ends underhand, the band looped round a block on the floor in front of the pad.', 'Breathe out and curl the band ends up toward the shoulders, elbows on the pad.', 'Squeeze with the forearms about vertical; the band is at its tightest.'),
   mistakes: [['Lifting the elbows off the pad', 'Keep the upper arms on the pad.'], ['Sitting back on the heels to pull', 'Stay tall on the knees, chest on the pad.'], ['Letting the band snap the hands down', 'Lower in 2-3 s.'], ['Bending the wrists back', 'Keep the wrists straight.']],

@@ -7,14 +7,6 @@
    "Swiss ball pullover",
    "Table-top dumbbell pullover on a ball"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13790",
-   "title": "Dumbbell Lying Pullover on Exercise Ball",
-   "url": "https://gymvisual.com/videos/13790-dumbbell-lying-pullover-on-exercise-ball.html",
-   "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13790, Dumbbell Lying Pullover on Exercise Ball, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13790-dumbbell-lying-pullover-on-exercise-ball.html"
-   },
    {
     "id": "campos2014",
     "title": "Campos and Silva 2014, comparison of electromyographic activity during the bench press and barbell pullover exercises (Motriz 20(2):200-205)",

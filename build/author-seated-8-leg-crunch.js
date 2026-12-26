@@ -1,4 +1,4 @@
-// Seated 8 Leg Crunch (GymVisual #9323; page not readable here, movement from the name and standard coaching): seated on a
+// Seated 8 Leg Crunch: seated on a
 // mat leaning back on the hands (planted behind the hips), legs together with the knees softly bent and the feet off the
 // floor. The feet trace a sideways figure 8 in the air: they sweep to the left, rising as the knees draw in toward the chest
 // (crunch), cross the middle low and long, sweep to the right and rise again, and cross back. The feet never touch down.
@@ -8,7 +8,7 @@ const { r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'seated-8-leg-crunch', name: 'Seated 8 Leg Crunch', url: 'https://gymvisual.com/videos/9323-seated-8-leg-crunch.html',
+  id: 'seated-8-leg-crunch', name: 'Seated 8 Leg Crunch', url: '',
   aliases: ['Seated figure-8 legs', 'Figure-eight leg crunch', 'Seated leg figure 8'],
   bodyPart: 'Waist (abdominals, obliques)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Continuous hip flexion and side-to-side leg sweep (figure 8) with a small trunk curl', plane: 'Multiplanar', laterality: 'Bilateral', side: 'bilateral',

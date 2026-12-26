@@ -1,5 +1,5 @@
-// Ring Elevated Pike Push-up from deficit (GymVisual #20633; page not readable here, movement from the name and standard
-// coaching): the feet hang in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js
+// Ring Elevated Pike Push-up from deficit:
+// the feet hang in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js
 // 'cradle') about 55 cm off the floor, the hands on two low blocks (15 cm, the deficit) a little wider than the shoulders,
 // hips piked about 95 degrees with straight legs. Bend the elbows back and lower the head between the blocks below hand
 // level, then press back to straight arms. Each key solves root x / y / pitch: top = straight arms with the trunk close

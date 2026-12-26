@@ -8,7 +8,7 @@ const H = require('./hips');
 const EQ = require('./equip');
 const K = require('./b4-squats2');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 // one kettlebell in one hand (grip 'handle': the bell hangs past the knuckles, as the player draws it)
 const kbProp = (side, id) => ({ id: id || `kb${side.toUpperCase()}`, kind: 'kettlebell', size: [EQ.KB.width, EQ.KB.bell, EQ.KB.bell], attach: { joint: `wrist_${side}`, grip: 'handle' } });
 

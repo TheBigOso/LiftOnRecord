@@ -1,4 +1,4 @@
-// Glute Ham Sit-up (GymVisual #16379; page not readable here, movement from the name and standard coaching): the GHD
+// Glute Ham Sit-up: the GHD
 // sit-up. Sitting on the round pad of a glute-ham developer facing the foot plate, ankles hooked under the rollers (soles
 // on the plate, planted), knees soft, arms crossed on the chest. Lean back with a long trunk to a little below
 // horizontal, then sit up past upright. Built by build/families/b8-61.js ghd (mode 'situp'). Bilateral.

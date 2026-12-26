@@ -1,4 +1,4 @@
-// V Flutter Kick (GymVisual #20183; page not readable here, movement from the name and standard coaching). Bilateral,
+// V Flutter Kick. Bilateral,
 // alternating: lying on the back, fold up into a V-sit (balanced on the buttocks, trunk about 50 degrees and straight legs
 // about 42 degrees off the floor, arms reaching forward beside the legs), then make small quick alternating up-and-down
 // kicks with straight legs and pointed toes while the trunk holds still; lower both ends to the mat. Poses built like

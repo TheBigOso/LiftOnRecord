@@ -1,5 +1,5 @@
-// Weighted Plate Overhead Reverse Lunge (GymVisual #25138; page not readable here, movement from the name and standard
-// coaching): a 38 cm weight plate held overhead with straight arms, the hands on the rim at 3 and 9 o'clock (plate
+// Weighted Plate Overhead Reverse Lunge:
+// a 38 cm weight plate held overhead with straight arms, the hands on the rim at 3 and 9 o'clock (plate
 // flat-on to the front, just in front of the head). The right foot steps straight back onto its ball, lower until the
 // left (front) knee is about 90 degrees and the back knee is just above the floor, drive up through the front heel and
 // step back in; the plate stays locked out over the shoulders the whole time. The left foot stays planted. Built on
@@ -11,7 +11,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'weighted-plate-overhead-reverse-lunge', name: 'Weighted Plate Overhead Reverse Lunge', url: 'https://gymvisual.com/videos/25138-weighted-plate-overhead-reverse-lunge-male.html',
+  id: 'weighted-plate-overhead-reverse-lunge', name: 'Weighted Plate Overhead Reverse Lunge', url: '',
   aliases: ['Plate overhead reverse lunge', 'Overhead plate rear lunge', 'Overhead reverse lunge with plate'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders', 'Core'], equipment: ['Weight plate'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle; isometric overhead hold)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

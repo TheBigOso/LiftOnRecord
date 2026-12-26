@@ -1,5 +1,5 @@
-// Cable One Arm Twisting Seated Row (GymVisual 4351, Cable one arm twisting seated row; movement reference only, page not
-// readable): seated on a box facing a low pulley, feet braced on a box foot plate (planted leg contacts), hips square.
+// Cable One Arm Twisting Seated Row:
+// seated on a box facing a low pulley, feet braced on a box foot plate (planted leg contacts), hips square.
 // The right hand holds a D-handle (cable attachment 'handle', neutral thumbs-up grip). At the reach the arm is long, the
 // right shoulder blade forward and the chest turned to the left (upper-back rotation, trunk about 15 degrees forward of
 // upright); the handle is rowed to the side of the stomach as the chest turns back past square to the right and the

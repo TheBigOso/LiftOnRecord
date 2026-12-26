@@ -1,5 +1,5 @@
-// Dumbbell Standing Driver (GymVisual #15726; page not read, movement from the name; the "driver" is usually done with a
-// plate): standing tall, feet hip width (planted), knees soft. One dumbbell is held by its ends in both hands (attach.with),
+// Dumbbell Standing Driver:
+// standing tall, feet hip width (planted), knees soft. One dumbbell is held by its ends in both hands (attach.with),
 // arms long in front at shoulder height. The dumbbell turns like a steering wheel about a quarter turn to the right (left
 // hand up, right hand down), back through level, a quarter turn to the left, and back to level; the arms stay at shoulder
 // height and the trunk stays square. Bilateral.

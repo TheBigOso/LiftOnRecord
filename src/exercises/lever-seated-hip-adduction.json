@@ -5,20 +5,12 @@
   },
   "exercise": {
     "id": "lever-seated-hip-adduction",
-    "name": "Lever Seated Hip Adduction",
+    "name": "Machine Seated Hip Adduction",
     "aliases": [
       "Hip adduction machine",
       "Inner thigh machine",
       "Seated adductor machine"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4241",
-      "title": "Lever Seated Hip Adduction",
-      "url": "https://gymvisual.com/videos/4241-lever-seated-hip-adduction.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com refused the request), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (adductors)",
     "secondaryBodyParts": [],
@@ -146,13 +138,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #4241, Lever Seated Hip Adduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/4241-lever-seated-hip-adduction.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or tingling occurs.",

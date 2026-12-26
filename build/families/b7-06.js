@@ -1,7 +1,7 @@
 // Batch 7 package b7-06 (mostly cable shoulder, triceps and leg work): a compact meta writer on build/families/g3-meta.js
 // and a key / timeline / loop-check engine on eq-cable.js, equip.js and hips.js, without changing any of them.
-//  - writeMeta(spec): builds build/meta/<id>.json from a compact spec (five phases given as [id, label, seconds, cue]; the
-//    GymVisual reference block, activation curves, camera and checks come out the same way every time). Sources are
+//  - writeMeta(spec): builds build/meta/<id>.json from a compact spec.
+// Sources are
 //    copied by id from the meta files already in the repo.
 //  - setArm / armC: arm channels set directly (plane, elev, axial, elbow flex, pron, wrist flex / dev, shoulder girdle).
 //  - seq(poseAt, n): key poses at f = 0 .. 1 (start .. peak); assemble(): the loop from the meta's five phases (setup at
@@ -35,7 +35,7 @@ const CABLE_SAFETY = [
 //   [[mistake, fix]], kin [[measure, norm, sources]], sources [ids], safety {cautions, modify, regressions, progressions},
 //   camera, cameraOver, planted, still, measure [name, min, max], level {muscle: peak}, guides, noCable }
 function writeMeta(spec) {
-  const productRef = spec.url.match(/\/(\d+)-/)[1];
+  const productRef = (spec.url.match(/\/(\d+)-/) || [])[1];
   const br = spec.breaths || ['natural', 'exhale', 'hold', 'inhale', 'natural'], ef = spec.efforts || [0.15, 0.85, 1, 0.6, 0.15];
   let t = 0;
   const phases = spec.phases.map(([id, label, dur, cue], i) => { const s = t; t = +(t + dur).toFixed(2); return [id, label, +s.toFixed(2), t, br[i], ef[i], cue]; });
@@ -47,7 +47,7 @@ function writeMeta(spec) {
     planted: spec.planted || ['leg_r', 'leg_l'], still: spec.still || [], measure: spec.measure[0], camera: spec.camera || 'threeQuarter',
   });
   m.checks.measure = { name: spec.measure[0], min: spec.measure[1], max: spec.measure[2] };
-  fs.writeFileSync(path.join(META, `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

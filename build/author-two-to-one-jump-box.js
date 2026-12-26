@@ -1,4 +1,4 @@
-// 2 to 1 Jump Box (GymVisual #420813): stand facing a 30 cm plyo box, countermovement dip with an arm swing,
+// 2 to 1 Jump Box: stand facing a 30 cm plyo box, countermovement dip with an arm swing,
 // two-foot takeoff, land on the right foot on the box, stick, stand tall, step down backwards, reset.
 const L = require('./lib');
 const { R, V, Q, rig, r1, clone, fk, solvePose, obj } = L;

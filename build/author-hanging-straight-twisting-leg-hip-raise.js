@@ -1,5 +1,5 @@
-// Hanging Straight Twisting Leg Hip Raise (GymVisual #22774; page not readable here, movement from the name and standard
-// coaching): dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. The straight
+// Hanging Straight Twisting Leg Hip Raise:
+// dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders. The straight
 // legs rise together up and across toward one side past level while the pelvis curls up and turns toward that side (the
 // hip on that side lifts toward the ribs); the shoulders stay square to the bar. Lower slowly to a still centre hang,
 // then the other side. Bilateral, alternating sides in one loop. Hands planted; root, roll and spine twist solved per key
@@ -10,7 +10,7 @@ const C = require('./families/b8-62');
 
 const ID = 'hanging-straight-twisting-leg-hip-raise';
 const meta = F.meta({
-  id: ID, name: 'Hanging Straight Twisting Leg Hip Raise', url: 'https://gymvisual.com/videos/22774-hanging-straight-twisting-leg-hip-raise.html',
+  id: ID, name: 'Hanging Straight Twisting Leg Hip Raise', url: '',
   aliases: ['Hanging oblique straight leg raise', 'Hanging twisting leg raise', 'Hanging side straight leg hip raise'], bodyPart: 'Waist (obliques, abs)', secondary: ['Hip flexors', 'Forearms (grip)', 'Lats and shoulders (hang)'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (hip flexion with spinal flexion and rotation in a hang)', plane: 'Transverse', side: 'bilateral', cam: 'front',
   muscles: { target: ['core', ...F.both('obliques')], synergist: F.both('hip_flexors', 'quads'), stabilizer: F.both('lats', 'forearm_flexors', 'rhomboids_midtrap', 'serratus'), lengthened: F.both('hamstrings') },

@@ -1,4 +1,4 @@
-// Dumbbell Prone W Raise (GymVisual #18431; page not read, movement from the name): adjustable bench with the back pad at
+// Dumbbell Prone W Raise: adjustable bench with the back pad at
 // 45 degrees; straddle the seat and lie chest-down on the pad, chin just over the top, balls of the feet planted behind
 // (the chest-supported row set-up). The arms hang straight down beside the pad, palms facing in. The shoulder blades draw
 // back and down while the elbows bend back and out and the forearms rotate up, into a W: upper arms about 50 degrees out

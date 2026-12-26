@@ -15,14 +15,6 @@
    "Seated overhand dumbbell curl",
    "Seated pronated curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9930",
-   "title": "Dumbbell Seated Reverse Grip Biceps Curl (male)",
-   "url": "https://gymvisual.com/animated-gifs/9930-dumbbell-seated-reverse-grip-biceps-curl.html",
-   "listing": "Animated GIF (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "equipment": [
    "Dumbbell",
    "Flat bench"
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9930, Dumbbell Seated Reverse Grip Biceps Curl, animated gif (movement reference only)",
-    "url": "https://gymvisual.com/animated-gifs/9930-dumbbell-seated-reverse-grip-biceps-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29; PMC3737788)",

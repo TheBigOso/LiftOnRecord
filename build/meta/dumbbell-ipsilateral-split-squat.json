@@ -8,14 +8,6 @@
    "One-dumbbell split squat, same side",
    "Single-arm dumbbell split squat (ipsilateral)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10115",
-   "title": "Dumbbell Ipsilateral Split Squat",
-   "url": "https://gymvisual.com/animated-gifs/10115-dumbbell-ipsilateral-split-squat.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -166,11 +158,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10115, Dumbbell Ipsilateral Split Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10115-dumbbell-ipsilateral-split-squat.html"
-   },
    {
     "id": "song2023",
     "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

@@ -1,4 +1,4 @@
-// Prone Y Raise (GymVisual #15723; page not readable here, movement from the name and standard coaching): prone on a
+// Prone Y Raise: prone on a
 // mat, forehead just off the mat, legs long. The straight arms lie overhead at about 45 degrees out from the head line (a
 // Y) with the thumbs pointing up. The shoulder blades set back and down and the arms lift a hand's height off the mat
 // (prone full-can / Y raise, Ekstrom 2003), hold 2 s, lower. Chest, pelvis and legs stay on the mat (the root is the

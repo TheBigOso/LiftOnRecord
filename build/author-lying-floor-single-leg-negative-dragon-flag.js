@@ -1,5 +1,5 @@
-// Lying Floor Single Leg Negative Dragon Flag (GymVisual #20639; page not readable here, movement from the name and
-// standard coaching): the eccentric dragon flag done on the floor with one knee bent (a regression). Supine on a mat, head
+// Lying Floor Single Leg Negative Dragon Flag:
+// the eccentric dragon flag done on the floor with one knee bent (a regression). Supine on a mat, head
 // toward -X just in front of a sturdy box, hands gripping the box's sides (planted hand contacts). Start balanced on the
 // upper back with the body nearly vertical, the right leg straight and the left knee bent; lower the rigid line from the
 // shoulders to the right foot slowly (about 4 s) until the straight leg hovers just above the floor, then tuck both knees
@@ -13,7 +13,7 @@ const DBH = require('./families/dumbbell');
 const F = require('./families/b6-20');
 const { derive } = require('./families/b8-60');
 const meta = derive('negative-dragon-flag', {
-  id: 'lying-floor-single-leg-negative-dragon-flag', name: 'Lying Floor Single Leg Negative Dragon Flag', url: 'https://gymvisual.com/videos/20639-lying-floor-single-leg-negative-dragon-flag.html',
+  id: 'lying-floor-single-leg-negative-dragon-flag', name: 'Lying Floor Single Leg Negative Dragon Flag', url: '',
   aliases: ['Single-leg dragon flag negative on the floor', 'Floor one-leg eccentric dragon flag', 'Bent-knee single-leg dragon flag lowering', 'Single-leg floor dragon flag negative'],
   equipment: ['Mat', 'Plyo box or other sturdy anchor behind the head', 'Body weight'], difficulty: 'Advanced',
   cues: [['setup', 'Lie on the mat, head just in front of a sturdy box, hands gripping its sides. Roll up onto the upper back with the body vertical, one leg straight and the other knee bent.'], ['lower', 'Lower the body slowly in one rigid line from the shoulders, keeping the bent knee where it is.'], ['bottom', 'Stop with the straight leg just above the floor; no arching.'], ['tuck', 'Bend both knees in and roll back up onto the upper back.'], ['extend', 'Straighten back to vertical, the same knee bent, for the next lowering.']],

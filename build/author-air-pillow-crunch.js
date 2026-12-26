@@ -1,5 +1,5 @@
-// Air Pillow Crunch (GymVisual 19423, movement reference only; the page could not be read, so the movement is read from the
-// name as a crunch on an air cushion / balance pad under the low back). Supine with a round air cushion (about 32 cm,
+// Air Pillow Crunch.
+// Supine with a round air cushion (about 32 cm,
 // 5 cm high) under the low back and pelvis, knees bent about 90 degrees, feet flat (planted), fingertips lightly behind
 // the head, elbows wide. Curl the head, shoulders and shoulder blades up, squeeze, lower: shoulder blades first, head last.
 // The pelvis rests on the cushion and stays still. Crunch machinery from author-crunch.js (core-a lie, plantFeet, cradle);

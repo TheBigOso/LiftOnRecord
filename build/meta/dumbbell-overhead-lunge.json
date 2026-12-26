@@ -7,14 +7,6 @@
    "One-arm dumbbell overhead lunge",
    "Waiter lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "509512",
-   "title": "Dumbbell Single Arm Overhead Lunge",
-   "url": "https://gymvisual.com/videos/11824-dumbbell-single-arm-overhead-lunge.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -176,11 +168,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #509512, Dumbbell Single Arm Overhead Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11824-dumbbell-single-arm-overhead-lunge.html"
-   },
    {
     "id": "lopez2023",
     "title": "López-de-Celis, Labata-Lezaun et al. 2023, effect of load distribution on trunk muscle activity with lunge exercises in amateur athletes (Healthcare 11(6):916)",

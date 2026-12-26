@@ -1,5 +1,5 @@
-// Barbell Shoulder Grip Upright Row (GymVisual #14124 "Barbell Shoulder Grip Upright Row (male)"; page not readable here,
-// movement from the name and standard coaching): standing tall, feet about hip width and planted, knees soft, overhand grip
+// Barbell Shoulder Grip Upright Row:
+// standing tall, feet about hip width and planted, knees soft, overhand grip
 // about shoulder width (46 cm between the handle centres), the bar hanging at arm's length against the front of the thighs.
 // Leading with the elbows, the bar travels straight up close to the body to the lower chest while the elbows rise out to
 // the sides to about shoulder height, above the wrists; short pause; lower along the same path under control. The trunk

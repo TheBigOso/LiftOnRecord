@@ -7,14 +7,6 @@
    "Rear lunge reach",
    "Reverse lunge with arms overhead"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14104",
-   "title": "Bodyweight Reverse Lunge with Overhead Reach",
-   "url": "https://gymvisual.com/videos/14104-bodyweight-reverse-lunge-with-overhead-reach-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14104, Bodyweight Reverse Lunge with Overhead Reach, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14104-bodyweight-reverse-lunge-with-overhead-reach-male.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

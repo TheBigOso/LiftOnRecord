@@ -8,14 +8,6 @@
    "Around the world leg circles",
    "Leg rainbows (lying)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9012",
-   "title": "Lying Around the World",
-   "url": "https://gymvisual.com/videos/9012-lying-around-the-world.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -139,11 +131,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9012, Lying Around the World, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/9012-lying-around-the-world.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

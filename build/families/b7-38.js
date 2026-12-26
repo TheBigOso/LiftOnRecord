@@ -138,7 +138,6 @@ function spineSet(p, { lat = 0, rot = 0, flex = 0 } = {}, split = SPLIT) {
 }
 
 
-
 /* ---------------- Seated on the mat (as author-russian-twist.js): pelvis rolled back, long spine, knees bent ---------------- */
 // lean: trunk from vertical (deg); knee: knee angle with the feet planted (leg contacts) at footZ either side.
 const sitBottom = (W) => Math.min(CB.bottomOf(W, 'pelvis'), CB.bottomOf(W, 'buttock_r'), CB.bottomOf(W, 'buttock_l'));
@@ -216,7 +215,7 @@ function wrapPoses(poses) {
   }
 }
 function finish(ex, label, { measure = null, fns = {}, bad = [], pad = 3 } = {}) {
-  ex.exercise.reference.note = NOTE;
+
   wrapPoses(ex.poses);
   for (const p of Object.values(ex.poses)) delete p.__cost;
   if (measure) X.fitMeasure(ex, measure, pad);

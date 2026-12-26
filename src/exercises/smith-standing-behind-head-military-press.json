@@ -10,14 +10,6 @@
       "Smith machine standing behind-the-neck press",
       "Standing Smith behind-the-head press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22782",
-      "title": "Smith Standing Behind Head Military Press",
-      "url": "https://gymvisual.com/videos/22782-smith-standing-behind-head-military-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22782, Smith Standing Behind Head Military Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22782-smith-standing-behind-head-military-press.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

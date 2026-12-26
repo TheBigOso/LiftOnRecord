@@ -1,4 +1,4 @@
-// Smith Incline Wide Grip Bench Press (GymVisual; movement reference only, the page could not be read): the incline press
+// Smith Incline Wide Grip Bench Press: the incline press
 // (b5-bbpress.js lyingPress: back pad at 30 degrees, buttocks in the crease) with a wide overhand grip (84 cm between the
 // bar grips, about 2.3 times the shoulder-joint width), elbows out about 65 degrees from the trunk, bottom on the upper
 // chest 14 cm toward the feet from the shoulder joints, and a vertical Smith bar path through the touch point. Pegs 5 cm
@@ -6,7 +6,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'smith-incline-wide-grip-bench-press', name: 'Smith Incline Wide Grip Bench Press', base: 'smith-incline-close-grip-bench-press',
-  url: 'https://gymvisual.com/videos/25052-smith-incline-wide-grip-bench-press-male.html',
+  url: '',
   aliases: ['Smith machine incline wide-grip bench press', 'Smith incline wide-grip press'],
   set: {
     'exercise.bodyPart': 'Chest', 'exercise.secondaryBodyParts': ['Front of the shoulders', 'Triceps'],

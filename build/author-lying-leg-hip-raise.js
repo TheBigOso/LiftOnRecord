@@ -1,5 +1,5 @@
-// Lying Leg Hip Raise (GymVisual #5283; page not readable here, movement from the name: the classic flat-bench leg-hip
-// raise). Bilateral: supine on a flat bench with the glutes near its end, hands gripping the sides of the pad behind the
+// Lying Leg Hip Raise.
+// Bilateral: supine on a flat bench with the glutes near its end, hands gripping the sides of the pad behind the
 // head (planted hands), legs straight and together, held out level with a slight drop below the bench line. Raise the
 // straight legs to vertical, then curl the pelvis up off the bench so the feet drive toward the ceiling; pause, roll the
 // pelvis back down slowly and lower the legs to the start. The upper back and head stay on the pad (the pelvis curl is

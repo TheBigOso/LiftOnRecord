@@ -1,5 +1,5 @@
-// Bodyweight Standing Romanian Deadlift (GymVisual #16610; page not readable here, movement from the name and standard
-// coaching): feet hip width, soft knees, arms long with the hands in front of the thighs. Hinge at the hips with a
+// Bodyweight Standing Romanian Deadlift:
+// feet hip width, soft knees, arms long with the hands in front of the thighs. Hinge at the hips with a
 // neutral spine, the hips travelling back so the body stays balanced over the mid-foot, while the hands slide down the
 // front of the legs to about the shins (hip flexion about 100 degrees); stand tall again, squeezing the glutes. Both feet
 // planted. Bilateral. Hinge solve: b3-back hinge (as author-dumbbell-romanian-deadlift.js) without the dumbbells.
@@ -9,7 +9,7 @@ const { makeFamily } = require('./families/lunge');
 const B = require('./families/b3-back');
 
 const meta = F.meta({
-  id: 'bodyweight-standing-romanian-deadlift', name: 'Bodyweight Standing Romanian Deadlift', url: 'https://gymvisual.com/videos/16610-bodyweight-standing-romanian-deadlift-male.html',
+  id: 'bodyweight-standing-romanian-deadlift', name: 'Bodyweight Standing Romanian Deadlift', url: '',
   aliases: ['Bodyweight RDL', 'Hip hinge drill', 'Unloaded Romanian deadlift'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back (erector spinae)'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (hip hinge)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

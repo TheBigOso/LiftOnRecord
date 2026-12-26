@@ -1,5 +1,5 @@
-// Frog Reverse Hyperextension Tap on Floor (GymVisual #13587; page not readable here, movement from the name and standard
-// coaching): face down on a flat bench with the hips at its end, hands holding the sides, legs in a frog position (knees bent
+// Frog Reverse Hyperextension Tap on Floor:
+// face down on a flat bench with the hips at its end, hands holding the sides, legs in a frog position (knees bent
 // and out, heels together). Lower the legs until the toes tap the floor, then squeeze the glutes and lift the thighs to about
 // level with the bench; repeat. The same setup as frog-reverse-hyperextension-on-a-bench (g3-benches.frogReverseHyper) with
 // a deeper bottom so the feet reach the floor; that builder's "feet near the floor" check is replaced by a tap check here.
@@ -42,7 +42,7 @@ const HANG = r1(a);
 logs.length = 0;
 const ex = build(HANG);
 const other = logs.filter((m) => !/feet near the floor/.test(m) && !/FAIL [^:]+: *$/.test(m)).map((m) => m.replace(/feet near the floor;? ?/, '')).filter((m) => !/: *$/.test(m));
-ex.exercise.reference.note = B.NOTE;
+
 const low = lowAt(ex);
 const set = H.setKin(ex);
 set('Hip extension', 'setup', `${B.deg(ex.poses.k0.ch.hip_r.flex)} of hip flexion with the toes on the floor (${r1(low)} cm)`);

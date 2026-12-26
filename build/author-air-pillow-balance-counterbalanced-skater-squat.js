@@ -1,4 +1,4 @@
-// Air Pillow Balance Counterbalanced Skater Squat (GymVisual #19422; movement reference only, the page could not be read):
+// Air Pillow Balance Counterbalanced Skater Squat:
 // standing on the right foot on an air pillow (balance cushion, 6 cm), the left knee bent with the foot behind; squat on
 // the right leg while the left knee travels down and back behind the body toward the floor and the arms reach forward
 // as a counterbalance; trunk leans forward over the knee; stand. The centre of mass stays over the middle of the right
@@ -44,7 +44,7 @@ set('Free leg', 'setup', `Foot ${r1(-Wt.ankle_l.p[0])} cm behind the stance ankl
 set('Free leg', 'peak', `Back knee ${r1(Wb.knee_l.p[1])} cm above the floor, ${r1(-Wb.knee_l.p[0])} cm behind the stance ankle; foot ${r1(-Wb.ankle_l.p[0])} cm behind`);
 set('Knee alignment', 'setup', 'Knee over the foot'); set('Knee alignment', 'peak', `Knee ${r1(kneeLine(Wb))} cm outside the foot axis (over the 2nd-3rd toe)`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '2.0 s down, 0.3 s pause, 1.2 s up, 1.2 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const c0 = com(Wt), c1 = com(Wb);
 console.log(`Skater Squat on pillow: kneeL ${Wb.knee_l.p.map(r1)} ankleL ${Wb.ankle_l.p.map(r1)} hipL ${JSON.stringify(poses.bottom.ch.hip_l)} kneeLflex ${poses.bottom.ch.knee_l && poses.bottom.ch.knee_l.flex} top ${JSON.stringify(poses.stand.root.pos)} bottom ${JSON.stringify(poses.bottom.root.pos)} com top ${c0.map(r1)} bottom ${c1.map(r1)} dorsi ${r1(dorsiOf(Wb, 'r'))} pole ${JSON.stringify(legR.pole)} hipR ${JSON.stringify(poses.bottom.ch.hip_r)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 const pk = B.peak(ex);

@@ -1,4 +1,4 @@
-// Barbell Front Rack Lunge (GymVisual "Barbell Front Rack Lunge"; movement reference only): stand tall with a barbell in
+// Barbell Front Rack Lunge: stand tall with a barbell in
 // the front rack: the bar across the front delts just in front of the throat, resting in the fingers (hands a little wider
 // than the shoulders), elbows forward and up, wrists extended. Take a long step forward with the right foot and land heel
 // first while the left heel rolls up onto the ball of the foot; lower with the trunk upright until the front knee is about
@@ -49,7 +49,6 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.8, pose: 'unload' }, { t: 3.85, pose: 'dn48' }, { t: 3.9, pose: 'dn32' }, { t: 3.95, pose: 'dn16' }, { t: 4.0, pose: 'rollDown' }, { t: 4.15, pose: 'swingBack' }, { t: 4.35, pose: 'preLand' }, { t: 4.5, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [RACK.prop()], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 // whole-loop checks: the bar rests on the front delts (skipped for the clearance sweep, then measured on its own), clear of
 // the head, chest and legs; grip width constant; plates off the floor; feet planted while weighted

@@ -1,4 +1,4 @@
-// Butterfly Pull-up (GymVisual #11871; page not readable here, movement from the name and standard coaching): the
+// Butterfly Pull-up: the
 // cyclic CrossFit kipping pull-up on a free-standing bar, overhand grip a little wider than the shoulders. From the hang
 // the body swings into an arch (chest through, legs back), the hips snap forward into a hollow while the arms pull, the
 // chin clears the bar, then the athlete pushes away from the bar and falls back into the next arch, so the body traces a
@@ -10,7 +10,7 @@ const { B, PULL } = F;
 
 const ID = 'butterfly-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Butterfly Pull-up', url: 'https://gymvisual.com/videos/11871-butterfly-pull-up.html',
+  id: ID, name: 'Butterfly Pull-up', url: '',
   aliases: ['Butterfly kipping pull-up', 'Butterfly kip', 'Cycling kipping pull-up'], bodyPart: 'Back (lats)', secondary: ['Arms (biceps, forearms)', 'Abdominals and hip flexors', 'Shoulders'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound, ballistic (kip: hip drive with shoulder extension and elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...F.both('lats', 'biceps'), 'core'], synergist: F.both('rhomboids_midtrap', 'post_deltoid', 'pec', 'hip_flexors', 'forearm_flexors'), stabilizer: F.both('obliques', 'triceps', 'infraspinatus', 'serratus', 'spinal_extensors', 'glute_max'), lengthened: [] },

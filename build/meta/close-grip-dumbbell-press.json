@@ -7,14 +7,6 @@
    "Crush press",
    "Close grip DB bench press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "029612",
-   "title": "Dumbbell Close grip Press",
-   "url": "https://gymvisual.com/videos/5273-dumbbell-close-grip-press.html",
-   "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #029612, Dumbbell Close grip Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5273-dumbbell-close-grip-press.html"
-   },
    {
     "id": "saeterbakken2021",
     "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

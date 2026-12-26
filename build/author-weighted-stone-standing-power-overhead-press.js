@@ -1,4 +1,4 @@
-// Weighted Stone Standing Power Overhead Press (GymVisual #25182; page not read, movement from the name): a push press with
+// Weighted Stone Standing Power Overhead Press: a push press with
 // a light round stone. Standing, feet hip width (planted), the stone held at the chest in both hands, palms on its sides,
 // elbows down in front. Brace, dip a short way by bending the knees (trunk upright), drive up hard through the legs and
 // press the stone straight up to locked arms overhead, hold, then lower it to the chest absorbing with the knees.

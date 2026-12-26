@@ -1,4 +1,4 @@
-// Seated Frog Half to Full Sit-up (GymVisual #17636; page not readable here, movement from the name and standard coaching):
+// Seated Frog Half to Full Sit-up:
 // supine on the mat with frog legs (soles of the feet together close to the body, knees dropped open, feet on their outer
 // edges, as author-frog-crunch.js) and the fingertips lightly behind the head, elbows wide. Curl up and sit halfway (trunk
 // about 45 degrees from the floor), pause, keep curling all the way up until the trunk is near vertical, then roll back down

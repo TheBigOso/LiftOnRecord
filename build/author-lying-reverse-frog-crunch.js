@@ -1,5 +1,5 @@
-// Lying Reverse Frog Crunch (GymVisual #15758, female; page not readable here, movement from the name and standard
-// coaching): supine on a mat, arms long by the sides with the palms down (planted), legs in a frog position (soles of the
+// Lying Reverse Frog Crunch:
+// supine on a mat, arms long by the sides with the palms down (planted), legs in a frog position (soles of the
 // feet together, knees dropped out to the sides) lifted just off the mat. Draw the frog legs up toward the chest and keep
 // going by curling the pelvis off the mat (a reverse crunch), pause, then roll the pelvis down and lower the feet until
 // they hover just off the mat. Upper back, shoulders and head stay down (pelvis curl about a locked T6, b6-13 curler as
@@ -11,7 +11,7 @@ const F = require('./families/b6-13');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'lying-reverse-frog-crunch', name: 'Lying Reverse Frog Crunch', url: 'https://gymvisual.com/videos/15758-lying-reverse-frog-crunch-female.html',
+  id: 'lying-reverse-frog-crunch', name: 'Lying Reverse Frog Crunch', url: '',
   aliases: ['Frog-leg reverse crunch', 'Butterfly reverse crunch', 'Reverse frog crunch'],
   bodyPart: 'Hips (hip flexors, lower abdominals)', secondary: ['Waist (abdominals)', 'Adductors (lengthened)'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Hip flexion with posterior pelvic tilt (reverse crunch), frog-leg position', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

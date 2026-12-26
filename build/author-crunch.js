@@ -1,4 +1,4 @@
-// Crunch (GymVisual #027412, Crunch Floor). Bilateral: supine on a mat, knees bent about 90 degrees with the feet flat
+// Crunch. Bilateral: supine on a mat, knees bent about 90 degrees with the feet flat
 // (planted), fingertips lightly behind the head with the elbows wide. Curl the head, shoulders and shoulder blades off the
 // mat while the low back and pelvis stay down, squeeze briefly, then lower: shoulder blades first, head last.
 const L = require('./lib');

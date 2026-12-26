@@ -1,4 +1,4 @@
-// Cable Seated Rear Lateral Raise (GymVisual 1708; movement reference only, page not readable): seated on the end of a
+// Cable Seated Rear Lateral Raise: seated on the end of a
 // flat bench between two cable towers, feet flat and close together (planted leg contacts), the trunk bent forward
 // about 50 degrees from the hips with a flat back. The cables cross under the legs from two low pulleys: the right hand
 // holds the D-handle from the left pulley and the left hand the one from the right. From the arms hanging beside the
@@ -11,7 +11,7 @@ const K3 = require('./families/b4-shoulders3');
 
 const ID = 'cable-seated-rear-lateral-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Seated Rear Lateral Raise', url: 'https://gymvisual.com/animated-gifs/1708-cable-seated-rear-lateral-raise.html',
+  id: ID, name: 'Cable Seated Rear Lateral Raise', url: '',
   aliases: ['Seated bent-over cable rear lateral raise', 'Seated crossed-cable rear delt raise', 'Cable seated bent-over reverse fly'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Lower back (isometric)'], equipment: ['Cable machine (two low pulleys)', 'D-handles', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

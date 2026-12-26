@@ -1,4 +1,4 @@
-// 3 Point Standing Hops (GymVisual #768012): small two-foot hops from a center spot to three points,
+// 3 Point Standing Hops: small two-foot hops from a center spot to three points,
 // center -> left -> center -> forward -> center -> right -> center, facing forward the whole time.
 // About 30 cm per hop, 2 hops per second, arms bent in front of the chest, soft landings with a quick rebound.
 // Two rounds per 6 s loop; the loop starts and ends at the bottom of a center landing, so it is seamless.
@@ -270,7 +270,6 @@ kin[5].setup = `Touchdown at ${T.touch} s, toe-off at ${T.toe} s of each hop`; k
 const flightRise = poses.hop1_CL_apex.root.pos[1] - poses.hop1_CL_toe.root.pos[1];
 kin[6].setup = `Hip lowest at mid-contact, ${Math.round(stats.rise)} cm below the top of the flight`; kin[6].peak = `Hip about ${Math.round(flightRise)} cm above its take-off height; feet about ${Math.round(stats.apexClear)} cm off the floor at the top`;
 kin[7].setup = `Trunk ${d0(trunkLean(poses.mid_C))} forward at the bottom of a landing`; kin[7].peak = `${d0(trunkLean(poses.hop1_CL_apex))} in the air; pelvis never turns`;
-ex.exercise.reference.note = meta.exercise.reference.note;
 
 console.log(`3PSH: ${Object.keys(poses).length} poses, ${keyframes.length} keyframes, wrote ${L.write(ex)}`);
 console.log('  knee touch', kTouch.toFixed(1), 'mid', kMid.toFixed(1), 'max', stats.kneeLow.toFixed(1), ' ankle dorsi touch', dTouch.toFixed(1), 'mid', dMid.toFixed(1));

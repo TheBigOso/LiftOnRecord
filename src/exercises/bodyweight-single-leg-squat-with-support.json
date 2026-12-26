@@ -11,14 +11,6 @@
       "Supported pistol squat",
       "Single-leg squat holding straps"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18144",
-      "title": "Bodyweight Single Leg Squat with Support",
-      "url": "https://gymvisual.com/videos/18144-bodyweight-single-leg-squat-with-support-male.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18144, Bodyweight Single Leg Squat with Support, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18144-bodyweight-single-leg-squat-with-support-male.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

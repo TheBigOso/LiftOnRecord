@@ -1,4 +1,4 @@
-// Adductor Squeeze Sit Wall (GymVisual #25807; page not readable here, movement from the name and standard coaching): a
+// Adductor Squeeze Sit Wall: a
 // wall sit with a small soft ball squeezed between the knees. Back flat on the wall, feet hip width (ankle centres 26 cm
 // apart, toes forward) about one thigh length out; slide down to about 90 degrees of knee flexion with vertical shins, hold
 // while squeezing the ball, slide up. The ball is a body-mounted stability_ball between the knee joints (src/gear/

@@ -1,5 +1,5 @@
-// Kettlebell Wide Upright Row (GymVisual #17203; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing tall, feet about hip width, knees soft, a kettlebell in each
+// Kettlebell Wide Upright Row:
+// standing tall, feet about hip width, knees soft, a kettlebell in each
 // hand hanging in front of the thighs (handle grip, palms facing the body), hands wider than the shoulders. Leading with
 // the elbows, the bells travel up close to the body until the elbows reach about shoulder height, hands at the lower chest
 // and well outside the shoulders; 1.4 s up, 0.4 s pause, 2 s down. The wide grip keeps the elbow angle more open and the

@@ -1,5 +1,5 @@
-// Single Arm Push-up (on knees) (GymVisual #14458, movement reference only; page not readable, movement from the name and
-// standard coaching): a one-arm push-up from the knees. Knees on the mat a little apart, shins down, body straight from
+// Single Arm Push-up (on knees):
+// a one-arm push-up from the knees. Knees on the mat a little apart, shins down, body straight from
 // the knees to the head; the right hand is planted under the middle of the chest, the left arm lies along the side of the
 // body. Lower the chest toward the floor as one piece (the working elbow bends and tucks in, the trunk tilts slightly
 // toward the free side), then press back up. Knee plank from b6-14 makeKneePush (knees on their mat points, legs
@@ -15,7 +15,7 @@ const M = require('./families/b8-54');
 const ID = 'single-arm-push-up-on-knees';
 
 const meta = M.pushMeta({
-  id: ID, name: 'Single Arm Push-up (on knees)', url: 'https://gymvisual.com/videos/14458-single-arm-push-up-on-knees.html', knees: true,
+  id: ID, name: 'Single Arm Push-up (on knees)', url: '', knees: true,
   aliases: ['Kneeling one-arm push-up', 'One-arm knee push-up', 'Single-arm modified push-up'], side: 'right', laterality: 'Unilateral (one arm; switch sides)', difficulty: 'Intermediate',
   secondary: ['Upper Arms', 'Shoulders', 'Waist'], camera: 'threeQuarter',
   muscles: { target: ['pec_r', 'triceps_r', 'ant_deltoid_r'], synergist: ['serratus_r', 'obliques*'], stabilizer: ['core', 'rhomboids_midtrap_r', 'glute_max*', 'lats_r', 'rotator_cuff_r'] },

@@ -1,6 +1,5 @@
-// 45 degrees Arms Plank (GymVisual 22636, movement reference only; the page could not be read, so the movement is read from
-// the name as a high plank with the hands placed forward so the straight arms angle about 45 degrees to the floor: the
-// long-lever, extended-arm plank). Hands planted about shoulder width, on the balls of the feet, body in one line; hold
+// 45 degrees Arms Plank.
+// Hands planted about shoulder width, on the balls of the feet, body in one line; hold
 // with a steady brace (two key shapes a few millimetres apart give the breathing settle). Planted hands and feet; every
 // key solved with the push-up family (push.js makePush key: hip-ankle and shoulder-wrist distances, straight body line).
 const L = require('./lib');

@@ -1,5 +1,5 @@
-// Weighted Plate Lying Side Oblique Crunch (GymVisual #22091; page not readable here, movement from the name and
-// standard coaching): the oblique crunch with the knees dropped to the side, holding a plate. Supine on a mat, knees
+// Weighted Plate Lying Side Oblique Crunch:
+// the oblique crunch with the knees dropped to the side, holding a plate. Supine on a mat, knees
 // bent and both legs lowered to the left so they rest (the pelvis rolled about 70 degrees, upper back flat), a weight
 // plate hugged to the chest with both hands at 3 and 9 o'clock. Curl the head and shoulders straight up toward the
 // ceiling, squeeze, lower. Authored on this side (authoredSide right; the player mirrors). The pelvis roll is solved

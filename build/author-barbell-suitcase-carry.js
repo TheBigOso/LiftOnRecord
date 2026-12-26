@@ -1,4 +1,4 @@
-// Barbell Suitcase Carry (GymVisual "Barbell Suitcase Carry", movement reference only): one barbell held by its middle (its
+// Barbell Suitcase Carry: one barbell held by its middle (its
 // balance point) in the right hand at the side, neutral grip, the bar pointing front to back and level, arm long, shoulders
 // level; the left arm hangs relaxed. Walk forward with short, controlled steps (a half step, three full steps and a closing
 // step, about 1 m), trunk upright and not leaning away from or toward the bar, then stand with the feet together; the loop
@@ -30,7 +30,7 @@ const D = keyframes[keyframes.length - 1].t;
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.timeline = Object.assign({}, ex.timeline, { duration: D });
 ex.props = [X.barbell1Prop({ plateD: PLATE_D })];
-ex.exercise.reference.note = G.NOTE;
+
 const sw = X.sweep1(ex, { probe: (W, pz, t, o) => { const b = X.bar1At(W); o.tilt = Math.max(o.tilt ?? 0, Math.abs(Math.asin(Math.max(-1, Math.min(1, b.ax[1])))) * 180 / Math.PI); o.yaw = Math.max(o.yaw ?? 0, Math.abs(Math.asin(Math.max(-1, Math.min(1, b.ax[2])))) * 180 / Math.PI); } });
 const lr = F.report(ex), jump = P.jumps(ex), lim = G.limits(ex);
 const set = G.setKin(ex), Wm = L.fk(poses.k2swing, F.contacts), W0 = L.fk(poses.stand, F.contacts);

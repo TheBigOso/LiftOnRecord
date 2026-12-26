@@ -1,4 +1,4 @@
-// Seated Lean Back on a Chair (GymVisual #19335; page not readable here, movement from the name and standard coaching):
+// Seated Lean Back on a Chair:
 // sitting tall near the front of a chair, feet flat (planted), arms reaching forward at shoulder height. Keeping the back
 // long and the trunk braced, lean back from the hips toward the backrest (about 25-30 degrees, without touching it), hold,
 // then return to tall sitting using the abdominals. The buttocks stay on the seat (b5-cablepull.js leanTo); the arms keep
@@ -12,7 +12,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-lean-back-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Lean Back on a Chair', aliases: ['Chair lean back', 'Seated core lean-back', 'Seated hollow lean'],
-  ref: ['19335', 'https://gymvisual.com/videos/19335-seated-lean-back-on-a-chair-male.html', 'Seated Lean Back on a Chair', false],
+  ref: ['', '', 'Seated Lean Back on a Chair', false],
   bodyPart: 'Back', secondary: ['Abdominals', 'Hip flexors'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Compound (trunk and hip control)', plane: 'Sagittal',
   muscles: { target: ['core'], synergist: ['hip_flexors*', 'obliques*'], stabilizer: ['spinal_extensors*', 'ant_deltoid*', 'quads*'], lengthened: [] },
   notes: { core: 'Rectus abdominis holds the trunk as it leans back and pulls it upright again.', hip_flexors: 'Hold the pelvis and trunk against gravity as you lean back.', obliques: 'Brace the trunk.', spinal_extensors: 'Keep the back long (no slumping).', ant_deltoid: 'Hold the arms forward.', quads: 'Steady the thighs with the feet pressing into the floor.' },

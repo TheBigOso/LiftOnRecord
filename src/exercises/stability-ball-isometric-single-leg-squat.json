@@ -11,14 +11,6 @@
       "Stability ball wall sit on one leg",
       "Isometric single-leg wall ball squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21985",
-      "title": "Stability Ball Isometric Single Leg Squat",
-      "url": "https://gymvisual.com/videos/21985-stability-ball-isometric-single-leg-squat-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21985, Stability Ball Isometric Single Leg Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21985-stability-ball-isometric-single-leg-squat-male.html"
-      },
       {
         "id": "isosquat2016",
         "title": "Isometric squat at 20, 90 and 140 degrees: muscle activation by knee angle (PMC4967668)",

@@ -11,14 +11,6 @@
       "Counterbalanced skater squat on a bosu",
       "Bosu shrimp squat (arms forward)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19421",
-      "title": "Bosu Ball Balance Counterbalanced Skater Squat",
-      "url": "https://gymvisual.com/videos/19421-bosu-ball-balance-counterbalanced-skater-squat-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19421, Bosu Ball Balance Counterbalanced Skater Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19421-bosu-ball-balance-counterbalanced-skater-squat-male.html"
-      },
       {
         "id": "anderson2005",
         "title": "Anderson and Behm 2005, trunk muscle activity increases with unstable squat movements (Can J Appl Physiol 30(1):33-45)",

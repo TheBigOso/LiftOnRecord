@@ -11,14 +11,6 @@
       "Standing cable internal rotation at 90 degrees abduction",
       "Cable shoulder internal rotation catch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23110",
-      "title": "Cable 90 degrees Internal Rotation Catch",
-      "url": "https://gymvisual.com/videos/23110-cable-90-degrees-internal-rotation-catch-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (pectoral) and shoulders (internal rotators)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23110, Cable 90 degrees Internal Rotation Catch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23110-cable-90-degrees-internal-rotation-catch-male.html"
-      },
       {
         "id": "oyama2010",
         "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)",

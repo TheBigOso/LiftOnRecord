@@ -1,4 +1,4 @@
-// Barbell Hang Power Clean (GymVisual #21131; page not readable here, movement from the name and standard coaching): stand
+// Barbell Hang Power Clean: stand
 // tall holding the bar at the thighs (overhand, 58 cm between the handle centres, feet hip width, toes out 8 degrees);
 // push the hips back and slide the bar to just above the knees (the hang: shoulders over the bar, flat back); jump: hips,
 // knees and ankles extend onto the balls of the feet with a shrug, the bar rising close to the body to the lower chest

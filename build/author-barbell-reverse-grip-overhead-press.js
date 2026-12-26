@@ -1,5 +1,5 @@
-// Barbell Reverse Grip Overhead Press (GymVisual #20739, movement reference only; page not readable here, movement from
-// the name and standard coaching): standing strict press with an underhand (supinated) grip about shoulder width (50 cm
+// Barbell Reverse Grip Overhead Press:
+// standing strict press with an underhand (supinated) grip about shoulder width (50 cm
 // between the handle centres), palms facing the lifter, elbows in front of the bar and tucked: feet hip width and planted,
 // knees straight, glutes and trunk braced. The bar starts at the front of the shoulders, is pressed past the face
 // (chin back a little) to straight arms overhead with the bar over the shoulders and mid-foot, held 0.4 s, and lowered
@@ -13,7 +13,7 @@ const M8 = require('./families/b8-15');
 const PR = require('./families/b8-15-press');
 const ID = 'barbell-reverse-grip-overhead-press';
 const meta = M8.derive({
-  id: ID, base: 'barbell-half-kneeling-shoulders-press', name: 'Barbell Reverse Grip Overhead Press', url: 'https://gymvisual.com/videos/20739-barbell-reverse-grip-overhead-press-male.html',
+  id: ID, base: 'barbell-half-kneeling-shoulders-press', name: 'Barbell Reverse Grip Overhead Press', url: '',
   aliases: ['Underhand barbell overhead press', 'Supinated-grip barbell press', 'Reverse-grip military press'],
   equipment: ['Barbell'], secondaryBodyParts: ['Arms (triceps)', 'Upper back (trapezius)', 'Core'],
   cues: ['Underhand grip about shoulder width, palms facing you, bar at the top of the chest with the elbows in front of it. Feet hip width, knees straight, glutes squeezed and trunk braced.', 'Pull the chin back a little and press the bar straight up past the face; head comes through once the bar passes the forehead. No leg drive.', 'Arms straight, bar over the shoulders and mid-foot, ribs down, no backward lean.', null, null],

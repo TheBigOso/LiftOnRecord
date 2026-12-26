@@ -1,4 +1,4 @@
-// Barbell Lying Triceps Extension Skull Crusher (GymVisual #4994): lying face up on a flat bench (the barbell bench press base:
+// Barbell Lying Triceps Extension Skull Crusher: lying face up on a flat bench (the barbell bench press base:
 // glutes on the seat, upper back and head on the pad, feet planted). Overhand grip a little inside shoulder width (34 cm
 // between the handle centres). The upper arms are held still and vertical (see the GYM-239 note below),
 // and only the elbows bend: the bar arcs down until it is about 4 cm above the face over the forehead (the bottom elbow bend is solved

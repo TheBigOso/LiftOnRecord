@@ -1,5 +1,5 @@
-// Single Leg Deadlift Lunge (GymVisual #16351, female; page not readable here, movement from the name and standard
-// coaching). Bodyweight, hands on the hips: balanced on the left leg, hinge forward with a flat back while the free right
+// Single Leg Deadlift Lunge.
+// Bodyweight, hands on the hips: balanced on the left leg, hinge forward with a flat back while the free right
 // leg reaches back in line with the trunk; from the bottom, set the right foot down far behind on its ball while the trunk
 // rises, and sink straight into a reverse lunge (front knee about 90 degrees, back knee just above the floor); drive up
 // through the front heel and step the right foot back in beside the left. The left foot stays planted all loop. Authored
@@ -10,7 +10,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'single-leg-deadlift-lunge', name: 'Single Leg Deadlift Lunge', url: 'https://gymvisual.com/videos/16351-single-leg-deadlift-lunge-female.html',
+  id: 'single-leg-deadlift-lunge', name: 'Single Leg Deadlift Lunge', url: '',
   aliases: ['Single-leg RDL to reverse lunge', 'Single-leg deadlift into lunge', 'Hinge to reverse lunge combo'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Thighs (quadriceps)', 'Core (balance)'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (single-leg hip hinge plus lunge)', plane: 'Sagittal', laterality: 'Unilateral (one leg at a time)', side: 'right',

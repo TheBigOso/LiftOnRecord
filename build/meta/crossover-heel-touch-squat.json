@@ -7,14 +7,6 @@
    "Cross-reach squat",
    "Rotational heel-touch squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23001",
-   "title": "Crossover Heel Touch Squat",
-   "url": "https://gymvisual.com/videos/23001-crossover-heel-touch-squat-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, glutes)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23001, Crossover Heel Touch Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23001-crossover-heel-touch-squat-male.html"
-   },
    {
     "id": "lorenzetti2018",
     "title": "Lorenzetti et al. 2018, how to squat: stance widths, foot angles and experience (BMC Sports Sci Med Rehabil)",

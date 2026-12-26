@@ -11,14 +11,6 @@
       "Lying diagonal dumbbell chop",
       "Dumbbell crunch chop"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14495",
-      "title": "Dumbbell Lying Woodchop",
-      "url": "https://gymvisual.com/videos/14495-dumbbell-lying-woodchop.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques and abdominals)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14495, Dumbbell Lying Woodchop, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/14495-dumbbell-lying-woodchop.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

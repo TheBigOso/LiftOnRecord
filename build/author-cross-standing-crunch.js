@@ -1,4 +1,4 @@
-// Cross Standing Crunch (GymVisual #14681; page not readable here, movement from the name and standard coaching).
+// Cross Standing Crunch.
 // Unilateral (authored right; the player mirrors): standing tall on the left leg (right foot just lifting), fingertips
 // behind the head with the elbows wide. Drive the right knee up and across the body while the trunk crunches and turns
 // right so the left elbow comes down toward the right knee; squeeze, then return to standing tall. Built on the
@@ -10,7 +10,7 @@ const G = require('./families/gear-g3attach');
 const B = require('./families/b7-36');
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'cross-standing-crunch', name: 'Cross Standing Crunch', url: 'https://gymvisual.com/videos/14681-cross-standing-crunch-male.html',
+  id: 'cross-standing-crunch', name: 'Cross Standing Crunch', url: '',
   aliases: ['Standing cross-body crunch', 'Standing elbow to opposite knee', 'Standing oblique knee crunch'], bodyPart: 'Waist (obliques, abdominals)', secondary: ['Hip flexors', 'Balance'], equipment: ['Body weight'],
   mechanics: 'Isolation (trunk flexion with rotation, hip flexion)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: ['hip_flexors_r'], stabilizer: ['glute_med_l', 'quads_l', 'calves_l'], lengthened: [] },

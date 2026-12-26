@@ -1,5 +1,5 @@
-// Kettlebell Single Leg Glute Bridge Pullover (GymVisual #14463; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): lying on the back on a mat, right knee bent with the foot flat,
+// Kettlebell Single Leg Glute Bridge Pullover:
+// lying on the back on a mat, right knee bent with the foot flat,
 // left leg held straight in line with the right thigh. Both hands hold one kettlebell by the handle with straight arms
 // reaching overhead, the bell hovering above the floor behind the head. Press through the right heel and bridge the hips up
 // while pulling the bell over in an arc with straight arms until it is above the chest (pullover); squeeze, then lower the
@@ -11,7 +11,7 @@ const { V, Q, r1, clone } = L;
 const B = require('./families/b8-39');
 const { D, T, EQ } = B;
 const meta = D.mkMeta('single-leg-hip-bridge-straight-leg', {
-  id: 'kettlebell-single-leg-glute-bridge-pullover', name: 'Kettlebell Single Leg Glute Bridge Pullover', url: 'https://gymvisual.com/videos/14463-kettlebell-single-leg-glute-bridge-pullover.html',
+  id: 'kettlebell-single-leg-glute-bridge-pullover', name: 'Kettlebell Single Leg Glute Bridge Pullover', url: '',
   aliases: ['Single-leg glute bridge with kettlebell pullover', 'Kettlebell pullover single-leg hip bridge', 'One-leg bridge pullover'],
   exercise: { equipment: ['Kettlebell', 'Mat'], secondaryBodyParts: ['Back (lats)', 'Chest', 'Core'] },
   addMuscles: { synergist: ['lats_r', 'lats_l', 'triceps_r', 'triceps_l'], stabilizer: ['pec_r', 'pec_l', 'serratus_r', 'serratus_l'] },

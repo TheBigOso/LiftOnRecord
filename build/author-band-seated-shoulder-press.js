@@ -1,4 +1,4 @@
-// Band Seated Shoulder Press (GymVisual, Band Seated Shoulder Press; movement reference only): seated on the adjustable
+// Band Seated Shoulder Press: seated on the adjustable
 // bench with the back pad at 85 degrees, back and buttocks on the pad, feet flat a little ahead of the knees (planted leg
 // contacts). A band runs under each foot (anchorJoint toe_r / toe_l: one strand per hand) up to a handle at each
 // shoulder, elbows under the wrists and a little in front of the body (scapular plane), palms forward; press up and

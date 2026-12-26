@@ -1,4 +1,4 @@
-// Push Press (GymVisual 1410, movement reference only; page not readable at authoring time): barbell on the front of the
+// Push Press: barbell on the front of the
 // shoulders (overhand grip just outside the shoulders, 58 cm between the handle centres, held the whole rep), feet hip
 // width, toes out 8 degrees. Short upright dip (knees about 40 degrees, trunk vertical, heels down), explosive drive up
 // onto the balls of the feet that launches the bar off the shoulders, press through past the face (head back a little)

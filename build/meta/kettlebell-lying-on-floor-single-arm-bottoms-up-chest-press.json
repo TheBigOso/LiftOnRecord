@@ -7,14 +7,6 @@
    "Single-arm bottoms-up KB floor press",
    "KB bottoms-up chest press on the floor"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12362",
-   "title": "Kettlebell Lying on Floor Single Arm Bottoms-up Chest Press",
-   "url": "https://gymvisual.com/animated-gifs/12362-kettlebell-lying-on-floor-single-arm-bottoms-up-chest-press.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12362, Kettlebell Lying on Floor Single Arm Bottoms-up Chest Press, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12362-kettlebell-lying-on-floor-single-arm-bottoms-up-chest-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken and Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

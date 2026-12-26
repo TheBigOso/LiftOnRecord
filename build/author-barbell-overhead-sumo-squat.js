@@ -1,5 +1,5 @@
-// Barbell Overhead Sumo Squat (GymVisual #25650; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): the bar locked out overhead with a wide snatch grip, feet set wide (about twice
+// Barbell Overhead Sumo Squat:
+// the bar locked out overhead with a wide snatch grip, feet set wide (about twice
 // shoulder width) with the toes turned well out; sit straight down between the heels with the trunk upright, knees pushed
 // out over the toes, then stand while pressing up into the bar. Bilateral. Built from the barbell overhead squat author
 // (overhead arms keep the bar over mid-foot) run with a wide sumo stance, more toe-out and a more upright trunk.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('barbell-overhead-squat', {
-  id: 'barbell-overhead-sumo-squat', name: 'Barbell Overhead Sumo Squat', url: 'https://gymvisual.com/videos/25650-barbell-overhead-sumo-squat.html',
+  id: 'barbell-overhead-sumo-squat', name: 'Barbell Overhead Sumo Squat', url: '',
   aliases: ['Wide-stance overhead squat', 'Sumo overhead squat', 'Overhead plie squat with a barbell'],
   exercise: { bodyPart: 'Hips', secondaryBodyParts: ['Thighs', 'Shoulders', 'Core'], difficulty: 'Advanced' },
   labels: ['Stand wide, bar locked out overhead', 'Sit down between the heels', 'Bottom: thighs about parallel', 'Drive up, press into the bar', 'Stand, reset'],
@@ -53,7 +53,7 @@ const { ex, report: r, contacts, poses } = F.author({
   spine: { l5: 4, t12: 0, t6: -4 }, arms: 'none', armsFn: arms.armsFn, lead: 1.5, settle: 0.3, topPose: 'd0', depths, keyframes,
 }, meta);
 ex.props = [G.BB.barbellProp()];
-ex.exercise.reference.note = H.NOTE;
+
 const Wt = L.fk(poses.d0, contacts), Wb = L.fk(poses.bottom, contacts), set = H.setKin(ex), bt = G.EQ.barAt(Wt, G.BB.GRIP);
 set('Stance width', 'setup', `${2 * STANCE} cm between the ankle centres (≈${(2 * STANCE / F.SHOULDER_W).toFixed(1)}x the rig's ${Math.round(F.SHOULDER_W)} cm shoulder width), toes out ${TOE}°`); set('Stance width', 'peak', 'Unchanged (feet planted)');
 set('Knee flexion', 'setup', G.deg(F.kneeOf(Wt, 'r'))); set('Knee flexion', 'peak', `${G.deg(r.knee[1])}, thighs about parallel`);

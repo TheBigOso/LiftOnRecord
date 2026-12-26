@@ -7,14 +7,6 @@
    "TRX one-arm chest press",
    "One-arm suspension push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16245",
-   "title": "Suspender One Arm Chest Press",
-   "url": "https://gymvisual.com/videos/16245-suspender-one-arm-chest-press-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16245, Suspender One Arm Chest Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16245-suspender-one-arm-chest-press-female.html"
-   },
    {
     "id": "calatayud2015",
     "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

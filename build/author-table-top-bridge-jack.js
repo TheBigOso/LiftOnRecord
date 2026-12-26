@@ -1,4 +1,4 @@
-// Table Top Bridge Jack (GymVisual #22018; page not readable here, movement from the name and standard coaching):
+// Table Top Bridge Jack:
 // reverse tabletop (knees bent about 90 degrees, hands on the floor behind the shoulders with the fingers toward the
 // feet, hips lifted until the trunk is about level). Holding the hips up, hop both feet out wide and back in, like a
 // jumping jack for the legs. Hands planted throughout; the feet are planted on each landing (leg contacts at the narrow
@@ -7,7 +7,7 @@ const B = require('./families/b8-57');
 const { L, H, r1, deg, keys } = B;
 
 const meta = B.bm({
-  id: 'table-top-bridge-jack', name: 'Table Top Bridge Jack', url: 'https://gymvisual.com/videos/22018-table-top-bridge-jack.html',
+  id: 'table-top-bridge-jack', name: 'Table Top Bridge Jack', url: '',
   aliases: ['Reverse tabletop jacks', 'Crab jacks', 'Tabletop leg jacks'], secondary: ['Thighs (hamstrings, adductors)', 'Shoulders (rear deltoids)', 'Arms (triceps)', 'Core'],
   difficulty: 'Intermediate', mechanics: 'Isometric hip extension with plyometric hip abduction and adduction', plane: 'Frontal', camera: 'threeQuarter', props: [B.MAT(-5, 190, 110)],
   muscles: { target: ['glute_max*', 'glute_med*'], synergist: ['hamstrings*', 'adductors*', 'calves*'], stabilizer: ['triceps*', 'post_deltoid*', 'rhomboids_midtrap*', 'core', 'quads*', 'spinal_extensors*'] },

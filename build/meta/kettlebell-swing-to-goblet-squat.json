@@ -7,14 +7,6 @@
    "Swing to goblet squat combo",
    "Russian swing into goblet squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18131",
-   "title": "Kettlebell Swing to Goblet Squat",
-   "url": "https://gymvisual.com/videos/18131-kettlebell-swing-to-goblet-squat.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Power and strength combination (swing, then squat)",
   "bodyPart": "Thighs and hips",
   "secondaryBodyParts": [
@@ -175,11 +167,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18131, Kettlebell Swing to Goblet Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18131-kettlebell-swing-to-goblet-squat.html"
-   },
    {
     "id": "mcgill2012",
     "title": "McGill & Marshall 2012, kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads (J Strength Cond Res 26(1):16-27)",

@@ -1,4 +1,4 @@
-// Side Lying Legs Lift (GymVisual #20651; page not readable here, movement from the name and standard coaching): lying on
+// Side Lying Legs Lift: lying on
 // the left side on a mat, head resting on the outstretched left arm, right hand on the mat in front of the chest (planted
 // contact), hips stacked, legs long and together. Squeeze the legs together and lift both off the mat as one unit (the
 // bottom leg's inner thigh and the top leg's outer hip do the work), pause, lower slowly. The pelvis stays stacked and
@@ -11,7 +11,7 @@ const F = require('./families/b6-20');
 const P = require('./families/b8-64');
 const ID = 'side-lying-legs-lift';
 const meta = P.derive('side-lying-scissors', ID, {
-  url: 'https://gymvisual.com/videos/20651-side-lying-legs-lift-female.html', name: 'Side Lying Legs Lift',
+  url: '', name: 'Side Lying Legs Lift',
   aliases: ['Side-lying double leg lift', 'Side-lying double leg raise', 'Lateral double leg lift'],
   laterality: 'Unilateral (lying on one side; both legs lift together)', difficulty: 'Intermediate', mechanics: 'Compound (hip abduction of the top leg with hip adduction of the bottom leg, lateral trunk stabilization)', plane: 'Frontal',
   muscles: { target: ['glute_med_r', 'adductors_l', 'obliques_l'], synergist: ['glute_max_r', 'hip_flexors_r', 'hip_flexors_l'], stabilizer: ['obliques_r', 'core', 'quads_r', 'quads_l'] },
@@ -67,7 +67,7 @@ const keyframes = [{ t: 0, pose: 'rest' }, { t: 0.4, pose: 'rest' }, { t: 0.8, p
 Object.assign(T.setup, { start: 0, end: 0.4 }); Object.assign(T.lift, { start: 0.4, end: 1.2 }); Object.assign(T.scissor, { start: 1.2, end: 2.0 }); Object.assign(T.lower, { start: 2.0, end: 3.2 }); Object.assign(T.reset, { start: 3.2, end: 5.8 });
 meta.timeline.phases.find((p) => p.id === 'reset').label = 'Rest, then repeat';
 for (const k of Object.keys(meta.activation)) { const c = meta.activation[k]; const pk = Math.max(...c.map((x) => x[1])), lo = c[0][1]; meta.activation[k] = [[0, lo], [0.4, lo], [1.2, pk], [2.0, pk], [3.2, lo], [4.0, pk], [4.6, pk], [5.8, lo]]; }
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = H.module_(meta, contacts, poses, keyframes);
 const pk = Math.max(...Object.values(poses).map((p) => Math.max(p.ch.hip_r.flex, p.ch.hip_l.flex)));
 ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk) - 3, max: Math.ceil(pk) + 3 };

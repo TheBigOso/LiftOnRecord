@@ -1,4 +1,4 @@
-// Barbell Power Snatch (GymVisual #11621; page not readable here, movement from the name and standard coaching): from the
+// Barbell Power Snatch: from the
 // floor with a wide snatch grip (90 cm between the handle centres: about 2.2 times the rig's shoulder width), feet hip
 // width, toes out 8 degrees, planted throughout (heels rise in the jump). First pull with the back angle held to above the
 // knees; jump: hips, knees and ankles extend onto the balls of the feet with a shrug as the bar reaches the hips; high pull

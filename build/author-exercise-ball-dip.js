@@ -1,5 +1,5 @@
-// Exercise Ball Dip (GymVisual #3756, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching): a bench dip with the hands on top of a 55 cm stability ball behind the hips instead of a
+// Exercise Ball Dip:
+// a bench dip with the hands on top of a 55 cm stability ball behind the hips instead of a
 // bench: palms flat on the top-front of the ball, fingers forward (planted arm contacts), knees bent and feet flat on the
 // floor (planted leg contacts). The trunk stays upright just in front of the ball; the body lowers until the upper arms
 // are about parallel to the floor, then presses back up. Root solve and arm fit as author-bench-dip.js. Bilateral.
@@ -11,7 +11,7 @@ const T = require('./families/b3-triceps');
 const F8 = require('./families/b8-50');
 const { G, GA } = F8;
 const meta = F8.meta({
-  id: 'exercise-ball-dip', name: 'Exercise Ball Dip', url: 'https://gymvisual.com/animated-gifs/3756-exercise-ball-dip.html',
+  id: 'exercise-ball-dip', name: 'Exercise Ball Dip', url: '',
   aliases: ['Stability ball triceps dip', 'Swiss ball bench dip', 'Ball dip, knees bent'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Shoulders'], equipment: ['Stability ball'],
   mechanics: 'Compound (push)', plane: 'Sagittal', side: 'bilateral', cam: 'front',
   muscles: { target: G.both('triceps'), synergist: [...G.both('pec'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('rhomboids_midtrap'), ...G.both('quads')], lengthened: [] },

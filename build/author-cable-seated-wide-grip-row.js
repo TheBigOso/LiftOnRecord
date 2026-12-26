@@ -1,4 +1,4 @@
-// Cable Seated Wide Grip Row (GymVisual 2893, Cable Seated Wide grip Row; movement reference only, page not readable):
+// Cable Seated Wide Grip Row:
 // seated on a box facing a low pulley, feet braced on a box foot plate (planted leg contacts, knees bent about 25
 // degrees). A long straight bar (cable attachment 'bar', 120 cm) held overhand with the hands well outside the shoulders
 // (about 76 cm between the grip points). From a full reach (arms long, shoulder blades forward, trunk about 14 degrees

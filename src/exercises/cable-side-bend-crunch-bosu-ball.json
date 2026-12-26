@@ -11,14 +11,6 @@
       "Standing cable oblique crunch on a bosu",
       "Low-pulley side bend on a balance dome"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1714",
-      "title": "Cable Side Bend Crunch (bosu ball)",
-      "url": "https://gymvisual.com/animated-gifs/1714-cable-side-bend-crunch-bosu-ball.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1714, Cable Side Bend Crunch (bosu ball), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/1714-cable-side-bend-crunch-bosu-ball.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

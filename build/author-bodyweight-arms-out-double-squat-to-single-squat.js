@@ -1,5 +1,5 @@
-// Bodyweight Arms Out Double Squat to Single Squat (GymVisual #21198, movement reference only; page not readable, movement
-// from the name and standard coaching): arms reaching forward at shoulder height, feet hip width. One two-leg squat to
+// Bodyweight Arms Out Double Squat to Single Squat:
+// arms reaching forward at shoulder height, feet hip width. One two-leg squat to
 // about thighs-parallel and back up; then the weight shifts onto the right foot, the left foot lifts just off the floor in
 // front, and one single-leg squat follows (knee about 75 degrees, the free foot reaching forward), back up and the foot is
 // set down. Single-leg family (build/families/single.js): the root is solved so the centre of mass stays over the base
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const M = require('./families/b8-54');
 const ID = 'bodyweight-arms-out-double-squat-to-single-squat';
 const meta = M.meta({
-  id: ID, name: 'Bodyweight Arms Out Double Squat to Single Squat', url: 'https://gymvisual.com/videos/21198-bodyweight-arms-out-double-squat-to-single-squat-female.html',
+  id: ID, name: 'Bodyweight Arms Out Double Squat to Single Squat', url: '',
   aliases: ['Two-leg to one-leg squat', 'Double squat to single-leg squat', 'Arms-forward squat to single-leg squat combo'], bodyPart: 'Thighs', secondary: ['Hips', 'Calves'], side: 'right',
   difficulty: 'Intermediate', mechanics: 'Compound (squat, bilateral then unilateral)', laterality: 'Bilateral squat, then a single-leg squat on the right (switch sides)', camera: 'threeQuarter',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'calves*', 'hamstrings*'], stabilizer: ['glute_med_r', 'spinal_extensors*', 'core', 'obliques*', 'hip_flexors_l', 'ant_deltoid*'] },

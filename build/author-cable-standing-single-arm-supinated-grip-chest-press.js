@@ -1,5 +1,5 @@
-// Cable Standing Single Arm Supinated Grip Chest Press (GymVisual #25313; movement reference only, the page could not be
-// read, so the movement follows the name and standard coaching): standing facing away from a cable tower, feet about hip
+// Cable Standing Single Arm Supinated Grip Chest Press:
+// standing facing away from a cable tower, feet about hip
 // width and planted, knees soft, a slight forward lean with the trunk braced. One D-handle in the right hand on a cable
 // from a pulley at about shoulder height behind on the right, held with an underhand grip (palm up). From the arm extended
 // in front of the chest the handle comes back to the side of the chest (elbow back and down), pause, then presses forward;
@@ -9,7 +9,7 @@
 // 160 degrees less than the pronated base). Authored right (the player mirrors it). Family build/families/b8-29.js.
 const F = require('./families/b8-29');
 const meta = F.meta('cable-standing-chest-press', {
-  id: 'cable-standing-single-arm-supinated-grip-chest-press', name: 'Cable Standing Single Arm Supinated Grip Chest Press', url: 'https://gymvisual.com/videos/25313-cable-standing-single-arm-supinated-grip-chest-press.html',
+  id: 'cable-standing-single-arm-supinated-grip-chest-press', name: 'Cable Standing Single Arm Supinated Grip Chest Press', url: '',
   aliases: ['Standing one-arm underhand cable chest press', 'Single-arm reverse-grip cable press', 'Cable one-arm supinated chest press'],
   oneSide: true, exercise: { laterality: 'Unilateral', authoredSide: 'right', equipment: ['Cable machine (one tower)', 'D-handle'] },
   cues: [
@@ -25,7 +25,7 @@ meta.exercise.muscles.stabilizer = [...new Set([...meta.exercise.muscles.stabili
 if (!meta.activation.obliques_l) meta.activation.obliques_l = meta.activation.core;
 meta.exercise.muscleNotes = Object.assign({}, meta.exercise.muscleNotes, { pec_r: 'Presses the arm forward; the underhand grip keeps the elbow close and favours the upper fibres.', biceps_r: 'Helps hold the palm up.', obliques_l: 'Resists the twist of the one-sided cable.' });
 const g = meta.exercise.kinematics.find((k) => k.measure === 'Grip'); if (g) { g.norm = 'Supinated (palm up) on a D-handle (common coaching)'; g.sources = []; }
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-standing-single-arm-supinated-grip-chest-press.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-standing-single-arm-supinated-grip-chest-press.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = F.rebaseFrom('cable-standing-chest-press', meta);
 ex.props = ex.props.filter((p) => !/_l$/.test(p.id));
 const curl = F.read('cable-one-arm-biceps-curl').poses.bottom.ch;

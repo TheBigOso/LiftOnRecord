@@ -1,5 +1,5 @@
-// Alternating Under Knee Clap (GymVisual 22899, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching). Supine, legs long, arms reaching up over the chest. Raise the straight right leg and
+// Alternating Under Knee Clap.
+// Supine, legs long, arms reaching up over the chest. Raise the straight right leg and
 // curl the trunk up, bringing the hands to either side of the right thigh and clapping them together under the knee; lower
 // the trunk and the leg; repeat with the left leg (mirror image). Body shapes from the V-up author (b7-39 body).
 const L = require('./lib');

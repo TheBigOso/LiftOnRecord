@@ -1,4 +1,4 @@
-// Barbell Stiff Legged Deadlift (GymVisual "Barbell Stiff Legged Deadlift", movement reference only): stand tall with the
+// Barbell Stiff Legged Deadlift: stand tall with the
 // bar in front of the thighs, overhand grip just outside the legs (50 cm between the handle centres), feet hip width, toes
 // out 6 degrees, both feet planted. Keeping the knees nearly straight (soft, about 8 degrees) the hips hinge back with a
 // flat back and the bar slides down the front of the legs to about mid-shin, plates still well off the floor, then the

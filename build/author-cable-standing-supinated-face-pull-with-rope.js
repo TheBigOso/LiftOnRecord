@@ -1,4 +1,4 @@
-// Cable Standing Supinated Face Pull with Rope (GymVisual 18428; movement reference only, page not readable): standing
+// Cable Standing Supinated Face Pull with Rope: standing
 // tall facing a pulley set a little above head height, feet hip width (planted leg contacts), knees soft. A rope (cable
 // 'rope') held underhand at its ends (palms up, thumbs out), 44 cm between the grip points throughout. From the arms
 // reaching up toward the pulley the rope is pulled to the forehead with the elbows travelling down and out (lower than in

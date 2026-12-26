@@ -1,4 +1,4 @@
-// Dumbbell Floor Wiper (GymVisual #10918; page not read, movement from the name and the classic barbell floor wiper): supine
+// Dumbbell Floor Wiper: supine
 // on a mat, head resting, one dumbbell held by its ends on straight arms over the chest (b7-14 wheelKey, palms on the
 // plates), straight legs together pointing up. Lower the legs to the right by rolling the pelvis while the upper back,
 // shoulders and the dumbbell stay still, bring them back through the middle and lower them to the left. Pelvis roll with

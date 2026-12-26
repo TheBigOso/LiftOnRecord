@@ -11,14 +11,6 @@
       "One-leg short-range hip thrust",
       "Bodyweight single-leg Kas glute bridge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21130",
-      "title": "Bodyweight Single Leg Kas Glute Bridge",
-      "url": "https://gymvisual.com/videos/21130-bodyweight-single-leg-kas-glute-bridge.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -162,11 +154,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21130, Bodyweight Single Leg Kas Glute Bridge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21130-bodyweight-single-leg-kas-glute-bridge.html"
-      },
       {
         "id": "contreras2015",
         "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

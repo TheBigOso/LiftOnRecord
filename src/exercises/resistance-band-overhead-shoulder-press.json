@@ -11,14 +11,6 @@
       "Band overhead press",
       "Banded military press (standing)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11519",
-      "title": "Resistance Band Overhead Shoulder Press",
-      "url": "https://gymvisual.com/videos/11519-resistance-band-overhead-shoulder-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior and lateral deltoid)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Overhead Shoulder Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11519-resistance-band-overhead-shoulder-press.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

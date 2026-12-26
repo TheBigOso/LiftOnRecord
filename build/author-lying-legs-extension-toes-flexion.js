@@ -1,5 +1,5 @@
-// Lying Legs Extension Toes Flexion (GymVisual #21228; page not readable here, movement from the name and standard
-// coaching): lying on the back on a mat, low back flat, arms resting on the mat, both legs in tabletop (thighs vertical,
+// Lying Legs Extension Toes Flexion:
+// lying on the back on a mat, low back flat, arms resting on the mat, both legs in tabletop (thighs vertical,
 // shins level). Straighten both legs together to about 60 degrees above the mat and, holding them there, point the toes
 // away and then pull them back toward the shins twice (ankle plantar and dorsiflexion), then bend back to tabletop. No
 // planted contacts: the pelvis and trunk stay still on the mat. Bilateral. Supine base from core-b.js lie through
@@ -9,7 +9,7 @@ const { clone } = L;
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'lying-legs-extension-toes-flexion', name: 'Lying Legs Extension Toes Flexion', url: 'https://gymvisual.com/videos/21228-lying-legs-extension-toes-flexion-male.html',
+  id: 'lying-legs-extension-toes-flexion', name: 'Lying Legs Extension Toes Flexion', url: '',
   aliases: ['Supine double leg extension with ankle pumps', 'Lying leg extension point and flex', 'Tabletop leg press-out with toe pumps'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors', 'Calves and shins', 'Core'], equipment: ['Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

@@ -1,5 +1,5 @@
-// Iron Cross Plank (GymVisual #21081; page not readable here, movement from the name and standard coaching, read as the
-// wide-arm plank): high plank on the balls of the feet with the hands planted very wide, well outside the shoulders (arms
+// Iron Cross Plank:
+// high plank on the balls of the feet with the hands planted very wide, well outside the shoulders (arms
 // spread like a cross), elbows soft, body in one line from the head to the heels. Hold, breathing steadily, with a small
 // brace (shoulder blades pressed apart) each breath. Bilateral, isometric. Plank solved with the push-up family
 // (push.js makePush key, palms and feet planted).
@@ -11,7 +11,7 @@ const F = require('./families/b7-22');
 
 const ID = 'iron-cross-plank';
 const meta = F.meta({
-  id: ID, name: 'Iron Cross Plank', url: 'https://gymvisual.com/videos/21081-iron-cross-plank.html',
+  id: ID, name: 'Iron Cross Plank', url: '',
   aliases: ['Wide-arm plank', 'Extra-wide hand plank', 'Cross plank'], bodyPart: 'Back and core', secondary: ['Abdominals', 'Shoulders (deltoids, serratus)', 'Chest'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Intermediate', mechanics: 'Isometric (anti-extension hold with wide arms)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['core', ...F.both('serratus', 'lats', 'ant_deltoid')], synergist: F.both('pec', 'obliques', 'rhomboids_midtrap', 'triceps'), stabilizer: F.both('glute_max', 'quads', 'spinal_extensors'), lengthened: [] },

@@ -1,4 +1,4 @@
-// Cable Lying Upright Row (SZ bar) (GymVisual #20915, movement reference only; the page could not be read): lying face up
+// Cable Lying Upright Row (SZ bar): lying face up
 // on a mat, legs long, the feet toward a cable tower, both hands on a cable bar (overhand, hands about 25 cm apart) on
 // the cable from a pulley a little above the feet, so the cable runs above the legs. From the arms long with the bar just
 // over the thighs, the elbows lead out to the sides and toward the head while the bar travels up along the body to just
@@ -14,7 +14,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-upright-row-sz-bar';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Upright Row (SZ bar)', url: 'https://gymvisual.com/videos/20915-cable-lying-upright-row-sz-bar-male.html',
+  id: ID, name: 'Cable Lying Upright Row (SZ bar)', url: '',
   aliases: ['Supine cable upright row', 'Lying cable EZ-bar upright row', 'Floor cable upright row'], bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper trapezius', 'Biceps'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar', 'Mat'],
   mechanics: 'Compound (shoulder abduction, elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['lat_deltoid_r', 'lat_deltoid_l'], synergist: ['upper_traps_r', 'upper_traps_l', 'ant_deltoid_r', 'ant_deltoid_l', 'biceps_r', 'biceps_l'], stabilizer: ['core', 'forearm_flexors_r', 'forearm_flexors_l', 'infraspinatus_r', 'infraspinatus_l'], lengthened: [] },

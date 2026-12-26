@@ -7,14 +7,6 @@
    "Front-loaded barbell step-up",
    "Front squat grip step-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8915",
-   "title": "Barbell Front Step Up",
-   "url": "https://gymvisual.com/animated-gifs/8915-barbell-front-step-up.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -187,11 +179,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8915, Barbell Front Step Up, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/8915-barbell-front-step-up.html"
-   },
    {
     "id": "smutnick2009",
     "title": "Smutnick & Bohannon 2009, hip and knee flexion of lead and trail limbs during ascent of a step of different heights by normal adults (Physiotherapy 95(4))",

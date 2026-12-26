@@ -1,4 +1,4 @@
-// Lever Seated Leg Press (GymVisual; movement reference only, the page could not be read): seated leg press on a
+// Machine Seated Leg Press: seated leg press on a
 // plate-loaded lever machine (prop kind 'sled', type leg_press in lever mode: the footplate rides on an arm that swings
 // about a pivot above and in front of the plate; src/gear/g3lower-sled.js). Seat 46 cm high, back pad 20 degrees back
 // from vertical, hands on the side handles. Both feet hip width in the middle of the plate (plate turned 15 degrees,

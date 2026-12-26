@@ -1,4 +1,4 @@
-// Nordic Hamstring Curl (GymVisual #18430; page not readable here, movement from the name and standard coaching):
+// Nordic Hamstring Curl:
 // kneeling on a floor pad with the ankles hooked under a padded roller (standing in for a partner holding the ankles),
 // body upright from the knees to the head, arms crossed on the chest. Lean forward from the knees slowly (about 3 s)
 // with the hips extended (knee-hip-shoulder in one line, a slight hip bend near the bottom). Near the bottom the arms

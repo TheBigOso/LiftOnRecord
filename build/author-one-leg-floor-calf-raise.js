@@ -1,4 +1,4 @@
-// One Leg Floor Calf Raise (GymVisual #9005; page not readable here, movement from the name): body-weight single-leg calf
+// One Leg Floor Calf Raise: body-weight single-leg calf
 // raise on flat floor. Stand on the right foot with both hands resting lightly on a wall in front for balance (planted hand
 // contacts), left knee bent with the foot lifted behind. The right foot rolls up onto the ball of the foot (about 1 s),
 // pauses at the top (0.8 s) and lowers slowly (1.8 s), pivoting about a fixed point under the ball of the foot (per key

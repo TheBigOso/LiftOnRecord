@@ -1,4 +1,4 @@
-// Dumbbell Standing Hammer Curl to Press (GymVisual #17823; page not read, movement from the name): standing tall, feet hip
+// Dumbbell Standing Hammer Curl to Press: standing tall, feet hip
 // width (planted), knees soft, dumbbells at the sides with the palms facing in. (1) Hammer curl: the upper arms stay by the
 // sides and the forearms curl the dumbbells to the front of the shoulders, palms in. (2) Press: keeping the neutral grip,
 // both dumbbells press straight up to nearly straight arms; (3) lower to the shoulders; (4) uncurl to the sides. Arms keyed

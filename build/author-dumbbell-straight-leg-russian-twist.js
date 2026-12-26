@@ -1,5 +1,5 @@
-// Dumbbell Straight Leg Russian Twist (GymVisual #9697; page not readable here, movement from the name and standard
-// coaching). Bilateral: seated on the mat, trunk leaned back about 45 degrees with a long spine, legs straight out in front
+// Dumbbell Straight Leg Russian Twist.
+// Bilateral: seated on the mat, trunk leaned back about 45 degrees with a long spine, legs straight out in front
 // with the heels resting on the floor (legs by FK, no contacts). One dumbbell held by its ends in both hands in front of the
 // chest. The trunk turns side to side through the spine channels (mostly thoracic) and the dumbbell travels with the chest
 // to beside each hip; the pelvis and legs stay put. Two full turns each way per loop. Built on the dumbbell Russian twist
@@ -11,7 +11,7 @@ const M = require('./families/b5-misc');
 const G = require('./families/b6-06');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-russian-twist-with-legs-floor-off', id: 'dumbbell-straight-leg-russian-twist', name: 'Dumbbell Straight Leg Russian Twist', url: 'https://gymvisual.com/videos/9697-dumbbell-straight-leg-russian-twist.html',
+  base: 'dumbbell-russian-twist-with-legs-floor-off', id: 'dumbbell-straight-leg-russian-twist', name: 'Dumbbell Straight Leg Russian Twist', url: '',
   aliases: ['Straight-leg Russian twist with dumbbell', 'Long-sit dumbbell Russian twist', 'Dumbbell Russian twist, legs extended', 'Seated straight-leg dumbbell twist'], difficulty: 'Intermediate',
   muscles: { stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'quads_r', 'quads_l', 'hamstrings_r', 'hamstrings_l', 'ant_deltoid_r', 'ant_deltoid_l', 'forearm_flexors_r', 'forearm_flexors_l'] },
   act: { hamstrings_r: [0.05, 0.12], hamstrings_l: [0.05, 0.12] }, notes: { hamstrings_r: 'Lengthened along the straight legs; they keep the heels resting still.', hamstrings_l: 'Lengthened along the straight legs; they keep the heels resting still.', quads_r: 'Keep the knees straight.', quads_l: 'Keep the knees straight.', hip_flexors_r: 'Hold the trunk leaned back over the straight legs.', hip_flexors_l: 'Hold the trunk leaned back over the straight legs.' },

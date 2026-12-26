@@ -1,4 +1,4 @@
-// Chest Pull Back (GymVisual #13828; page not readable here, movement from the name and standard coaching): standing
+// Chest Pull Back: standing
 // tall, feet hip width. Arms raised in front at chest height with the elbows bent and the hands in front of the chest,
 // palms down. The elbows pull back level with the shoulders (bent-arm horizontal abduction) as the shoulder blades
 // squeeze together and the chest opens; short squeeze, then the arms return to the front. Bilateral, body weight. Feet

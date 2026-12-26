@@ -1,5 +1,5 @@
-// Barbell Pause Decline Bench Press (GymVisual #11756; page not readable here, movement from the name and standard
-// coaching): barbell bench press on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent
+// Barbell Pause Decline Bench Press:
+// barbell bench press on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent
 // about 90 degrees with the feet hooked under the ankle roller (planted contacts), shoulder blades drawn back. Overhand
 // grip 78 cm between the handle centres. The bar lowers from straight arms over the shoulders to the lower chest, pauses
 // there for about a second (dead stop, the bar resting lightly), then is pressed back up. Bench-press stands at the head

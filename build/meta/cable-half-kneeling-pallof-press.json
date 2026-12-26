@@ -7,14 +7,6 @@
    "Kneeling cable anti-rotation press",
    "Half-kneeling cable press-out"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14486",
-   "title": "Cable Half Kneeling Pallof Press",
-   "url": "https://gymvisual.com/videos/14486-cable-half-kneeling-pallof-press.html",
-   "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (half-kneeling side-on to a chest-height pulley, press out and hold square).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core, anti-rotation)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14486, Cable Half Kneeling Pallof Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14486-cable-half-kneeling-pallof-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

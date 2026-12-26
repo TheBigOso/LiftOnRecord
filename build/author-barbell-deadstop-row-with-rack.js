@@ -1,4 +1,4 @@
-// Barbell Deadstop Row with Rack (GymVisual #21100; page not readable here, movement from the name and standard coaching):
+// Barbell Deadstop Row with Rack:
 // inside a power rack with the safety pins set at the height of the hanging bar; feet hip width and planted, soft knees,
 // hip hinge with a flat back (trunk about 35 degrees above level), overhand grip a little wider than the shoulders (54 cm
 // between the handle centres). Each rep starts with the bar at rest on the pins: row it to the lower ribs with the elbows

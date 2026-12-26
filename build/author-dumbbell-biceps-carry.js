@@ -1,4 +1,4 @@
-// Dumbbell Biceps Carry (GymVisual #25940; page not readable here, movement from the name and standard coaching): both
+// Dumbbell Biceps Carry: both
 // dumbbells held in a half curl, elbows by the sides at about 90 degrees, palms up, forearms level. Walk forward tall with
 // short, controlled steps (a half step, three full steps and a closing step, about 1 m), the curl held still, then stand
 // with the feet together; the loop restarts at the start mark. Gait from b4-power.js (as author-dumbbell-farmers-carry.js);

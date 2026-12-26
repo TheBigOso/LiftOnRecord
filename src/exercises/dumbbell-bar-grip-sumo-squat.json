@@ -11,14 +11,6 @@
       "Overhand-grip dumbbell sumo squat",
       "Wide-stance dumbbell squat holding the handle"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9339",
-      "title": "Dumbbell Bar Grip Sumo Squat",
-      "url": "https://gymvisual.com/videos/9339-dumbbell-bar-grip-sumo-squat-male.html",
-      "listing": "Page could not be read (gymvisual.com blocked from this environment); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, adductors)",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9339, Dumbbell Bar Grip Sumo Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9339-dumbbell-bar-grip-sumo-squat-male.html"
-      },
       {
         "id": "mccaw1999",
         "title": "McCaw & Melrose 1999, stance width and bar load effects on leg muscle activity during the parallel squat (Med Sci Sports Exerc 31:428-436)",

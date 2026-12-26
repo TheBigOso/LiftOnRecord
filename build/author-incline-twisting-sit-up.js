@@ -1,4 +1,4 @@
-// Incline Twisting Sit-up (GymVisual #014632; page not readable here, movement from the name and standard coaching):
+// Incline Twisting Sit-up:
 // sit-up on an inclined (decline) board, feet hooked under the roller, fingertips behind the head; on the way up the
 // trunk turns so the left elbow heads toward the right knee, then rolls back down. Authored twisting to the right (the
 // player mirrors it for the other side). Trunk keys of author-decline-sit-up.js plus spine rotation

@@ -1,4 +1,4 @@
-// Cable Single Leg Tuck Reverse Crunch (GymVisual #18728; movement reference only, the page could not be read): lying
+// Cable Single Leg Tuck Reverse Crunch: lying
 // face up on a mat with the feet toward a cable tower, arms by the sides with the hands flat (planted), an ankle strap on
 // the right ankle clipped to a low pulley past the feet. From the right leg long with the heel hovering just off the
 // mat, the right knee tucks toward the chest against the cable while the pelvis curls up off the mat (posterior tilt,
@@ -50,7 +50,7 @@ function poseAt(f) {
 const N = 8, keys = Array.from({ length: N + 1 }, (_, i) => poseAt(i / N));
 const peakHip = keys[N].ch.hip_r.flex;
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Single Leg Tuck Reverse Crunch', url: 'https://gymvisual.com/videos/18728-cable-single-leg-tuck-reverse-crunch-female.html', uni: true, noCable: false,
+  id: ID, name: 'Cable Single Leg Tuck Reverse Crunch', url: '', uni: true, noCable: false,
   aliases: ['Ankle-strap single-leg reverse crunch', 'Supine cable knee tuck with pelvic curl', 'Lying cable single-leg tuck'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (trunk and hip flexion)', plane: 'Sagittal', camera: 'side',

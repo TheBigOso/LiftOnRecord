@@ -1,5 +1,5 @@
-// Dumbbell One Leg Squat (GymVisual #2360, listed as "Dumbbell one leg squat w"; page not readable here, movement from the
-// name and standard coaching): a dumbbell hanging in each hand at the sides (b3-legs armsHang), balance on the right foot
+// Dumbbell One Leg Squat:
+// a dumbbell hanging in each hand at the sides (b3-legs armsHang), balance on the right foot
 // with the left foot held just off the floor in front; sit the hips back and down to about 80 degrees of knee flexion while the free
 // leg reaches further forward, pause, and stand tall. The centre of mass stays over the middle of the right foot.
 // Authored on the right leg (the player mirrors for the left). Built on the bodyweight single-leg squat author.
@@ -10,7 +10,7 @@ const L = require('./lib');
 const { r1, clone } = L;
 const { makeSingle, com, dorsiOf } = require('./families/single');
 const meta = X.derive({
-  base: 'bodyweight-single-leg-squat', id: 'dumbbell-one-leg-squat-w', name: 'Dumbbell One Leg Squat', url: 'https://gymvisual.com/animated-gifs/2360-dumbbell-one-leg-squat-w.html',
+  base: 'bodyweight-single-leg-squat', id: 'dumbbell-one-leg-squat-w', name: 'Dumbbell One Leg Squat', url: '',
   aliases: ['Dumbbell single-leg squat', 'Weighted one-leg squat', 'Dumbbell one leg squat w', 'Single-leg squat holding dumbbells'], equipment: ['Dumbbell (pair)'], difficulty: 'Advanced',
   muscles: { stabilizer: ['glute_med_r', 'glute_med_l', 'spinal_extensors_r', 'spinal_extensors_l', 'core', 'obliques_r', 'obliques_l', 'hip_flexors_r', 'hip_flexors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l'] },
   act: { forearm_flexors_r: [0.15, 0.3], forearm_flexors_l: [0.15, 0.3], upper_traps_r: [0.1, 0.2], upper_traps_l: [0.1, 0.2] },
@@ -56,7 +56,7 @@ set('Free leg', 'peak', `Foot ${r1(Wb.ankle_l.p[0])} cm ahead, knee ≈${Math.ro
 set('Knee alignment', 'setup', 'Knee over the foot'); set('Knee alignment', 'peak', `Knee ${r1(kneeLine(Wb))} cm outside the foot axis (over the 2nd-3rd toe)`);
 set('Dumbbells', 'setup', 'Hanging at the sides, palms in'); set('Dumbbells', 'peak', `Straight down; ${db.dbFloor} cm above the floor at the lowest, ≥${db.dbClear} cm from the legs (rig shapes)`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '2.0 s down, 0.3 s pause, 1.2 s up, 1.2 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const c0 = com(Wt), c1 = com(Wb);
 console.log(`Dumbbell One Leg Squat: db ${JSON.stringify(db)} top ${JSON.stringify(poses.stand.root.pos)} bottom ${JSON.stringify(poses.bottom.root.pos)} com top ${c0.map(r1)} bottom ${c1.map(r1)} dorsi ${r1(dorsiOf(Wb, 'r'))} pole ${JSON.stringify(legR.pole)} hipR ${JSON.stringify(poses.bottom.ch.hip_r)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

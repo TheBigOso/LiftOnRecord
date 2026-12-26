@@ -11,14 +11,6 @@
       "Sit-up with clap under the knee",
       "Alternate leg raise under-knee clap"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22899",
-      "title": "Alternating Under Knee Clap",
-      "url": "https://gymvisual.com/videos/22899-alternating-under-knee-clap-male.html",
-      "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22899, Alternating Under Knee Clap, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22899-alternating-under-knee-clap-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

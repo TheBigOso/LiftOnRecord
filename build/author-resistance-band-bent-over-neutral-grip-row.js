@@ -1,5 +1,5 @@
-// Resistance Band Bent Over Neutral Grip Row (GymVisual 23152; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching). Standing on a band, feet hip width, a band end in each hand (each end
+// Resistance Band Bent Over Neutral Grip Row.
+// Standing on a band, feet hip width, a band end in each hand (each end
 // under the ball of its own foot). Hip hinge with a flat back about 30 degrees above horizontal, knees bent about 22
 // degrees (b3-shoulders hinge). From the arms hanging under the shoulders, palms facing each other (neutral grip), the
 // elbows drive back close to the sides toward the hips until the hands reach the lower ribs and the shoulder blades
@@ -14,7 +14,7 @@ const X = require('./families/b7-07');
 const B8 = require('./families/b8-36');
 const ID = 'resistance-band-bent-over-neutral-grip-row';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band Bent Over Neutral Grip Row', url: 'https://gymvisual.com/videos/23152-resistance-band-bent-over-neutral-grip-row.html',
+  id: ID, name: 'Resistance Band Bent Over Neutral Grip Row', url: '',
   aliases: ['Band bent-over hammer-grip row', 'Bent over band row (palms in)', 'Resistance band neutral row'],
   bodyPart: 'Back', secondary: ['Shoulders (rear)', 'Upper Arms (biceps)'], equipment: ['Resistance band'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension, scapular retraction, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

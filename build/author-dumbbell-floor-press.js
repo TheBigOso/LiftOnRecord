@@ -1,4 +1,4 @@
-// Dumbbell Floor Press (GymVisual #366812): lying on the mat, knees bent and feet flat (planted leg contacts), a dumbbell in
+// Dumbbell Floor Press: lying on the mat, knees bent and feet flat (planted leg contacts), a dumbbell in
 // each hand (handle grip, palms toward the feet). From straight arms over the chest the dumbbells lower with the elbows about
 // 45 degrees from the trunk and the forearms vertical until the backs of the upper arms rest on the floor, pause, then press
 // up and slightly in. Bilateral (single: right arm only, the free left arm resting on the floor out to the side, planted).

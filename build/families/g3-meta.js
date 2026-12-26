@@ -11,7 +11,7 @@ const mus = (list = []) => list.flatMap((m) => (m.endsWith('*') ? [`${m.slice(0,
 
 let LIB = null;
 function source(id) {
-  if (id === 'gymvisual') return null;
+  if (id === 'movement-reference') return null;
   if (!LIB) {
     LIB = {};
     for (const f of fs.readdirSync(META)) {
@@ -68,14 +68,14 @@ function build(spec) {
   const phases = spec.phases.map(([id, label, start, end, breath, e, cue, endE], i) => ({ id, label, start, end, breath, cue: `c${i + 1}`, e, endE, text: cue }));
   const notes = {};
   for (const [k, v] of Object.entries(spec.notes || {})) for (const m of mus([k])) notes[m] = v;
-  const srcIds = ['gymvisual', ...(spec.sources || [])];
-  const sources = [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }]
+  const srcIds = ['movement-reference', ...(spec.sources || [])];
+  const sources = [{ id: 'movement-reference', title: `${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }]
     .concat(srcIds.slice(1).map(source));
   const meta = {
     exercise: {
       id: spec.id, name: spec.name, aliases: spec.aliases || [],
       reference: {
-        source: 'GymVisual', productRef, title, url,
+        source: '', productRef, title, url,
         listing: readable ? `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (page read for the movement only)` : `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`,
         note: '',
       },
@@ -103,10 +103,10 @@ function build(spec) {
   };
   if (!meta.exercise.safety.cautions.some((c) => /EMG/.test(c))) meta.exercise.safety.cautions.push('Muscle glow colours and activation curves are illustrative, not measured EMG.');
   for (const k of meta.exercise.kinematics) for (const s of k.sources) if (!srcIds.includes(s)) throw new Error(`${spec.id}: kinematics source ${s} not in sources`);
-  const txt = JSON.stringify(meta, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(meta), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${spec.id}: section symbol`);
   return meta;
 }
-function write(spec) { const m = build(spec); fs.writeFileSync(path.join(META, `${spec.id}.json`), JSON.stringify(m, null, 1)); return m; }
+function write(spec) { const m = build(spec); fs.writeFileSync(path.join(META, `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1)); return m; }
 
 module.exports = { build, write, mus, source, activation, CAMERA };

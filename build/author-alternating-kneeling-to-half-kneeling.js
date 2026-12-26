@@ -1,5 +1,5 @@
-// Alternating Kneeling to Half Kneeling (GymVisual #22019; page not readable here, movement from the name and standard
-// coaching): tall kneeling on a mat (knees hip width, toes tucked: 'tuck' contacts, foot pitched 88 degrees about the toes),
+// Alternating Kneeling to Half Kneeling:
+// tall kneeling on a mat (knees hip width, toes tucked: 'tuck' contacts, foot pitched 88 degrees about the toes),
 // hands on the hips. The right foot lifts off its toes, swings forward and lands flat into half-kneeling (front shin about
 // vertical, hips tall over the left knee), a short pause, and the same path back to tall kneeling; then the left foot.
 // Keys from author-dumbbell-kneeling-hold-to-stand.js (lunge family: flat / rolled feet, leg fits), hands on hips; the left
@@ -48,7 +48,7 @@ const back = (ph, s) => [[ph, 0.2, `${s}D`], [ph, 0.45, `${s}C`], [ph, 0.63, `${
 const keyframes = K.kfAt(meta, [['setup', 0, 'kneel'], ['setup', 1, 'kneel'], ...go('stepR', 'r'), ['holdR', 1, 'rHalf'], ...back('backR', 'r'), ...go('stepL', 'l'), ['holdL', 1, 'lHalf'], ...back('backL', 'l'), ['reset', 1, 'kneel']]);
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [180, 0.6, 62] }], contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const rep = F.report(ex);
 let tuckSlide = 0, kneeFloorMin = 99;
 { const tl = L.R.buildTimeline(ex); let prev = null; for (let i = 0; i <= 800; i++) { const t = (i / 800) * ex.timeline.duration, pz = tl.pose(t), W = L.R.evalPose(L.rig, pz, contacts);

@@ -7,14 +7,6 @@
    "Weighted seated knee tuck and twist",
    "Seated twisting tuck-up with dumbbell"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12336",
-   "title": "Dumbbell Seated Tuck Twisting Crunch on Floor",
-   "url": "https://gymvisual.com/animated-gifs/12336-dumbbell-seated-tuck-twisting-crunch-on-floor.html",
-   "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored seated on the floor, leaning back with the feet off the floor, one dumbbell held by its ends at the chest: the knees tuck in while the trunk comes up to meet them and turns the dumbbell to one side, then the legs extend and the trunk leans back again; alternate sides)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals and obliques)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12336, Dumbbell Seated Tuck Twisting Crunch on Floor, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/12336-dumbbell-seated-tuck-twisting-crunch-on-floor.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

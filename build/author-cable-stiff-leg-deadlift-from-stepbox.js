@@ -1,4 +1,4 @@
-// Cable Stiff Leg Deadlift from Stepbox (GymVisual 7476; movement reference only, the page could not be read): standing
+// Cable Stiff Leg Deadlift from Stepbox: standing
 // on a 20 cm step box facing a low pulley set at the floor in front of the box, feet hip width (planted on the box top),
 // knees soft (5-9 degrees). A straight cable bar (cable attachment 'bar', 60 cm) held overhand just outside the legs (50
 // cm between the hands) hangs from straight arms. Keeping the knees nearly straight, the hips hinge back with a flat back
@@ -17,7 +17,7 @@ const X = require('./families/b5-bbhinge');
 const K = require('./families/b8-31');
 const M = K.M;
 const ID = 'cable-stiff-leg-deadlift-from-stepbox';
-const URL = 'https://gymvisual.com/videos/7476-cable-stiff-leg-deadlift-from-stepbox-female.html';
+const URL = '';
 const meta = M.meta({
   id: ID, name: 'Cable Stiff Leg Deadlift from Stepbox', aliases: ['Cable stiff-legged deadlift on a step', 'Low-pulley stiff-leg deadlift from a box', 'Elevated cable stiff-leg deadlift'],
   ref: ['7476', URL, 'Cable Stiff Leg Deadlift from Stepbox (female)', false],

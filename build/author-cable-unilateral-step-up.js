@@ -1,4 +1,4 @@
-// Cable Unilateral Step-up (GymVisual #22158, movement reference only; the page could not be read): stand facing the end
+// Cable Unilateral Step-up: stand facing the end
 // of a flat 45 cm bench with a cable tower beyond it. The left hand holds a D-handle on the cable from a low pulley past
 // the far end of the bench (offset, one-sided load, arm hanging long; the right arm hangs free). Lift the right foot onto
 // the bench, drive through it to stand up (the left heel peels up and the left foot follows), stand tall, then step the
@@ -14,7 +14,7 @@ const HP = require('./families/hips');
 const M = require('./families/b7-05');
 const ID = 'cable-unilateral-step-up';
 const meta = M.meta({
-  id: ID, name: 'Cable Unilateral Step-up', url: 'https://gymvisual.com/videos/22158-cable-unilateral-step-up-male.html',
+  id: ID, name: 'Cable Unilateral Step-up', url: '',
   aliases: ['Single-arm cable step-up', 'Offset cable step-up', 'One-hand cable bench step-up'], bodyPart: 'Hips and thighs (gluteus maximus, quadriceps)', secondary: ['Hamstrings', 'Calves', 'Core (anti-lateral flexion)'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Compound', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['hamstrings_r', 'adductors_r', 'calves_l', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'obliques_r', 'obliques_l', 'forearm_flexors_l', 'upper_traps_l'], lengthened: ['hip_flexors_l'] },

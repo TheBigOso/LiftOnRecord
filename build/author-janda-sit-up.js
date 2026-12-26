@@ -1,4 +1,4 @@
-// Janda Sit-up (GymVisual #22554; page not readable here, movement from the name and standard coaching). Supine on a
+// Janda Sit-up. Supine on a
 // mat, knees bent about 90 degrees, feet flat and free (heels pressing down and back: planted contacts, no anchor), arms
 // straight. Curl the head and shoulder blades off the mat, then keep curling slowly until the trunk is roughly halfway
 // up (about 45 degrees from the floor) with the arms reaching past the knees; pause, roll back down: low back first,
@@ -81,7 +81,7 @@ set('Lumbar and thoracic', 'setup', `${B.deg(lie.ch.spine_l5.flex + lie.ch.spine
 set('Hip flexion', 'setup', B.deg(lie.ch.hip_r.flex)); set('Hip flexion', 'peak', `${B.deg(pk.ch.hip_r.flex)} (pelvis rolled ${Math.round(P0 - pk.root.rot.pitch)}°)`);
 set('Knee', 'setup', B.deg(CA.kneeOf(Wl, 'r'))); set('Knee', 'peak', `${B.deg(CA.kneeOf(Wt, 'r'))}, feet unchanged (heels pressing)`);
 set('Tempo', 'setup', 'Rest 0.8 s'); set('Tempo', 'peak', '1.6 s curl, 0.8 s pause, 2 s roll down, 1.2 s rest');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Janda Sit-up: wrote ${L.write(ex)}  measure=${JSON.stringify(ex.checks.measure)}\n  ${JSON.stringify(rep)}`);
 for (const k of KEYS) { const p = poses[k.name], W = L.fk(p, F.contacts); console.log(`  ${k.name.padEnd(8)} pitch=${p.root.rot.pitch} hip=${p.ch.hip_r.flex} trunk=${trunkFromFloor(W).toFixed(1)} sh=${p.ch.shoulder_r.plane}/${p.ch.shoulder_r.elev}/${p.ch.shoulder_r.axial} min=${JSON.stringify(L.shapeMinY(W))}`); }
 M.guard('janda-sit-up', ex, rep, [(rep.trunk[1] < 40 || rep.trunk[1] > 55) && `peak trunk ${rep.trunk[1]} outside 40-55`]);

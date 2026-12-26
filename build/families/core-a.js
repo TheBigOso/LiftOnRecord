@@ -176,7 +176,7 @@ function neck(p, total, split = 0.55) { p.ch.neck_c7 = { rot: 0, flex: r1(total 
 function buildModule(meta, poses, keyframes, contacts) {
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: meta.props, contacts,
     timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-  ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
   return ex;
 }
 // fns: { name: (W, pose) => number } tracked as [min, max] over the loop

@@ -1,5 +1,5 @@
-// Dumbbell Seated Upright Alternate Squeeze Press (GymVisual #22616; page not readable here, movement from the name and
-// standard coaching): sitting tall near the front of a bench (a seat box), feet flat (planted), two dumbbells held with a
+// Dumbbell Seated Upright Alternate Squeeze Press:
+// sitting tall near the front of a bench (a seat box), feet flat (planted), two dumbbells held with a
 // neutral grip (palms facing) pressed together in front of the chest. The right dumbbell is pressed straight forward at
 // chest height to arm's length while the left one stays squeezed at the chest, then returns; the left arm does the same.
 // Each key is a right-arm solve onto a point on the press line (b7-19.js solveSpec: gear-bars armTo with palm / thumb

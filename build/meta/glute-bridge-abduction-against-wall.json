@@ -7,14 +7,6 @@
    "Feet-on-wall bridge abduction",
    "Wall bridge clamshell"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17934",
-   "title": "Glute Bridge Abduction against Wall (male)",
-   "url": "https://gymvisual.com/videos/17934-glute-bridge-abduction-against-wall-male.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17934, Glute Bridge Abduction against Wall (male), video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/17934-glute-bridge-abduction-against-wall-male.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

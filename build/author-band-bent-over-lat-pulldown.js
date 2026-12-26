@@ -1,5 +1,5 @@
-// Band Bent Over Lat Pulldown (GymVisual 12874; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching). Facing a rack, feet hip width, hips hinged with a flat back about 25 degrees
+// Band Bent Over Lat Pulldown.
+// Facing a rack, feet hip width, hips hinged with a flat back about 25 degrees
 // above horizontal and soft knees (b3-shoulders hinge). A band is looped round the rack upright in the midline at about
 // shoulder height of the hinged body, a band end in each hand (two strands). From the arms reaching forward along the
 // line of the trunk toward the upright (the overhead position of a pulldown, tipped forward), the elbows drive down and
@@ -14,7 +14,7 @@ const X = require('./families/b7-07');
 const B8 = require('./families/b8-36');
 const ID = 'band-bent-over-lat-pulldown';
 const meta = B8.meta({
-  id: ID, name: 'Band Bent Over Lat Pulldown', url: 'https://gymvisual.com/videos/12874-band-bent-over-lat-pulldown.html',
+  id: ID, name: 'Band Bent Over Lat Pulldown', url: '',
   aliases: ['Hinged band pulldown', 'Band bent-over pull-down', 'Bent over band lat pull'],
   bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Shoulders (rear)'], equipment: ['Resistance band', 'Rack (band anchor)'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

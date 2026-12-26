@@ -11,14 +11,6 @@
       "Single-arm seated floor dumbbell press",
       "Unilateral long-sit press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22004",
-      "title": "Dumbbell Single Arm Z Press",
-      "url": "https://gymvisual.com/videos/22004-dumbbell-single-arm-z-press.html",
-      "listing": "Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22004, Dumbbell Single Arm Z Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22004-dumbbell-single-arm-z-press.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

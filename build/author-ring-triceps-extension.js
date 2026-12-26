@@ -1,4 +1,4 @@
-// Ring Triceps Extension (GymVisual #15617; page not readable here, movement from the name and standard coaching):
+// Ring Triceps Extension:
 // gymnastic rings hang from a pull-up bar behind the athlete (one strap per ring). Facing away from the anchor, rings in
 // front at about forehead height in a neutral-to-overhand grip, arms long, the athlete leans forward on the balls of the
 // feet with the body straight. Keeping the upper arms still, bend the elbows so the forehead moves toward the rings, then

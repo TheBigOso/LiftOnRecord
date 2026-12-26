@@ -1,4 +1,4 @@
-// Cable Dual Handle Lat Pulldown (GymVisual 24032; movement reference only, page not readable): seated on a box under a
+// Cable Dual Handle Lat Pulldown: seated on a box under a
 // high pulley, feet flat on the floor (planted leg contacts). Two D-handles clipped to the one cable (one 'handle' prop per
 // hand, both on the same pulley), so each hand moves freely. From the arms long overhead, hands close together under the
 // pulley with the palms forward and the shoulder blades lifted, the elbows drive down and out to the sides of the ribs as

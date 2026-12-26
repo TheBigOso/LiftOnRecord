@@ -1,5 +1,5 @@
-// Dumbbell External Rotation, side-lying (GymVisual #11216; page not read, movement from the name; the classic dumbbell
-// external rotation is done lying on the side). Authored on the right: lying on the left side on a mat, hips and knees
+// Dumbbell External Rotation, side-lying.
+// Authored on the right: lying on the left side on a mat, hips and knees
 // bent and stacked, the bottom (left) hand under the side of the head as a pillow. The right upper arm rests along the
 // side of the trunk with the elbow bent 90 degrees; the forearm starts across the front of the belly, angled toward the
 // floor, and turns up about the upper arm (humeral external rotation only: shoulder plane / elevation and the elbow are

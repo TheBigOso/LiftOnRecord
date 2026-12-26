@@ -8,14 +8,6 @@
    "Standing military press, no rack",
    "Barbell OHP"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1405",
-   "title": "Barbell Standing Military Press (without rack)",
-   "url": "https://gymvisual.com/videos/1405-barbell-standing-military-press-without-rack.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (front)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Standing Military Press (without rack), video (movement reference)",
-    "url": "https://gymvisual.com/videos/1405-barbell-standing-military-press-without-rack.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

@@ -1,5 +1,5 @@
-// Barbell Diagonal Leg Lift Rollout (GymVisual #22663; page not readable here, movement from the name and standard
-// coaching): the kneeling barbell rollout of author-barbell-rollout.js (kneeling on a thin mat, knees about 20 cm apart,
+// Barbell Diagonal Leg Lift Rollout:
+// the kneeling barbell rollout of author-barbell-rollout.js (kneeling on a thin mat, knees about 20 cm apart,
 // toes tucked; a loaded barbell resting on its 45 cm plates, overhand grip about shoulder width, arms straight) with a leg
 // lift at the far point: roll the bar out until the trunk is close to level, then lift the right leg off the mat, knee
 // straight, back and out on a diagonal (hip extended in line with the trunk and abducted about 30 degrees, lifted a little above it), hold, set it

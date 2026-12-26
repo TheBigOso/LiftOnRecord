@@ -1,5 +1,5 @@
-// Bodyweight Single Leg Deadlift Toe Touch (GymVisual #23833, page not readable; movement from the name and standard
-// coaching): stand on the right leg (knee soft), the left foot just off the floor. Hinge at the right hip with a flat back
+// Bodyweight Single Leg Deadlift Toe Touch:
+// stand on the right leg (knee soft), the left foot just off the floor. Hinge at the right hip with a flat back
 // while the left leg reaches back in line with the trunk (pelvis square), and reach the LEFT hand down toward the right
 // toes (the right arm hangs); then drive the hip forward to stand tall, the free leg swinging back under the body. The hinge
 // and balance follow author-barbell-single-leg-deadlift.js (copied, not shared: lunge-family stance, the root moved at every
@@ -15,7 +15,7 @@ const CB = require('./families/core-b');
 const P = require('./families/b8-56');
 const ID = 'bodyweight-single-leg-deadlift-toe-touch';
 const meta = P.mkMeta('barbell-single-leg-deadlift', {
-  id: ID, name: 'Bodyweight Single Leg Deadlift Toe Touch', url: 'https://gymvisual.com/videos/23833-bodyweight-single-leg-deadlift-toe-touch.html',
+  id: ID, name: 'Bodyweight Single Leg Deadlift Toe Touch', url: '',
   aliases: ['Single-leg RDL with toe touch', 'Single-leg deadlift reach', 'One-leg hinge to toe touch'],
   exercise: { equipment: ['Body weight'], difficulty: 'Intermediate', secondaryBodyParts: ['Thighs (hamstrings)', 'Core', 'Feet and ankles (balance)'] },
   labels: ['Balance on the right leg', 'Hinge, reach to the toes', 'Touch', 'Hip forward, stand', 'Balance, reset'],
@@ -27,7 +27,7 @@ const meta = P.mkMeta('barbell-single-leg-deadlift', {
 meta.props = []; meta.exercise.kinematics.find((k) => k.measure === 'Bar position').measure = 'Hand reach';
 meta.exercise.kinematics.find((k) => k.measure === 'Hand reach').norm = 'Opposite hand to the standing foot, back flat (clinical opinion)';
 meta.exercise.kinematics.find((k) => k.measure === 'Hand reach').sources = [];
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const F = makeFamily({ toe: 6, half: 9 });
 const PITCH = +(process.env.P ?? -95), KNEE_TOP = 8, KNEE = +(process.env.K ?? 34);
 const MID = [5, 9];

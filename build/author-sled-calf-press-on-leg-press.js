@@ -1,4 +1,4 @@
-// Sled Calf Press On Leg Press (GymVisual; movement reference only, the page could not be read): calf press on the
+// Sled Calf Press On Leg Press: calf press on the
 // 45-degree leg press sled (prop kind 'sled', type leg_press). Seated with the back on the pad (55 degrees back from
 // vertical), hands on the side handles, legs nearly straight (knees held at about 12 degrees) with only the balls of the
 // feet on the bottom edge of the footplate. The knees stay still: the ankles alone move the sled, from a calf stretch (the

@@ -12,14 +12,6 @@
       "Pronated dumbbell curl",
       "Dumbbell Biceps Curl Reverse"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5050",
-      "title": "Dumbbell Reverse grip Biceps Curl",
-      "url": "https://gymvisual.com/videos/5050-dumbbell-reverse-grip-biceps-curl.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms (brachioradialis)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5050, Dumbbell Reverse grip Biceps Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5050-dumbbell-reverse-grip-biceps-curl.html"
-      },
       {
         "id": "marcolin2018",
         "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

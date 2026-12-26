@@ -1,4 +1,4 @@
-// Cable Standing Crossover (GymVisual #18956, movement reference only; the page could not be read): standing midway
+// Cable Standing Crossover: standing midway
 // between two cable towers with the pulleys set HIGH (above head height), one D-handle in each hand, staggered-free hip
 // width stance (planted leg contacts), knees soft, trunk leaning forward a little. From the arms open wide and up toward
 // the pulleys (stretch across the chest), the hands sweep down and in on an arc with a fixed soft elbow bend until they
@@ -23,7 +23,7 @@ const { R, clone } = L;
 
 const ID = 'cable-standing-crossover';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Crossover', url: 'https://gymvisual.com/videos/18956-cable-standing-crossover-male.html',
+  id: ID, name: 'Cable Standing Crossover', url: '',
   aliases: ['High cable crossover', 'High-to-low cable fly', 'Standing cable crossover (high pulleys)'], bodyPart: 'Chest (lower pectoralis major)', secondary: ['Front of the shoulders', 'Serratus anterior'], equipment: ['Cable crossover (two high pulleys)', 'D-handle x2'],
   mechanics: 'Isolation (shoulder horizontal adduction and extension)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['pec_r', 'pec_l'], synergist: ['ant_deltoid_r', 'ant_deltoid_l', 'lats_r', 'lats_l', 'serratus_r', 'serratus_l'], stabilizer: ['triceps_r', 'triceps_l', 'biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core'], lengthened: ['pec_r', 'pec_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

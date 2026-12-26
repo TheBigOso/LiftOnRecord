@@ -1,4 +1,4 @@
-// Dumbbell Squat Hold Calf Raise (GymVisual #20773; page not readable here, movement from the name and standard coaching):
+// Dumbbell Squat Hold Calf Raise:
 // a dumbbell in each hand hanging at the sides (neutral grip), hold a half squat (knees about 80 degrees, hips back, trunk
 // leaning forward about 25 degrees) and, keeping the hips still, rise onto the balls of both feet, pause, and lower the
 // heels slowly. The pelvis is held still (stillJoints pelvis); the rigid feet roll about the ball of the foot
@@ -14,7 +14,7 @@ const E = (k, d) => +(process.env[k] ?? d);
 const ID = 'dumbbell-squat-hold-calf-raise';
 const meta = Y.meta({
   id: ID, name: 'Dumbbell Squat Hold Calf Raise', aliases: ['Squat hold heel raise with dumbbells', 'Half-squat calf raise', 'Bent-knee dumbbell calf raise in a squat'],
-  ref: ['20773', 'https://gymvisual.com/videos/20773-dumbbell-squat-hold-calf-raise.html', 'Dumbbell Squat Hold Calf Raise', false],
+  ref: ['', '', 'Dumbbell Squat Hold Calf Raise', false],
   bodyPart: 'Calves', secondary: ['Quadriceps', 'Glutes'], equipment: ['Dumbbell'], difficulty: 'Intermediate', mechanics: 'Isolation (ankle plantarflexion) in an isometric squat', plane: 'Sagittal',
   muscles: { target: ['calves*'], synergist: ['quads*'], stabilizer: ['glute_max*', 'core', 'spinal_extensors*', 'forearm_flexors*', 'upper_traps*'], lengthened: [] },
   notes: { calves: 'Lift the heels against the load with the knees bent (the soleus works hard in bent-knee calf raises).', quads: 'Hold the squat (isometric).', glute_max: 'Holds the hips back.', core: 'Braces the leaning trunk.', spinal_extensors: 'Keep the back flat in the lean.', forearm_flexors: 'Grip the dumbbells.', upper_traps: 'Carry the dumbbells at the sides.' },

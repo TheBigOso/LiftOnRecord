@@ -11,14 +11,6 @@
       "Two-kettlebell push press",
       "KB double push press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13775",
-      "title": "Kettlebell Double Push Press",
-      "url": "https://gymvisual.com/videos/13775-kettlebell-double-push-press.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time because the proxy blocked it, so the movement was taken from the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength (power)",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -175,11 +167,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 13775, Kettlebell Double Push Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13775-kettlebell-double-push-press.html"
-      },
       {
         "id": "crossfit2019",
         "title": "CrossFit 2019, The Thruster (CrossFit Essentials, coaching article, 12 April 2019)",

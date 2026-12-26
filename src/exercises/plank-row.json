@@ -11,14 +11,6 @@
       "High plank row (no weight)",
       "Plank arm row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20137",
-      "title": "Plank Row (male)",
-      "url": "https://gymvisual.com/videos/20137-plank-row-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -150,11 +142,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20137, Plank Row (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/20137-plank-row-male.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

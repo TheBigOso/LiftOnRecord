@@ -7,14 +7,6 @@
    "Standing kettlebell arc rotation",
    "Kettlebell standing rainbow twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2041",
-   "title": "Kettlebell Pirate Ships",
-   "url": "https://gymvisual.com/animated-gifs/2041-kettlebell-pirate-ships.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength (standing trunk rotation with straight arms)",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2041, Kettlebell Pirate Ships, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2041-kettlebell-pirate-ships.html"
-   },
    {
     "id": "torso2015",
     "title": "Torso-twist exercise with elastic resistance vs a training machine: core muscle EMG (Scientifica 2015:403068; PubMed 26557405)",

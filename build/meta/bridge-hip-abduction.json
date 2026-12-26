@@ -8,14 +8,6 @@
    "Glute bridge hold with knee outs",
    "Bridge abduction (no band)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "989",
-   "title": "Bridge Hip Abduction",
-   "url": "https://gymvisual.com/videos/989-bridge-hip-abduction.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #989, Bridge Hip Abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/989-bridge-hip-abduction.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

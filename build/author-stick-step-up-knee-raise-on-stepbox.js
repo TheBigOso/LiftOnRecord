@@ -1,5 +1,5 @@
-// Stick Step-up Knee Raise on Stepbox (GymVisual #21981, page not readable; movement from the name and standard
-// coaching): a light stick (dowel) held across the upper back with a wide overhand grip; stand facing a 40 cm step box,
+// Stick Step-up Knee Raise on Stepbox:
+// a light stick (dowel) held across the upper back with a wide overhand grip; stand facing a 40 cm step box,
 // step the right foot onto it and drive up to stand tall on the right leg while the left knee rises to about hip height;
 // hold briefly, step the left foot back down to the floor and bring the right foot down. The stick keeps the chest tall.
 // Authored on the right lead leg (the player mirrors). Keys from author-step-up.js on the single-leg family (b8-63
@@ -12,7 +12,7 @@ const B31 = require('./families/b7-31');
 
 const ID = 'stick-step-up-knee-raise-on-stepbox';
 const meta = F8.spec({
-  id: ID, name: 'Stick Step-up Knee Raise on Stepbox', url: 'https://gymvisual.com/videos/21981-stick-step-up-knee-raise-on-stepbox-female.html', camera: 'threeQuarter',
+  id: ID, name: 'Stick Step-up Knee Raise on Stepbox', url: '', camera: 'threeQuarter',
   aliases: ['Dowel step-up with knee drive', 'Stick-on-back step-up knee raise', 'Box step-up knee lift holding a stick'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes, hip flexors)', 'Calves', 'Upper back (posture)'],
   equipment: ['Stick (dowel)', 'Box or step'], difficulty: 'Beginner', mechanics: 'Compound (single-leg step-up with a hip flexion drive)', laterality: 'Unilateral (authored with the right leg leading)', side: 'right',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['hip_flexors_l', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'post_deltoid_r', 'post_deltoid_l'] },

@@ -7,7 +7,7 @@
 //  - metaVariant(baseId, id, edit): clone a base meta file (build/meta/<baseId>.json) and edit it for a close variant
 //    (used where an existing parametric author makes the module, e.g. hackAuthor / legPressAuthor).
 //  - finish(id, meta, parts, opt): module_ + props + b7-04 check (floor, slides, jumps, lines, limits, measure range).
-//  - ref(url, title): the GymVisual reference block (videos or animated GIFs), movement reference only.
+//  - ref(url, title): the movement reference reference block (videos or animated GIFs), movement reference only.
 const fs = require('fs');
 const path = require('path');
 const L = require('../lib');
@@ -18,7 +18,7 @@ const M = require('./b7-04');
 
 const ROOT = path.join(__dirname, '../..');
 const base = (id) => JSON.parse(fs.readFileSync(path.join(ROOT, 'src/exercises', `${id}.json`), 'utf8'));
-const ref = (url, title) => [url.match(/\/(\d+)-/)[1], url, title, false];
+const ref = (url, title) => [(url.match(/\/(\d+)-/) || [])[1], url, title, false];
 
 // texts: 5 (or as many as the base phases) cue texts; labels / effort optional overrides
 function phasesFrom(baseId, texts, { labels = null, effort = null } = {}) {
@@ -32,17 +32,17 @@ function metaVariant(baseId, id, edit) {
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, '../meta', `${baseId}.json`), 'utf8'));
   m.exercise.id = id;
   edit(m);
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), txt);
   return m;
 }
-// GymVisual reference block for metaVariant
+// movement reference reference block for metaVariant
 function refBlock(url, title) {
   const gif = /animated-gifs/.test(url);
-  return { source: 'GymVisual', productRef: url.match(/\/(\d+)-/)[1], title, url, listing: `${gif ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
+  return { source: '', productRef: (url.match(/\/(\d+)-/) || [])[1], title, url, listing: `${gif ? 'Animated GIF' : 'Video'} (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)`, note: '' };
 }
-function gvSource(url, title) { return { id: 'gymvisual', title: `GymVisual #${url.match(/\/(\d+)-/)[1]}, ${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }; }
+function gvSource(url, title) { return { id: 'movement-reference', title: `${title}, ${/animated-gifs/.test(url) ? 'animated GIF' : 'video'} (movement reference)`, url }; }
 
 // parts: { poses, keyframes, contacts, props }; opt: b7-04 check options (lines, planted, measure, probe, ...)
 function finish(id, meta, parts, opt = {}) {

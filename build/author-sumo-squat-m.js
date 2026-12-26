@@ -1,4 +1,4 @@
-// Sumo Squat m (GymVisual #2524, animated GIF; page not readable here, movement from the name and standard coaching): the
+// Sumo Squat m: the
 // plain bodyweight sumo squat at a normal tempo. Wide stance (about 1.5x shoulder width), toes out 30 degrees, hands
 // clasped at the chest; sit the hips straight down between the heels to thighs about parallel in about 1.8 s, stand in
 // about 1.1 s. Both feet planted throughout (constant IK targets). Bilateral (one clip). The stance, pole and pose solve
@@ -7,7 +7,7 @@ const L = require('./lib');
 const { R, V, Q, rig, r1, clone } = L;
 const P = require('./families/b8-64');
 const meta = P.derive('three-second-sumo-squat', 'sumo-squat-m', {
-  url: 'https://gymvisual.com/animated-gifs/2524-sumo-squat-m.html', name: 'Sumo Squat m',
+  url: '', name: 'Sumo Squat m',
   aliases: ['Sumo squat', 'Bodyweight sumo squat', 'Plie squat', 'Wide-stance air squat'],
   retime: { setup: [0, 0.8], lower: [0.8, 2.6], bottom: [2.6, 2.9], rise: [2.9, 4.0], reset: [4.0, 5.0] },
   labels: { lower: 'Lower', bottom: 'Bottom', rise: 'Stand up', reset: 'Stand tall' },
@@ -17,7 +17,7 @@ const meta = P.derive('three-second-sumo-squat', 'sumo-squat-m', {
   kinNorm: { Tempo: 'Controlled, about 2 s down and 1 s up (clinical opinion)' },
 });
 meta.exercise.mistakes[0] = { id: 'm1', mistake: 'Dropping into the bottom', fix: 'Lower under control in about 2 s and stop at a depth where the heels stay flat.' };
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', 'sumo-squat-m.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', 'sumo-squat-m.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 /* ---------------- Stance ---------------- */
 const SHOULDER_W = 2 * rig.byId.shoulder_r.offset[2] + 2 * rig.byId.sc_r.offset[2]; // biacromial (shoulder joint centres), about 37 cm
 const STANCE = 28;          // ankle centres 56 cm apart: about 1.5x shoulder width
@@ -164,7 +164,7 @@ set('Trunk inclination', 'peak', `≈${Math.round(trunkLean(Wb))}° forward`);
 set('Knee line', 'peak', `Knee ${line[1].toFixed(1)} cm outside the foot's long axis at the bottom; at most ${Math.abs(line[0]).toFixed(1)} cm inside it early in the descent (knee under 45°)`);
 set('Tempo', 'setup', 'Stand 0.8 s');
 set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 1.0 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // rig v2: keep leg angles in (-180, 180] (the IK can land a full turn away)
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 console.log(`Sumo Squat m: pole ${POLE}° rootY ${Y_TOP} -> ${Y_BOTTOM}  wrote ${L.write(ex)}`);

@@ -7,14 +7,6 @@
    "Extra-wide hand plank",
    "Cross plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21081",
-   "title": "Iron Cross Plank",
-   "url": "https://gymvisual.com/videos/21081-iron-cross-plank.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back and core",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21081, Iron Cross Plank, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21081-iron-cross-plank.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

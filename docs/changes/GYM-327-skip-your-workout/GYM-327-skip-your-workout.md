@@ -21,7 +21,7 @@ A loaded plan, and the question when a workout is going:
 ![](loaded-plan-and-question-phone.jpg)
 
 ## How to bring the page back
-Set `YOUR_WORKOUT_PAGE` to true in `gymbro/src/pick/your-workout/page-switch.ts` (backlog ticket GYM-326, issue 1056). Its code and its check are kept; a test build shows it with `?yourWorkout=on`.
+Set `YOUR_WORKOUT_PAGE` to true in `liftonrecord/src/pick/your-workout/page-switch.ts` (backlog ticket GYM-326, issue 1056). Its code and its check are kept; a test build shows it with `?yourWorkout=on`.
 
 ## How it was tested
 One run each, phone size, on one test build. The same checks were run on the build before the change to compare.

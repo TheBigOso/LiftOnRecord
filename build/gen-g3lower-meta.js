@@ -19,8 +19,8 @@ function build(spec) {
   const baseMeta = require(`./meta/${spec.base}.json`);
   const m = clone(baseMeta), e = m.exercise;
   e.id = spec.id; e.name = spec.name; e.aliases = spec.aliases || [];
-  const ref = spec.url.match(/videos\/(\d+)-/)[1];
-  e.reference = { source: 'GymVisual', productRef: ref, title: spec.name, url: spec.url, listing: LISTING, note: '' };
+  const ref = (spec.url.match(/videos\/(\d+)-/) || [])[1];
+  e.reference = { source: '', productRef: ref, title: spec.name, url: spec.url, listing: LISTING, note: '' };
   for (const k of ['type', 'bodyPart', 'secondaryBodyParts', 'equipment', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'muscles', 'breathing', 'prescription', 'muscleNotes']) if (spec[k]) e[k] = clone(spec[k]);
   if (spec.cues) for (const [id, text] of Object.entries(spec.cues)) { const c = e.cues.find((x) => x.id === id); if (c) c.text = text; else e.cues.push({ id, phase: text.phase, text: text.text }); }
   if (spec.cueList) e.cues = clone(spec.cueList);
@@ -31,9 +31,9 @@ function build(spec) {
   if (spec.kinematics) e.kinematics = clone(spec.kinematics);
   for (const k of e.kinematics) { k.setup = ''; k.peak = ''; }
   if (spec.kin) for (const [meas, norm] of Object.entries(spec.kin)) { if (norm == null) continue; const k = e.kinematics.find((x) => x.measure === meas); if (k) Object.assign(k, typeof norm === 'string' ? { norm } : norm); else e.kinematics.push(Object.assign({ measure: meas, setup: '', peak: '' }, typeof norm === 'string' ? { norm, sources: [] } : norm)); }
-  // sources: the GymVisual reference first, then the base's literature (plus any extra)
-  const lit = (spec.dropSources || []).includes('*') ? [] : e.sources.filter((s) => s.id !== 'gymvisual' && !(spec.dropSources || []).includes(s.id));
-  e.sources = [{ id: 'gymvisual', title: `GymVisual, ${spec.name}, video (movement reference)`, url: spec.url }, ...lit, ...(spec.addSources || [])];
+  // sources: the movement reference reference first, then the base's literature (plus any extra)
+  const lit = (spec.dropSources || []).includes('*') ? [] : e.sources.filter((s) => s.id !== 'movement-reference' && !(spec.dropSources || []).includes(s.id));
+  e.sources = [{ id: 'movement-reference', title: `${spec.name}, video (movement reference)`, url: spec.url }, ...lit, ...(spec.addSources || [])];
   const ids = new Set(e.sources.map((s) => s.id));
   for (const k of e.kinematics) k.sources = (k.sources || []).filter((s) => ids.has(s));
   if (spec.camera) m.camera = clone(spec.camera);
@@ -59,7 +59,7 @@ const want = process.argv.slice(2);
 for (const spec of SPECS) {
   if (want.length && !want.includes(spec.id)) continue;
   const m = build(spec);
-  fs.writeFileSync(path.join(__dirname, 'meta', `${spec.id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'meta', `${spec.id}.json`), JSON.stringify(require('./clean-meta')(m), null, 1) + '\n');
   console.log(`meta ${spec.id} (base ${spec.base})`);
 }
 module.exports = { build, curve };

@@ -1,0 +1,47 @@
+# The core loop gate (GYM-368): builds the app and logs one whole workout in a real browser on every pull request.
+# Unlike App proof, nothing here is allowed to fail quietly: a wrong or lost number makes the job fail.
+name: Core loop
+on:
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: core-loop-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  core-loop:
+    name: Core loop gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: liftonrecord
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: liftonrecord/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install playwright==1.49.1
+      - name: Build the app
+        run: |
+          EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --output-dir "$RUNNER_TEMP/loop"
+          echo '{}' > "$RUNNER_TEMP/loop/package.json"
+      - name: Log a whole workout
+        run: |
+          node node_modules/expo/bin/cli serve "$RUNNER_TEMP/loop" --port 8341 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          timeout 60 bash -c 'until curl -sf -o /dev/null http://localhost:8341/; do sleep 1; done' || { cat "$RUNNER_TEMP/serve.log"; exit 1; }
+          GYM_BASE=http://localhost:8341 python3 scripts/check-core-loop.py phone 1 --shots "$RUNNER_TEMP/shots"
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-loop-pictures
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore

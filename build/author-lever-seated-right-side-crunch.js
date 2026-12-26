@@ -1,8 +1,8 @@
-// Lever Seated Right Side Crunch (GymVisual 10008; movement reference only, the page could not be read): the seated ab
+// Machine Seated Right Side Crunch: the seated ab
 // crunch machine (as lever-seated-full-crunch: pad on the upper chest, a handle each side, feet hooked under a fixed foot
 // roller, planted leg contacts) used for an oblique crunch: from sitting tall the trunk curls forward while turning
 // toward the right (spine flexion with about 12 degrees of rotation), so the left shoulder comes across toward the right
-// knee, then uncurls under control. Authored to the right; the left side crunch (GymVisual 10007) is the
+// knee, then uncurls under control. Authored to the right; the left side crunch is the
 // player's mirror of this module. The chest pad stays on the sagittal lever, so it sits up to a few cm off the middle
 // of the sternum at the bottom of the side crunch. Family build/families/b8-31.js seatedCrunch (rot / lat options).
 const L = require('./lib');
@@ -12,8 +12,8 @@ const M = K.M;
 const ID = 'lever-seated-right-side-crunch';
 const { CRUNCH } = K;
 const meta = M.meta(CRUNCH({
-  id: ID, name: 'Lever Seated Right Side Crunch', aliases: ['Machine oblique crunch', 'Seated ab machine side crunch', 'Lever seated oblique crunch (right)'],
-  ref: ['10008', 'https://gymvisual.com/animated-gifs/10008-lever-seated-right-side-crunch.html', 'Lever Seated Right Side Crunch', false],
+  id: ID, name: 'Machine Seated Right Side Crunch', aliases: ['Machine oblique crunch', 'Seated ab machine side crunch', 'Lever seated oblique crunch (right)'],
+  ref: ['', '', 'Machine Seated Right Side Crunch', false],
   plane: 'Multiplanar', laterality: 'Unilateral (one side per set)', side: 'right', mechanics: 'Isolation (trunk flexion with rotation)',
   bodyPart: 'Waist (obliques)', secondary: ['Waist (abdominals)'],
   muscles: { target: ['obliques_r', 'obliques_l', 'core'], synergist: [], stabilizer: ['hip_flexors*', 'forearm_flexors*', 'quads*'] },

@@ -11,14 +11,6 @@
       "Barbell press behind the neck (standing)",
       "Behind-the-head barbell press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1401",
-      "title": "Standing Behind Neck Press",
-      "url": "https://gymvisual.com/videos/1401-standing-behind-neck-press.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1401, Standing Behind Neck Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/1401-standing-behind-neck-press.html"
-      },
       {
         "id": "saeterbakken2013",
         "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

@@ -1,5 +1,5 @@
-// Pulse Row (GymVisual 9008, movement reference only; page not readable at authoring time; movement from the name and
-// standard coaching descriptions): bodyweight, no equipment. Feet hip width, knees slightly bent (about 20 degrees), hip
+// Pulse Row:
+// bodyweight, no equipment. Feet hip width, knees slightly bent (about 20 degrees), hip
 // hinge with a neutral spine so the trunk is about 40 degrees above the floor, arms hanging. Row both elbows back toward
 // the hips close to the body with the shoulder blades squeezing, then three small pulses at the top (elbows forward a few
 // cm and back again), then lower under control. The hinge is held still the whole loop (balanced over the mid-foot); both
@@ -33,7 +33,7 @@ for (let i = N - 1; i >= 0; i--) keyframes.push({ t: +(T2 + (T3 - T2) * inv(1 - 
 keyframes.push({ t: D, pose: 'r0' });
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const W0 = F.fk(poses.r0), W1 = F.fk(poses[`r${N}`]), Wp = F.fk(poses.pulse);

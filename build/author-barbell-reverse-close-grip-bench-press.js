@@ -1,5 +1,5 @@
-// Barbell Reverse Close-grip Bench Press (GymVisual #4222, also listed as #5302 "Barbell Reverse Close grip Bench Pres";
-// pages not readable here, movement from the name and standard coaching): flat barbell bench press (glutes on the seat,
+// Barbell Reverse Close-grip Bench Press:
+// flat barbell bench press (glutes on the seat,
 // upper back and head on the pad, shoulder blades set, feet planted) with an underhand (supinated) grip about shoulder
 // width: 42 cm between the handle centres, palms toward the face, thumbs pointing out. From straight arms over the
 // shoulders the bar lowers to the lower chest with the elbows tucked about 20 degrees from the trunk, touches lightly and

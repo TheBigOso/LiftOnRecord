@@ -7,14 +7,6 @@
    "Standing supinated band pulldown",
    "Band reverse-grip lat pulldown"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25122",
-   "title": "Resistance Band Standing Underhand Lat Pulldown",
-   "url": "https://gymvisual.com/videos/25122-resistance-band-standing-underhand-lat-pulldown-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25122, Resistance Band Standing Underhand Lat Pulldown, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25122-resistance-band-standing-underhand-lat-pulldown-male.html"
-   },
    {
     "id": "lehman2004",
     "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

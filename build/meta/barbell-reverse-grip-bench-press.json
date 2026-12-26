@@ -7,14 +7,6 @@
    "Underhand bench press",
    "Supinated-grip bench press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11820",
-   "title": "Barbell Reverse Grip Bench Press",
-   "url": "https://gymvisual.com/videos/11820-barbell-reverse-grip-bench-press.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11820, Barbell Reverse Grip Bench Press, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/11820-barbell-reverse-grip-bench-press.html"
-   },
    {
     "id": "saeterbakken2021",
     "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

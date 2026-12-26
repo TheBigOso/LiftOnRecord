@@ -1,4 +1,4 @@
-// Dumbbell Sumo Pull Through (GymVisual #17231; page not readable here, movement from the name and standard coaching):
+// Dumbbell Sumo Pull Through:
 // feet wide, toes out (planted contacts), one dumbbell hanging upright, both palms cupping its top plate, arms long in front of the hips. Hinge the hips back with a flat back and soft knees so the dumbbell
 // travels back between the thighs, then drive the hips forward to stand tall with the dumbbell in front of the hips.
 // Hinge and straight-arm solve from author-band-pull-through.js (b4-power handArm on interpolated bodies); the dumbbell is

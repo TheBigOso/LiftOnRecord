@@ -1,11 +1,11 @@
-// Triceps Dip Floor to Table Top Plank (GymVisual #22381; page not readable here, movement from the name and standard
-// coaching): a floor triceps dip followed by a reverse table top. Sitting on a mat, palms flat just behind the hips,
+// Triceps Dip Floor to Table Top Plank:
+// a floor triceps dip followed by a reverse table top. Sitting on a mat, palms flat just behind the hips,
 // fingers forward, knees bent and feet flat well out in front (all planted). Press up on straight arms, dip by bending
 // the elbows straight back, press back up, then drive the hips up until the trunk and thighs are level (shins upright,
 // arms straight), hold briefly and lower the hips back to the start. Built by b8-60 floorDip with opt.table. Bilateral.
 const { derive, floorDip } = require('./families/b8-60');
 const meta = derive('bench-dip-on-floor', {
-  id: 'triceps-dip-floor-to-table-top-plank', name: 'Triceps Dip Floor to Table Top Plank', url: 'https://gymvisual.com/videos/22381-triceps-dip-floor-to-table-top-plank-female.html',
+  id: 'triceps-dip-floor-to-table-top-plank', name: 'Triceps Dip Floor to Table Top Plank', url: '',
   aliases: ['Floor dip to reverse table top', 'Crab dip to table top', 'Floor triceps dip with hip lift', 'Dip to tabletop bridge'],
   bodyPart: 'Hips (glutes)', secondaryBodyParts: ['Upper arms (triceps)', 'Hamstrings', 'Core'],
   equipment: ['Mat', 'Body weight'], difficulty: 'Beginner', mechanics: 'Compound (elbow extension, then hip extension)',

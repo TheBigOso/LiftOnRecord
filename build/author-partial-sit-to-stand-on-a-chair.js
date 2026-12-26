@@ -1,5 +1,5 @@
-// Partial Sit To Stand on a Chair (GymVisual #25394; page not readable here, movement from the name and standard
-// coaching): sitting on the front of a sturdy chair, feet hip width, arms reaching forward. Lean forward and push through
+// Partial Sit To Stand on a Chair:
+// sitting on the front of a sturdy chair, feet hip width, arms reaching forward. Lean forward and push through
 // the feet until the hips lift off the seat and the thighs are about halfway to standing, pause, then lower back to the
 // seat with control: a part-range sit to stand that stays in the bottom half. Both feet planted; bilateral. Built on the squat family (build/families/squat.js); the seat height is taken
 // from the rig buttocks at the bottom pose so the athlete sits on the seat top.
@@ -12,7 +12,7 @@ const F = require('./families/b7-21');
 
 const ID = 'partial-sit-to-stand-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Partial Sit To Stand on a Chair', url: 'https://gymvisual.com/videos/25394-partial-sit-to-stand-on-a-chair-male.html',
+  id: ID, name: 'Partial Sit To Stand on a Chair', url: '',
   aliases: ['Half sit to stand', 'Chair hover lift-off', 'Partial chair stand'], bodyPart: 'Thighs (quadriceps and glutes)', secondary: ['Hamstrings', 'Core'], equipment: ['Chair'],
   mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...G.both('quads', 'glute_max')], synergist: G.both('hamstrings', 'adductors'), stabilizer: ['core', ...G.both('spinal_extensors', 'calves', 'ant_deltoid')], lengthened: [] },

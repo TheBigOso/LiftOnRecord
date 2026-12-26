@@ -1,5 +1,5 @@
-// Negative Front Lever Raise (GymVisual 24226; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): an eccentric front lever drill on a pull-up bar (overhand grip, hands about
+// Negative Front Lever Raise:
+// an eccentric front lever drill on a pull-up bar (overhand grip, hands about
 // shoulder width). From an inverted hang (body straight and near vertical, just in front of the bar) the athlete lowers
 // the straight body slowly, about 4 s, to a horizontal front lever, holds briefly, then tucks the knees to the chest,
 // rolls back up and extends the legs to the inverted hang to start the next lowering. Hands planted on the bar; each key solves the root so

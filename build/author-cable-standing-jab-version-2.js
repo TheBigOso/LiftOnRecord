@@ -1,4 +1,4 @@
-// Cable Standing Jab (VERSION 2) (GymVisual 20068; movement reference only, page not readable): standing with the back to
+// Cable Standing Jab (VERSION 2): standing with the back to
 // a cable tower, feet about hip width, knees soft (planted leg contacts), both fists up in a guard by the chin. The right
 // hand holds a D-handle on the cable from a high pulley behind, above head height and a little out to the right (so the cable runs over the shoulder). The right fist
 // punches straight forward to the arm nearly straight at shoulder height, the fist turning palm-down and the trunk turning
@@ -13,7 +13,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-jab-version-2';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Jab (VERSION 2)', url: 'https://gymvisual.com/animated-gifs/20068-cable-standing-jab-version-2-male.html',
+  id: ID, name: 'Cable Standing Jab (VERSION 2)', url: '',
   aliases: ['Cable punch', 'Standing cable jab', 'Resisted cable straight punch'],
   bodyPart: 'Waist (obliques) and shoulders', secondary: ['Chest', 'Triceps'], equipment: ['Cable machine (high pulley)', 'D-handle'],
   difficulty: 'Beginner', mechanics: 'Compound (push with trunk rotation)', plane: 'Transverse', uni: true,

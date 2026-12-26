@@ -5,20 +5,12 @@
   },
   "exercise": {
     "id": "lever-reverse-grip-preacher-curl",
-    "name": "Lever Reverse Grip Preacher Curl",
+    "name": "Machine Reverse Grip Preacher Curl",
     "aliases": [
       "Machine reverse preacher curl",
       "Lever preacher curl, overhand grip",
       "Pronated machine preacher curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22819",
-      "title": "Lever Reverse Grip Preacher Curl",
-      "url": "https://gymvisual.com/videos/22819-lever-reverse-grip-preacher-curl.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Biceps",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22819, Lever Reverse Grip Preacher Curl, video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/22819-lever-reverse-grip-preacher-curl.html"
-      },
       {
         "id": "kassiano2025",
         "title": "Kassiano et al. 2025, distinct muscle growth and strength adaptations after preacher and incline biceps curls (Int J Sports Med, randomized trial in 63 young women)",

@@ -1,4 +1,4 @@
-// Kettlebell Bent Over Alternate Twist Row (GymVisual 14702; movement reference only, page not readable): feet hip width,
+// Kettlebell Bent Over Alternate Twist Row: feet hip width,
 // soft knees (about 20 degrees), hip hinge with a neutral spine so the trunk is about 30 degrees above the floor, a
 // kettlebell hanging from each hand (handle grip, neutral, bell past the knuckles). The right kettlebell is rowed to the
 // lower ribs while the upper trunk turns toward it (chest opening to the right, about 30 degrees of spine rotation, the

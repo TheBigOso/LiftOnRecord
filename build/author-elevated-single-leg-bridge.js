@@ -1,4 +1,4 @@
-// Elevated Single Leg Bridge (GymVisual #23061; page not readable here, movement from the name and standard coaching):
+// Elevated Single Leg Bridge:
 // supine on a mat with the right foot flat on a 40 cm box (planted leg contact), the left leg straight and raised, arms on
 // the floor by the sides (planted hand contacts). Press through the right foot and roll the pelvis up about the upper back
 // until the shoulder, hip and knee line up, squeeze, lower slowly. The box distance is chosen so the right knee is about

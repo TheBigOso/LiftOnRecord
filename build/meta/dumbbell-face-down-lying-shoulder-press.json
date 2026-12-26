@@ -7,14 +7,6 @@
    "Chest-supported prone overhead press",
    "Face-down Y press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14485",
-   "title": "Dumbbell Face Down Lying Shoulder Press",
-   "url": "https://gymvisual.com/videos/14485-dumbbell-face-down-lying-shoulder-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored lying chest-down on a 45-degree incline bench, pressing the dumbbells from beside the shoulders out past the head in line with the trunk)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lower trapezius, middle deltoid)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14485, Dumbbell Face Down Lying Shoulder Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14485-dumbbell-face-down-lying-shoulder-press-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

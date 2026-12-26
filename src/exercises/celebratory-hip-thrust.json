@@ -11,14 +11,6 @@
       "Touchdown hip thrust",
       "Standing pelvic thrust with V-raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15174",
-      "title": "Celebratory Hip Thrust",
-      "url": "https://gymvisual.com/videos/15174-celebratory-hip-thrust-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (lower abdominals) and hips",
     "secondaryBodyParts": [
@@ -151,13 +143,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15174, Celebratory Hip Thrust, video (movement reference)",
-        "url": "https://gymvisual.com/videos/15174-celebratory-hip-thrust-male.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or cramping occurs.",

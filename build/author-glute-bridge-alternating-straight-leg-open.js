@@ -1,5 +1,5 @@
-// Glute Bridge Alternating Straight Leg Open (GymVisual #21384; page not readable here, movement from the name and
-// standard coaching): supine bridge, then, hips high and level, the right knee straightens so the leg extends in line
+// Glute Bridge Alternating Straight Leg Open:
+// supine bridge, then, hips high and level, the right knee straightens so the leg extends in line
 // with the thigh, the straight leg opens out to the side (hip abduction) and closes, the knee bends and the foot sets
 // down; then the left; the hips lower. Bridge solve from author-glute-bridge-march.js (b6-14 makeBridge); the moving leg
 // hands over to FK on an identical key as in the march.

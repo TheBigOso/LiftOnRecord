@@ -1,5 +1,5 @@
-// Straight Hip Single Leg Curl on Stability Ball (GymVisual #20300, movement reference only; the page could not be read,
-// so the movement follows the name and standard coaching): lying on the back, arms on the floor by the sides (planted),
+// Straight Hip Single Leg Curl on Stability Ball:
+// lying on the back, arms on the floor by the sides (planted),
 // the right heel on top of a 55 cm stability ball and the left leg held straight up toward the ceiling, hips lifted so
 // the shoulders, hips and right knee form a line. Curl the ball in with the right heel (knee to about 90 degrees) while
 // keeping the hips extended: the pelvis rises so the hip stays as open as at the start (no piking), then roll the ball
@@ -15,7 +15,7 @@ const G = require('./families/gear-g3attach');
 require('./families/b7-16');
 const ID = 'straight-hip-single-leg-curl-on-stability-ball';
 const meta = G.meta({
-  id: ID, name: 'Straight Hip Single Leg Curl on Stability Ball', url: 'https://gymvisual.com/videos/20300-straight-hip-single-leg-curl-on-stability-ball-male.html', refTitle: 'Straight Hip Single Leg Curl on Stability Ball',
+  id: ID, name: 'Straight Hip Single Leg Curl on Stability Ball', url: '', refTitle: 'Straight Hip Single Leg Curl on Stability Ball',
   aliases: ['Single-leg Swiss ball hamstring curl', 'One-leg stability ball leg curl', 'Single leg ball curl, hips extended'], bodyPart: 'Thighs', secondary: ['Hips'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Isolation (knee flexion with hip extension hold)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['hamstrings_r'], synergist: ['glute_max_r', 'calves_r'], stabilizer: ['core', 'glute_med_r', 'spinal_extensors_r', 'spinal_extensors_l', 'hip_flexors_l'], lengthened: ['hamstrings_l'] },

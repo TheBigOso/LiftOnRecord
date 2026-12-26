@@ -1,4 +1,4 @@
-// Hollow Hold (GymVisual #124612). Bilateral isometric: supine, legs straight and together, arms overhead. The low back is
+// Hollow Hold. Bilateral isometric: supine, legs straight and together, arms overhead. The low back is
 // pressed into the mat (posterior pelvic tilt), the shoulder blades and the straight legs lift a few centimetres into a
 // shallow banana shape and hold, with small breathing settles; at the loop ends the body lowers to the mat and lifts back.
 const L = require('./lib');

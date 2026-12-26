@@ -1,4 +1,4 @@
-// 1 2 Stick Drill (GymVisual #596513): continuous lateral quick feet down a row of floor sticks,
+// 1 2 Stick Drill: continuous lateral quick feet down a row of floor sticks,
 // two contacts per gap (lead foot, then trail foot), quarter-squat athletic stance, hands clasped at the chest.
 // Down the row leading with the right foot, short stop, back leading with the left. Bilateral (one clip).
 const L = require('./lib');

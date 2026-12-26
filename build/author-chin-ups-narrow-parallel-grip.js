@@ -1,5 +1,5 @@
-// Chin-ups, narrow parallel grip (GymVisual #4368; page not readable here, movement from the name and standard
-// coaching): neutral grip (palms facing each other, thumbs back toward the face) on a pair of parallel handles 14 cm
+// Chin-ups, narrow parallel grip:
+// neutral grip (palms facing each other, thumbs back toward the face) on a pair of parallel handles 14 cm
 // apart, hooked over a free-standing pull-up bar and reaching back from it (src/gear/g3-bars.js: cable attachment 'vbar',
 // params.style 'parallel'; static because the hands are planted). From a dead hang set the shoulder blades down, pull with
 // the elbows travelling down and forward until the chin clears the handles, the face just behind them, hold briefly,

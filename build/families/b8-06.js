@@ -1,11 +1,11 @@
 // Batch 8, package b8-06: helpers for sled / lever machine exercises (hack squats, leg presses, lever presses, pulldowns
 // and rows, hip thrust levers, cable work). Meta comes from the closest existing module through build/families/b7-01.js
-// metaFrom (GymVisual links are a movement reference only; the pages could not be read from this environment).
+// metaFrom.
 const L = require('../lib');
 const { R, V, Q, rig, r1, clone } = L;
 const B7 = require('./b7-01');
 
-const gv = (kind, num, slug) => `https://gymvisual.com/${kind}/${num}-${slug}.html`;
+const gv = (kind, num, slug) => '';
 // meta(spec): B7.metaFrom plus a few conveniences (measure, camera default, equipment)
 function meta(spec) {
   const set = Object.assign({}, spec.set || {});

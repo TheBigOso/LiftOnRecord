@@ -1,4 +1,4 @@
-// Dumbbell Farmers Carry (GymVisual #291712): a heavy dumbbell in each hand at the sides (neutral grip), standing tall,
+// Dumbbell Farmers Carry: a heavy dumbbell in each hand at the sides (neutral grip), standing tall,
 // shoulders set. Walk forward with short, controlled steps (a half step, three full steps and a closing step, about
 // 1.1 m), arms long and still, trunk upright, then stand with the feet together; the loop restarts at the start mark.
 // Planted feet use flat contacts; each step rolls the back foot onto its ball before it swings through. Bilateral.

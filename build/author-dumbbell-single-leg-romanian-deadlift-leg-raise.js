@@ -1,4 +1,4 @@
-// Dumbbell Single Leg Romanian Deadlift Leg Raise (GymVisual #21424, movement reference only; the page could not be read):
+// Dumbbell Single Leg Romanian Deadlift Leg Raise:
 // standing on the right leg with a dumbbell in the left hand. Hinge at the right hip with a flat back while the left leg
 // reaches back in line with the trunk; drive the hip forward to stand tall, then keep going: drive the left knee up in
 // front to hip height (a knee raise / leg raise on the standing leg) as the loaded left arm swings back, hold, and lower it back behind. Authored on the right
@@ -12,7 +12,7 @@ const { V, R, rig, r1, clone } = L;
 const b = B.base('single-leg-dumbbell-romanian-deadlift');
 
 const m = B.meta({
-  id: 'dumbbell-single-leg-romanian-deadlift-leg-raise', name: 'Dumbbell Single Leg Romanian Deadlift Leg Raise', url: 'https://gymvisual.com/videos/21424-dumbbell-single-leg-romanian-deadlift-leg-raise-male.html',
+  id: 'dumbbell-single-leg-romanian-deadlift-leg-raise', name: 'Dumbbell Single Leg Romanian Deadlift Leg Raise', url: '',
   aliases: ['Single-leg RDL to knee drive', 'Single-leg dumbbell RDL with knee raise', 'One-leg RDL to high knee'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Hip flexors', 'Core (balance)'], equipment: ['Dumbbell (one)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip hinge plus hip flexion of the free leg)', plane: 'Sagittal', laterality: 'Unilateral (switch legs)', side: 'right',

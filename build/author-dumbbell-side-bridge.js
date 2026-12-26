@@ -1,4 +1,4 @@
-// Dumbbell Side Bridge (GymVisual #11396; page not readable here, movement from the name): the forearm side plank
+// Dumbbell Side Bridge: the forearm side plank
 // (author-side-plank.js, unchanged body: right forearm on the mat under the shoulder, feet stacked, hips lifted into one
 // straight line, a 9 s hold with breathing settles, lowered) with one dumbbell held in the top (left) hand, the arm reaching
 // straight up to the ceiling over the shoulder, palm facing the feet. The top arm is re-solved on every key so it stays
@@ -156,7 +156,7 @@ set('Elbow flexion', 'setup', deg(ms.elbow)); set('Elbow flexion', 'peak', deg(m
 set('Pelvis lift', 'setup', 'Pelvis resting on the mat'); set('Pelvis lift', 'peak', `Pelvis ${Math.round(mh.pelvisY)} cm off the mat`);
 set('Trunk lateral bend', 'setup', `${deg(-ms.latFlex)} toward the ceiling`); set('Trunk lateral bend', 'peak', deg(Math.abs(mh.latFlex)));
 set('Tempo', 'setup', '1 s propped on the forearm'); set('Tempo', 'peak', '1.2 s lift, 9 s hold with breathing settles, 1 s lower, 0.8 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 console.log(`Dumbbell Side Bridge: wrote ${L.write(ex)}  E=${E} W=${WT} BACK=${BACK.toFixed(1)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} elbErr=${V.len(V.sub(L.fk(poses[n], contacts).elbow_r.p, E)).toFixed(3)} line=${m.line.toFixed(1)} incline=${m.incline.toFixed(1)} latFlex=${m.latFlex.toFixed(1)} elbow=${m.elbow.toFixed(1)} pelvisY=${m.pelvisY.toFixed(1)} knee=${m.knee.toFixed(1)} hipR=${JSON.stringify(m.hipR)} hipL=${JSON.stringify(poses[n].ch.hip_l)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }
 const sw = P.sweep(ex, [{ joint: 'elbow_r', p: E }]);

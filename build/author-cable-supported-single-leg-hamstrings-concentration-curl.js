@@ -1,5 +1,5 @@
-// Cable Supported Single Leg Hamstrings Concentration Curl (GymVisual 18514; movement reference only, page not
-// readable): an ankle strap (the gear-pack cuff, body-mounted on the right ankle) clipped to a low pulley in front of the
+// Cable Supported Single Leg Hamstrings Concentration Curl:
+// an ankle strap (the gear-pack cuff, body-mounted on the right ankle) clipped to a low pulley in front of the
 // athlete. Standing on the left leg (planted contact) facing the tower, the trunk leaning forward about 20 degrees, both
 // hands holding the tower column for support. The right thigh hangs about vertical and stays still while the knee curls
 // the heel up toward the buttock against the cable, pauses, and straightens slowly. Authored on the right leg (the player
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 
 const ID = 'cable-supported-single-leg-hamstrings-concentration-curl';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Supported Single Leg Hamstrings Concentration Curl', url: 'https://gymvisual.com/videos/18514-cable-supported-single-leg-hamstrings-concentration-curl-female.html',
+  id: ID, name: 'Cable Supported Single Leg Hamstrings Concentration Curl', url: '',
   aliases: ['Standing cable leg curl, hands on the tower', 'Supported single-leg cable hamstring curl', 'Standing ankle-strap cable leg curl'],
   bodyPart: 'Thighs (hamstrings)', secondary: ['Calves (gastrocnemius)', 'Hips (stance-side stability)'], equipment: ['Cable machine (low pulley)', 'Ankle strap'],
   difficulty: 'Beginner', mechanics: 'Isolation (knee)', plane: 'Sagittal', uni: true,

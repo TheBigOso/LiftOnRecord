@@ -1,5 +1,5 @@
-// Kneeling Bend Knee Chair Supported (GymVisual #23058; page not readable here, movement from the name and standard
-// coaching): tall kneeling on a mat behind a chair turned with its backrest toward the athlete, both hands on top of the
+// Kneeling Bend Knee Chair Supported:
+// tall kneeling on a mat behind a chair turned with its backrest toward the athlete, both hands on top of the
 // backrest (planted hand contacts), thighs upright, toes tucked. Keeping the right knee on the mat and the thigh upright,
 // bend the right knee to lift the right foot and draw the heel up toward the buttock (kneeling hamstring curl against
 // the weight of the shin), pause, lower it back to the mat slowly. The left leg stays planted; the right leg is FK.
@@ -11,7 +11,7 @@ const K = require('./families/b5-cablearms');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'kneeling-bend-knee-chair-supported', name: 'Kneeling Bend Knee Chair Supported', url: 'https://gymvisual.com/videos/23058-kneeling-bend-knee-chair-supported-male.html',
+  id: 'kneeling-bend-knee-chair-supported', name: 'Kneeling Bend Knee Chair Supported', url: '',
   aliases: ['Kneeling hamstring curl holding a chair', 'Tall-kneeling heel to buttock'], bodyPart: 'Thighs (hamstrings)', secondary: ['Hips (gluteus maximus)', 'Core'], equipment: ['Chair', 'Mat'],
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['glute_max_r', 'glute_max_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['quads_r'] },

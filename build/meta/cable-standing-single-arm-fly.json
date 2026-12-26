@@ -7,14 +7,6 @@
    "Single-arm cable chest fly",
    "Unilateral cable pec fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15556",
-   "title": "Cable Standing Single Arm Fly",
-   "url": "https://gymvisual.com/videos/15556-cable-standing-single-arm-fly.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (pectoralis major)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15556, Cable Standing Single Arm Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15556-cable-standing-single-arm-fly.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

@@ -7,14 +7,6 @@
    "Standing single-arm high cable row (elbow out)",
    "Cable single-arm rear deltoid row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16767",
-   "title": "Cable Standing Single Delt Row",
-   "url": "https://gymvisual.com/videos/16767-cable-standing-single-delt-row-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16767, Cable Standing Single Delt Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16767-cable-standing-single-delt-row-male.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

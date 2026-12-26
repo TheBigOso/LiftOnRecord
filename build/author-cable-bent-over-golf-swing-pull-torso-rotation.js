@@ -1,5 +1,5 @@
-// Cable Bent Over Golf Swing Pull Torso Rotation (GymVisual 21889; movement reference only, the page could not be read, so
-// the movement is read from the name as a golf-address rotation pull). Standing side-on to a cable tower with the pulley
+// Cable Bent Over Golf Swing Pull Torso Rotation.
+// Standing side-on to a cable tower with the pulley
 // low on the athlete's right (authored right; the player mirrors), feet wider than the hips, knees bent and hips hinged
 // so the flat back is about 45 degrees forward (planted leg contacts). Both hands on one D-handle, arms long, low
 // outside the right shin. Keeping the hinge, the pelvis (root yaw over the planted feet) and the ribs (spine rotation)

@@ -1,5 +1,5 @@
-// Barbell Power Jerk (GymVisual #11620, movement reference only; page not readable here, movement from the name and
-// standard coaching): the jerk on its own from the front rack. Bar on the front of the shoulders (overhand, 58 cm between
+// Barbell Power Jerk:
+// the jerk on its own from the front rack. Bar on the front of the shoulders (overhand, 58 cm between
 // the handle centres), feet hip width; short upright dip (knees about 24 degrees), explosive drive onto the balls of the
 // feet that launches the bar off the shoulders, then the lifter punches under it: the arms lock out overhead as the body
 // drops into a quarter squat (knees about 32 degrees, heels down) to catch it; stand up with the bar locked over the back

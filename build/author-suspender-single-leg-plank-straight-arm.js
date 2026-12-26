@@ -1,5 +1,5 @@
-// Suspender Single Leg Plank (straight arm) (GymVisual #22590; page not readable here, movement from the name and
-// standard coaching): high plank on straight arms, hands under the shoulders, the right foot in a suspension foot cradle
+// Suspender Single Leg Plank (straight arm):
+// high plank on straight arms, hands under the shoulders, the right foot in a suspension foot cradle
 // (one strap from a pull-up bar; src/gear/g3-bars.js 'cradle') about 50 cm off the floor. From the set-up with the left
 // foot resting beside the right, lift the left leg straight up a little above the body line and hold it there with the
 // hips square and level, then lower it. Each key solves root x / y / pitch with straight arms on the hand targets and the
@@ -14,7 +14,7 @@ const F = require('./families/b7-17');
 const ID = 'suspender-single-leg-plank-straight-arm', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Suspender Single Leg Plank (straight arm)', url: 'https://gymvisual.com/videos/22590-suspender-single-leg-plank-straight-arm.html', refTitle: 'Suspender Single Leg Plank (straight arm)',
+  id: ID, name: 'Suspender Single Leg Plank (straight arm)', url: '', refTitle: 'Suspender Single Leg Plank (straight arm)',
   aliases: ['Suspension single-leg high plank', 'TRX one-leg plank', 'Suspended plank with leg lift'], bodyPart: 'Waist (core)', secondary: ['Glutes', 'Shoulders'],
   equipment: ['Suspension trainer (foot cradle)', 'Pull-up bar (anchor)'], mechanics: 'Isometric (anti-extension and anti-rotation)', plane: 'Sagittal', side: 'right', laterality: 'Unilateral', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['rectus_abdominis', 'obliques*'], synergist: ['glute_max_l', 'hamstrings_l', 'transverse_abdominis'], stabilizer: ['serratus*', 'ant_deltoid*', 'triceps*', 'pec*', 'glute_med_r', 'quads_r'] },

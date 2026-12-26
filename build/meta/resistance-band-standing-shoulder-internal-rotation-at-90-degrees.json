@@ -7,14 +7,6 @@
    "Standing band internal rotation, arm at 90 degrees",
    "Band throwers internal rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20472",
-   "title": "Resistance Band Standing Shoulder Internal Rotation at 90 degrees",
-   "url": "https://gymvisual.com/videos/20472-resistance-band-standing-shoulder-internal-rotation-at-90-degrees-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (shoulder internal rotators)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Standing Shoulder Internal Rotation at 90 degrees, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20472-resistance-band-standing-shoulder-internal-rotation-at-90-degrees-female.html"
-   },
    {
     "id": "reinold2004",
     "title": "Reinold, Wilk, Fleisig, Zheng, Barrentine, Chmielewski, Cody, Jameson and Andrews 2004, electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises (J Orthop Sports Phys Ther 34(7):385-394)",

@@ -7,14 +7,6 @@
    "Isometric prone head lift",
    "Face-down neck extensor hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11791",
-   "title": "Prone Cervical Extension Isometric Hold",
-   "url": "https://gymvisual.com/videos/11791-prone-cervical-extension-isometric-hold.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Neck",
   "secondaryBodyParts": [
@@ -122,13 +114,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11791, Prone Cervical Extension Isometric Hold, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11791-prone-cervical-extension-isometric-hold.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness, tingling or cramping occurs.",

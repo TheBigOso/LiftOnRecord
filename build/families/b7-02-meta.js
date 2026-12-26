@@ -2,7 +2,7 @@
 // existing module (same author engine, so the kinematics rows, timeline and activation curves line up), then rewrites
 // the names, reference, equipment, cues, mistakes and anything else that differs. Run `node build/families/b7-02-meta.js`
 // (optionally with ids) to (re)write the meta files; the authors fill the measured kinematics rows.
-// GymVisual is a movement reference only: the pages could not be read here (the proxy refuses the site).
+// The outside reference is a movement reference only: the pages could not be read here (the proxy refuses the site).
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -33,9 +33,9 @@ function derive(s) {
   if (s.bilateral) bilateralize(m);
   const productRef = (s.url.match(/videos\/(\d+)-/) || [])[1];
   e.id = s.id; e.name = s.name; e.aliases = s.aliases;
-  e.reference = { source: 'GymVisual', productRef, title: s.name, url: s.url, listing: LISTING, note: '' };
-  const gv = { id: 'gymvisual', title: `GymVisual, ${s.name}, video (movement reference)`, url: s.url };
-  e.sources = [gv, ...(e.sources || []).filter((x) => x.id !== 'gymvisual')];
+  e.reference = { source: '', productRef, title: s.name, url: s.url, listing: LISTING, note: '' };
+  const gv = { id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url };
+  e.sources = [gv, ...(e.sources || []).filter((x) => x.id !== 'movement-reference')];
   for (const k of ['equipment', 'bodyPart', 'secondaryBodyParts', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'breathing']) if (s[k] !== undefined) e[k] = s[k];
   if (s.cues) e.cues.forEach((c, i) => { if (s.cues[i]) c.text = s.cues[i]; });
   if (s.phaseLabels) m.timeline.phases.forEach((p, i) => { if (s.phaseLabels[i]) p.label = s.phaseLabels[i]; });
@@ -59,7 +59,7 @@ function derive(s) {
   const generic = [[/Keep the dumbbells close to the legs\./g, s.barText ? 'Keep the bar close to the legs.' : 'Keep the shoulders set and the arms close to the body.'], [/the pull of the dumbbells/g, s.barText ? 'the pull of the bar' : 'the hanging arms'], [/Dumbbell load is user-chosen/g, 'Lever load is user-chosen'], [/(a |use a )?([Hh]eavier|[Ll]ighter) dumbbell/g, (m0, a, w) => `${a ? (a === 'use a ' ? 'use a ' : 'a ') : ''}${w} load`], [/Stronger band/g, 'More load']];
   s.replace = [...generic, ...(s.replace || [])];
   if (s.replace) { const keep = { reference: e.reference, sources: e.sources }; let txt = JSON.stringify(Object.assign({}, e, { reference: null, sources: null })); for (const [a, b] of s.replace) txt = txt.replace(a, b); m.exercise = Object.assign(JSON.parse(txt), keep); }
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes('§')) throw new Error(`section symbol in ${s.id}`);
   fs.writeFileSync(path.join(META, `${s.id}.json`), txt + '\n');
   return m;

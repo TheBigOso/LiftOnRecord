@@ -11,14 +11,6 @@
       "Goalpost calf raise",
       "Heel raise with shoulder external rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21226",
-      "title": "Calf Raise Internal External Arms Rotation (male)",
-      "url": "https://gymvisual.com/videos/21226-calf-raise-internal-external-arms-rotation-male.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21226, Calf Raise Internal External Arms Rotation (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/21226-calf-raise-internal-external-arms-rotation-male.html"
-      },
       {
         "id": "fujisawa2015",
         "title": "Fujisawa et al. 2015, ankle plantar flexor activity in the double-leg heel raise and walking (J Phys Ther Sci 27(5):1523-1526; PMC4483433)",

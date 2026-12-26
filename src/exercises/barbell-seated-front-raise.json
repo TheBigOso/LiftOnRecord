@@ -10,14 +10,6 @@
       "Seated barbell front raise",
       "Seated front barbell raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17672",
-      "title": "Barbell Seated Front Raise",
-      "url": "https://gymvisual.com/videos/17672-barbell-seated-front-raise.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Seated Front Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17672-barbell-seated-front-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

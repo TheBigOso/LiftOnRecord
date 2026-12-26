@@ -1,4 +1,4 @@
-// Cable Incline Single Arm Lat Pulldown (GymVisual 19364; movement reference only, page not readable): seated on a box in
+// Cable Incline Single Arm Lat Pulldown: seated on a box in
 // front of a high pulley, feet flat on the floor (planted leg contacts), the trunk inclined back about 25 degrees from the
 // hips with a flat back and held there. The right hand holds a D-handle (cable attachment 'handle', palm facing in) on the
 // cable from a pulley high in front; the left hand rests on the left thigh. From the arm long, reaching up and forward

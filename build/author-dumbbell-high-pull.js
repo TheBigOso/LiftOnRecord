@@ -1,4 +1,4 @@
-// Dumbbell High Pull (GymVisual #566613): from the hang (dumbbells just above the knees, hips back, knees about 25 degrees,
+// Dumbbell High Pull: from the hang (dumbbells just above the knees, hips back, knees about 25 degrees,
 // flat back, trunk about 50 degrees above horizontal, palms facing the thighs) the hips and knees extend fast and the
 // shoulders shrug; the momentum carries the dumbbells up while the elbows pull high and out to about shoulder height, the
 // dumbbells close to the chest. Lower under control back to the thighs and hinge into the hang. Feet stay flat (planted

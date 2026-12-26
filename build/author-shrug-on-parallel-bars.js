@@ -1,4 +1,4 @@
-// Shrug (on parallel bars) (GymVisual #21101, page not readable; movement from the name and standard coaching): the dip
+// Shrug (on parallel bars): the dip
 // shrug. Supported on parallel bars (gear pack dip_station, bars 52 cm apart at 125 cm), neutral grip on top of the bars
 // (hand contacts as author-triceps-dip.js), arms straight throughout, trunk nearly upright, knees bent with the feet behind.
 // With the elbows locked straight, the shoulders rise toward the ears so the body sinks a few centimetres, pause, then the
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const T = require('./families/b3-triceps');
 const GB = require('./families/gear-benches');
 const meta = require('./families/b8-25').spec({
-  id: 'shrug-on-parallel-bars', name: 'Shrug (on parallel bars)', url: 'https://gymvisual.com/videos/21101-shrug-on-parallel-bars.html', bodyPart: 'Back',
+  id: 'shrug-on-parallel-bars', name: 'Shrug (on parallel bars)', url: '', bodyPart: 'Back',
   aliases: ['Dip shrug', 'Parallel bar shrug', 'Scapular dip', 'Dip bar scapular depression'], secondary: ['Shoulders', 'Chest'], equipment: ['Parallel bars (dip station)'], difficulty: 'Beginner',
   mechanics: 'Isolation (scapular depression and elevation, straight arms)', plane: 'Frontal',
   muscles: { target: ['lats*', 'serratus*'], synergist: ['pec*', 'upper_traps*', 'rhomboids_midtrap*'], stabilizer: ['triceps*', 'core', 'forearm_flexors*'] },

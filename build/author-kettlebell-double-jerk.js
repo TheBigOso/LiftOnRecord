@@ -1,5 +1,5 @@
-// Kettlebell Double Jerk (GymVisual #16073; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing with the feet about hip width, a kettlebell racked at each shoulder
+// Kettlebell Double Jerk:
+// standing with the feet about hip width, a kettlebell racked at each shoulder
 // (grip 'rack', elbows tucked). A short, quick dip of the knees with the trunk upright, an explosive drive of the legs that
 // launches the bells off the chest, then a second dip under the bells: the arms lock out overhead while the knees are
 // still bent (the catch), and only then the legs straighten to stand tall with the bells fixed overhead. The bells come

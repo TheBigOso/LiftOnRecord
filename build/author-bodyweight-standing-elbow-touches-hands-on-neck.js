@@ -1,5 +1,5 @@
-// Bodyweight Standing Elbow Touches (Hands on neck) (GymVisual #15566, page not readable; movement from the name and standard
-// coaching): standing tall, feet hip width (planted leg contacts), fingertips on the back of the neck, elbows wide out to the
+// Bodyweight Standing Elbow Touches (Hands on neck):
+// standing tall, feet hip width (planted leg contacts), fingertips on the back of the neck, elbows wide out to the
 // sides with the shoulder blades squeezed. Keeping the hands on the neck, the elbows swing forward and in until they almost
 // touch in front of the face, then open wide again. Bilateral and symmetric: right arm solved (wrist on the back of the neck,
 // elbow point, palm forward on the neck, fingers toward the midline), left copied (family b7-25.js).
@@ -9,7 +9,7 @@ const S = require('./families/b7-25');
 
 const ID = 'bodyweight-standing-elbow-touches-hands-on-neck';
 const meta = S.spec({
-  id: ID, name: 'Bodyweight Standing Elbow Touches (Hands on neck)', url: 'https://gymvisual.com/videos/15566-bodyweight-standing-elbow-touches-hands-on-neck-male.html',
+  id: ID, name: 'Bodyweight Standing Elbow Touches (Hands on neck)', url: '',
   aliases: ['Standing elbow touches', 'Hands-behind-neck elbow closes', 'Elbow-to-elbow chest squeeze'], secondary: ['Shoulders', 'Upper Back'], plane: 'Transverse',
   mechanics: 'Isolation (horizontal shoulder adduction and abduction with the hands fixed at the neck)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'post_deltoid*', 'rhomboids_midtrap*'], stabilizer: ['lat_deltoid*', 'serratus*', 'core'] },

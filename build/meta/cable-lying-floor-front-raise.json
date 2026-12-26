@@ -7,14 +7,6 @@
    "Lying cable bar front raise",
    "Floor cable front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21324",
-   "title": "Cable Lying Floor Front Raise",
-   "url": "https://gymvisual.com/videos/21324-cable-lying-floor-front-raise-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21324, Cable Lying Floor Front Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21324-cable-lying-floor-front-raise-male.html"
-   },
    {
     "id": "campos2020",
     "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

@@ -1,5 +1,5 @@
-// Dumbbell Standing Behind Back Shoulders Press (GymVisual #13747; page not readable here, movement from the name and
-// standard coaching: the standing behind-the-neck dumbbell press): standing tall, feet about hip width (planted leg contacts),
+// Dumbbell Standing Behind Back Shoulders Press:
+// standing tall, feet about hip width (planted leg contacts),
 // knees soft. Dumbbells start just behind the head at about ear height, palms forward, upper arms out to the sides and a
 // little behind the frontal plane, forearms vertical; press straight up to nearly straight arms over the back of the head,
 // short pause, lower in about 2 s. Head tipped slightly forward so the dumbbells pass behind it. Bilateral. Press path

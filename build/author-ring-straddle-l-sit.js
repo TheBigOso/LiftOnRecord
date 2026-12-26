@@ -1,4 +1,4 @@
-// Ring Straddle L Sit (GymVisual #17992; page not readable here, movement from the name and standard coaching): support
+// Ring Straddle L Sit: support
 // on gymnastic rings (straight arms by the sides, rings beside the hips, straps from a high beam), legs hanging. Lift the
 // straight legs up and apart (hip flexion to about 92 degrees, abduction to about 35 degrees each side, toes pointed),
 // hold the straddle L, then bring the legs together and down. The abduction grows with the flexion so the legs stay clear

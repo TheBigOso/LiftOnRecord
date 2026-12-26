@@ -1,4 +1,4 @@
-// Dumbbell Front Raise Shoulders Press Combo (GymVisual #23232; page not read, movement from the name): standing tall,
+// Dumbbell Front Raise Shoulders Press Combo: standing tall,
 // feet hip width (planted), knees soft, dumbbells in front of the thighs, palms facing the thighs. (1) Front raise: both
 // straight arms rise forward to shoulder height, palms down. (2) The elbows bend and drop so the dumbbells come back to the
 // front of the shoulders, palms forward, elbows under the wrists and a little in front of the body. (3) Press both

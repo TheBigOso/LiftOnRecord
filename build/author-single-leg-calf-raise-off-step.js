@@ -1,4 +1,4 @@
-// Single Leg Calf Raise Off Step (GymVisual #11782; page not readable here, movement from the name): body-weight single-leg
+// Single Leg Calf Raise Off Step: body-weight single-leg
 // calf raise with the ball of the right foot on the edge of a step (box), the heel hanging off. Both hands rest lightly on
 // a wall in front for balance (planted hand contacts), left knee bent with the foot lifted behind. From level, the heel
 // lowers below the step into a calf stretch, pauses, then the foot rolls up onto the ball as high as possible, pauses and

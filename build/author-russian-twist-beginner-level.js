@@ -1,5 +1,5 @@
-// Russian Twist (beginner level) (GymVisual #22141; page not readable here, movement from the name and standard
-// coaching). Bilateral: seated, knees bent, feet flat and a little apart (planted contacts), trunk only slightly leaned
+// Russian Twist (beginner level).
+// Bilateral: seated, knees bent, feet flat and a little apart (planted contacts), trunk only slightly leaned
 // back (about 28 degrees) with a long spine, hands together in front of the chest. Smaller, slower turns than the
 // standard version (author-russian-twist.js, whose seated frame and hand solve this copies): the chest and hands turn
 // about 30 degrees each way; the pelvis stays still. Two turns each way per loop.

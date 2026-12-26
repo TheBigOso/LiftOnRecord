@@ -7,14 +7,6 @@
    "Alternating straight-hip ring curl",
    "Ring alternate hamstring curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18383",
-   "title": "Ring Alternate Reverse Curl",
-   "url": "https://gymvisual.com/videos/18383-ring-alternate-reverse-curl.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes and hamstrings)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18383, Ring Alternate Reverse Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18383-ring-alternate-reverse-curl.html"
-   },
    {
     "id": "mcallister2014",
     "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

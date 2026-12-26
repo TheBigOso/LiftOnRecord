@@ -1,5 +1,5 @@
-// Reverse Hyper extension (on stability ball) (GymVisual #2168, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): lying face down over a stability ball with the hips and belly on
+// Reverse Hyper extension (on stability ball):
+// lying face down over a stability ball with the hips and belly on
 // top of it, trunk tilted slightly head-down, both hands planted on the floor in front (arms nearly straight). Start with
 // both legs hanging behind the ball, knees soft and the toes resting just off the floor. Squeeze the glutes and raise both
 // legs together, straightening the knees, until they are about level with the body; pause; lower with control. Built on
@@ -7,7 +7,7 @@
 const F = require('./families/b8-51');
 const { H33, L, r1 } = F;
 const m = F.meta({
-  id: 'reverse-hyper-extension-on-stability-ball', name: 'Reverse Hyper extension (on stability ball)', url: 'https://gymvisual.com/animated-gifs/2168-reverse-hyper-extension-on-stability-ball.html',
+  id: 'reverse-hyper-extension-on-stability-ball', name: 'Reverse Hyper extension (on stability ball)', url: '',
   aliases: ['Stability ball reverse hyperextension', 'Swiss ball reverse hyper', 'Ball reverse hyper'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Back (lower back)'], equipment: ['Stability ball'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

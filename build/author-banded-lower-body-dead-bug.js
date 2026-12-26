@@ -1,5 +1,5 @@
-// Banded Lower Body Dead Bug (GymVisual #12355; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): lying on the back, low back flat, a mini band looped around both feet (just
+// Banded Lower Body Dead Bug:
+// lying on the back, low back flat, a mini band looped around both feet (just
 // above the ankles), hips and knees at 90 degrees (tabletop), arms straight up over the shoulders and kept still. The left
 // leg straightens toward the floor against the band, stopping just above the mat, and returns; then the right leg. Only
 // the legs move (lower-body dead bug). Built on the dead bug author (author-dead-bug.js, captured: lying base, tabletop,

@@ -1,14 +1,14 @@
 // Meta specs for package b7-37 (bodyweight core: kneeling planks, supine leg and crunch work, side-lying and seated
 // twists). Writes build/meta/<id>.json through the g3-meta builder (build/families/g3-meta.js), then fills the
 // kinematics setup/peak text from the spec. Run: node build/families/b7-37-meta.js [id ...]
-// GymVisual pages are a movement reference only and could not be read here (blocked); movements follow the exercise
+// movement reference pages are a movement reference only and could not be read here (blocked); movements follow the exercise
 // names and standard coaching. Sources are ids already cited in the library.
 const fs = require('fs');
 const path = require('path');
 const G = require('./g3-meta');
 const S = {};
 const add = (spec) => { S[spec.id] = spec; };
-const gv = (n, slug, title) => [String(n), `https://gymvisual.com/videos/${n}-${slug}.html`, title, false];
+const gv = (n, slug, title) => [String(n), '', title, false];
 
 const WAIST = 'Waist (abdominals)';
 const SAFE_SUPINE = (extra = {}) => Object.assign({
@@ -440,10 +440,10 @@ function build(id) {
   const m = G.build(Object.assign({}, spec, { kin }));
   spec.kin.forEach((k, i) => { m.exercise.kinematics[i].setup = k[3] || ''; m.exercise.kinematics[i].peak = k[4] || ''; });
   m.props = [{ id: 'mat', kind: 'mat', center: [0, 0, 0], size: [190, 0.6, 64] }];
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${id}: section symbol`);
   return m;
 }
-function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(m, null, 1) + '\n'); return m; }
+function write(id) { const m = build(id); fs.writeFileSync(path.join(__dirname, '../meta', `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n'); return m; }
 module.exports = { S, build, write, IDS: Object.keys(S) };
 if (require.main === module) { const ids = process.argv.slice(2); for (const id of (ids.length ? ids : Object.keys(S))) { write(id); console.log('meta', id); } }

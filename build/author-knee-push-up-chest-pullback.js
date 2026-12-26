@@ -1,4 +1,4 @@
-// Knee Push-up Chest Pullback (GymVisual #15568, page not readable; movement from the name and standard coaching): a knee
+// Knee Push-up Chest Pullback: a knee
 // push-up (knees on the mat, shins flat, body straight from the knees to the head, hands a little wider than the shoulders);
 // from the top, the hips sit back toward the heels with the arms long and the hands planted, so the chest pulls back
 // between the arms (a rock back toward child's pose), then the body glides forward into the knee plank for the next rep.
@@ -15,7 +15,7 @@ const S = require('./families/b7-25');
 
 const ID = 'knee-push-up-chest-pullback';
 const meta = S.pushSpec({
-  id: ID, name: 'Knee Push-up Chest Pullback', url: 'https://gymvisual.com/videos/15568-knee-push-up-chest-pullback-male.html', knees: true,
+  id: ID, name: 'Knee Push-up Chest Pullback', url: '', knees: true,
   planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], aliases: ['Knee push-up to rock back', 'Kneeling push-up with pullback', 'Knee push-up to child pose'],
   mechanics: 'Compound (closed-chain horizontal press, then a hip-hinge rock back with the arms long)',
   breathing: ['Breathe in as you lower, out as you press; breathe in as you sit back, out as you glide forward.', 'About 5.6 s per rep'],

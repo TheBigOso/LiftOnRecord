@@ -1,5 +1,5 @@
-// Alternate Leg Pull (GymVisual 13875, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching: the seated alternating knee pull-in). Seated on a mat, leaning back on the hands (planted
+// Alternate Leg Pull.
+// Seated on a mat, leaning back on the hands (planted
 // behind, fingers forward), both straight legs hovering just off the floor. Bend the right knee and pull it in toward the
 // chest while the left leg stays long, push it back out, then the left. Trunk, pelvis and hands still. Seated base from
 // b7-39 seatedHands (b7-39 body + core-a planted hands).

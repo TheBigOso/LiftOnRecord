@@ -1,5 +1,5 @@
-// Bodyweight Incline Side Plank (GymVisual #7794, animated GIF; page not readable here, movement from the name and standard
-// coaching): the forearm side plank with the supporting forearm on a flat bench (about 40 cm) and the feet stacked on the
+// Bodyweight Incline Side Plank:
+// the forearm side plank with the supporting forearm on a flat bench (about 40 cm) and the feet stacked on the
 // floor, so the body slopes up from the feet to the shoulders (easier than the floor version). Authored on the right side
 // (the player mirrors). Start with the hips sagging low and the trunk side-bent, lift the hips into one straight line, hold
 // about 9 s with a slight breathing settle, lower. Same solver as author-side-plank.js (copied here, not shared) with the
@@ -10,7 +10,7 @@ const P = require('./families/prone');
 const PK = require('./families/b8-56');
 const BENCH_H = +(process.env.BENCH_H ?? 40);
 const meta = PK.mkMeta('side-plank', {
-  id: 'bodyweight-incline-side-plank', name: 'Bodyweight Incline Side Plank', url: 'https://gymvisual.com/animated-gifs/7794-bodyweight-incline-side-plank.html',
+  id: 'bodyweight-incline-side-plank', name: 'Bodyweight Incline Side Plank', url: '',
   aliases: ['Incline forearm side plank', 'Bench side plank (forearm on the bench)', 'Elevated side bridge'],
   exercise: { equipment: ['Body weight', 'Flat bench or box (about 40 cm)'], difficulty: 'Beginner' },
   cues: ['Forearm on the bench, elbow under the shoulder, feet stacked on the floor, hips sagging low.', 'Breathe out and lift the hips until the body is one straight line from the head to the feet.', 'Hold: hips high and square, ribs down, breathe steadily.', 'Lower the hips under control.', 'Rest, then switch sides.'],
@@ -142,7 +142,7 @@ set('Elbow flexion', 'setup', deg(ms.elbow)); set('Elbow flexion', 'peak', deg(m
 set('Pelvis lift', 'setup', `Pelvis ${Math.round(ms.pelvisY)} cm off the floor (sagging)`); set('Pelvis lift', 'peak', `Pelvis ${Math.round(mh.pelvisY)} cm off the floor; body ${deg(mh.incline)} up from the floor`);
 set('Trunk lateral bend', 'setup', `${deg(-ms.latFlex)} toward the ceiling`); set('Trunk lateral bend', 'peak', deg(Math.abs(mh.latFlex)));
 set('Tempo', 'setup', '1 s with the hips low'); set('Tempo', 'peak', '1.2 s lift, 9 s hold with breathing settles, 1 s lower, 0.8 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 PK.measureRange(ex, meta, { name: 'trunkFlexion', pad: 4 });
 console.log(`Bodyweight Incline Side Plank: wrote ${L.write(ex)}  E=${E} W=${WT} BACK=${BACK.toFixed(1)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} elbErr=${V.len(V.sub(L.fk(poses[n], contacts).elbow_r.p, E)).toFixed(3)} line=${m.line.toFixed(1)} incline=${m.incline.toFixed(1)} latFlex=${m.latFlex.toFixed(1)} elbow=${m.elbow.toFixed(1)} pelvisY=${m.pelvisY.toFixed(1)} knee=${m.knee.toFixed(1)} hipR=${JSON.stringify(m.hipR)} hipL=${JSON.stringify(poses[n].ch.hip_l)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }

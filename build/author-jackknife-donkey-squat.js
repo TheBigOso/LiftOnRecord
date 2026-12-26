@@ -1,4 +1,4 @@
-// Jackknife (Donkey) Squat (GymVisual #17137; page not readable here, movement from the name and standard coaching): a
+// Jackknife (Donkey) Squat: a
 // calisthenic squat from the pike. Start in a jackknife: on the balls of the feet, hip width, hands flat on the floor well in front of the
 // feet, arms and legs straight, hips high (inverted V). Keeping the hands planted and the arms straight, bend the knees
 // and sit the hips down and back toward the heels into a deep squat with the trunk leaning forward over the thighs, then
@@ -13,7 +13,7 @@ const P = require('./families/prone');
 const K = require('./families/b7-37');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('pistol-squat-to-box', {
-  id: 'jackknife-donkey-squat', name: 'Jackknife (Donkey) Squat', url: 'https://gymvisual.com/videos/17137-jackknife-donkey-squat-male.html',
+  id: 'jackknife-donkey-squat', name: 'Jackknife (Donkey) Squat', url: '',
   guides: [{ id: 'hipPath', kind: 'path', joint: 'pelvis', from: 0.8, to: 2.4, label: 'Hips sit down toward the heels' }, { id: 'kneeAngle', kind: 'jointAngle', joint: 'knee_r', label: 'Knee flexion' }],
   breathing: { pattern: 'Breathe in as you squat down, breathe out as you drive back up into the pike.', cadence: 'About 1.6 s down, 1.4 s up' },
   rx: { sets: '2-3', reps: '8-12', tempo: '2-0-1-0', progression: 'Slower lowering, then a pause in the squat' },
@@ -93,7 +93,7 @@ set('Hip flexion', 'setup', dg(poses.k0.ch.hip_r.flex)); set('Hip flexion', 'pea
 set('Trunk inclination', 'setup', `${dg(V.angle(V.sub(Wp.neck_c7.p, Wp.pelvis.p), [0, -1, 0]))} from straight down`); set('Trunk inclination', 'peak', `${dg(V.angle(V.sub(Wb.neck_c7.p, Wb.pelvis.p), [0, 1, 0]))} from vertical`);
 set('Hands', 'setup', `Flat, ${HX} cm in front of the ankles, ${2 * HZ} cm apart`); set('Hands', 'peak', 'Unchanged (planted)');
 set('Tempo', 'setup', '0.8 s pike'); set('Tempo', 'peak', '1.6 s down, 0.4 s pause, 1.4 s up');
-ex.exercise.reference.note = X.NOTE;
+
 X.fitMeasure(ex, 'kneeFlexion', 4);
 console.log(`Jackknife (Donkey) Squat: wrote ${L.write(ex)}\n  pike cost ${pike.cost.toFixed(4)} solve ${solveCost.toFixed(4)} PY0 ${r1(PY0)} ${JSON.stringify({ slide: rep.slide, floor: rep.floor, floorAt: rep.floorAt, knee: rep.kneeR, hip: rep.hipFlexR })} dorsi ${r1(H.dorsiOf(Wb, 'r'))}`);
 X.finishChecks(ex, 'jackknife-donkey-squat', { slide: rep.slide, floor: rep.floor });

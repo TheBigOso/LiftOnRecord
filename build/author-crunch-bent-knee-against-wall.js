@@ -1,5 +1,5 @@
-// Crunch Bent Knee against Wall (GymVisual 17909, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Supine with the hips and knees bent 90 degrees and the soles flat on a wall
+// Crunch Bent Knee against Wall.
+// Supine with the hips and knees bent 90 degrees and the soles flat on a wall
 // (shins level), arms long and reaching toward the knees. Curl the head and shoulder blades off the mat, reaching the hands
 // up toward the knees, squeeze, and lower under control. Pelvis and legs still (the feet rest on the wall). Lying base and
 // wall placement as the b7-39 90-degree heel touch against the wall; arms aimed with b7-40 armsAt.

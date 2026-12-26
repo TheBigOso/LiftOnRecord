@@ -11,14 +11,6 @@
       "Alternating leg circles",
       "Lying leg circles (one leg at a time)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15155",
-      "title": "Lying Alternate Straight Leg Circle",
-      "url": "https://gymvisual.com/videos/15155-lying-alternate-straight-leg-circle-male.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors) and waist",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15155, Lying Alternate Straight Leg Circle, video (movement reference)",
-        "url": "https://gymvisual.com/videos/15155-lying-alternate-straight-leg-circle-male.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

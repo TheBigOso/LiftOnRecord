@@ -1,4 +1,4 @@
-// Cable Seated Pullover (GymVisual 25934; movement reference only, the page could not be read): sitting tall on the end
+// Cable Seated Pullover: sitting tall on the end
 // of a flat bench facing a high pulley a little in front, feet flat (planted leg contacts), trunk upright and braced. A
 // straight bar (cable attachment 'bar', 50 cm) held overhand, hands about shoulder width (44 cm between the grip points),
 // arms reaching up overhead with the elbows soft (fixed at 12 degrees). The straight arms sweep down in front of the face
@@ -17,7 +17,7 @@ const M = K.M;
 const ID = 'cable-seated-pullover';
 const meta = M.meta({
   id: ID, name: 'Cable Seated Pullover', aliases: ['Seated cable straight-arm pulldown', 'Seated cable bar pullover', 'Bench-seated cable pullover'],
-  ref: K.ref('https://gymvisual.com/videos/25934-cable-seated-pullover.html', 'Cable Seated Pullover'),
+  ref: K.ref('', 'Cable Seated Pullover'),
   bodyPart: 'Back (lats)', secondary: ['Chest (lower pectoral)', 'Upper arms (triceps long head)', 'Core'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder extension with straight arms)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',
   equipment: ['Cable machine (high pulley)', 'Straight bar', 'Flat bench'],

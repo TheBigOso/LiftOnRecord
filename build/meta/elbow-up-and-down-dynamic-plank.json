@@ -9,14 +9,6 @@
    "Commando plank",
    "Forearm to high plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8964",
-   "title": "Elbow-Up and Down Dynamic Plank",
-   "url": "https://gymvisual.com/videos/8964-elbow-up-and-down-dynamic-plank.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -179,11 +171,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8964, Elbow-Up and Down Dynamic Plank, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/8964-elbow-up-and-down-dynamic-plank.html"
-   },
    {
     "id": "schoenfeld2014",
     "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

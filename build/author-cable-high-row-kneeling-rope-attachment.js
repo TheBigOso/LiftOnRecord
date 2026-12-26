@@ -1,4 +1,4 @@
-// Cable High Row (kneeling rope attachment) (GymVisual #21076, movement reference only; the page could not be read): tall
+// Cable High Row (kneeling rope attachment): tall
 // kneeling on a mat facing a cable column (both knees down under the hips, toes tucked; planted leg contacts), trunk tall.
 // A rope runs from a HIGH pulley (well above head height); the hands hold the rope ends with a neutral grip, thumbs up,
 // about 40 cm apart (kept constant). From the arms long, reaching up and forward toward the pulley (shoulder blades
@@ -19,7 +19,7 @@ const P = require('./families/b5-cablepush');
 const M = require('./families/b7-05');
 const ID = 'cable-high-row-kneeling-rope-attachment';
 const meta = M.meta({
-  id: ID, name: 'Cable High Row (kneeling rope attachment)', url: 'https://gymvisual.com/videos/21076-cable-high-row-kneeling-rope-attachment.html',
+  id: ID, name: 'Cable High Row (kneeling rope attachment)', url: '',
   aliases: ['Kneeling rope high row', 'Tall-kneeling high-pulley rope row', 'Kneeling cable rope pull-down row'], bodyPart: 'Back (upper back)', secondary: ['Rear deltoids', 'Latissimus dorsi', 'Biceps'], equipment: ['Cable machine (high pulley)', 'Rope attachment', 'Mat'],
   mechanics: 'Compound (shoulder extension and horizontal abduction, elbow flexion)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'post_deltoid_r', 'post_deltoid_l'], synergist: ['lats_r', 'lats_l', 'infraspinatus_r', 'infraspinatus_l', 'biceps_r', 'biceps_l'], stabilizer: ['core', 'glute_max_r', 'glute_max_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: [] },

@@ -1,4 +1,4 @@
-// Lying Hip Lift on a Stability Ball (GymVisual #996, movement reference only): lying on the back on a mat, arms on the
+// Lying Hip Lift on a Stability Ball: lying on the back on a mat, arms on the
 // floor by the sides (planted), knees soft with the heels resting on top of a 55 cm stability ball. As the hips rise
 // the ball rolls a few cm under the heels (the knees stay soft, the heels stay on top of it). The pelvis rolls up about the upper back until shoulders, hips and
 // ankles form one line, a squeeze, then lowers under control. Head stays on the mat. Bilateral.
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'lying-hip-lift-on-stability-ball', name: 'Lying Hip Lift (on stability ball)', url: 'https://gymvisual.com/videos/996-lying-hip-lift-on-stability-ball.html',
+  id: 'lying-hip-lift-on-stability-ball', name: 'Lying Hip Lift (on stability ball)', url: '',
   aliases: ['Stability ball bridge', 'Swiss ball hip lift', 'Heels-on-ball glute bridge'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('glute_max'), synergist: G.both('hamstrings'), stabilizer: ['core', ...G.both('spinal_extensors'), ...G.both('obliques'), ...G.both('glute_med')], lengthened: G.both('hip_flexors') },

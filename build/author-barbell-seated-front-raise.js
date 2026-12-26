@@ -1,4 +1,4 @@
-// Barbell Seated Front Raise (GymVisual #17672): seated tall on the end of a flat 45 cm bench (the seated dumbbell front
+// Barbell Seated Front Raise: seated tall on the end of a flat 45 cm bench (the seated dumbbell front
 // raise base: buttocks on the seat, trunk upright, feet flat and planted). Overhand grip on the bar, 44 cm between the
 // handle centres (about shoulder width), arms nearly straight (elbows soft). The bar starts just above the thighs (the
 // lowest arm angle at which the bar and the hands clear the thighs, by bisection) and is raised straight forward with the

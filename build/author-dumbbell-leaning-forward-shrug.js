@@ -1,4 +1,4 @@
-// Dumbbell Leaning Forward Shrug (GymVisual #22913; page not readable here, movement from the name and standard coaching):
+// Dumbbell Leaning Forward Shrug:
 // standing with soft knees and the trunk hinged about 30 degrees forward from the hips (flat back), a dumbbell in each
 // hand hanging straight down, palms facing in. The shoulder girdles elevate toward the ears (clavicle about 26 degrees),
 // hold 1 s, lower slowly to a slight stretch; the arms stay long and the hinge is held. Bilateral. Family b8-21-back.js

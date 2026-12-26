@@ -1,4 +1,4 @@
-// Front Plank to Toe Tap (GymVisual #9324; page not readable here, movement from the name and standard coaching): from a high
+// Front Plank to Toe Tap: from a high
 // plank (hands under the shoulders, feet hip width), drive the hips up and back into a pike while the right hand leaves the
 // floor and reaches back toward the left foot; tap as low on the left leg as the hamstrings allow (here the fingertips reach
 // the shin), then return the hand to the floor and the hips to the plank. Authored on the right hand (the player mirrors

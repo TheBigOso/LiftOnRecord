@@ -1,5 +1,5 @@
-// Cable Half Kneeling Pallof Press (GymVisual 14486; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): half-kneeling side-on to a cable tower, the pulley at chest height on the
+// Cable Half Kneeling Pallof Press:
+// half-kneeling side-on to a cable tower, the pulley at chest height on the
 // athlete's right (authored right; the player mirrors). The inside (right) knee is down on a pad with the toes tucked,
 // the left foot flat in front, trunk tall. Both hands hold the D-handle together against the middle of the chest
 // (attach wrist_r with wrist_l), press straight out to arm's length, hold square against the cable's turning pull, and

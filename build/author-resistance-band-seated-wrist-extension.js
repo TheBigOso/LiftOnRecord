@@ -1,5 +1,5 @@
-// Resistance Band Seated Wrist Extension (GymVisual #25474, movement reference only; page not readable, so the movement
-// follows the name and standard coaching): seated on the end of a flat bench, feet flat (planted leg contacts), a band
+// Resistance Band Seated Wrist Extension:
+// seated on the end of a flat bench, feet flat (planted leg contacts), a band
 // under each foot running up to the hand on the same side; forearms along the tops of the thighs, palms down, wrists just
 // past the knees. The forearms stay still; only the wrists move: from the hands drawn down by the band to the knuckles
 // lifted against it, pause, slow lower. Bilateral. The seated forearm base and wrist keys are the dumbbell reverse wrist
@@ -9,7 +9,7 @@ const D = require('./families/b7-09');
 const BP = require('./families/b5-bandpull');
 
 const meta = D.mkMeta('dumbbell-reverse-wrist-curl', {
-  id: 'resistance-band-seated-wrist-extension', name: 'Resistance Band Seated Wrist Extension', url: 'https://gymvisual.com/videos/25474-resistance-band-seated-wrist-extension.html',
+  id: 'resistance-band-seated-wrist-extension', name: 'Resistance Band Seated Wrist Extension', url: '',
   aliases: ['Seated band reverse wrist curl', 'Band wrist extension, forearms on thighs', 'Palms-down band wrist curl'],
   exercise: { equipment: ['Resistance bands (one under each foot)', 'Flat bench'], prescription: { sets: '2-3', reps: '15-25', load: 'Band tension is user-chosen: pick a band you can control through the full range for every rep with 1-3 reps in reserve; wrist extensors need a lighter band than wrist flexors (clinical opinion).', tempo: '1-1-2-0', frequency: '2-3 times a week', progression: 'More reps, then a slower lowering, then a stronger band' } },
   props: BP.feetBands(),

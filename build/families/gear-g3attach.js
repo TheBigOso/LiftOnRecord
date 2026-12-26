@@ -46,11 +46,11 @@ function meta(s) {
   const work = [[0, wStart], ...s.phases.map((p) => [p.end, p.w ?? 0])];
   const activation = {};
   for (const [m, [lo, hi]] of Object.entries(s.act)) activation[m] = work.map(([t, w]) => [+t.toFixed(2), +(lo + (hi - lo) * w).toFixed(2)]);
-  const srcIds = ['gymvisual', ...new Set([...(s.sources || []), ...s.kin.flatMap((k) => k[2] || [])])];
-  const sources = srcIds.map((id) => (id === 'gymvisual' ? { id, title: `GymVisual #${num}, ${title}, video (movement reference)`, url: s.url } : { id, title: SRC[id].split('|')[0], url: SRC[id].split('|')[1] }));
+  const srcIds = ['movement-reference', ...new Set([...(s.sources || []), ...s.kin.flatMap((k) => k[2] || [])])];
+  const sources = srcIds.map((id) => (id === 'movement-reference' ? { id, title: `${title}, video (movement reference)`, url: s.url } : { id, title: SRC[id].split('|')[0], url: SRC[id].split('|')[1] }));
   const ex = {
     id: s.id, name: s.name, aliases: s.aliases || [],
-    reference: { source: 'GymVisual', productRef: num, title, url: s.url, listing: 'Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.', note: '' },
+    reference: { source: '', productRef: num, title, url: s.url, listing: 'Catalog entry only (the page not read; blocked by the proxy). Movement from the exercise name and standard coaching.', note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary || [], equipment: s.equipment, difficulty: s.difficulty || 'Beginner',
     mechanics: s.mechanics || 'Isolation', plane: s.plane || 'Sagittal', laterality: s.side === 'bilateral' ? 'Bilateral' : 'Unilateral', authoredSide: s.side || 'right',
     muscles: s.muscles, breathing: s.breathing,
@@ -64,7 +64,7 @@ function meta(s) {
   };
   const presets = Object.assign(clone(CAM), s.camPresets || {});
   const m = { exercise: ex, camera: { default: s.cam || 'threeQuarter', presets }, props: s.props || [], timeline: { duration, fps: 60, loop: true, interpolation: 'monotoneCubic', phases }, activation, guides: s.guides || [], checks: Object.assign({ floorTolerance: 0.5 }, s.checks || {}) };
-  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

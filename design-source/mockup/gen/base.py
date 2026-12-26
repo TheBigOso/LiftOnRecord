@@ -365,8 +365,7 @@ def href(name, size):
 
 
 def wordmark(px=30):
-    return (f'<span class="d" style="font-size: {px}px; letter-spacing: .02em">gym<span class="hl" '
-            f'style="padding: 0 6px; margin-left: 3px; border-radius: 5px">bro</span></span>')
+    return f'<span class="d" style="font-size: {px}px; white-space: nowrap">Lift On Record</span>'
 
 
 def tabbar(size, active):

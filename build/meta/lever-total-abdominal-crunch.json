@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-total-abdominal-crunch",
-  "name": "Lever Total Abdominal Crunch",
+  "name": "Machine Total Abdominal Crunch",
   "aliases": [
    "Seated ab crunch machine",
    "Machine abdominal crunch",
    "Seated lever crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5143",
-   "title": "Lever Total Abdominal Crunch",
-   "url": "https://gymvisual.com/videos/5143-lever-total-abdominal-crunch.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5143, Lever Total Abdominal Crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5143-lever-total-abdominal-crunch.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

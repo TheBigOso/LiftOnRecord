@@ -1,4 +1,4 @@
-// Weighted Front Raise Hold (GymVisual #18169; page not read, movement from the name): standing tall, feet hip width
+// Weighted Front Raise Hold: standing tall, feet hip width
 // (planted), knees soft, one weight plate held by the rim at 3 and 9 o'clock in front of the thighs. Long arms raise it
 // to shoulder height, it is held still for 6 s (isometric), then lowered slowly. Bilateral. Both hands are solved onto the
 // rim with b7-31 twoGrip (family b8-23 raiseRig, as author-weighted-plate-front-rotation-raise.js); gear: two-hand plate.

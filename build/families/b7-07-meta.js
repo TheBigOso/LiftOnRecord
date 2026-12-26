@@ -69,7 +69,7 @@ const TEMPO = (txt) => ['Tempo', txt];
 const SPECS = [
   /* ---------------- cable core ---------------- */
   {
-    id: 'cable-kneeling-side-crunch', name: 'Cable Kneeling Side Crunch', url: 'https://gymvisual.com/videos/16657-cable-kneeling-side-crunch-male.html', cable: true, uni: true,
+    id: 'cable-kneeling-side-crunch', name: 'Cable Kneeling Side Crunch', url: '', cable: true, uni: true,
     aliases: ['Kneeling cable oblique crunch', 'Kneeling cable side bend', 'High-pulley kneeling side crunch'],
     bodyPart: 'Waist', secondary: ['Obliques', 'Quadratus lumborum'], equipment: ['Cable machine (high pulley)', 'D-handle attachment', 'Mat'],
     mechanics: 'Isolation (trunk)', plane: 'Frontal', difficulty: 'Intermediate',
@@ -93,7 +93,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 60, max: 120 } },
   },
   {
-    id: 'cable-reverse-woodchop', name: 'Cable Reverse Woodchop', url: 'https://gymvisual.com/videos/19021-cable-reverse-woodchop-male.html', cable: true, uni: true,
+    id: 'cable-reverse-woodchop', name: 'Cable Reverse Woodchop', url: '', cable: true, uni: true,
     aliases: ['Cable low-to-high woodchop', 'Cable low-to-high chop', 'Reverse cable chop'],
     bodyPart: 'Waist', secondary: ['Obliques', 'Shoulders', 'Hips'], equipment: ['Cable machine (low pulley)', 'D-handle attachment'],
     mechanics: 'Compound (trunk, hips, shoulders)', plane: 'Multiplanar', difficulty: 'Intermediate',
@@ -117,7 +117,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 30, max: 60 } },
   },
   {
-    id: 'cable-rotary-pull', name: 'Cable Rotary Pull', url: 'https://gymvisual.com/videos/24794-cable-rotary-pull-male.html', cable: true, uni: true,
+    id: 'cable-rotary-pull', name: 'Cable Rotary Pull', url: '', cable: true, uni: true,
     aliases: ['Cable rotational pull', 'Cable rotational row', 'Standing cable rotation pull'],
     bodyPart: 'Waist', secondary: ['Obliques', 'Upper back'], equipment: ['Cable machine (pulley at chest height)', 'D-handle attachment'],
     mechanics: 'Compound (trunk and shoulders)', plane: 'Transverse', difficulty: 'Intermediate',
@@ -141,7 +141,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 5, max: 30 } },
   },
   {
-    id: 'cable-split-stance-horizontal-pallof-press', name: 'Cable Split Stance Horizontal Pallof Press', url: 'https://gymvisual.com/videos/23437-cable-split-stance-horizontal-pallof-press-male.html', cable: true, uni: true,
+    id: 'cable-split-stance-horizontal-pallof-press', name: 'Cable Split Stance Horizontal Pallof Press', url: '', cable: true, uni: true,
     aliases: ['Split-stance cable Pallof press', 'Staggered-stance anti-rotation press', 'Cable split stance press-out'],
     bodyPart: 'Waist', secondary: ['Obliques', 'Hips'], equipment: ['Cable machine (pulley at chest height)', 'D-handle attachment'],
     mechanics: 'Isometric (trunk anti-rotation)', plane: 'Transverse', difficulty: 'Beginner',
@@ -165,7 +165,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], stillJoints: ['pelvis', 'neck_c7'], measure: { name: 'kneeFlexion', min: 5, max: 30 } },
   },
   {
-    id: 'cable-bent-over-golf-swing-pull-torso-rotation', name: 'Cable Bent Over Golf Swing Pull Torso Rotation', url: 'https://gymvisual.com/videos/21889-cable-bent-over-golf-swing-pull-torso-rotation-male.html', cable: true, uni: true,
+    id: 'cable-bent-over-golf-swing-pull-torso-rotation', name: 'Cable Bent Over Golf Swing Pull Torso Rotation', url: '', cable: true, uni: true,
     aliases: ['Cable golf swing pull', 'Bent-over cable rotation pull', 'Cable golf rotation'],
     bodyPart: 'Waist', secondary: ['Obliques', 'Hips', 'Upper back'], equipment: ['Cable machine (low pulley)', 'D-handle attachment'],
     mechanics: 'Compound (trunk, hips, shoulders)', plane: 'Multiplanar', difficulty: 'Intermediate',
@@ -191,7 +191,7 @@ const SPECS = [
 
   /* ---------------- band presses and flyes ---------------- */
   {
-    id: 'band-alternate-low-chest-fly', name: 'Band Alternate Low Chest Fly', url: 'https://gymvisual.com/videos/9449-band-alternate-low-chest-fly-male.html', alt: true,
+    id: 'band-alternate-low-chest-fly', name: 'Band Alternate Low Chest Fly', url: '', alt: true,
     aliases: ['Alternating band low-to-high fly', 'Band alternating low fly', 'Band single-arm alternating upward fly'],
     bodyPart: 'Chest (upper, clavicular fibres)', secondary: ['Front of the shoulders', 'Biceps (stabiliser)'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Multiplanar',
@@ -215,7 +215,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'band-low-alternate-chest-press', name: 'Band Low Alternate Chest Press', url: 'https://gymvisual.com/videos/9448-band-low-alternate-chest-press-male.html', alt: true,
+    id: 'band-low-alternate-chest-press', name: 'Band Low Alternate Chest Press', url: '', alt: true,
     aliases: ['Band alternating decline chest press', 'Alternating high-to-low band press', 'Band low alternating press'],
     bodyPart: 'Chest (lower, sternal fibres)', secondary: ['Front of the shoulders', 'Triceps'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -239,7 +239,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'band-standing-alternate-chest-press', name: 'Band Standing Alternate Chest Press', url: 'https://gymvisual.com/videos/9450-band-standing-alternate-chest-press-male.html', alt: true,
+    id: 'band-standing-alternate-chest-press', name: 'Band Standing Alternate Chest Press', url: '', alt: true,
     aliases: ['Alternating band chest press', 'Standing band alternating press', 'Band alternating punch press'],
     bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Triceps'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -263,7 +263,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'band-low-chest-fly', name: 'Band Low Chest Fly', url: 'https://gymvisual.com/videos/9759-band-low-chest-fly-male.html',
+    id: 'band-low-chest-fly', name: 'Band Low Chest Fly', url: '',
     aliases: ['Band low-to-high fly', 'Band upward chest fly', 'Standing band low fly'],
     bodyPart: 'Chest (upper, clavicular fibres)', secondary: ['Front of the shoulders', 'Biceps (stabiliser)'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Multiplanar',
@@ -288,7 +288,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'band-cross-body-one-arm-chest-press', name: 'Band Cross Body One Arm Chest Press', url: 'https://gymvisual.com/videos/9447-band-cross-body-one-arm-chest-press-male.html', uni: true,
+    id: 'band-cross-body-one-arm-chest-press', name: 'Band Cross Body One Arm Chest Press', url: '', uni: true,
     aliases: ['Band single-arm cross-body press', 'One-arm band crossover press', 'Band across-body chest press'],
     bodyPart: 'Chest', secondary: ['Front of the shoulder', 'Triceps'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -312,7 +312,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'resistance-band-lateral-hit', name: 'Resistance Band Lateral Hit', url: 'https://gymvisual.com/videos/23107-resistance-band-lateral-hit-male.html', uni: true,
+    id: 'resistance-band-lateral-hit', name: 'Resistance Band Lateral Hit', url: '', uni: true,
     aliases: ['Band hook punch', 'Resistance band lateral strike', 'Band horizontal hook'],
     bodyPart: 'Chest', secondary: ['Front of the shoulder', 'Obliques'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and trunk)', plane: 'Transverse', difficulty: 'Intermediate',
@@ -336,7 +336,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 3, max: 25 } },
   },
   {
-    id: 'resistance-band-overhead-hit', name: 'Resistance Band Overhead Hit', url: 'https://gymvisual.com/videos/23065-resistance-band-overhead-hit-male.html', uni: true,
+    id: 'resistance-band-overhead-hit', name: 'Resistance Band Overhead Hit', url: '', uni: true,
     aliases: ['Band overhead strike', 'Resistance band overhead throw', 'Band overhand hit'],
     bodyPart: 'Chest', secondary: ['Lats', 'Front of the shoulder', 'Triceps', 'Abdominals'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder, elbow, trunk)', plane: 'Sagittal', difficulty: 'Intermediate',
@@ -362,7 +362,7 @@ const SPECS = [
 
   /* ---------------- band rows, retraction, external rotation ---------------- */
   {
-    id: 'band-straight-back-seated-row', name: 'Band Straight Back Seated Row', url: 'https://gymvisual.com/videos/9026-band-straight-back-seated-row-male.html',
+    id: 'band-straight-back-seated-row', name: 'Band Straight Back Seated Row', url: '',
     aliases: ['Seated band row', 'Long-sit band row', 'Band seated row (feet anchor)'],
     bodyPart: 'Back', secondary: ['Rear shoulders', 'Biceps'], equipment: ['Resistance band (two)', 'Mat'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
@@ -386,7 +386,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'hipFlexion', min: 70, max: 110 } },
   },
   {
-    id: 'resistance-band-seated-wide-row', name: 'Resistance Band Seated Wide Row', url: 'https://gymvisual.com/videos/22093-resistance-band-seated-wide-row-male.html',
+    id: 'resistance-band-seated-wide-row', name: 'Resistance Band Seated Wide Row', url: '',
     aliases: ['Seated band wide-grip row', 'Band seated high row (elbows out)', 'Seated band rear-delt row'],
     bodyPart: 'Back', secondary: ['Rear shoulders', 'Upper back'], equipment: ['Resistance band (two)', 'Rack (band anchor)', 'Flat bench'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Transverse',
@@ -410,7 +410,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'hipFlexion', min: 70, max: 110 } },
   },
   {
-    id: 'resistance-band-standing-scapular-retraction', name: 'Resistance Band Standing Scapular Retraction', url: 'https://gymvisual.com/videos/25206-resistance-band-standing-scapular-retraction-male.html',
+    id: 'resistance-band-standing-scapular-retraction', name: 'Resistance Band Standing Scapular Retraction', url: '',
     aliases: ['Band scapular squeeze', 'Band straight-arm scapular retraction', 'Standing band shoulder blade squeeze'],
     bodyPart: 'Back', secondary: ['Middle trapezius', 'Rhomboids'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder girdle)', plane: 'Transverse',
@@ -434,7 +434,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 20 } },
   },
   {
-    id: 'resistance-band-standing-shoulder-external-rotation', name: 'Resistance Band Standing Shoulder External Rotation', url: 'https://gymvisual.com/videos/20738-resistance-band-standing-shoulder-external-rotation-male.html',
+    id: 'resistance-band-standing-shoulder-external-rotation', name: 'Resistance Band Standing Shoulder External Rotation', url: '',
     aliases: ['Band two-arm external rotation', 'Band pull-apart external rotation (elbows at sides)', 'Standing bilateral band external rotation'],
     bodyPart: 'Back', secondary: ['Rotator cuff', 'Rear shoulders'], equipment: ['Resistance band'],
     mechanics: 'Isolation (shoulder)', plane: 'Transverse',
@@ -458,7 +458,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 20 } },
   },
   {
-    id: 'resistance-band-standing-90-degrees-shoulder-extrernal-rotation', name: 'Resistance Band Standing 90 degrees Shoulder Extrernal Rotation', url: 'https://gymvisual.com/videos/19262-resistance-band-standing-90-degrees-shoulder-extrernal-rotation-male.html', uni: true,
+    id: 'resistance-band-standing-90-degrees-shoulder-extrernal-rotation', name: 'Resistance Band Standing 90 degrees Shoulder Extrernal Rotation', url: '', uni: true,
     aliases: ['Band 90/90 external rotation', 'Standing band external rotation at 90 degrees abduction', 'Band throwers external rotation'],
     bodyPart: 'Back', secondary: ['Rotator cuff', 'Rear shoulder'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Sagittal', difficulty: 'Intermediate',
@@ -482,7 +482,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 20 } },
   },
   {
-    id: 'resistance-band-shoulder-external-rotation-in-support', name: 'Resistance Band Shoulder External Rotation in Support', url: 'https://gymvisual.com/videos/25372-resistance-band-shoulder-external-rotation-in-support-male.html', uni: true,
+    id: 'resistance-band-shoulder-external-rotation-in-support', name: 'Resistance Band Shoulder External Rotation in Support', url: '', uni: true,
     aliases: ['Supported band 90/90 external rotation', 'Seated band external rotation, elbow supported', 'Band external rotation with elbow on a support'],
     bodyPart: 'Back', secondary: ['Rotator cuff', 'Rear shoulder'], equipment: ['Resistance band', 'Rack (band anchor)', 'Flat bench', 'Box (elbow support)'],
     mechanics: 'Isolation (shoulder)', plane: 'Sagittal',
@@ -508,7 +508,7 @@ const SPECS = [
 
   /* ---------------- calves, push-up ---------------- */
   {
-    id: 'resistance-band-calf-press-sitting-on-chair', name: 'Resistance Band Calf Press Sitting on Chair', url: 'https://gymvisual.com/videos/23808-resistance-band-calf-press-sitting-on-chair-male.html', uni: true,
+    id: 'resistance-band-calf-press-sitting-on-chair', name: 'Resistance Band Calf Press Sitting on Chair', url: '', uni: true,
     aliases: ['Seated band ankle plantar flexion', 'Band calf press (seated)', 'Seated band toe press'],
     bodyPart: 'Calves', secondary: ['Ankle'], equipment: ['Resistance band', 'Chair (box)'],
     mechanics: 'Isolation (ankle)', plane: 'Sagittal',
@@ -532,7 +532,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_l'], measure: { name: 'hipFlexion', min: 60, max: 110 } },
   },
   {
-    id: 'resistance-band-assisted-push-up', name: 'Resistance Band Assisted Push-up', url: 'https://gymvisual.com/videos/17887-resistance-band-assisted-push-up-male.html',
+    id: 'resistance-band-assisted-push-up', name: 'Resistance Band Assisted Push-up', url: '',
     aliases: ['Band-assisted push-up', 'Push-up with band support', 'Rack band assisted push-up'],
     bodyPart: 'Chest', secondary: ['Triceps', 'Front of the shoulders', 'Core'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal',
@@ -562,7 +562,7 @@ if (require.main === module) {
   const only = process.argv.slice(2);
   for (const s of SPECS) {
     if (only.length && !only.includes(s.id)) continue;
-    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(mk(s), null, 1) + '\n');
+    fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(mk(s)), null, 1) + '\n');
     console.log(`wrote build/meta/${s.id}.json`);
   }
 }

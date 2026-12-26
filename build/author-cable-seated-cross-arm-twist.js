@@ -1,5 +1,5 @@
-// Cable Seated Cross Arm Twist (GymVisual #10109; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): seated on a mat side-on to a cable tower, the pulley set at chest height on the
+// Cable Seated Cross Arm Twist:
+// seated on a mat side-on to a cable tower, the pulley set at chest height on the
 // athlete's right. Knees bent, feet flat (planted), trunk tall and leaning back a little. Both hands hold one D-handle
 // together, one hand over the other, the arms long in front of the chest. The ribs and shoulders turn away from the tower
 // (to the left) through the spine, mostly thoracic, with the hands staying in front of the breastbone; pause, then turn
@@ -11,7 +11,7 @@ const L = require('./lib');
 const EQ = require('./families/equip');
 const F = require('./families/b8-29');
 const meta = F.meta('band-seated-twist', {
-  id: 'cable-seated-cross-arm-twist', name: 'Cable Seated Cross Arm Twist', url: 'https://gymvisual.com/animated-gifs/10109-cable-seated-cross-arm-twist.html',
+  id: 'cable-seated-cross-arm-twist', name: 'Cable Seated Cross Arm Twist', url: '',
   aliases: ['Cable seated torso twist', 'Seated cable rotation', 'Cable seated Russian twist (arms long)'],
   exercise: { equipment: ['Cable machine (pulley at chest height when seated)', 'D-handle', 'Exercise mat (optional)'] },
   cues: [
@@ -25,7 +25,7 @@ const meta = F.meta('band-seated-twist', {
 });
 const k = meta.exercise.kinematics.find((x) => x.measure === 'Hands'); if (k) { k.norm = 'Both hands on one handle, one over the other, arms long in front of the chest (common coaching)'; k.sources = []; }
 meta.exercise.safety.cautions = meta.exercise.safety.cautions.map((c) => c.replace(/the cable and the anchor/gi, 'the cable and the handle clip').replace(/band/gi, 'cable').replace(/rack upright|upright/gi, 'tower'));
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-seated-cross-arm-twist.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-seated-cross-arm-twist.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = F.rebaseFrom('band-seated-twist', meta);
 const band = ex.props.find((p) => p.kind === 'band'), A = band.anchor.slice();
 ex.props = [ex.props.find((p) => p.kind === 'mat'), EQ.cableTower(A, { offset: [0, 8], height: 200 }), { id: 'handle', kind: 'cable', attachment: 'handle', anchor: A, attach: { joint: 'wrist_r', with: 'wrist_l' } }];

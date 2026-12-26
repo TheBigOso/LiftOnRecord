@@ -7,14 +7,6 @@
    "Plate pinch lateral pulse",
    "Lateral raise pulses with plates"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25629",
-   "title": "Weighted Plate Standing Lateral Pulse Raise",
-   "url": "https://gymvisual.com/videos/25629-weighted-plate-standing-lateral-pulse-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with a small weight plate pinched by the rim in each hand: the arms rise out to the sides to shoulder height, make four short pulses (down a few inches and back up), then lower)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (lateral deltoid)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25629, Weighted Plate Standing Lateral Pulse Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25629-weighted-plate-standing-lateral-pulse-raise-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

@@ -13,7 +13,7 @@ let SRC = null;
 function srcOf(id) {
   if (!SRC) {
     SRC = {};
-    for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !SRC[s.id]) SRC[s.id] = { id: s.id, title: s.title, url: s.url }; } catch (e) { /* skip */ } }
+    for (const f of fs.readdirSync(META)) { try { const m = JSON.parse(fs.readFileSync(path.join(META, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !SRC[s.id]) SRC[s.id] = { id: s.id, title: s.title, url: s.url }; } catch (e) { /* skip */ } }
   }
   if (!SRC[id]) throw new Error(`unknown source ${id}`);
   return SRC[id];
@@ -47,7 +47,7 @@ function meta(s) {
   const lat = { right: 'Unilateral', bilateral: 'Bilateral', alternating: 'Unilateral, alternating' }[s.side || 'right'];
   const ex = {
     id: s.id, name: s.name, aliases: s.aliases || [],
-    reference: { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: 'Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.', note: '' },
+    reference: { source: '', productRef: num, title: s.name, url: s.url, listing: 'Video (movement reference only). The page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice.', note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary || [], equipment: s.equipment, difficulty: s.difficulty || 'Beginner',
     mechanics: s.mechanics || 'Compound (hip, knee and ankle)', plane: s.plane || 'Sagittal', laterality: lat, authoredSide: s.side === 'bilateral' ? 'bilateral' : 'right',
     muscles: s.muscles, breathing: s.breathing,
@@ -55,20 +55,20 @@ function meta(s) {
     cues: s.phases.map((p, i) => ({ id: `c${i + 1}`, phase: p.id, text: p.cue })),
     mistakes: s.mistakes.map(([m, f], i) => ({ id: `m${i + 1}`, mistake: m, fix: f })),
     kinematics: s.kin.map(([measure, norm, src]) => ({ measure, setup: '', peak: '', norm, sources: src || [] })),
-    sources: [{ id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url }, ...ids.map(srcOf)],
+    sources: [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url }, ...ids.map(srcOf)],
     safety: { cautions: [...CAUTIONS, ...((s.safety && s.safety.cautions) || [])], modify: (s.safety && s.safety.modify) || [], regressions: (s.safety && s.safety.regressions) || [], progressions: (s.safety && s.safety.progressions) || [] },
     muscleNotes: notes,
   };
   const m = { exercise: ex, camera: { default: s.cam || 'threeQuarter', presets: clone(CAM) }, props: s.props || [], timeline: { duration, fps: 60, loop: true, interpolation: 'monotoneCubic', phases }, activation, guides: s.guides || [], checks: Object.assign({ floorTolerance: 0.5 }, s.checks || {}) };
-  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 function module_(m, contacts, poses, keyframes) {
   for (const p of Object.values(poses)) { delete p.__cost; delete p.__spec; for (const j in p.ch) for (const c in p.ch[j]) if (typeof p.ch[j][c] === 'number') p.ch[j][c] = r1(L.wrap(p.ch[j][c])); }
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(m.exercise), camera: m.camera, props: clone(m.props), contacts,
     timeline: clone(m.timeline), poses, keyframes, activation: m.activation, guides: m.guides, checks: clone(m.checks) };
-  ex.exercise.reference.note = NOTE;
+
   return ex;
 }
 const setKin = (ex) => (prefix, field, v) => { const k = ex.exercise.kinematics.find((x) => x.measure.startsWith(prefix)); if (!k) throw new Error(`no kinematics row ${prefix}`); k[field] = v; };

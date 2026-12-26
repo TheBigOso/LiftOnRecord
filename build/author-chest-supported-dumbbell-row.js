@@ -1,4 +1,4 @@
-// Chest-Supported Dumbbell Row (GymVisual #032712): adjustable bench at 40 degrees. Straddle the seat, chest on the pad
+// Chest-Supported Dumbbell Row: adjustable bench at 40 degrees. Straddle the seat, chest on the pad
 // with the chin just over the top, legs either side of the seat with the balls of the feet planted on the floor behind.
 // The arms hang straight outside the pad, then row both dumbbells (neutral grip) to the lower ribs, elbows up and back
 // close to the body, shoulder blades squeezing; pause; lower slowly. The chest stays on the pad (the rig chest shapes rest
@@ -63,7 +63,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [bench.prop, B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);

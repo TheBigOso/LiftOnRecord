@@ -1,4 +1,4 @@
-// Lever Decline Chest Press (GymVisual, Lever Decline Chest Press; movement reference only, the page could not be read):
+// Machine Decline Chest Press:
 // seated on a selectorized decline press (prop kind 'lever_machine', type chest_press, iso-lateral arms), back on the pad,
 // feet flat. The lever pivot sits high behind the athlete, so the handles travel on a decline arc: from beside the lower
 // chest forward and down to the arms extended about 25 cm below the shoulders. Palms down. Bilateral: right arm solved on
@@ -26,4 +26,4 @@ set('Lever', 'setup', `Pivot ${M.P.pivot[1]} cm high; hands end ${r1(R.S[1] - R.
 set('Trunk', 'setup', `Back on the ${M.P.back.angle}° pad`); set('Trunk', 'peak', 'Unchanged');
 set('Seat', 'setup', `Seat ${GL.seatTop(M)} cm, knees ${d(L.fk(R.poses.top, R.st.contacts) && 90)}, feet flat`); set('Seat', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the arms extended'); set('Tempo', 'peak', '2 s back, 0.3 s pause, 1.3 s press');
-console.log(G3.summary('Lever Decline Chest Press', R));
+console.log(G3.summary('Machine Decline Chest Press', R));

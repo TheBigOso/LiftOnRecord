@@ -11,14 +11,6 @@
       "Dumbbell around the worlds",
       "Overhead arm circles with dumbbells"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "656312",
-      "title": "Bodyweight Standing Around the World (female)",
-      "url": "https://gymvisual.com/videos/16483-bodyweight-standing-around-the-world-female.html",
-      "listing": "Video; data sheet: body part Shoulders, equipment Body weight (dumbbell version authored here), exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #656312, Bodyweight Standing Around the World (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/16483-bodyweight-standing-around-the-world-female.html"
-      },
       {
         "id": "soucie2011",
         "title": "Soucie, Wang, Forsyth, Funk, Denney, Roach, Boone and the Hemophilia Treatment Center Network 2011, range of motion measurements: reference values and a database for comparison studies (Haemophilia 17(3):500-507); values from the CDC Joint Range of Motion Study page",

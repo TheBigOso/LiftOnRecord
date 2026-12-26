@@ -1,14 +1,14 @@
 // Batch 8 package b8-47 (dumbbell shoulders, lunges, forearms, twists): helpers shared by the b8-47 authors.
 //  - derive(spec): writes build/meta/<id>.json from the meta of the closest existing module (same author engine, so the
 //    kinematics rows, timeline and activation curves line up), then rewrites the names, reference, cues, mistakes and
-//    anything else that differs. Returns the meta object. GymVisual links are movement references only (the pages could
-//    not be read here: the proxy refuses gymvisual.com).
+//    anything else that differs. Returns the meta object. movement reference links are movement references only.
+// 
 //  - retime(meta, phases): new phase list (ids, labels, ends, breath, cues), activation remapped piecewise by phase index
 //    (same phase count) or rebuilt from per-phase effort levels.
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const listing = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)`;
+const listing = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)`;
 
 function bilateralize(m) {
   const e = m.exercise, mus = e.muscles;
@@ -38,9 +38,9 @@ function derive(s) {
   if (s.bilateral) bilateralize(m);
   const productRef = (s.url.match(/\/(\d+)-/) || [])[1];
   e.id = s.id; e.name = s.name; e.aliases = s.aliases;
-  e.reference = { source: 'GymVisual', productRef, title: s.name, url: s.url, listing: listing(s.url), note: '' };
-  const gv = { id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, ${/animated-gifs/.test(s.url) ? 'animated GIF' : 'video'} (movement reference)`, url: s.url };
-  e.sources = [gv, ...(e.sources || []).filter((x) => x.id !== 'gymvisual')];
+  e.reference = { source: '', productRef, title: s.name, url: s.url, listing: listing(s.url), note: '' };
+  const gv = { id: 'movement-reference', title: `${s.name}, ${/animated-gifs/.test(s.url) ? 'animated GIF' : 'video'} (movement reference)`, url: s.url };
+  e.sources = [gv, ...(e.sources || []).filter((x) => x.id !== 'movement-reference')];
   if (s.sources) { const SRC = require('./b7-05').SRC, old = Object.fromEntries(e.sources.map((x) => [x.id, x])); e.sources = [gv, ...s.sources.map((id) => old[id] || (SRC[id] ? { id, title: SRC[id].title, url: SRC[id].url } : (() => { throw new Error(`${s.id}: unknown source ${id}`); })()))]; }
   for (const k of ['equipment', 'bodyPart', 'secondaryBodyParts', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'breathing']) if (s[k] !== undefined) e[k] = s[k];
   if (s.phases) rephase(m, s.phases);
@@ -64,7 +64,7 @@ function derive(s) {
   if (s.camera) m.camera = s.camera;
   if (s.edit) s.edit(m);
   if (s.replace) { const keep = { reference: e.reference, sources: e.sources }; let txt = JSON.stringify(Object.assign({}, m.exercise, { reference: null, sources: null })); for (const [a, b] of s.replace) txt = txt.replace(a, b); m.exercise = Object.assign(JSON.parse(txt), keep); }
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`section symbol in ${s.id}`);
   fs.writeFileSync(path.join(META, `${s.id}.json`), txt + '\n');
   return m;

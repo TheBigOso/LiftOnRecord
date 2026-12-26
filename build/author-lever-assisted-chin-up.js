@@ -1,4 +1,4 @@
-// Lever Assisted Chin-up (GymVisual; movement reference only, the page could not be read): kneeling on the counterweighted
+// Machine Assisted Chin-up: kneeling on the counterweighted
 // lever knee pad of an assisted pull-up machine (pull-up bar for the top handles, lever_machine arm with the knee pad and
 // stack), underhand grip about shoulder width. From a hang with the arms nearly straight the athlete pulls, elbows
 // travelling down in front of the body, until the chin clears the bar, then lowers under control; the knee pad rises and
@@ -17,4 +17,4 @@ set('Body path', 'setup', `Kneeling on the pad, knees ${d(R.poses.hang.ch.knee_r
 set('Assistance', 'setup', `Knee pad on a lever from a pivot ${r1(Wh.knee_r.p[0] - M.toWorld(M.P.pivot)[0])} cm behind the knees`); set('Assistance', 'peak', `Lever swings ${Math.abs(R.A1)}°; pad within ${G3.offArcOf(rep)} cm of the shins`);
 set('Tempo', 'setup', 'Hang 0.5 s'); set('Tempo', 'peak', '1.3 s up, 0.4 s hold, 2 s down');
 G3.fillDash(R.ex);
-console.log(`Lever Assisted Chin-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Assisted Chin-up: wrote ${L.write(R.ex)}\n  pivot ${M.P.pivot} A1 ${R.A1} chin ${r1(R.chin)} slide ${R.slide} bar ${r1(R.barMin)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

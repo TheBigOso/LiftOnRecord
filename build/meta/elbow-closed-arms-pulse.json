@@ -7,14 +7,6 @@
    "Closed elbow chest pulse",
    "Forearm squeeze pulse"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18298",
-   "title": "Elbow Closed Arms Pulse",
-   "url": "https://gymvisual.com/videos/18298-elbow-closed-arms-pulse-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -131,11 +123,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18298, Elbow Closed Arms Pulse, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18298-elbow-closed-arms-pulse-male.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

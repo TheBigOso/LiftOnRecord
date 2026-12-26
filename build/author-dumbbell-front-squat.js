@@ -1,4 +1,4 @@
-// Dumbbell Front Squat (GymVisual #296612): a dumbbell racked on each shoulder (neutral grip, the rear plate resting on the
+// Dumbbell Front Squat: a dumbbell racked on each shoulder (neutral grip, the rear plate resting on the
 // front of the shoulder, handles about level, elbows lifted forward: b4-squats2 RACK_FRONT, GYM-242), feet about shoulder width with the toes out 15 degrees. 2 s down to thighs about
 // parallel with the trunk fairly upright, short pause, 1.2 s up. Both feet planted (constant IK targets). Bilateral.
 const L = require('./lib');
@@ -21,7 +21,7 @@ const { ex, report: r, contacts, poses } = F.author({
     { t: 3.0, pose: 'bottomSettle' }, { t: 3.2, pose: 'bottom' }, { t: 3.8, pose: 'rise50' }, { t: 4.4, pose: 'stand' }, { t: 6, pose: 'stand' }],
 }, meta);
 ex.props = S.DUMBBELLS.map((d) => JSON.parse(JSON.stringify(d)));
-ex.exercise.reference.note = K.NOTE;
+
 // the rear plate rests on the front of the shoulder: measured on the skinned mesh (b2/scratch/sq2/mesh.mjs, about 0.5 cm),
 // so the holding arm's own deltoid and upper arm are left out of the rig-shape clearance
 const HOLDS = [{ side: 'r' }, { side: 'l' }];

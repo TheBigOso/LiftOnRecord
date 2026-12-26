@@ -1,5 +1,5 @@
-// Assisted Chin-up (low bar position) (GymVisual #21113, movement reference only; page not readable here, movement from
-// the name and standard coaching): a pull-up bar set low, about 1 m up. Sit under it with the legs straight out in front,
+// Assisted Chin-up (low bar position):
+// a pull-up bar set low, about 1 m up. Sit under it with the legs straight out in front,
 // heels on the floor, arms straight overhead with an underhand grip about shoulder width. Pull the chin over the bar while
 // the heels stay down; the hips leave the floor and the body ends in a straight incline from the heels to the shoulders;
 // lower back to sitting with straight arms. Hands planted on the bar, heels planted (toes up). Built by build/families/b8-24-bar.js (author-ring-self-assisted-pull-up.js body keys with
@@ -9,7 +9,7 @@ const { L, V, r1, both } = K;
 const B = require('./families/b8-24-bar');
 const ID = 'assisted-chin-up-low-bar-position', ENV = (k, d) => +(process.env[k] ?? d);
 const meta = K.meta({
-  id: ID, name: 'Assisted Chin-up (low bar position)', url: 'https://gymvisual.com/videos/21113-assisted-chin-up-low-bar-position.html', refTitle: 'Assisted Chin-up (low bar position)',
+  id: ID, name: 'Assisted Chin-up (low bar position)', url: '', refTitle: 'Assisted Chin-up (low bar position)',
   aliases: ['Low bar chin-up, heels down', 'Seated low-bar chin-up', 'Heel-supported chin-up'], bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Thighs (quadriceps)'], equipment: ['Pull-up bar (low)'],
   mechanics: 'Compound (vertical pull with leg assistance)', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: both('lats', 'biceps'), synergist: both('rhomboids_midtrap', 'post_deltoid', 'forearm_flexors', 'glute_max', 'hamstrings'), stabilizer: ['core', ...both('infraspinatus')] },

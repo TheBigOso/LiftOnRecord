@@ -1,4 +1,4 @@
-// Dumbbell Good Morning (GymVisual #642412): feet hip width, knees soft, one dumbbell held upright against the chest (goblet
+// Dumbbell Good Morning: feet hip width, knees soft, one dumbbell held upright against the chest (goblet
 // hold: the right hand carries it, both palms cup the top plate, elbows down). Push the hips back and tip the trunk forward
 // with a flat back until it is close to level (hip flexion about 75-90 degrees, knees about 20 degrees, as in Vigotsky 2015),
 // then drive the hips forward to stand tall. The arms stay fixed to the chest (the dumbbell moves with the trunk); the body

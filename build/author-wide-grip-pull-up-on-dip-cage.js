@@ -1,4 +1,4 @@
-// Wide Grip Pull-up On Dip Cage (GymVisual #22832; page not readable here, movement from the name and standard coaching):
+// Wide Grip Pull-up On Dip Cage:
 // hanging from the straight top bar of a dip cage / power tower with an overhand grip well wider than the shoulders
 // (grip points 76 cm apart); the cage's parallel dip bars sit below, either side of the hanging body. Dead hang, set the
 // shoulder blades, pull until the chin clears the bar with the elbows travelling down and out, lower to a full hang.
@@ -12,7 +12,7 @@ const { B, PULL } = F;
 
 const ID = 'wide-grip-pull-up-on-dip-cage';
 const meta = F.meta({
-  id: ID, name: 'Wide Grip Pull-up On Dip Cage', url: 'https://gymvisual.com/videos/22832-wide-grip-pull-up-on-dip-cage.html',
+  id: ID, name: 'Wide Grip Pull-up On Dip Cage', url: '',
   aliases: ['Wide-grip pull-up on a power tower', 'Wide overhand pull-up (dip cage)', 'Power tower wide pull-up'], bodyPart: 'Back (lats)', secondary: ['Arms (biceps, brachialis, forearms)', 'Mid-back', 'Core'],
   equipment: ['Dip cage / power tower (straight top bar, dip bars below)'], difficulty: 'Advanced', mechanics: 'Compound (shoulder adduction, scapular depression, elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: PULL.muscles,

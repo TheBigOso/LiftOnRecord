@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-incline-prone-neutral-grip-row",
-  "name": "Lever Incline Prone Neutral Grip Row",
+  "name": "Machine Incline Prone Neutral Grip Row",
   "aliases": [
    "Chest-supported machine row, neutral grip",
    "Incline lever row, hammer grip",
    "Iso-lateral incline row, palms facing"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23710",
-   "title": "Lever Incline Prone Neutral Grip Row",
-   "url": "https://gymvisual.com/videos/23710-lever-incline-prone-neutral-grip-row-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23710, Lever Incline Prone Neutral Grip Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23710-lever-incline-prone-neutral-grip-row-male.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

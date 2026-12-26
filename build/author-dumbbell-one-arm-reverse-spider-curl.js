@@ -1,8 +1,8 @@
-// Dumbbell One Arm Reverse Spider Curl (GymVisual #3604, page not readable here: movement from the name and standard coaching).
+// Dumbbell One Arm Reverse Spider Curl.
 // Authored chest-down high on a low (30-degree) incline pad so the shoulder sits at the top edge, the right arm hangs straight down in front of the pad with an overhand grip (palm back); the forearm curls about the elbow, knuckles leading. The free arm hangs still. Authored on the right; the player mirrors. Built with the b8-44 one-arm chest-on-pad curl builder.
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-one-arm-reverse-spider-curl', name: 'Dumbbell One Arm Reverse Spider Curl', url: 'https://gymvisual.com/animated-gifs/3604-dumbbell-one-arm-reverse-spider-curl.html',
+  id: 'dumbbell-one-arm-reverse-spider-curl', name: 'Dumbbell One Arm Reverse Spider Curl', url: '',
   aliases: ["One-arm reverse-grip spider curl","Single-arm overhand spider curl","One-arm pronated spider curl"],
   bodyPart: 'Forearms (brachioradialis)', secondary: ['Upper arms (biceps, brachialis)'], equipment: ['Dumbbell', 'Adjustable bench (30 degrees)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

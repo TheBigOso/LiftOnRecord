@@ -1,4 +1,4 @@
-// Cable One Arm Inner Biceps Curl (GymVisual #13919, movement reference only; the page could not be read): standing tall
+// Cable One Arm Inner Biceps Curl: standing tall
 // facing a low pulley set forward and out to the right, feet about hip width (planted leg contacts), left hand on the
 // hip. The right arm hangs straight a little out from the side, turned out with the palm facing forward and out, holding a
 // D-handle; the cable runs forward, out and down to the pulley in the curl plane. The forearm curls up and out toward the
@@ -14,7 +14,7 @@ const B5 = require('./families/b5-cablepull');
 const M = require('./families/b7-05');
 const ID = 'cable-one-arm-inner-biceps-curl';
 const meta = M.meta({
-  id: ID, name: 'Cable One Arm Inner Biceps Curl', url: 'https://gymvisual.com/videos/13919-cable-one-arm-inner-biceps-curl.html',
+  id: ID, name: 'Cable One Arm Inner Biceps Curl', url: '',
   aliases: ['Single-arm cable curl, arm turned out', 'One-arm outward cable curl', 'Cable one-arm wide curl'], bodyPart: 'Upper arms (biceps)', secondary: ['Forearm flexors'], equipment: ['Cable machine (low pulley)', 'D-handle'],
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', side: 'right', cam: 'front',
   muscles: { target: ['biceps_r'], synergist: ['forearm_flexors_r'], stabilizer: ['ant_deltoid_r', 'lat_deltoid_r', 'core', 'obliques_l'], lengthened: ['biceps_r'] },

@@ -1,5 +1,5 @@
-// Band Standing Reverse Curl (GymVisual #15511, Band Standing Reverse Curl; movement reference only, the page could not be
-// read here, so the movement follows the name): standing tall on the middle of the band, feet about hip width (planted leg
+// Band Standing Reverse Curl:
+// standing tall on the middle of the band, feet about hip width (planted leg
 // contacts), one band end under the ball of each foot (anchorJoint toe_r / toe_l). Overhand grip: palms facing back
 // beside the thighs at the start, knuckles up at the top. Both arms curl together about elbows kept by the sides,
 // knuckles leading and wrists straight; short squeeze at the top where the band is most stretched, slow 2.4 s lower.

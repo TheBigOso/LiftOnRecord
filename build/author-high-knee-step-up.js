@@ -1,4 +1,4 @@
-// High Knee Step-up (GymVisual #22423, page not readable; movement from the name and standard coaching): stand facing a
+// High Knee Step-up: stand facing a
 // 40 cm box, hands on the hips. Step the right foot onto the box and drive up through it to stand tall on the right leg
 // while the left knee drives up to about hip height (thigh level, toes down); hold briefly, then step the left foot back
 // down to the floor behind and bring the right foot down beside it. Authored on the right lead leg (the player mirrors).
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'high-knee-step-up';
 const meta = F8.spec({
-  id: ID, name: 'High Knee Step-up', url: 'https://gymvisual.com/videos/22423-high-knee-step-up-female.html', camera: 'threeQuarter',
+  id: ID, name: 'High Knee Step-up', url: '', camera: 'threeQuarter',
   aliases: ['Step-up with knee drive', 'Box step-up knee raise', 'Step-up to high knee'], bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps)', 'Hips (hip flexors)', 'Calves'],
   equipment: ['Body weight', 'Box or step'], difficulty: 'Beginner', mechanics: 'Compound (single-leg step-up with a hip flexion drive)', laterality: 'Unilateral (authored with the right leg leading)', side: 'right',
   muscles: { target: ['glute_max_r', 'quads_r'], synergist: ['hip_flexors_l', 'hamstrings_r', 'adductors_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_l'] },

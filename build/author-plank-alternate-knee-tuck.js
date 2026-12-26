@@ -1,4 +1,4 @@
-// Plank Alternate Knee Tuck (GymVisual #18011; page not readable here, movement from the name and standard coaching): high
+// Plank Alternate Knee Tuck: high
 // plank on the hands (push-up top position), body in one line. The right foot lifts and the knee is drawn straight
 // forward under the body toward the chest (hip and knee flexion, the foot clearing the mat), short squeeze, back to the
 // plank; then the left knee. A slow, controlled mountain climber. Hands and the standing foot planted; pelvis still.

@@ -7,14 +7,6 @@
    "Plate radial deviation curl",
    "Seated neutral-grip plate wrist curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22915",
-   "title": "Weighted Plate Seated Neutral grip Wrist Curl",
-   "url": "https://gymvisual.com/videos/22915-weighted-plate-seated-neutral-grip-wrist-curl-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored seated on the end of a bench, forearms along the thighs with the thumbs up, a small plate pinched by the rim in each hand; only the wrists move, tipping the plates down toward the little finger and cocking them up toward the thumb)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -132,11 +124,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22915, Weighted Plate Seated Neutral grip Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22915-weighted-plate-seated-neutral-grip-wrist-curl-male.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

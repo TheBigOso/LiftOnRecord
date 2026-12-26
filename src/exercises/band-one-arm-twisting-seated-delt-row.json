@@ -11,14 +11,6 @@
       "Seated single-arm band high row with twist",
       "Band twisting seated wide row (one arm)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21839",
-      "title": "Band One Arm Twisting Seated Delt Row",
-      "url": "https://gymvisual.com/videos/21839-band-one-arm-twisting-seated-delt-row-female.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rear deltoid)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band One Arm Twisting Seated Delt Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/21839-band-one-arm-twisting-seated-delt-row-female.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

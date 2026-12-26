@@ -1,5 +1,5 @@
-// Dumbbell Lateral Lunge with Bicep Curl (GymVisual #3418; page not readable here, movement from the name and standard
-// coaching): a dumbbell in each hand hanging at the sides. Take a wide step out to the right and sit the hips back over the
+// Dumbbell Lateral Lunge with Bicep Curl:
+// a dumbbell in each hand hanging at the sides. Take a wide step out to the right and sit the hips back over the
 // right foot (right knee about 85 degrees, left leg straight, both heels down, trunk hinged forward with a flat back, arms
 // hanging straight down on either side of the right knee); push back to the middle and step the feet together, then curl
 // both dumbbells (palms turning forward, elbows by the sides), squeeze and lower. Lunge bodies as
@@ -17,7 +17,7 @@ const E = (k, d) => +(process.env[k] ?? d);
 const ID = 'dumbbell-lateral-lunge-with-bicep-curl';
 const meta = Y.meta({
   id: ID, name: 'Dumbbell Lateral Lunge with Bicep Curl', aliases: ['Side lunge to curl', 'Dumbbell lateral lunge and curl', 'Lateral lunge biceps curl combo'],
-  ref: ['3418', 'https://gymvisual.com/animated-gifs/3418-dumbbell-lateral-lunge-with-bicep-curl.html', 'Dumbbell Lateral Lunge with Bicep Curl', false],
+  ref: ['', '', 'Dumbbell Lateral Lunge with Bicep Curl', false],
   bodyPart: 'Thighs', secondary: ['Hips (glutes, adductors)', 'Upper arms (biceps)'], equipment: ['Dumbbell'], difficulty: 'Intermediate', mechanics: 'Compound (hip and knee) plus isolation (elbow)', plane: 'Multiplanar',
   muscles: { target: ['quads_r', 'glute_max_r', 'adductors*', 'biceps*'], synergist: ['hamstrings_r', 'glute_med_r', 'forearm_extensors*'], stabilizer: ['core', 'spinal_extensors*', 'calves*', 'forearm_flexors*', 'ant_deltoid*'], lengthened: ['adductors_l'] },
   notes: { quads_r: 'Lower and lift the body over the stepping leg.', glute_max_r: 'Sit the hips back and drive out of the lunge.', adductors: 'The straight leg\'s inner thigh is stretched; both help bring the leg back in.', biceps: 'Curl the dumbbells once standing.', core: 'Keep the back flat in the hinge.' },

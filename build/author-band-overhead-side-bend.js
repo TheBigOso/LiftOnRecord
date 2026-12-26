@@ -1,5 +1,5 @@
-// Band Overhead Side Bend (GymVisual #9453; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching). Standing tall, feet hip width (planted leg contacts), a band held overhead in
+// Band Overhead Side Bend.
+// Standing tall, feet hip width (planted leg contacts), a band held overhead in
 // both hands, arms straight and pulled apart (hands wider than the shoulders, palms forward) so the band stays taut. Bend
 // sideways to the right with the arms fixed overhead (the long lever loads the trunk), then pull back up with the left
 // obliques and quadratus lumborum to just past upright. Authored to the right; the player mirrors for the other side.
@@ -11,7 +11,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('dumbbell-side-bend', {
-  id: 'band-overhead-side-bend', name: 'Band Overhead Side Bend', url: 'https://gymvisual.com/videos/9453-band-overhead-side-bend-male.html',
+  id: 'band-overhead-side-bend', name: 'Band Overhead Side Bend', url: '',
   aliases: ['Overhead band side bend', 'Band standing lateral flexion, arms overhead', 'Band overhead lean'],
   exercise: { equipment: ['Resistance band'], laterality: 'Unilateral (one side at a time; authored bending to the right)', authoredSide: 'right', muscles: { target: ['obliques_l', 'spinal_extensors_l'], synergist: ['obliques_r', 'core'], stabilizer: ['lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'glute_med_r', 'glute_med_l'] } },
   labels: ['Arms overhead, band taut', 'Bend to the side', 'Pause', 'Pull back up', 'Reset'],

@@ -1,4 +1,4 @@
-// Cable Standing Reverse Grip Curl (Straight bar) (GymVisual 19182; movement reference only, the page could not be read):
+// Cable Standing Reverse Grip Curl (Straight bar):
 // standing tall facing a low pulley with a straight bar (cable attachment 'bar'), overhand (pronated) grip about
 // shoulder width, feet hip width, knees soft. Upper arms held still at the sides; the elbows bend from the bar just in
 // front of the thighs to about 125 degrees with the knuckles up, and return. Bilateral. Family build/families/b8-03.js
@@ -6,7 +6,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'cable-standing-reverse-grip-curl-straight-bar', name: 'Cable Standing Reverse Grip Curl (Straight bar)', base: 'cable-biceps-curl-with-arm-blaster',
-  url: 'https://gymvisual.com/videos/19182-cable-standing-reverse-grip-curl-straight-bar.html',
+  url: '',
   aliases: ['Cable reverse curl', 'Overhand cable bar curl', 'Pronated-grip cable curl'],
   cues: ['Stand tall facing a low pulley, feet hip width, knees soft. Take the straight bar overhand (knuckles forward) at about shoulder width; arms long, elbows at the sides.',
     'Breathe out and curl the bar up by bending only the elbows, knuckles leading and wrists straight.',

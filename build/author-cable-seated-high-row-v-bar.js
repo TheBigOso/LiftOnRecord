@@ -1,5 +1,5 @@
-// Cable Seated High Row (V-bar) (GymVisual 5024, Cable Seated High Row (V-bar); movement reference only, page not
-// readable): seated tall on a box facing a pulley set above head height, feet flat on the floor (planted leg contacts).
+// Cable Seated High Row (V-bar):
+// seated tall on a box facing a pulley set above head height, feet flat on the floor (planted leg contacts).
 // A close-grip V-handle (drawn as a 20 cm cable 'bar' attachment held with a neutral, palms-facing grip, 16 cm between
 // the grip points; the handle lies across each fist, square to the forearm) is rowed from the arms long, reaching up
 // toward the pulley with the shoulder blades forward and lifted, to the upper chest with the elbows travelling down and

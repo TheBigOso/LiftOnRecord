@@ -1,4 +1,4 @@
-// Lying Double Glute Lift (GymVisual #16029; page not readable here, movement from the name and standard coaching): prone
+// Lying Double Glute Lift: prone
 // on a mat, arms overhead on the mat. Squeeze the glutes and lift both straight legs together a few centimetres off the
 // mat by hip extension, hold briefly, lower with control. The pelvis and chest stay on the mat. Same prone body as
 // author-lying-alternate-hip-extension.js (b7-27 prone base: b6-16 proneLie + proneArms 'I'), both legs at once. Bilateral.
@@ -10,7 +10,7 @@ const B7 = require('./families/b7-27');
 const HB = require('./families/b6-16');
 const { derive } = require('./families/b8-60');
 const meta = derive('lying-alternate-hip-extension', {
-  id: 'lying-double-glute-lift', name: 'Lying Double Glute Lift', url: 'https://gymvisual.com/videos/16029-lying-double-glute-lift-female.html',
+  id: 'lying-double-glute-lift', name: 'Lying Double Glute Lift', url: '',
   aliases: ['Prone double leg lift', 'Prone double leg hip extension', 'Lying double leg raise (prone)', 'Floor reverse hyper (both legs)'],
   bodyPart: 'Hips (glutes)', laterality: 'Bilateral', authoredSide: 'bilateral',
   rx: { reps: '10-15', tempo: '1 s up, 1 s hold, 1 s down', progression: 'Longer holds, then ankle weights or a mini band' },

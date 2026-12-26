@@ -6,14 +6,6 @@
    "Single-arm reverse-grip preacher curl",
    "One-arm overhand dumbbell preacher curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13794",
-   "title": "Dumbbell One Arm Reverse Preacher Curl",
-   "url": "https://gymvisual.com/videos/13794-dumbbell-one-arm-reverse-preacher-curl.html",
-   "listing": "Video (title and number from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (brachioradialis) and upper arms",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13794, Dumbbell One Arm Reverse Preacher Curl (movement reference only)",
-    "url": "https://gymvisual.com/videos/13794-dumbbell-one-arm-reverse-preacher-curl.html"
-   },
    {
     "id": "attarieh2025",
     "title": "Attarieh, Nunes, Khani, Negahdar, Goli, Nazarirad, Nazarirad, Mojtahedi, Nosaka and Soori 2025, shoulder flexed versus extended elbow-flexion training: preacher versus Bayesian cable curls, regional hypertrophy and strength (Eur J Sport Sci 25(4):e12279; PMC11906226)",

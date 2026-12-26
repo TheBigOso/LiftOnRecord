@@ -1,5 +1,5 @@
-// Band Squat Twist (GymVisual #12870; movement reference only, the page could not be read here, so the movement follows the
-// name and standard coaching): standing side-on to a rack upright with a band tied round it at about chest height on the
+// Band Squat Twist:
+// standing side-on to a rack upright with a band tied round it at about chest height on the
 // athlete's right, feet about shoulder width, toes out. Both hands on the handle, arms long in front of the breastbone.
 // Squat to about parallel with the hands centred, then stand up and, as the legs straighten, turn the upper trunk and the
 // long arms away from the anchor (to the left, against the band) about 40 degrees; turn back to the centre under control.

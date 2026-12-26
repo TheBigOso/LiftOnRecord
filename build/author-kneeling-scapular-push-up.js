@@ -1,4 +1,4 @@
-// Kneeling Scapular Push-up (GymVisual #20771, page not readable; movement from the name): knee plank on a mat (knees behind
+// Kneeling Scapular Push-up: knee plank on a mat (knees behind
 // the hips, shins flat), hands under the shoulders, arms straight throughout. Only the shoulder blades move: the chest sinks
 // between the arms as they draw together (retraction), then the hands push the floor away so they spread around the rib
 // cage (protraction) and the upper back rises. Bilateral. Palms planted (arm contacts), legs planted at the ankles with the
@@ -34,7 +34,7 @@ set('Scapular travel', 'setup', `Shoulder blades drawn together (protraction cha
 set('Chest travel', 'setup', `Chest ${r1(sS.chestY)} cm above the floor when sunk`); set('Chest travel', 'peak', `${r1(sP.chestY)} cm when spread (+${r1(sP.chestY - sS.chestY)} cm); upper back (C7) +${r1(Wp.neck_c7.p[1] - Ws.neck_c7.p[1])} cm`);
 set('Body line', 'setup', `Trunk ${Math.round(sS.bodyAng)}° above horizontal; knee-hip-shoulder bend ${sS.bend.toFixed(1)}°`); set('Body line', 'peak', `Trunk ${Math.round(sP.bodyAng)}°; bend ${sP.bend.toFixed(1)}°`);
 set('Tempo', 'setup', `${ph[0]} s settle`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s sink, ${r1(ph[2] - ph[1])} s hold, ${r1(ph[3] - ph[2])} s push, ${r1(D - ph[3])} s hold`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Kneeling Scapular Push-up: wrote ${L.write(ex)} handX ${HAND_X}\n  sink: elbow ${sS.elbow.toFixed(1)} chest ${sS.chestY.toFixed(1)} body ${sS.bodyAng.toFixed(1)} bend ${sS.bend.toFixed(1)} kneeErr ${sS.kneeErr.toFixed(2)}\n  push: elbow ${sP.elbow.toFixed(1)} chest ${sP.chestY.toFixed(1)} body ${sP.bodyAng.toFixed(1)} bend ${sP.bend.toFixed(1)}\n  sweep ${JSON.stringify(sw)} peak ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'kneeling-scapular-push-up', sw);

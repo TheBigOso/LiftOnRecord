@@ -1,4 +1,4 @@
-// Prayer Push (GymVisual #11010, page not readable; online descriptions differ, the standing palm press is authored): standing
+// Prayer Push: standing
 // tall, feet planted (leg contacts), palms pressed together in front of the chest with the fingers up and the elbows out;
 // squeeze the palms hard and push them straight forward at chest height until the arms are almost straight (the fingers turn
 // forward), hold the squeeze, then draw them back. Bilateral. Arms are FK (no contacts): the right arm is solved for the
@@ -60,7 +60,7 @@ set('Palm squeeze', 'setup', `Palms together at the chest (hand surfaces ${zMin.
 set('Elbow flexion', 'setup', `≈${Math.round(mc.elbowR)}° at the chest`); set('Elbow flexion', 'peak', `≈${Math.round(mo.elbowR)}° at arm length`);
 set('Shoulder flexion', 'setup', `Hands ${r1(Wc.wrist_r.p[0] - Wc.shoulder_r.p[0])} cm in front of the shoulders`); set('Shoulder flexion', 'peak', `${r1(Wo.wrist_r.p[0] - Wo.shoulder_r.p[0])} cm in front, at ${r1(CH_Y)} cm height`);
 set('Tempo', 'setup', `${ph[0]} s set`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s push, ${r1(ph[2] - ph[1])} s squeeze, ${r1(ph[3] - ph[2])} s return`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion', 2);
 const sw = H.loopReport(ex, { planted: ['leg_r', 'leg_l'] });
 console.log(`Prayer Push: wrote ${L.write(ex)}\n  costs ${JSON.stringify(costs)} handZ ${zMin.toFixed(2)}..${zMax.toFixed(2)} elbow ${mc.elbowR.toFixed(0)} -> ${mo.elbowR.toFixed(0)}\n  ${JSON.stringify(sw)}\n  chest ${JSON.stringify({ sh: poses.chest.ch.shoulder_r, el: poses.chest.ch.elbow_r, wr: poses.chest.ch.wrist_r })} out ${JSON.stringify({ sh: poses.out.ch.shoulder_r, el: poses.out.ch.elbow_r, wr: poses.out.ch.wrist_r })}`);

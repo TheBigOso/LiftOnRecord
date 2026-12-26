@@ -1,4 +1,4 @@
-// Landmine Kneeling Squeeze Press (GymVisual #11513; page not readable here, movement from the name and standard coaching):
+// Landmine Kneeling Squeeze Press:
 // tall kneeling on a pad facing a landmine pivot, both hands wrapped around the end of the sleeve (right hand at the end,
 // left hand just behind it) and squeezing it in front of the chest, elbows down. Press the bar end up and forward along
 // its arc until the arms are long, then lower it back to the chest; hips stay over the knees, glutes tight.

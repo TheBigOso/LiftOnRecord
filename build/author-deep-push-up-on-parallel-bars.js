@@ -1,4 +1,4 @@
-// Deep Push-up on Parallel Bars (GymVisual #17079, page not readable; movement from the name and standard coaching): a
+// Deep Push-up on Parallel Bars: a
 // deficit push-up on a pair of low parallel bars (parallettes, rail top 20 cm) set a little wider than the shoulders and
 // running front to back; the hands grip the rails with the fingers wrapped over toward the inside, on the balls of the
 // feet, body in one line. The chest sinks between the rails below hand level for a long stretch across the chest, then
@@ -22,7 +22,7 @@ for (const s of ['r', 'l']) {
   }
 }
 const meta = S.pushSpec({
-  id: ID, name: 'Deep Push-up on Parallel Bars', url: 'https://gymvisual.com/videos/17079-deep-push-up-on-parallel-bars-male.html', equipment: ['Body weight', 'Parallettes'], props: bars,
+  id: ID, name: 'Deep Push-up on Parallel Bars', url: '', equipment: ['Body weight', 'Parallettes'], props: bars,
   planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], aliases: ['Parallette deep push-up', 'Deficit push-up on parallettes', 'Low parallel bar push-up'],
   breathing: ['Breathe in as you lower between the bars, breathe out as you press up.', 'About 2 s down, 1 s up'],
   rx: ['3', '6-12', '2-1-1-0', '2-3 times a week', 'Pause at the bottom, then a weight vest'],

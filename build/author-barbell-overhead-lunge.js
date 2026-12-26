@@ -1,5 +1,5 @@
-// Barbell Overhead Lunge (GymVisual #11690, movement reference only; page not readable here, movement from the name and
-// standard coaching): stand tall with a barbell locked out overhead on straight arms (wide snatch grip, 90 cm between the
+// Barbell Overhead Lunge:
+// stand tall with a barbell locked out overhead on straight arms (wide snatch grip, 90 cm between the
 // handle centres), bar over the shoulders. Take a long step forward with the right foot and land heel first while the left
 // heel rolls up onto the ball of the foot; lower with the trunk upright until the front knee is about 90 degrees and the
 // back knee is just above the floor, the bar staying stacked over the shoulders; push off the front foot to step back to
@@ -79,7 +79,6 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.0,
   { t: 3.8, pose: 'unload' }, { t: 3.85, pose: 'dn48' }, { t: 3.9, pose: 'dn32' }, { t: 3.95, pose: 'dn16' }, { t: 4.0, pose: 'rollDown' }, { t: 4.15, pose: 'swingBack' }, { t: 4.35, pose: 'preLand' }, { t: 4.5, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [BB.barbellProp()], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 // whole-loop checks: the bar rests on the front delts (skipped for the clearance sweep, then measured on its own), clear of
 // the head, chest and legs; grip width constant; plates off the floor; feet planted while weighted

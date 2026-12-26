@@ -1,4 +1,4 @@
-// Lying Butterfly Leg Raise (GymVisual #17840; page not readable here, movement from the name and standard coaching):
+// Lying Butterfly Leg Raise:
 // supine, low back flat, arms along the sides with the palms down. The legs are held in a butterfly shape (knees bent
 // and wide, soles of the feet together, hips abducted and externally rotated) with the feet hovering just above the mat.
 // Keeping the soles together, raise the legs by flexing the hips until the thighs point up and out, then lower until the
@@ -9,7 +9,7 @@ const { L, r1, clone, keys, deg, H } = B;
 const C = require('./families/core-b');
 
 const meta = B.bm({
-  id: 'lying-butterfly-leg-raise', name: 'Lying Butterfly Leg Raise', url: 'https://gymvisual.com/videos/17840-lying-butterfly-leg-raise-female.html',
+  id: 'lying-butterfly-leg-raise', name: 'Lying Butterfly Leg Raise', url: '',
   aliases: ['Butterfly leg raise', 'Frog leg raise', 'Supine frog-leg lift'], bodyPart: 'Hips (hip flexors) and lower abdominals', secondary: ['Waist (abdominals)', 'Adductors'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip flexion in abduction and external rotation)', sources: ['mcgill2012'],
   muscles: { target: ['hip_flexors*', 'core'], synergist: ['glute_med*', 'obliques*'], stabilizer: ['quads*', 'adductors*'], lengthened: ['adductors*'] },

@@ -1,5 +1,5 @@
-// Cable Seated Single Arm Unilateral Bicep Curl (GymVisual 21292, animated GIF; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching): sitting tall on the end of a flat bench facing a low
+// Cable Seated Single Arm Unilateral Bicep Curl:
+// sitting tall on the end of a flat bench facing a low
 // pulley, feet flat (planted leg contacts). The right hand holds a D-handle underhand on the cable from the pulley in line
 // with the hand; the left hand rests on the hip. The upper arm is held still a little forward of the trunk while the
 // elbow bends from just above the knee to about 135 degrees, then lowers under control. Derived from

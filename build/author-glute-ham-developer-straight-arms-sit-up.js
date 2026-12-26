@@ -1,5 +1,5 @@
-// Glute Ham Developer Straight Arms Sit up (GymVisual #24512, movement reference only; page not readable, movement from the
-// name and standard coaching): a GHD sit-up with the arms held straight overhead. Sitting on the glute-ham developer facing
+// Glute Ham Developer Straight Arms Sit up:
+// a GHD sit-up with the arms held straight overhead. Sitting on the glute-ham developer facing
 // up, the buttocks on the round pad, legs nearly straight with the soles on the foot plate and the shins hooked under the
 // rollers; arms straight overhead in line with the trunk. Lean back until the trunk is a little below horizontal, then sit
 // up hard, hip flexors and abs together, until the trunk is upright with the arms pointing up, and lower back again.
@@ -14,7 +14,7 @@ const X = require('./families/b6-14');
 const M = require('./families/b8-54');
 const ID = 'glute-ham-developer-straight-arms-sit-up';
 const meta = M.meta({
-  id: ID, name: 'Glute Ham Developer Straight Arms Sit up', url: 'https://gymvisual.com/videos/24512-glute-ham-developer-straight-arms-sit-up.html',
+  id: ID, name: 'Glute Ham Developer Straight Arms Sit up', url: '',
   aliases: ['GHD sit-up, arms overhead', 'Glute-ham developer sit-up', 'Straight-arm GHD sit-up'], bodyPart: 'Waist', secondary: ['Hips (hip flexors)', 'Thighs (quadriceps)'], equipment: ['Glute-ham developer (GHD)'],
   difficulty: 'Advanced', mechanics: 'Compound (trunk and hip flexion through a large range)', camera: 'side',
   muscles: { target: ['core', 'hip_flexors*'], synergist: ['obliques*', 'quads*'], stabilizer: ['ant_deltoid*', 'upper_traps*', 'serratus*', 'tibialis*'] },

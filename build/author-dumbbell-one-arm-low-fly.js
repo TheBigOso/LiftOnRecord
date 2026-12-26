@@ -1,4 +1,4 @@
-// Dumbbell One Arm Low Fly (GymVisual #9375; page not readable here, movement from the name): a single-arm fly on a flat
+// Dumbbell One Arm Low Fly: a single-arm fly on a flat
 // bench in a low arc. Glutes on the seat, upper back and head on the pad, feet planted wide (leg contacts). One dumbbell in
 // the right hand, neutral grip over the lower chest; the arm opens with the elbow held at a soft fixed bend (about 22 degrees
 // of flexion, Solstad 2020) along an arc aimed about 45 degrees toward the feet until the upper arm is about level with the

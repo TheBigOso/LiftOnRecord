@@ -1,4 +1,4 @@
-// Band overhead triceps extension (GymVisual #9186, movement reference only; page not readable): standing tall, feet hip
+// Band overhead triceps extension: standing tall, feet hip
 // width, knees soft (planted leg contacts), back to a rack. The band is looped low round the rack upright directly behind
 // the athlete and runs up behind the back to both hands, held together behind the head (two strands from one anchor). The
 // upper arms stay still beside the head, elbows pointing up; the elbows bend to lower the hands behind the head, then
@@ -14,7 +14,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'band-overhead-triceps-extension', name: 'Band overhead triceps extension', url: 'https://gymvisual.com/videos/9186-band-overhead-triceps-extension-male.html',
+  id: 'band-overhead-triceps-extension', name: 'Band overhead triceps extension', url: '',
   aliases: ['Band overhead extension (two hands)', 'Standing band French press', 'Resistance band overhead triceps extension'], bodyPart: 'Upper Arms (triceps)', secondary: ['Shoulders', 'Core'],
   equipment: ['Resistance band', 'Rack (low band anchor behind)'], mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: both('triceps'), synergist: [], stabilizer: [...both('ant_deltoid', 'lat_deltoid', 'serratus', 'upper_traps', 'forearm_flexors'), 'core'], lengthened: both('lats') },

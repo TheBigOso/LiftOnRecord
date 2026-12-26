@@ -7,14 +7,6 @@
    "Rear-foot-elevated split squat woodchop",
    "Med ball chop split squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21991",
-   "title": "Medicine Ball Woodchop Bulgarian Split Squat",
-   "url": "https://gymvisual.com/videos/21991-medicine-ball-woodchop-bulgarian-split-squat-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with the top of the left foot on a bench behind and the right foot a long step ahead; standing tall the ball is held high over the left shoulder with long arms, and as the body lowers into the split squat the ball chops diagonally down across the body to the outside of the right knee, then rises back up the same diagonal as the body stands)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21991, Medicine Ball Woodchop Bulgarian Split Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21991-medicine-ball-woodchop-bulgarian-split-squat-male.html"
-   },
    {
     "id": "song2023",
     "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

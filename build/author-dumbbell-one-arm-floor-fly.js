@@ -1,4 +1,4 @@
-// Dumbbell One Arm Floor Fly (GymVisual #13821; page not readable here, movement from the name and standard coaching): lying
+// Dumbbell One Arm Floor Fly: lying
 // on the mat, knees bent and feet flat (planted leg contacts), one dumbbell in the right hand with a neutral grip, the left
 // hand resting on the stomach (constant channels). The arm opens in a wide arc with the elbow held at a soft fixed bend
 // (about 22 degrees, Solstad 2020) until the back of the upper arm rests on the floor, pause, then sweeps back over the

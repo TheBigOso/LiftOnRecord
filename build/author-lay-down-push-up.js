@@ -1,4 +1,4 @@
-// Lay Down Push-up (GymVisual #15131, page not readable; movement from the name): a dead-stop push-up. High plank on the balls
+// Lay Down Push-up: a dead-stop push-up. High plank on the balls
 // of the feet, hands a little wider than the shoulders and level with the lower chest; lower as one piece until the chest
 // rests on the mat (chin lifted, neck extended so the face clears the mat), rest a moment, then press the whole body back up
 // in one line. Bilateral. Palms planted (arm contacts, constant targets), feet planted (leg contacts). Solver: b4-floorpush.
@@ -31,7 +31,7 @@ X.pushKin(H.setKin(ex), st, sb, { botNote: `chest resting on the mat`, handNote:
 const set = H.setKin(ex);
 set('Dead stop', 'setup', 'Arms straight at the top'); set('Dead stop', 'peak', `Chest on the mat for ${(ph[2] - ph[1]).toFixed(1)} s, neck extended so the chin clears the mat`);
 set('Tempo', 'setup', `Top ${ph[0]} s`); set('Tempo', 'peak', `${(ph[1] - ph[0]).toFixed(1)} s down, ${(ph[2] - ph[1]).toFixed(1)} s on the mat, ${(ph[3] - ph[2]).toFixed(1)} s up, ${(D - ph[3]).toFixed(1)} s at the top`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Lay Down Push-up: wrote ${L.write(ex)}\n  top elbow ${st.elbow.toFixed(0)} chest ${cTop.toFixed(1)}; rest elbow ${sb.elbow.toFixed(0)} flare ${sb.flare.toFixed(0)} chest ${sb.chestY.toFixed(1)}\n  sweep ${JSON.stringify(sw)} peak ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'Lay Down Push-up', { slide: Math.max(sw.arm, sw.leg), floor: sw.floor });

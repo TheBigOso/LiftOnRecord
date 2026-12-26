@@ -1,5 +1,5 @@
-// Side Plank Lift against Wall (GymVisual #17907, movement reference only; page not readable here, movement from the name
-// and standard coaching): a standing side plank. Stand side-on to a wall, right forearm on the wall at about shoulder
+// Side Plank Lift against Wall:
+// a standing side plank. Stand side-on to a wall, right forearm on the wall at about shoulder
 // height (elbow under the shoulder's line to the wall, forearm pointing forward along it, palm flat), feet together away
 // from the wall so the body leans into it in one straight line. Lift the straight left (top) leg out to the side, hold,
 // lower it. Authored on the right side (the player mirrors). Right forearm and right foot planted; the left leg is released
@@ -9,7 +9,7 @@ const K = require('./families/b8-24');
 const { L, R, V, Q, rig, r1, clone, both } = K;
 const ID = 'side-plank-lift-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Side Plank Lift against Wall', url: 'https://gymvisual.com/videos/17907-side-plank-lift-against-wall-male.html',
+  id: ID, name: 'Side Plank Lift against Wall', url: '',
   aliases: ['Standing side plank leg lift', 'Wall side plank with hip abduction', 'Wall side lean leg raise'], bodyPart: 'Waist (obliques)', secondary: ['Hips (glute medius)', 'Shoulders'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (lateral lean hold with hip abduction)', plane: 'Frontal', side: 'right', laterality: 'Unilateral (right forearm on the wall, left leg lifts; switch sides)', cam: 'front', camPresets: { front: { yaw: -90, pitch: 8, label: 'Front' }, threeQuarter: { yaw: -50, pitch: 12, label: '3/4' } },
   muscles: { target: ['obliques_r', 'glute_med_l'], synergist: ['obliques_l', 'glute_med_r', 'core'], stabilizer: ['lat_deltoid_r', 'serratus_r', 'adductors_r', 'calves_r'] },

@@ -7,14 +7,6 @@
    "Resistance band lunge",
    "Banded rear lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23134",
-   "title": "Band Lunges",
-   "url": "https://gymvisual.com/videos/23134-band-lunges-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23134, Band Lunges, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23134-band-lunges-female.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

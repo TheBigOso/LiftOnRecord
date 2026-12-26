@@ -1,4 +1,4 @@
-// Resistance Band Adduction Split Squat (GymVisual #10160, animated GIF, movement reference only; page not readable):
+// Resistance Band Adduction Split Squat:
 // long split stance, right foot forward and flat, left heel up on the ball of the foot (both feet planted), hands on the
 // hips. A band looped round a rack upright to the right of the front leg, at knee height, is looped round the right thigh
 // just above the knee, so it pulls the front knee outward; the inner thigh works to keep the knee tracking straight over
@@ -14,7 +14,7 @@ const BC = require('./families/b5-bandcore');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'resistance-band-adduction-split-squat', name: 'Resistance Band Adduction Split Squat', url: 'https://gymvisual.com/animated-gifs/10160-resistance-band-adduction-split-squat-male.html',
+  id: 'resistance-band-adduction-split-squat', name: 'Resistance Band Adduction Split Squat', url: '',
   aliases: ['Banded split squat with lateral knee pull', 'Split squat with band pulling the knee out', 'Band-resisted adductor split squat'], bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)'],
   equipment: ['Resistance band', 'Rack (band anchor at knee height)'], mechanics: 'Compound (knee and hip)', plane: 'Sagittal', side: 'right', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'adductors_r', 'glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r', 'quads_l'], stabilizer: ['calves_r', 'calves_l', 'core', 'obliques_r'] },

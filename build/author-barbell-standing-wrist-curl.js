@@ -1,4 +1,4 @@
-// Barbell Standing Wrist Curl (GymVisual #15741; page not readable here, movement from the name and standard coaching):
+// Barbell Standing Wrist Curl:
 // standing tall, feet about hip width (planted leg contacts), the bar in front of the thighs with an underhand grip (palms
 // facing forward, right thumb pointing out) about shoulder width, arms straight and hanging just forward of the thighs.
 // The arms stay still (one constant arm pose); only the wrists move: from a little extension (bar low, near the thighs)

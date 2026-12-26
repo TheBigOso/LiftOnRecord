@@ -11,14 +11,6 @@
       "Reverse sled drag",
       "Sled rear drag"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11912",
-      "title": "Power Sled Rear Drag",
-      "url": "https://gymvisual.com/videos/11912-power-sled-rear-drag-version-2.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -136,13 +128,7 @@
         "peak": "Sled travels 84.6 cm; hands within 0.59 cm of the handle line"
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Power Sled Rear Drag, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11912-power-sled-rear-drag-version-2.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Clear the path and use a surface the sled slides on evenly.",

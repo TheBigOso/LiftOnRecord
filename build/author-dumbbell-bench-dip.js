@@ -1,4 +1,4 @@
-// Dumbbell Bench Dip (GymVisual #012912 Bench Dip (knees bent), loaded with a dumbbell resting across the lap): the bench
+// Dumbbell Bench Dip: the bench
 // dip from author-bench-dip.js (palms on the edge of a flat 42 cm bench behind the hips, knees bent, feet flat, trunk upright,
 // down until the upper arms are about parallel to the floor) with a dumbbell lying across both thighs near the knees.
 // The dumbbell is body-mounted on the right thigh (attach.joint hip_r, handle across the body; src/gear/attach.js), so

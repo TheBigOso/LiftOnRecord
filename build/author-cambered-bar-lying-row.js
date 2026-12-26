@@ -1,4 +1,4 @@
-// Cambered Bar Lying Row (GymVisual #970; page not readable here, movement from the name and standard coaching): lying
+// Cambered Bar Lying Row: lying
 // face down on a high flat bench (a 98 cm seal-row bench: pad on two legs), chest near the front end and the chin just
 // past it, legs straight along the bench. The arms hang beside the pad holding a cambered row bar overhand a little
 // wider than the shoulders (src/gear/g3-bars.js: kind ez_bar, params.shape 'cambered'): the middle of the bar drops in a

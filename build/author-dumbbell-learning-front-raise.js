@@ -1,5 +1,5 @@
-// Dumbbell Learning Front Raise (GymVisual #17193; page not read; the name is read as "leaning" front raise, movement from
-// standard coaching): feet hip width (planted), knees soft, the trunk leaning forward from the hips about 35 degrees with a
+// Dumbbell Learning Front Raise:
+// feet hip width (planted), knees soft, the trunk leaning forward from the hips about 35 degrees with a
 // flat back. The dumbbells hang under the shoulders with the palms facing back; both straight arms (soft elbows) rise
 // forward and up until they are in line with the trunk (palms down), so the hardest point of the raise is near the top;
 // pause; slow lowering. The hinge does not change. Bilateral (right solved, left mirrored).

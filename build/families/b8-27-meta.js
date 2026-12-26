@@ -1,11 +1,11 @@
 // Meta specs for package b8-27 (batch 8: body-weight core, plank, squat, plyometric and bar work). Run
 // `node build/families/b8-27-meta.js [id ...]` to (re)write build/meta/<id>.json through the g3-meta generator (reference
 // block, activation curves, camera and checks); the authors fill the measured kinematics rows and the check range.
-// GymVisual is a movement reference only: the pages were not readable here, so movements follow the exercise names and
+// The outside reference is a movement reference only: the pages were not readable here, so movements follow the exercise names and
 // standard coaching. Literature ids are copied from sources already cited in build/meta.
 const G = require('./g3-meta');
 
-const GV = (n, slug, title, gif = false, male = true) => [String(n), `https://gymvisual.com/${gif ? 'animated-gifs' : 'videos'}/${n}-${slug}${male ? '-male' : ''}.html`, title, false];
+const GV = (n, slug, title, gif = false, male = true) => [String(n), '', title, false];
 const CAUTION = ['Stop if you feel sharp, pinching or radiating pain.'];
 const TEMPO = (a) => ['Tempo', `${a} (clinical opinion)`, []];
 const PLANK_MUS = { target: ['core', 'obliques*'], synergist: ['serratus*', 'ant_deltoid*'], stabilizer: ['pec*', 'triceps*', 'glute_max*', 'quads*', 'glute_med*'] };
@@ -370,7 +370,7 @@ const DERIVED = [
   {
     base: 'plank-jack', id: 'protraction-plank-jack',
     over: {
-      url: 'https://gymvisual.com/videos/17516-protraction-plank-jack-male.html', name: 'Protraction Plank Jack',
+      url: '', name: 'Protraction Plank Jack',
       aliases: ['Plank jack with scapular protraction', 'Serratus plank jack', 'Plank jack with shoulder-blade push'],
       mechanics: 'Compound (dynamic plank: hip abduction hops with scapular protraction and retraction)', secondaryBodyParts: ['Shoulders (serratus anterior)', 'Hips'],
       muscles: { target: ['core', 'obliques*', 'serratus*'], synergist: ['glute_med*', 'adductors*', 'pec*'], stabilizer: ['ant_deltoid*', 'triceps*', 'rhomboids_midtrap*', 'quads*', 'calves*'] },
@@ -384,7 +384,7 @@ const DERIVED = [
   {
     base: 'plyo-push-up', id: 'incline-plyo-push-up',
     over: {
-      url: 'https://gymvisual.com/videos/20326-incline-plyo-push-up-male.html', name: 'Incline Plyo Push-up',
+      url: '', name: 'Incline Plyo Push-up',
       aliases: ['Incline plyometric push-up', 'Hands-elevated plyo push-up', 'Bench explosive push-up'],
       equipment: ['Flat bench (or box, about 45 cm)'], difficulty: 'Intermediate',
       cueText: { c1: 'Hands on the edge of a sturdy bench, a little wider than the shoulders; feet on the balls on the floor, body in one line.' },
@@ -394,7 +394,7 @@ const DERIVED = [
   {
     base: 'wheel-rollout-with-wall-support', id: 'kneeling-stay-forward-wheel-rollout',
     over: {
-      url: 'https://gymvisual.com/videos/18465-kneeling-stay-forward-wheel-rollout-male.html', name: 'Kneeling Stay Forward Wheel Rollout',
+      url: '', name: 'Kneeling Stay Forward Wheel Rollout',
       aliases: ['Ab wheel rollout with hold', 'Kneeling ab wheel rollout and hold', 'Ab roller extended hold'],
       equipment: ['Ab wheel', 'Exercise mat'], difficulty: 'Advanced',
       breathing: { pattern: 'Brace and breathe in on the way out, breathe shallowly through the hold, breathe out as you pull the wheel back.', cadence: 'About 2 s out, 1.4 s hold, 1.8 s back' },
@@ -413,7 +413,7 @@ function writeDerived(id) {
   const d = DERIVED.find((x) => x.id === id); if (!d) return null;
   const base = require(`../meta/${d.base}.json`);
   const over = Object.assign({}, d.over);
-  over.sources = over.sources || base.exercise.sources.filter((s) => s.id !== 'gymvisual').concat(id === 'protraction-plank-jack' && !base.exercise.sources.some((s) => s.id === 'ludewig2004') ? [G.source('ludewig2004')] : []);
+  over.sources = over.sources || base.exercise.sources.filter((s) => s.id !== 'movement-reference').concat(id === 'protraction-plank-jack' && !base.exercise.sources.some((s) => s.id === 'ludewig2004') ? [G.source('ludewig2004')] : []);
   return D.derive(d.base, id, over);
 }
 function write(id) {

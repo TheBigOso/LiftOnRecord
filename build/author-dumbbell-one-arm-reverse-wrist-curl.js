@@ -1,13 +1,13 @@
-// Dumbbell One Arm Reverse Wrist Curl (GymVisual #5046, page not readable here: movement from the name and standard
-// coaching). Seated on the end of a flat bench, feet flat, trunk leaning forward so the forearms lie along the tops of
+// Dumbbell One Arm Reverse Wrist Curl.
+// Seated on the end of a flat bench, feet flat, trunk leaning forward so the forearms lie along the tops of
 // the thighs, palms DOWN, wrists just past the knees. One light dumbbell in the right hand; the left forearm rests on the
 // left thigh (mirrored, no dumbbell). Only the right wrist moves: from flexion (hand hanging down) to extension (knuckles
 // lifted), pause, slow lower. Authored right. Family b6-05.js wristCurl (seated base, palm down as in the batch 4 seated
-// reverse wrist curl). GymVisual #1859 (Dumbbell One arm Revers Wrist Curl) is the same movement and is not built twice.
+// reverse wrist curl). movement reference (Dumbbell One arm Revers Wrist Curl) is the same movement and is not built twice.
 const F = require('./families/b6-05');
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-one-arm-reverse-wrist-curl', name: 'Dumbbell One arm Reverse Wrist Curl', url: 'https://gymvisual.com/videos/5046-dumbbell-one-arm-reverse-wrist-curl.html',
+  id: 'dumbbell-one-arm-reverse-wrist-curl', name: 'Dumbbell One arm Reverse Wrist Curl', url: '',
   aliases: ['Single-arm reverse wrist curl', 'One-arm palms-down wrist curl', 'One-arm dumbbell wrist extension', 'Dumbbell One Arm Revers Wrist Curl'],
   bodyPart: 'Forearms (wrist extensors)', secondary: [], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (wrist extension)', plane: 'Sagittal',

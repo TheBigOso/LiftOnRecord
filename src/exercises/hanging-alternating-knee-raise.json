@@ -11,14 +11,6 @@
       "Hanging single knee raise",
       "Hanging knee march"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23443",
-      "title": "Hanging Alternating Knee Raise",
-      "url": "https://gymvisual.com/videos/23443-hanging-alternating-knee-raise-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23443, Hanging Alternating Knee Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23443-hanging-alternating-knee-raise-male.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

@@ -1,5 +1,5 @@
-// Dumbbell One Arm Reverse Grip Press (GymVisual #3560, page not readable here: movement from the name and standard
-// coaching). Lying on a flat bench, feet planted, one dumbbell in the right hand with an underhand (supinated) grip: palm
+// Dumbbell One Arm Reverse Grip Press.
+// Lying on a flat bench, feet planted, one dumbbell in the right hand with an underhand (supinated) grip: palm
 // toward the head, handle across the body. Elbow tucked about 20 degrees from the trunk, forearm vertical; the dumbbell
 // lowers beside the lower chest and presses back up over the shoulder. The free left hand rests on the stomach. Authored
 // right (the player mirrors). Family b6-04.js benchPress (single arm, supinated grip), as the reverse bench press and the
@@ -9,7 +9,7 @@ const F = require('./families/b6-04');
 const H = require('./families/hips');
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-one-arm-reverse-grip-press', name: 'Dumbbell One Arm Reverse Grip Press', url: 'https://gymvisual.com/animated-gifs/3560-dumbbell-one-arm-reverse-grip-press.html',
+  id: 'dumbbell-one-arm-reverse-grip-press', name: 'Dumbbell One Arm Reverse Grip Press', url: '',
   aliases: ['Single-arm reverse-grip dumbbell bench press', 'One-arm underhand dumbbell press', 'One-arm supinated dumbbell bench press'],
   bodyPart: 'Chest (upper pectoralis)', secondary: ['Triceps', 'Front deltoid'], equipment: ['Dumbbell', 'Flat bench'], difficulty: 'Intermediate',
   mechanics: 'Compound (shoulder flexion and elbow extension)', plane: 'Sagittal',

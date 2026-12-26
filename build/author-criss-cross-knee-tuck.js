@@ -1,5 +1,5 @@
-// Criss Cross Knee Tuck (GymVisual 17426, movement reference only; the page could not be read, so the movement is read from
-// the name as a seated knee tuck with a scissor cross of the legs). Seated, leaning back on the hands (planted behind,
+// Criss Cross Knee Tuck.
+// Seated, leaning back on the hands (planted behind,
 // fingers forward), straight legs hovering with the right ankle crossed over the left. Pull both knees in to the chest,
 // push the legs back out and cross the left ankle over the right; tuck again and finish with the right over the left.
 // Trunk, pelvis and hands still. Seated base from b7-39 seatedHands, as author-alternate-leg-pull.js.

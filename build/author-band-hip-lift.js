@@ -1,5 +1,5 @@
-// Band Hip Lift (GymVisual #21832, movement reference only; page not readable, so the movement follows the name and
-// standard coaching): lying on the back on a mat, knees bent and feet flat about hip width (planted leg contacts), hands
+// Band Hip Lift:
+// lying on the back on a mat, knees bent and feet flat about hip width (planted leg contacts), hands
 // on the floor beside the hips (planted), a mini band looped just above both knees. Pressing the knees out against the
 // band, drive through the heels and lift the pelvis until knees, hips and shoulders line up, squeeze, then lower slowly.
 // Bilateral. Bridge solve from b6-14 makeBridge (as in author-resistance-band-single-leg-bridge.js, both feet down) with
@@ -14,7 +14,7 @@ const K = require('./families/b7-08');
 const Y = require('./families/b8-37');
 
 const m = K.meta({ band: false,
-  id: 'band-hip-lift', name: 'Band Hip Lift', url: 'https://gymvisual.com/videos/21832-band-hip-lift.html',
+  id: 'band-hip-lift', name: 'Band Hip Lift', url: '',
   aliases: ['Banded glute bridge', 'Mini band hip lift', 'Glute bridge with knee band'], bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Core'],
   equipment: ['Resistance band (mini loop above the knees)', 'Mat'], mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['glute_max_r', 'glute_max_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'glute_med_r', 'glute_med_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'quads_r', 'quads_l'] },

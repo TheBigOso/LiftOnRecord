@@ -1,5 +1,5 @@
-// Barbell Muscle Snatch (GymVisual #3389, movement reference only; page not readable here, movement from the name and
-// standard coaching): the power snatch without the re-bend. Floor start with a wide snatch grip (90 cm between the
+// Barbell Muscle Snatch:
+// the power snatch without the re-bend. Floor start with a wide snatch grip (90 cm between the
 // handle centres), first pull with the back angle held, full extension onto the balls of the feet with a shrug, then the
 // elbows pull high and out and the bar turns over in front of the face and is pressed out to locked arms overhead while
 // the legs stay straight (knees soft, no dip under the bar); stand tall, then lower to the hips and the floor. Cloned from
@@ -15,7 +15,7 @@ const X = require('./families/b5-bbhinge');
 const W6 = require('./families/b6-02');
 const M8 = require('./families/b8-15');
 const meta = M8.derive({
-  id: 'barbell-muscle-snatch', base: 'barbell-power-snatch', name: 'Barbell Muscle Snatch', url: 'https://gymvisual.com/animated-gifs/3389-barbell-muscle-snatch.html',
+  id: 'barbell-muscle-snatch', base: 'barbell-power-snatch', name: 'Barbell Muscle Snatch', url: '',
   aliases: ['Muscle snatch', 'Snatch without the re-bend', 'Straight-leg snatch turnover'],
   bodyPart: 'Shoulders and upper back (full body pull)', difficulty: 'Intermediate',
   cues: [null, null, 'Jump and shrug as the bar reaches the hips, pull the elbows high and out, then turn the bar over and press it out to locked arms. The legs stay straight: no dip under the bar.', 'Stand tall with the bar over the back of the neck, arms locked.', null],

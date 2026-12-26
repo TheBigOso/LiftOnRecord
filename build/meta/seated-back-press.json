@@ -8,14 +8,6 @@
    "Seated 90-90 retraction",
    "Seated W squeeze (goalpost)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20125",
-   "title": "Seated Back Press",
-   "url": "https://gymvisual.com/videos/20125-seated-back-press-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper back (middle trapezius, rhomboids) and rear shoulders",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20125, Seated Back Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20125-seated-back-press-male.html"
-   },
    {
     "id": "oyama2010",
     "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)",

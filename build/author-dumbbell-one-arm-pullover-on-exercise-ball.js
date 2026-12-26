@@ -1,5 +1,5 @@
-// Dumbbell One Arm Pullover on Exercise Ball (GymVisual #3063, page not readable here: movement from the name and standard
-// coaching). Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top), feet
+// Dumbbell One Arm Pullover on Exercise Ball.
+// Upper back and head-neck supported on a stability ball, hips lifted level with the knees (table top), feet
 // flat and hip width. One dumbbell in the right hand straight up over the chest (palm in, elbow soft); the left hand rests
 // on the stomach. The arm arcs back over the head until it is about in line with the body, pauses in the stretch, and
 // pulls back over the chest with the same soft elbow while the hips stay up. Family build/families/b8-43-ball.js.
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const BB = require('./families/b8-43-ball');
 const { S } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-pullover-on-exercise-ball', name: 'Dumbbell One Arm Pullover on Exercise Ball', url: 'https://gymvisual.com/animated-gifs/3063-dumbbell-one-arm-pullover-on-exercise-ball.html',
+  id: 'dumbbell-one-arm-pullover-on-exercise-ball', name: 'Dumbbell One Arm Pullover on Exercise Ball', url: '',
   aliases: ['Single-arm stability ball pullover', 'One-arm Swiss ball dumbbell pullover'],
   bodyPart: 'Chest (pectoralis major)', secondary: ['Back (lats)', 'Upper arms (triceps long head)', 'Core', 'Hips (glutes)'], equipment: ['Dumbbell (one)', 'Stability ball'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder extension)', plane: 'Sagittal', laterality: 'Unilateral (switch sides)', side: 'right',

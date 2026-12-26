@@ -1,5 +1,5 @@
-// Bodyweight Side Lying Shoulder External Rotation (GymVisual #23851; page not readable here, movement from the name and
-// standard coaching): the side-lying external rotation without a weight (the forearm's own weight is the load). Authored
+// Bodyweight Side Lying Shoulder External Rotation:
+// the side-lying external rotation without a weight (the forearm's own weight is the load). Authored
 // on the right: lying on the left side on a mat, hips and knees bent and stacked, the left hand under the head as a
 // pillow. The right upper arm rests along the side of the trunk with the elbow bent 90 degrees; the forearm starts across
 // the belly and turns up about the upper arm (humeral external rotation only, the elbow stays on the ribs) until it
@@ -13,7 +13,7 @@ const F = require('./families/b7-22');
 
 const ID = 'bodyweight-side-lying-shoulder-external-rotation';
 const meta = F.meta({
-  id: ID, name: 'Bodyweight Side Lying Shoulder External Rotation', url: 'https://gymvisual.com/videos/23851-bodyweight-side-lying-shoulder-external-rotation-male.html',
+  id: ID, name: 'Bodyweight Side Lying Shoulder External Rotation', url: '',
   aliases: ['Side-lying external rotation (no weight)', 'Side-lying ER, bodyweight', 'Lying shoulder external rotation'], bodyPart: 'Back (rotator cuff)', secondary: ['Rear shoulder', 'Mid-back'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder external rotation)', plane: 'Transverse', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['infraspinatus_r'], synergist: ['post_deltoid_r'], stabilizer: ['rhomboids_midtrap_r', 'lat_deltoid_r', 'obliques_r', 'obliques_l', 'core'], lengthened: [] },

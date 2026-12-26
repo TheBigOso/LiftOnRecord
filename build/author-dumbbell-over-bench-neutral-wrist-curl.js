@@ -1,5 +1,5 @@
-// Dumbbell Over Bench Neutral Wrist Curl (GymVisual #22772; page not readable here, movement from the name and standard
-// coaching): kneeling on both knees (toes tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk
+// Dumbbell Over Bench Neutral Wrist Curl:
+// kneeling on both knees (toes tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk
 // leaning forward from the hips, both forearms lying across the pad with the thumbs up (neutral grip), a light dumbbell
 // upright in each hand, wrists just past the far edge. The forearms stay still; both wrists move in deviation, from ulnar
 // deviation (hands tipped down toward the little finger) to radial deviation (hands cocked up toward the thumb), short

@@ -1,5 +1,5 @@
-// Prone Twist On Stability Ball (GymVisual #3675, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): a high plank with the hands under the shoulders (planted) and the shins on top
+// Prone Twist On Stability Ball:
+// a high plank with the hands under the shoulders (planted) and the shins on top
 // of a 55 cm stability ball, body in one line. Keeping the shoulders square to the floor, rotate the hips and legs to the
 // right so the ball rolls under the shins (the pelvis turning about the long axis of the body, the twist taken through
 // the spine), return to the middle, then rotate to the left and back. Both sides in one loop. Base: build/families/prone.js
@@ -12,7 +12,7 @@ const B38 = require('./families/b7-38');
 const P = B38.P;
 const ID = 'prone-twist-on-stability-ball';
 const m = F8.meta({
-  id: ID, name: 'Prone Twist On Stability Ball', url: 'https://gymvisual.com/animated-gifs/3675-prone-twist-on-stability-ball.html',
+  id: ID, name: 'Prone Twist On Stability Ball', url: '',
   aliases: ['Stability ball plank hip twist', 'Swiss ball prone rotation', 'Ball plank twist'],
   bodyPart: 'Waist (obliques)', secondary: ['Waist (abdominals)', 'Shoulders'], equipment: ['Stability ball'], difficulty: 'Intermediate',
   mechanics: 'Compound (trunk rotation in a plank)', plane: 'Transverse', laterality: 'Bilateral, alternating', side: 'bilateral',

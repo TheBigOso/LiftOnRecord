@@ -1,4 +1,4 @@
-// Dumbbell Decline Lying Leg Curl (GymVisual #16194, movement reference only; the page could not be read): the prone
+// Dumbbell Decline Lying Leg Curl: the prone
 // dumbbell leg curl on a declined board. Lying face down along a bench declined about 20 degrees (head end low, the knees
 // just past the high end), hands holding the sides of the board, a dumbbell held upright between the feet. Both knees
 // curl the dumbbell up until the shins are about vertical to the floor, pause, and lower slowly; hips stay on the board.
@@ -16,7 +16,7 @@ const G = require('./families/gear-g3attach');
 const b = B.base('dumbbell-lying-femoral');
 
 const m = B.meta({
-  id: 'dumbbell-decline-lying-leg-curl', name: 'Dumbbell Decline Lying Leg Curl', url: 'https://gymvisual.com/videos/16194-dumbbell-decline-lying-leg-curl.html',
+  id: 'dumbbell-decline-lying-leg-curl', name: 'Dumbbell Decline Lying Leg Curl', url: '',
   aliases: ['Decline prone dumbbell leg curl', 'Dumbbell leg curl on a decline bench', 'Head-down lying femoral curl'],
   bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Dumbbell (between the feet)', 'Decline bench'], difficulty: 'Intermediate',
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

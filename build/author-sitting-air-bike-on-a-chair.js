@@ -1,4 +1,4 @@
-// Sitting Air Bike on a Chair (GymVisual #19039; page not readable here, movement from the name and standard coaching):
+// Sitting Air Bike on a Chair:
 // a seated bicycle crunch. Sitting on the chair leaning back a little, fingertips behind the head with the elbows wide.
 // Lift the right knee while the trunk curls and turns to the right, bringing the left elbow toward the right knee; lower
 // the foot, then lift the left knee and turn to the left (right elbow toward left knee). The buttocks stay on the seat.
@@ -13,7 +13,7 @@ const F = require('./families/b7-21');
 
 const ID = 'sitting-air-bike-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Sitting Air Bike on a Chair', url: 'https://gymvisual.com/videos/19039-sitting-air-bike-on-a-chair-male.html',
+  id: ID, name: 'Sitting Air Bike on a Chair', url: '',
   aliases: ['Seated bicycle crunch', 'Chair bicycle crunch', 'Seated elbow-to-knee twist'], bodyPart: 'Waist (obliques and abdominals)', secondary: ['Hip flexors'], equipment: ['Chair'],
   mechanics: 'Compound (trunk rotation and flexion, hip flexion)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: 40, pitch: 14, label: '3/4' }, front: { yaw: 90, pitch: 10, label: 'Front' } },

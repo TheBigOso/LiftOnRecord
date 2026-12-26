@@ -7,14 +7,6 @@
    "Legs-up toe-reach crunch",
    "Toe touch crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14927",
-   "title": "Vertical Sit-up (male)",
-   "url": "https://gymvisual.com/videos/14927-vertical-sit-up-male.html",
-   "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis)",
   "secondaryBodyParts": [
@@ -130,11 +122,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14927, Vertical Sit-up, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/14927-vertical-sit-up-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

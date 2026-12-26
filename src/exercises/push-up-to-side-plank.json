@@ -11,14 +11,6 @@
       "Push-up with rotation",
       "Push-up T rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "066412",
-      "title": "Push-up to Side Plank",
-      "url": "https://gymvisual.com/videos/11600-push-up-to-side-plank.html",
-      "listing": "Video; data sheet: body part Chest, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -185,11 +177,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #066412, Push-up to Side Plank, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11600-push-up-to-side-plank.html"
-      },
       {
         "id": "ekstrom2007",
         "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

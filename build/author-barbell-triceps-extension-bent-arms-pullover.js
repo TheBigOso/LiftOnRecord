@@ -1,5 +1,5 @@
-// Barbell Triceps Extension Bent Arms Pullover (GymVisual #25716; page not readable here, movement from the name and
-// standard coaching): lying face up on a flat bench (the bench-press base: feet planted, head on the pad), overhand grip a
+// Barbell Triceps Extension Bent Arms Pullover:
+// lying face up on a flat bench (the bench-press base: feet planted, head on the pad), overhand grip a
 // little inside shoulder width (34 cm between the handle centres). Each rep: (1) with the upper arms still, about 8 degrees
 // back from vertical, the elbows bend until the bar is about 3 cm above the forehead (skull crusher); (2) keeping that elbow
 // bend, the upper arms travel back so the bar passes over the head and down behind it (bent-arm pullover; the deepest

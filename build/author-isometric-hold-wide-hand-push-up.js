@@ -1,5 +1,5 @@
-// Isometric Hold Wide Hand Push-up (GymVisual #20628; page not readable here, movement from the name and standard
-// coaching): wide-hand push-up (wrists 72 cm apart) on the balls of the feet, lowered as one piece and held still at the
+// Isometric Hold Wide Hand Push-up:
+// wide-hand push-up (wrists 72 cm apart) on the balls of the feet, lowered as one piece and held still at the
 // bottom with the chest a few cm above the floor and the elbows out to the sides, then pressed back up. Bilateral. Palms
 // planted (arm contacts), feet planted (leg contacts) (families/b8-62 pushRun over b6-14 pushAuthor and b4-floorpush).
 const C = require('./families/b8-62');
@@ -8,7 +8,7 @@ const { PUSH } = C;
 
 const ID = 'isometric-hold-wide-hand-push-up';
 C.pushRun(ID, {
-  id: ID, name: 'Isometric Hold Wide Hand Push-up', url: 'https://gymvisual.com/videos/20628-isometric-hold-wide-hand-push-up-female.html',
+  id: ID, name: 'Isometric Hold Wide Hand Push-up', url: '',
   aliases: ['Wide push-up hold', 'Wide push-up isometric', 'Low wide push-up hold'], bodyPart: 'Chest', secondary: ['Shoulders (front deltoid)', 'Arms (triceps)', 'Core'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate', mechanics: 'Isometric (horizontal shoulder adduction and elbow extension held in the bottom position)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter', props: [C.MAT],
   muscles: PUSH.muscles, notes: Object.assign({}, PUSH.notes, F.notes2({ pec: 'Holds the body low against gravity; the wide hands put most of the work on the chest (Kim 2016).' })),

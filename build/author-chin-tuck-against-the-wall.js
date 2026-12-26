@@ -1,5 +1,5 @@
-// Chin Tuck against the Wall (GymVisual #15972; page not readable here, movement from the name and standard neck rehab
-// coaching): standing with the back against a wall (buttocks and upper back touching it, heels a few cm in front), feet hip
+// Chin Tuck against the Wall:
+// standing with the back against a wall (buttocks and upper back touching it, heels a few cm in front), feet hip
 // width (planted), arms relaxed. From a slightly forward head, glide the head straight back and tuck the chin (upper neck
 // flexes, lower neck straightens) until the back of the head touches the wall; hold 5 s with the eyes level, then release.
 // An isometric deep neck flexor exercise. Neck channels only (neck_c7 / head_c1); the body stays still.

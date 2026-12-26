@@ -1,4 +1,4 @@
-// Single Arm Dumbbell Curl over Incline Bench (GymVisual #042212): the back pad of an adjustable bench is set steep
+// Single Arm Dumbbell Curl over Incline Bench: the back pad of an adjustable bench is set steep
 // (65 degrees). Standing behind the pad, feet planted, the athlete leans in so the right armpit rests on the top edge and the
 // back of the right upper arm lies along the pad's front face, which slopes down away from him (a preacher pad). The left
 // hand holds the top edge. The right forearm curls about the elbow hinge from nearly straight along the pad up toward the

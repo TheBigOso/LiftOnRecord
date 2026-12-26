@@ -3,14 +3,6 @@
   "id": "cable-pushdown",
   "name": "Cable Pushdown",
   "aliases": ["Triceps pushdown", "Cable triceps pushdown", "Straight-bar pushdown", "Triceps pressdown"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "",
-   "title": "Cable Pushdown",
-   "url": "https://gymvisual.com/videos/5020-cable-pushdown.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": ["Shoulders", "Core"],
@@ -60,7 +52,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled, about 1 s down and 2 s up (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Cable Pushdown, video (movement reference)", "url": "https://gymvisual.com/videos/5020-cable-pushdown.html"},
    {"id": "kholinne2018", "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)", "url": "https://pubmed.ncbi.nlm.nih.gov/29503079/"},
    {"id": "overhead2022", "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks, cable)", "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/"},
    {"id": "augustin2025", "title": "Augustin, Pinero, Enes, Mohan, Sapuppo, Coleman, Wolf, Korakakis, Swinton, Nippard and Schoenfeld 2025, do cheaters prosper? Externally supplied momentum in curls and pushdowns and upper-arm hypertrophy (Int J Exerc Sci 18(3):329-342)", "url": "https://digitalcommons.wku.edu/ijes/vol18/iss3/5"}

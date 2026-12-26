@@ -7,14 +7,6 @@
    "Band side pressure curl (arm wrestling)",
    "Standing band pronation and wrist-curl twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22538",
-   "title": "Resistance Band Weighted Standing Pronation Twist Curl (Arm Wrestler)",
-   "url": "https://gymvisual.com/videos/22538-resistance-band-weighted-standing-pronation-twist-curl-arm-wrestler.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (pronators, wrist flexors)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Weighted Standing Pronation Twist Curl (Arm Wrestler), video (movement reference)",
-    "url": "https://gymvisual.com/videos/22538-resistance-band-weighted-standing-pronation-twist-curl-arm-wrestler.html"
-   },
    {
     "id": "andersen2010",
     "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

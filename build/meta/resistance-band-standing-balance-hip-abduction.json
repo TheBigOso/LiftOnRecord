@@ -6,14 +6,6 @@
    "Single-leg balance banded abduction",
    "Mini band quarter-squat hip abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18901",
-   "title": "Resistance Band Standing Balance Hip Abduction",
-   "url": "https://gymvisual.com/videos/18901-resistance-band-standing-balance-hip-abduction-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18901, Resistance Band Standing Balance Hip Abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18901-resistance-band-standing-balance-hip-abduction-male.html"
-   },
    {
     "id": "boren2011",
     "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

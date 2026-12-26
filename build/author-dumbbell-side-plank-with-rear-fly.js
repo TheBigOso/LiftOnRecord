@@ -1,5 +1,5 @@
-// Dumbbell Side Plank with Rear Fly (GymVisual #14467; page not readable here, movement from the name and standard
-// coaching): forearm side plank on the right side (right forearm on the mat, feet stacked, body in one line), a dumbbell in
+// Dumbbell Side Plank with Rear Fly:
+// forearm side plank on the right side (right forearm on the mat, feet stacked, body in one line), a dumbbell in
 // the left (top) hand hanging down in front of the chest. Lift into the side plank, then raise the top arm in a wide arc
 // with a soft, fixed elbow (horizontal abduction: neutral grip, thumb toward the head) until it points at the ceiling, and
 // lower it again, two reps, keeping the hips high; lower the hips. Built from author-dumbbell-side-plank-row.js. Authored on the right side (the player mirrors).
@@ -13,7 +13,7 @@ const H = require('./families/b7-15');
 const base = require('../src/exercises/side-plank.json');
 
 const m = H.meta({
-  id: 'dumbbell-side-plank-with-rear-fly', name: 'Dumbbell Side Plank with Rear Fly', url: 'https://gymvisual.com/videos/14467-dumbbell-side-plank-with-rear-fly.html',
+  id: 'dumbbell-side-plank-with-rear-fly', name: 'Dumbbell Side Plank with Rear Fly', url: '',
   aliases: ['Side plank reverse fly', 'Side plank dumbbell rear delt raise', 'Forearm side plank rear fly'],
   bodyPart: 'Waist (obliques)', secondary: ['Shoulders (rear deltoid)', 'Upper back (rhomboids, mid trapezius)', 'Hips (glute medius)'], equipment: ['Dumbbell (one)', 'Mat'], difficulty: 'Advanced',
   mechanics: 'Compound (isometric side plank with a one-arm reverse fly)', plane: 'Multiplanar', laterality: 'Unilateral (switch sides)', side: 'right',

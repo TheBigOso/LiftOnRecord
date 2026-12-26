@@ -1,4 +1,4 @@
-// Dumbbell Seated Reverse Arnold Press (GymVisual #15770; page not read, movement from the name): seated on the adjustable
+// Dumbbell Seated Reverse Arnold Press: seated on the adjustable
 // bench (back pad 85 degrees, back on the pad, feet planted), as the Arnold press author. The Arnold rotation runs the other
 // way: start with the dumbbells at shoulder height, elbows out to the sides under the wrists and the palms facing forward;
 // press up while the elbows travel forward and the palms turn through facing each other to facing back toward you, and

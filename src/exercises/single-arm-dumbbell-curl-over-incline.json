@@ -19,14 +19,6 @@
       "Incline bench preacher curl",
       "Standing one-arm preacher curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "042212",
-      "title": "Dumbbell Standing One Arm Curl (over incline bench)",
-      "url": "https://gymvisual.com/videos/5056-dumbbell-standing-one-arm-curl-over-incline-bench.html",
-      "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "equipment": [
       "Dumbbell",
       "Adjustable bench"
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #042212, Dumbbell Standing One Arm Curl (over incline bench), video (movement reference)",
-        "url": "https://gymvisual.com/videos/5056-dumbbell-standing-one-arm-curl-over-incline-bench.html"
-      },
       {
         "id": "oliveira2009",
         "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29; PMC3737788)",

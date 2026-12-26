@@ -1,4 +1,4 @@
-// Seated Commando Pull up (GymVisual #10968; page not readable here, movement from the name and standard coaching): the
+// Seated Commando Pull up: the
 // commando pull-up done with the legs held in a seated position (hips and knees bent about 90 degrees, thighs level, as if
 // sitting on a chair), which makes the abdominals and hip flexors work through every rep. The pull-up bar runs front to
 // back over the head (prop rotY 90); neutral grip with the hands close and staggered (right hand in front). Pull up and
@@ -12,7 +12,7 @@ const { B, PULL } = F;
 
 const ID = 'seated-commando-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Seated Commando Pull up', url: 'https://gymvisual.com/animated-gifs/10968-seated-commando-pull-up.html',
+  id: ID, name: 'Seated Commando Pull up', url: '',
   aliases: ['Seated commando pull-up', 'Tuck-sit commando pull-up', 'Commando pull-up with seated legs'], bodyPart: 'Back (lats), arms (biceps) and abdominals', secondary: ['Arms (biceps, brachialis, forearms)', 'Abdominals and hip flexors', 'Obliques'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (shoulder extension, elbow flexion, isometric hip flexion)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: [...F.both('lats', 'biceps', 'hip_flexors'), 'core'], synergist: F.both('rhomboids_midtrap', 'post_deltoid', 'pec', 'forearm_flexors', 'obliques'), stabilizer: F.both('triceps', 'infraspinatus', 'serratus', 'quads'), lengthened: [] },

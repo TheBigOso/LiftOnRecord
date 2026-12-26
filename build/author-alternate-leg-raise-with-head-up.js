@@ -1,5 +1,5 @@
-// Alternate Leg Raise with Head-up (GymVisual 9282, movement reference only; the page could not be read at authoring
-// time). As the alternate leg raise (both heels hovering, one straight leg at a time to about vertical), but with the
+// Alternate Leg Raise with Head-up.
+// As the alternate leg raise (both heels hovering, one straight leg at a time to about vertical), but with the
 // head and the tops of the shoulders curled up off the mat in a crunch hold for the whole set (upper-spine and neck
 // flexion; the pelvis stays down). Hands by the sides, palms down (planted). Bilateral, alternating.
 const L = require('./lib');

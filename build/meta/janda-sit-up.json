@@ -7,14 +7,6 @@
    "Hamstring-activated sit-up",
    "Heels-down sit-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22554",
-   "title": "Janda Sit up",
-   "url": "https://gymvisual.com/videos/22554-janda-sit-up.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22554, Janda Sit up, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/22554-janda-sit-up.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

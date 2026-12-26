@@ -1,5 +1,5 @@
-// Plank Arm Reach (GymVisual #22406, movement reference only; page not readable here, movement from the name and standard
-// coaching): high plank on a mat (hands under the shoulders, arms straight, feet a little wider than hip width). Reach the
+// Plank Arm Reach:
+// high plank on a mat (hands under the shoulders, arms straight, feet a little wider than hip width). Reach the
 // right arm straight forward to about shoulder level, thumb up, hold, return the hand; then the left arm. The pelvis and
 // trunk stay still and square (no rotation), feet planted. Built from author-bird-dog-plank.js (b7-36 high plank, the
 // reaching arm released with its contact weight at 0 and its channels fitted) without the leg lift. Both sides in a loop.
@@ -10,7 +10,7 @@ const B = require('./families/b6-18');
 const B36 = require('./families/b7-36');
 const ID = 'plank-arm-reach';
 const meta = K.meta({
-  id: ID, name: 'Plank Arm Reach', url: 'https://gymvisual.com/videos/22406-plank-arm-reach-male.html',
+  id: ID, name: 'Plank Arm Reach', url: '',
   aliases: ['High plank arm reach', 'Plank alternating arm raise', 'Plank reach-out'], bodyPart: 'Waist (abdominals, anti-rotation)', secondary: ['Shoulders (front delts, serratus)', 'Chest'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (anti-rotation plank with a shoulder flexion)', side: 'bilateral', laterality: 'Bilateral, alternating', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 40, pitch: 18, label: '3/4' } },
   muscles: { target: ['core', ...both('obliques')], synergist: both('ant_deltoid', 'serratus'), stabilizer: both('pec', 'triceps', 'glute_max', 'glute_med', 'quads') },

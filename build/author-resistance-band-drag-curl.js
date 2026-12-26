@@ -1,4 +1,4 @@
-// Resistance Band Drag Curl (GymVisual #19219, movement reference only; page not readable): standing tall on the band,
+// Resistance Band Drag Curl: standing tall on the band,
 // feet hip width (planted leg contacts), one band per hand under the ball of each foot. Hands start in front of the thighs,
 // palms forward. Instead of pivoting about a fixed elbow, the elbows travel back as the hands "drag" straight up close to
 // the front of the body to the lower chest, then lower the same way. Wrist path set directly (rising along the body), the
@@ -12,7 +12,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'resistance-band-drag-curl', name: 'Resistance Band Drag Curl', url: 'https://gymvisual.com/videos/19219-resistance-band-drag-curl-male.html',
+  id: 'resistance-band-drag-curl', name: 'Resistance Band Drag Curl', url: '',
   aliases: ['Band drag curl', 'Banded drag curl', 'Elbows-back band curl'], bodyPart: 'Upper Arms (biceps)', secondary: ['Forearms', 'Rear of the shoulders'],
   equipment: ['Resistance band (two, or one long band under both feet)'], mechanics: 'Isolation (elbow) with shoulder extension', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: both('biceps'), synergist: both('forearm_flexors', 'post_deltoid'), stabilizer: [...both('forearm_extensors', 'rhomboids_midtrap'), 'core'] },

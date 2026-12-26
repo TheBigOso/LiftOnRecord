@@ -1,5 +1,5 @@
-// Weighted V Crunch (on bosu ball) (GymVisual #23137, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): seated on top of a bosu dome, balanced on the buttocks with the feet
+// Weighted V Crunch (on bosu ball):
+// seated on top of a bosu dome, balanced on the buttocks with the feet
 // off the floor, a medicine ball held in both hands in front of the chest. Open: trunk reclined about 45 degrees, legs
 // nearly straight and long. Close: draw the knees in toward the chest while the trunk curls up, the ball travelling
 // over the knees, then open out again without touching the floor. Bilateral.
@@ -9,7 +9,7 @@ const { L, G, B7, GA, H } = F;
 const { V } = L;
 const ID = 'weighted-v-crunch-on-bosu-ball';
 const meta = F.meta({
-  id: ID, name: 'Weighted V Crunch (on bosu ball)', url: 'https://gymvisual.com/videos/23137-weighted-v-crunch-on-bosu-ball-female.html', refTitle: 'Weighted V Crunch (on bosu ball)',
+  id: ID, name: 'Weighted V Crunch (on bosu ball)', url: '', refTitle: 'Weighted V Crunch (on bosu ball)',
   aliases: ['Bosu V crunch with medicine ball', 'Weighted seated tuck on a bosu', 'Bosu V-sit crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Obliques'], equipment: ['Bosu ball', 'Medicine ball'],
   mechanics: 'Compound (trunk and hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['core'], synergist: [...G.both('hip_flexors'), ...G.both('obliques')], stabilizer: [...G.both('quads'), ...G.both('ant_deltoid')], lengthened: [] },

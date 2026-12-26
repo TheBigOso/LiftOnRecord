@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-linear-calf-raise",
-  "name": "Lever Linear Calf Raise",
+  "name": "Machine Linear Calf Raise",
   "aliases": [
    "Linear standing calf raise machine",
    "Plate-loaded linear calf raise",
    "Standing calf machine (linear)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24117",
-   "title": "Lever Linear Calf Raise",
-   "url": "https://gymvisual.com/videos/24117-lever-linear-calf-raise-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24117, Lever Linear Calf Raise, video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/24117-lever-linear-calf-raise-male.html"
-   },
    {
     "id": "heberlosier2012",
     "title": "Hébert-Losier, Schneiders, García, Sullivan & Simoneau 2012, influence of knee flexion angle and age on triceps surae muscle fatigue during heel raises (J Strength Cond Res 26(11))",

@@ -1,4 +1,4 @@
-// Cable Thibaudeau Kayak Row (GymVisual 22560; movement reference only, page not readable): seated tall on a flat bench
+// Cable Thibaudeau Kayak Row: seated tall on a flat bench
 // facing a high pulley (lat pulldown style), feet flat (planted leg contacts), a long straight bar held overhand with a
 // wide grip. Like a kayak paddle stroke, the bar is pulled down to one side: the right hand drives down to the side of
 // the lower ribs while the left hand comes down less and across, the bar tilting, and the ribs turn a little to the
@@ -11,7 +11,7 @@ const K3 = require('./families/b4-shoulders3');
 
 const ID = 'cable-thibaudeau-kayak-row';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Thibaudeau Kayak Row', url: 'https://gymvisual.com/videos/22560-cable-thibaudeau-kayak-row.html',
+  id: ID, name: 'Cable Thibaudeau Kayak Row', url: '',
   aliases: ['Kayak row', 'Cable kayak pulldown', 'Seated paddle pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Waist (obliques)', 'Upper arms (triceps long head, biceps)'], equipment: ['Cable machine (high pulley)', 'Long straight bar', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (one-sided shoulder extension with trunk rotation)', plane: 'Frontal', uni: true, laterality: 'Unilateral (alternate sides)',

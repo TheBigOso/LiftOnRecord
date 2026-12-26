@@ -1,4 +1,4 @@
-// Prone Cobra Palms Under Thighs (GymVisual #23148; page not readable here, movement from the name and standard coaching):
+// Prone Cobra Palms Under Thighs:
 // lying face down on a mat, legs straight, arms long by the sides with the palms tucked down under the front of the thighs.
 // Squeeze the glutes, draw the shoulder blades back and down and lift the head and chest a few centimetres off the mat
 // by spine extension (head in line, eyes down), hold, lower slowly. The pelvis and legs stay on the mat; the hands stay
@@ -11,7 +11,7 @@ const F = require('./families/b7-22');
 
 const ID = 'prone-cobra-palms-under-thighs';
 const meta = F.meta({
-  id: ID, name: 'Prone Cobra Palms Under Thighs', url: 'https://gymvisual.com/videos/23148-prone-cobra-palms-under-thighs-female.html',
+  id: ID, name: 'Prone Cobra Palms Under Thighs', url: '',
   aliases: ['Prone cobra hold', 'Prone cobra with hands under thighs', 'Floor cobra lift'], bodyPart: 'Hips (glutes) and lower back', secondary: ['Lower back (spinal erectors)', 'Mid-back (rhomboids, lower trapezius)', 'Hamstrings'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Isolation (isometric spine and hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...F.both('spinal_extensors', 'glute_max')], synergist: F.both('rhomboids_midtrap', 'hamstrings', 'post_deltoid'), stabilizer: ['core', ...F.both('obliques', 'triceps')], lengthened: [] },

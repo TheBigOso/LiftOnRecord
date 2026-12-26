@@ -1,12 +1,12 @@
-// Lever Neutral Grip Seated Row (plate loaded) (GymVisual; movement reference only, the page could not be read): seated on
+// Machine Neutral Grip Seated Row (plate loaded): seated on
 // a plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: arms hanging from a pivot
 // high above and ahead, chest pad), feet flat, chest on the pad. Palms facing in on the vertical handles: from the arms
 // reaching forward both handles are rowed back along the lever arc to beside the lower ribs, elbows close to the body,
 // shoulder blades squeezed, then returned. Bilateral, right arm solved on the arc and mirrored. Family b8-05.js (row).
 const B = require('./families/b8-05');
 const m = B.meta({
-  id: 'lever-neutral-grip-seated-row-plate-loaded', name: 'Lever Neutral Grip Seated Row (plate loaded)', base: 'cable-dual-handle-seated-neutral-grip-row',
-  url: 'https://gymvisual.com/videos/13281-lever-neutral-grip-seated-row-plate-loaded.html',
+  id: 'lever-neutral-grip-seated-row-plate-loaded', name: 'Machine Neutral Grip Seated Row (plate loaded)', base: 'cable-dual-handle-seated-neutral-grip-row',
+  url: '',
   aliases: ['Plate-loaded seated row, neutral grip', 'Iso-lateral seated row (palms in)', 'Machine neutral-grip row'],
   equipment: ['Plate-loaded seated row machine (iso-lateral lever arms, chest pad, vertical handles)', 'Weight plates'],
   measure: { name: 'hipFlexion', min: 70, max: 100 },

@@ -1,4 +1,4 @@
-// Band High Fly (GymVisual, Band high fly; movement reference only, page not readable): standing in a staggered stance
+// Band High Fly: standing in a staggered stance
 // (right foot forward, knees soft, a slight forward lean, planted leg contacts) with the back to a rack. A band is looped
 // round each rack upright behind the lifter well above head height, one band end per hand. From the arms up and out in a
 // wide V (elbows bent about 20 degrees) the arms sweep down, forward and in, in a wide arc, until the hands meet in front

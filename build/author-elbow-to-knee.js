@@ -1,4 +1,4 @@
-// Elbow To Knee (GymVisual #15119; page not readable here, movement from the name and standard coaching). Built from the
+// Elbow To Knee. Built from the
 // twisting crunch. Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet flat (planted),
 // fingertips behind the head with the elbows wide. Curl up and turn the right elbow toward the left knee while the left
 // knee draws in toward the chest (left foot released from the mat), meet over the hips, then lower both back down; repeat

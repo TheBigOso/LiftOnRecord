@@ -1,4 +1,4 @@
-// Dumbbell Lying External Shoulder Rotation (GymVisual #25915; page not read, movement from the name): supine 90/90
+// Dumbbell Lying External Shoulder Rotation: supine 90/90
 // external rotation. Authored on the right: lying on the back on a mat, knees bent, feet flat (planted). The right upper
 // arm rests on the floor out to the side, a little below shoulder height (about 75 degrees from the trunk), elbow bent 90
 // degrees. The forearm starts pointing toward the feet with the dumbbell just off the floor (palm down) and turns up about

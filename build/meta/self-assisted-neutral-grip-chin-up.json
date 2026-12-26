@@ -7,14 +7,6 @@
    "Feet-down hammer-grip chin-up",
    "Self-assisted parallel-grip pull-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18772",
-   "title": "Self Assisted Neutral Grip Chin-up",
-   "url": "https://gymvisual.com/videos/18772-self-assisted-neutral-grip-chin-up-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18772, Self Assisted Neutral Grip Chin-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18772-self-assisted-neutral-grip-chin-up-male.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

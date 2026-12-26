@@ -1,5 +1,5 @@
-// Barbell Standing Shoulder Pin Press (GymVisual #14157; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing inside a power rack, the bar resting on the safety pins set at
+// Barbell Standing Shoulder Pin Press:
+// standing inside a power rack, the bar resting on the safety pins set at
 // about shoulder (chin) height. Grip the bar just outside the shoulders, elbows under it, brace, and press it from a dead
 // stop straight up past the face to locked arms over the shoulders; lower it back onto the pins under control, let it
 // settle, and press again. Bilateral. Built on the b3-shoulders standing base with both hands solved onto the bar along a
@@ -12,7 +12,7 @@ const H = require('./families/hips');
 const B5 = require('./families/b5-bbpress');
 
 const meta = G.mkMeta('standing-dumbbell-overhead-press', {
-  id: 'barbell-standing-shoulder-pin-press', name: 'Barbell Standing Shoulder Pin Press', url: 'https://gymvisual.com/animated-gifs/14157-barbell-standing-shoulder-pin-press.html',
+  id: 'barbell-standing-shoulder-pin-press', name: 'Barbell Standing Shoulder Pin Press', url: '',
   aliases: ['Standing pin press (overhead)', 'Overhead press from pins', 'Dead-stop barbell overhead press', 'Rack pin overhead press'],
   exercise: { equipment: ['Barbell', 'Power rack with safety pins'], difficulty: 'Intermediate', mechanics: 'Compound (press)',
     muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l', 'triceps_r', 'triceps_l'], synergist: ['upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l', 'pec_r', 'pec_l'], stabilizer: ['post_deltoid_r', 'post_deltoid_l', 'infraspinatus_r', 'infraspinatus_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_max_r', 'glute_max_l'] } },

@@ -1,5 +1,5 @@
-// Dumbbell One Arm Swing (GymVisual 15884; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): one dumbbell in the right hand, neutral grip (thumb forward, handle pointing fore and
+// Dumbbell One Arm Swing:
+// one dumbbell in the right hand, neutral grip (thumb forward, handle pointing fore and
 // aft so it passes between the thighs), feet wider than the hips; the free left arm hangs relaxed. Hike the dumbbell back
 // between the thighs with a hip hinge, snap the hips forward to stand tall so the straight arm floats the dumbbell to
 // about chest height, let it fall back into the next hinge; two swings, then park. Same body keys as

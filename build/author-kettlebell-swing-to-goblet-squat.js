@@ -1,5 +1,5 @@
-// Kettlebell Swing to Goblet Squat (GymVisual #18131; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): feet a little wider than the hips. One two-hand Russian swing (hike the
+// Kettlebell Swing to Goblet Squat:
+// feet a little wider than the hips. One two-hand Russian swing (hike the
 // bell back between the thighs with a hip hinge, snap the hips forward so the straight arms float it to chest height), then
 // on the float bend the elbows and catch the bell by the horns against the chest, squat to below parallel with the chest
 // up, stand, and lower the bell back to the hang in front of the thighs. Both feet planted. Bilateral. The swing keys are
@@ -13,7 +13,7 @@ const B = require('./families/b8-39');
 const { D, T } = B;
 
 const meta = D.mkMeta('kettlebell-swing', {
-  id: 'kettlebell-swing-to-goblet-squat', name: 'Kettlebell Swing to Goblet Squat', url: 'https://gymvisual.com/videos/18131-kettlebell-swing-to-goblet-squat.html',
+  id: 'kettlebell-swing-to-goblet-squat', name: 'Kettlebell Swing to Goblet Squat', url: '',
   aliases: ['Kettlebell swing and goblet squat', 'Swing to goblet squat combo', 'Russian swing into goblet squat'],
   exercise: { type: 'Power and strength combination (swing, then squat)', bodyPart: 'Thighs and hips', secondaryBodyParts: ['Hips (glutes, hamstrings)', 'Lower back', 'Shoulders (front deltoid)', 'Core', 'Forearms (grip)'],
     mechanics: 'Compound (ballistic hip hinge, catch, then knee-and-hip squat)',

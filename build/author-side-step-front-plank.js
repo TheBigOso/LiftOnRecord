@@ -1,4 +1,4 @@
-// Side Step Front Plank (GymVisual #17590; page not readable here, movement from the name and standard coaching): from a
+// Side Step Front Plank: from a
 // high plank on the floor (hands under the shoulders, body in one line), step the right foot out to the side, then the
 // left, into a wide-foot plank; hold, then step the right foot back in and the left. Hands do not move; hips stay level.
 // Bilateral. Same stepping engine as author-back-steps-plank.js (b7-22 plankWalk, generalised in b8-61 plankWalk2 /
@@ -11,7 +11,7 @@ const F = require('./families/b7-22');
 
 const ID = 'side-step-front-plank';
 const meta = F.meta({
-  id: ID, name: 'Side Step Front Plank', url: 'https://gymvisual.com/videos/17590-side-step-front-plank-female.html',
+  id: ID, name: 'Side Step Front Plank', url: '',
   aliases: ['Plank side steps', 'Plank walking jacks', 'High plank lateral foot steps'], bodyPart: 'Hips (abductors) and core', secondary: ['Waist (core, obliques)', 'Shoulders', 'Glutes'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Compound (anti-extension and anti-rotation core with lateral stepping)', plane: 'Frontal', side: 'bilateral', cam: 'back',
   muscles: { target: ['core', ...F.both('obliques', 'glute_med')], synergist: F.both('ant_deltoid', 'serratus', 'hip_flexors', 'glute_max'), stabilizer: F.both('triceps', 'pec', 'quads', 'adductors', 'calves'), lengthened: [] },

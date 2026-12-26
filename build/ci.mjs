@@ -23,7 +23,7 @@ const readList = () => fs.readFileSync(path.join(root, 'build/authors.txt'), 'ut
 const exerciseIds = () => fs.readdirSync(path.join(root, 'src/exercises')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 
 // Changes to these re-run every author and every export: they feed the solver, the player or CI itself.
-const SHARED = [/^src\/[^/]+\.(js|json|html|css)$/, /^build\/lib\.js$/, /^build\/run-authors\.mjs$/, /^build\/ci\.mjs$/,
+const SHARED = [/^src\/[^/]+\.(js|json|html|css)$/, /^build\/lib\.js$/, /^build\/clean-meta\.js$/, /^build\/run-authors\.mjs$/, /^build\/ci\.mjs$/,
   /^build\/assemble\.js$/, /^build\/export-gltf\.mjs$/, /^build\/validate\.js$/, /^package(-lock)?\.json$/, /^test\/serve\.mjs$/, /^\.github\/workflows\//];
 // Gear plug-ins only feed the player and the export (authors mention them in comments only). A NEW plug-in acts on its
 // own params key, so it only needs the exports of the exercises in the change; editing or removing an existing plug-in

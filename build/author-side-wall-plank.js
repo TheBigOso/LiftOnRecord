@@ -1,4 +1,4 @@
-// Side Wall Plank (GymVisual #17828; page not readable here, movement from the name and standard coaching): a standing side
+// Side Wall Plank: a standing side
 // plank against a wall, right side to the wall (the player mirrors). Feet together and out from the wall, the body in one
 // straight line leaning about 24 degrees toward the wall, the right forearm on the wall with the upper arm square to the
 // trunk and the forearm pointing forward along the wall, top hand on the hip. Held with breathing settles (a small brace:
@@ -9,7 +9,7 @@ const { L, V, r1, clone } = F;
 const W8 = require('./families/b8-28');
 const CAM = { default: 'threeQuarter', presets: { threeQuarter: { yaw: 60, pitch: 12, label: '3/4' }, front: { yaw: 90, pitch: 8, label: 'Front' }, side: { yaw: 180, pitch: 6, label: 'Side' }, back: { yaw: -90, pitch: 14, label: 'Back' }, top: { yaw: 70, pitch: 70, label: 'Top' } } };
 const meta = require('./families/b8-28-meta').derive('wall-plank', {
-  id: 'side-wall-plank', name: 'Side Wall Plank', url: 'https://gymvisual.com/videos/17828-side-wall-plank-male.html',
+  id: 'side-wall-plank', name: 'Side Wall Plank', url: '',
   aliases: ['Standing side plank on the wall', 'Wall side plank', 'Side plank against the wall (standing)'],
   ex: { bodyPart: 'Waist (obliques)', mechanics: 'Isometric (anti-lateral flexion), inclined against a wall', plane: 'Frontal', laterality: 'Unilateral (one side at a time)', authoredSide: 'right', equipment: ['Wall'], secondaryBodyParts: ['Hips (gluteus medius)', 'Shoulder (supporting side)'],
     prescription: { sets: '2-3 per side', reps: '1 hold per set', tempo: 'Hold 20-45 s per side', frequency: '3-5 times a week', progression: 'Feet further from the wall, then the knee side plank on the floor' },

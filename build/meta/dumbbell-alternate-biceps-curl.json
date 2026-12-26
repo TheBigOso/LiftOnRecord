@@ -14,14 +14,6 @@
    "Alternating dumbbell curl",
    "Alternate curl with supination"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "028512",
-   "title": "Dumbbell Alternate Biceps Curl",
-   "url": "https://gymvisual.com/videos/906-dumbbell-alternate-biceps-curl.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell"
   ],
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #028512, Dumbbell Alternate Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/906-dumbbell-alternate-biceps-curl.html"
-   },
    {
     "id": "marcolin2018",
     "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

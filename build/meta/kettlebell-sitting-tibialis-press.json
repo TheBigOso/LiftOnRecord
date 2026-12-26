@@ -7,14 +7,6 @@
    "Kettlebell seated toe raise (bell on the foot)",
    "Seated kettlebell dorsiflexion"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22621",
-   "title": "Kettlebell Sitting Tibialis Press",
-   "url": "https://gymvisual.com/videos/22621-kettlebell-sitting-tibialis-press.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves (front of the shin: tibialis anterior)",
   "secondaryBodyParts": [
@@ -122,11 +114,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22621, Kettlebell Sitting Tibialis Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22621-kettlebell-sitting-tibialis-press.html"
-   },
    {
     "id": "docherty2005",
     "title": "Docherty et al. 2005, Functional-performance deficits in volunteers with functional ankle instability (J Athl Train)",

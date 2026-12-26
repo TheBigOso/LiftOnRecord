@@ -7,14 +7,6 @@
    "Standing cable leg raise forward",
    "Ankle-strap hip flexion"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19019",
-   "title": "Cable Standing Hip Flexion",
-   "url": "https://gymvisual.com/videos/19019-cable-standing-hip-flexion-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19019, Cable Standing Hip Flexion, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19019-cable-standing-hip-flexion-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises (Phys Ther 86(5):656-671)",

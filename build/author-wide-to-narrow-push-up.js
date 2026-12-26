@@ -1,5 +1,5 @@
-// Wide to Narrow Push Up (GymVisual #10996, animated GIF; page not readable here, movement from the name and standard
-// coaching): a wide-hand push-up, then walk the hands in one at a time (right, then left) to a narrow grip under the chest,
+// Wide to Narrow Push Up:
+// a wide-hand push-up, then walk the hands in one at a time (right, then left) to a narrow grip under the chest,
 // do a narrow push-up with the elbows tucked back, and walk the hands back out (right, then left). Feet planted on the
 // balls of the feet throughout, body in one line. Bilateral. Two push families (push.js makePush) with the same feet and
 // different hand widths; while a hand moves its contact is released (weight 0) and the arm is FK, lifted a few cm.
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const P = require('./families/b8-64');
 const ID = 'wide-to-narrow-push-up';
 const meta = P.derive('push-up', ID, {
-  url: 'https://gymvisual.com/animated-gifs/10996-wide-to-narrow-push-up.html', name: 'Wide to Narrow Push Up',
+  url: '', name: 'Wide to Narrow Push Up',
   aliases: ['Wide and narrow push-up combo', 'Wide-to-close push-up', 'Hand-walk push-up (wide and narrow)'], difficulty: 'Intermediate',
   mechanics: 'Compound (horizontal shoulder flexion and elbow extension at two hand widths)',
   retime: { setup: [0, 0.6], lower: [0.6, 2.0], bottom: [2.0, 2.2], press: [2.2, 3.4], reset: [3.4, 8.8] },
@@ -22,7 +22,7 @@ const meta = P.derive('push-up', ID, {
 });
 // four push-up phases + the long combined last phase: activation for the second push-up inside 'reset'
 for (const k of Object.keys(meta.activation)) { const c = meta.activation[k]; const pk = Math.max(...c.map((x) => x[1])), lo = c[0][1]; meta.activation[k] = [[0, lo], [0.6, lo], [2.0, pk], [2.2, pk], [3.4, lo], [4.4, lo * 1.3], [5.8, pk], [6.0, pk], [7.2, lo], [8.8, lo]]; }
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const WZ = 33, NZ = 12, HX = 46, BOT = 11;
 const POLE = [-1, 0.32, 0.4];
 const Fw = makePush({ handY: 0, handZ: WZ, ankleZ: 8, footTilt: -8, flarePole: POLE });

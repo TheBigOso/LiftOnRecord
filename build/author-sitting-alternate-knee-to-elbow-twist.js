@@ -1,5 +1,5 @@
-// Sitting Alternate Knee to Elbow Twist (GymVisual #18366; page not readable here, movement from the name and standard
-// coaching). Seated on a mat, knees bent, feet flat (planted), trunk leaned back about 40 degrees with a long spine,
+// Sitting Alternate Knee to Elbow Twist.
+// Seated on a mat, knees bent, feet flat (planted), trunk leaned back about 40 degrees with a long spine,
 // fingertips behind the head with the elbows wide. Lift the right foot and draw the right knee up while the trunk turns
 // to the right so the left elbow comes toward it; return the foot to the mat; then the left knee to the right elbow.
 // The pelvis stays still. Seated frame and planted feet as author-russian-twist.js; the lifting leg's contact goes to

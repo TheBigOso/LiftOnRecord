@@ -7,14 +7,6 @@
    "Smith squat with bands",
    "Smith full squat with resistance bands"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10211",
-   "title": "Smith Banded Full Squat",
-   "url": "https://gymvisual.com/animated-gifs/10211-smith-banded-full-squat.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -189,11 +181,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10211, Smith Banded Full Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10211-smith-banded-full-squat.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

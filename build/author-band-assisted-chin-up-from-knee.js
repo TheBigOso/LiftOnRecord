@@ -1,4 +1,4 @@
-// Band Assisted Chin-Up (From Knee) (GymVisual 11223; movement reference only, page not readable): a long loop band is
+// Band Assisted Chin-Up (From Knee): a long loop band is
 // choked round the middle of the pull-up bar and hangs down in front of the body; the right knee rests in the bottom of
 // the loop (knee bent about 90 degrees, thigh forward), the left leg hangs long just behind it. Underhand grip about
 // shoulder width. From a dead hang set the shoulder blades down, pull with the elbows travelling down and forward until

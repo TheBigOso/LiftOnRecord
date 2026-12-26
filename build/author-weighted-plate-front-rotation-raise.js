@@ -1,4 +1,4 @@
-// Weighted Plate Front Rotation Raise (GymVisual #24299; page not read, movement from the name): standing tall, feet hip
+// Weighted Plate Front Rotation Raise: standing tall, feet hip
 // width (planted), knees soft, a weight plate held by the rim at 3 and 9 o'clock in front of the thighs, plate upright
 // facing forward. Straight arms raise it to shoulder height, then it turns like a steering wheel to the right (about 50
 // degrees), through level to the left, back to level, and is lowered slowly. Bilateral. The plate centre travels on a

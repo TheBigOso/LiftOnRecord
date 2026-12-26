@@ -1,4 +1,4 @@
-// Dumbbell Single Leg Deadlift with Stepbox Support (GymVisual #8034; page not read, movement from the name): standing on
+// Dumbbell Single Leg Deadlift with Stepbox Support: standing on
 // the right leg with a soft knee, the ball of the left foot resting on a 20 cm step box about 52 cm behind for support, a
 // dumbbell in each hand in front of the thighs, palms facing the body. Hinge at the right hip with a neutral spine, the hips
 // travelling back so the body stays balanced over the right mid-foot, the dumbbells sliding down the front of the leg to
@@ -41,7 +41,7 @@ const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)]
 { const W0 = F.fk(at(0)), tz = W0.toe_l.p, an = W0.ankle_l.p; props.push({ id: 'box', kind: 'box', center: [r1((tz[0] + an[0]) / 2), BOX_H / 2, r1(an[2])], size: [36, BOX_H, 30] }); }
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 // left foot on the box top: lowest foot shape point vs the box top

@@ -15,14 +15,6 @@
    "Resistance band incline curl",
    "Band incline bench curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16968",
-   "title": "Band Incline Biceps Curl",
-   "url": "https://gymvisual.com/videos/16968-band-incline-biceps-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read; the band is anchored low behind the bench so it resists the curl from the bottom)",
-   "note": ""
-  },
   "equipment": [
    "Resistance band",
    "Adjustable bench",
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16968, Band Incline Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16968-band-incline-biceps-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29)",

@@ -1,4 +1,4 @@
-// Biceps Curl under Table (GymVisual #19151; movement reference only, the page could not be read): lying on the back with
+// Biceps Curl under Table: lying on the back with
 // the hands holding a sturdy table's edge above the head end of the body (underhand grip, about shoulder width), heels
 // on the floor, body straight. The body is lifted by bending only the elbows: the upper arms stay pointing up at the
 // table (about square to the trunk) while the forearms fold, so the hands end near the forehead; lower to long arms.

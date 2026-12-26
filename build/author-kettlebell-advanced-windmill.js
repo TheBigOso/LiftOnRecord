@@ -1,4 +1,4 @@
-// Kettlebell Advanced Windmill (GymVisual 11592; movement reference only, page not readable): a double-kettlebell
+// Kettlebell Advanced Windmill: a double-kettlebell
 // windmill. Authored on the right: feet wider than the hips, both feet turned about 40 degrees to the left (planted), one
 // kettlebell locked out overhead in the right hand (bell resting on the back of the forearm, kettlebell 'rack' grip, arm
 // vertical) and a second kettlebell hanging from the left hand. Push the right hip out and back, hinge and side-bend to
@@ -87,7 +87,6 @@ const KB = EQ.KB;
 const props = [{ id: 'kbR', kind: 'kettlebell', size: [KB.width, KB.bell, KB.bell], attach: { joint: 'wrist_r', grip: 'rack' } }, { id: 'kbL', kind: 'kettlebell', size: [KB.width, KB.bell, KB.bell], attach: { joint: 'wrist_l', grip: 'handle' } }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 { const pk = Math.max(poses.bottomHold.ch.hip_r.flex, poses.bottomHold.ch.hip_l.flex); ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 8), max: Math.ceil(pk + 4) }; }
 const armVert = (W) => V.angle(V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);

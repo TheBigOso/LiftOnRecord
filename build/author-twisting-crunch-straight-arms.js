@@ -1,4 +1,4 @@
-// Twisting Crunch (Straight Arms) (GymVisual #7982; page not readable here, movement from the name and standard coaching).
+// Twisting Crunch (Straight Arms).
 // Bilateral, alternating: supine on a mat, knees bent about 90 degrees with the feet flat (planted), arms straight by the
 // sides on the mat. Curl up and turn the upper trunk so the right shoulder travels toward the left knee while both straight
 // arms reach past the outside of the left knee; squeeze, lower with the arms returning to the mat; repeat to the other

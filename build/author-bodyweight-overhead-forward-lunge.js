@@ -1,4 +1,4 @@
-// Bodyweight Overhead Forward Lunge (GymVisual #21174; page not readable here, movement from the name): both arms held
+// Bodyweight Overhead Forward Lunge: both arms held
 // straight overhead, palms facing, biceps by the ears (arms vertical in the world whatever the trunk does). Take a long
 // step forward with the right foot and land heel first while the left heel rolls up onto the ball of the foot; lower until
 // the front knee is about 90 degrees and the back knee is just above the floor; push off the front foot to step back to
@@ -64,7 +64,7 @@ set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('T
 const armV = (W) => L.V.angle(L.V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);
 set('Overhead arms', 'setup', `Wrists ${r1(armV(Ws))}° from vertical over the shoulders, elbows ≈${Math.round(poses.stand.ch.elbow_r.flex)}°`); set('Overhead arms', 'peak', `≈${r1(armV(Wb))}° from vertical at the bottom (the arms stay vertical in the world)`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = K.NOTE;
+
 console.log(`Bodyweight Overhead Forward Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} armErr ${r1(armErr)}`);
 if (armErr > 1) { console.error('FAIL: overhead arm solve misses'); process.exitCode = 1; }
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

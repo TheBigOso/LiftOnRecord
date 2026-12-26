@@ -1,4 +1,4 @@
-// Bird Dog Plank (GymVisual #20192; page not readable here, movement from the name and standard coaching). Built from the
+// Bird Dog Plank. Built from the
 // front plank with arm and leg lift, on the hands: high plank on a mat (hands under the shoulders, feet a little wider than
 // hip width). The right arm reaches straight forward to about shoulder level while the straight left leg lifts to about
 // the body line (the bird dog pattern in a plank); hold, return; then the left arm and the right leg. The pelvis and trunk
@@ -58,7 +58,7 @@ set('Hip extension', 'setup', `Hip ${B.deg(lineHip)} (in line)`); set('Hip exten
 set('Body line', 'setup', `${B.deg(B.bodyLine(W0))} off straight`); set('Body line', 'peak', 'Unchanged (pelvis fixed)');
 set('Pelvis', 'setup', 'Level, square to the mat'); set('Pelvis', 'peak', 'Unchanged (no rotation)');
 set('Tempo', 'setup', '0.8 s plank'); set('Tempo', 'peak', '1 s out, 1 s hold, 1 s back per side');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Bird Dog Plank: wrote ${L.write(ex)}  arm=${JSON.stringify(poses.aTop.ch.shoulder_r)} elb=${poses.aTop.ch.elbow_r.flex} measure=${JSON.stringify(ex.checks.measure)}`);
 const sw = P.sweep(ex, []);
 let limbMin = 1e9; H.loopReport(ex, { probe: (W, pz) => { for (const s of ['r', 'l']) { if (pz.ik[`leg_${s}`].weight < 0.999) limbMin = Math.min(limbMin, H.bottomOf(W, `foot_${s}`)); if (pz.ik[`arm_${s}`].weight < 0.999) limbMin = Math.min(limbMin, H.bottomOf(W, `hand_${s}`), H.bottomOf(W, `forearm_${s}`)); } } });

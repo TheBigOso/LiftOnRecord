@@ -11,14 +11,6 @@
       "Side-lying ER",
       "Lying side external rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11216",
-      "title": "Dumbbell External Rotation",
-      "url": "https://gymvisual.com/videos/11216-dumbbell-external-rotation.html",
-      "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (rotator cuff: infraspinatus, teres minor)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11216, Dumbbell External Rotation, video (movement reference only; page not read)",
-        "url": "https://gymvisual.com/videos/11216-dumbbell-external-rotation.html"
-      },
       {
         "id": "reinold2004",
         "title": "Reinold, Wilk, Fleisig, Zheng, Barrentine, Chmielewski, Cody, Jameson and Andrews 2004, electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises (J Orthop Sports Phys Ther 34(7):385-394)",

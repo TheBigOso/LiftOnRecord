@@ -12,14 +12,6 @@
       "Heels-down deep squat",
       "Sit-down squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17609",
-      "title": "Potty Squat",
-      "url": "https://gymvisual.com/videos/17609-potty-squat.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17609, Potty Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/17609-potty-squat.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

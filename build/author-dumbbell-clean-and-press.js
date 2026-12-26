@@ -1,4 +1,4 @@
-// Dumbbell Clean and Press (GymVisual #340012): from standing with the dumbbells at the sides (neutral grip), hinge to the
+// Dumbbell Clean and Press: from standing with the dumbbells at the sides (neutral grip), hinge to the
 // hang, clean the dumbbells to the shoulders (explosive triple extension, high pull, elbows turned forward, quarter-squat
 // catch), stand tall, then press both dumbbells overhead to straight arms (neutral grip, biceps beside the ears), lower
 // them back to the shoulders and then to the sides. Feet planted (flat contacts) except during the rise onto the balls.

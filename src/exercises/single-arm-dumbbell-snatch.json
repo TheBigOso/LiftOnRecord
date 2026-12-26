@@ -11,14 +11,6 @@
       "DB snatch",
       "One-arm dumbbell power snatch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "388812",
-      "title": "Dumbbell One Arm Snatch",
-      "url": "https://gymvisual.com/videos/11692-dumbbell-one-arm-snatch.html",
-      "listing": "Video; data sheet: body part Weightlifting, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power (Olympic lift variation)",
     "bodyPart": "Full body (hips, thighs and shoulders)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #388812, Dumbbell One Arm Snatch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11692-dumbbell-one-arm-snatch.html"
-      },
       {
         "id": "lake2006",
         "title": "Lake, Lauder & Dyson 2006, kinetic analysis of a unilateral snatch movement (ISBS 2006 conference proceedings)",

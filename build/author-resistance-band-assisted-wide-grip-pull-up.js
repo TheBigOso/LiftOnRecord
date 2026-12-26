@@ -1,4 +1,4 @@
-// Resistance Band Assisted Wide grip Pull up (GymVisual #25208, movement reference only; the page could not be read):
+// Resistance Band Assisted Wide grip Pull up:
 // wide overhand grip on a pull-up bar (hands planted, arm contacts), knees bent and kneeling in a band looped over the bar;
 // from a hang the body pulls up until the chin clears the bar and lowers slowly. Body and arm motion are the authored
 // assisted wide pull-up (src/exercises/lever-gravitron-assisted-wide-pull-up.json, kneeling on the assist pad, built by

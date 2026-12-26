@@ -11,14 +11,6 @@
       "Dumbbell forearm supination",
       "Seated palm-up rotation with weight"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "10261",
-      "title": "Weighted Seated Supination",
-      "url": "https://gymvisual.com/animated-gifs/10261-weighted-seated-supination.html",
-      "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms (supinators)",
     "secondaryBodyParts": [
@@ -142,11 +134,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #10261, Weighted Seated Supination, video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/10261-weighted-seated-supination.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

@@ -124,7 +124,7 @@ function squatAuthor(cfg, meta) {
     board: cfg.heel && cfg.heel.board ? +board.toFixed(2) : undefined, trunkTop: +trunkLean(Wt).toFixed(1), trunkBottom: +trunkLean(Wb).toFixed(1), hipTop: poses[cfg.topPose || 'stand'].ch.hip_r.flex, hipBottom: poses.bottom.ch.hip_r.flex, pelvisBottom: Wb.pelvis.p.map(r1), Wb, Wt };
   if (dorsi > 34) { console.error('FAIL: ankle dorsiflexion beyond the rig limit'); process.exitCode = 1; }
   if (feet > 0.05) { console.error('FAIL: feet move'); process.exitCode = 1; }
-  ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
   return { ex, report, kneeOf, trunkLean, SHOULDER_W, contacts, poses, TARGET, HR };
 }
 
@@ -229,5 +229,5 @@ function limits(ex, tol = 0.5) {
   return bad;
 }
 function gateMeasure(name, ex, value) { const m = ex.checks.measure; if (value < m.min || value > m.max) { console.error(`FAIL ${name}: peak ${m.name} ${value} outside [${m.min}, ${m.max}]`); process.exitCode = 1; } }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 module.exports = { posElev, squatAuthor, kneeOf, trunkLean, SHOULDER_W, footSamples, heelBoard, boardGap, heelOver, DB2, db2At, db2Points, db2MinY, db2Clear, db2Hang, viaMirror, setKin, limits, gateMeasure, NOTE };

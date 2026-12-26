@@ -1,5 +1,5 @@
-// Handstand Push-up from Kneeling Position (GymVisual #23840; page not readable here, movement from the name and standard
-// coaching): the kneeling (box) handstand push-up, a vertical press with the knees supported. Knees and shins rest on top
+// Handstand Push-up from Kneeling Position:
+// the kneeling (box) handstand push-up, a vertical press with the knees supported. Knees and shins rest on top
 // of a hip-high box (70 cm) behind the hands (shins level on the box, insteps down), hips stacked above the shoulders
 // with the thighs sloping down to the box, hands shoulder width on the floor, arms straight, trunk near vertical
 // upside down. Bend the

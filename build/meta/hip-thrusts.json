@@ -8,14 +8,6 @@
    "Bench hip thrust",
    "Shoulder-elevated glute bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13808",
-   "title": "Hip Thrusts",
-   "url": "https://gymvisual.com/videos/13808-hip-thrusts.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, title from the link)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -157,11 +149,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 13808, Hip Thrusts, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13808-hip-thrusts.html"
-   },
    {
     "id": "contreras2015",
     "title": "Contreras, Vigotsky, Schoenfeld, Beardsley & Cronin 2015, a comparison of gluteus maximus, biceps femoris and vastus lateralis EMG in the back squat and barbell hip thrust (J Appl Biomech 31(6):452-458)",

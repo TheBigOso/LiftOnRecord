@@ -41,4 +41,4 @@ The finish check reopens a workout, logs one more set, finishes again, and sees 
 - The mockups still show the old page.
 
 ## How to undo it
-Each part is one line in `hiddenAreas` in `gymbro/src/slim/slim-loop.ts`: set it to false.
+Each part is one line in `hiddenAreas` in `liftonrecord/src/slim/slim-loop.ts`: set it to false.

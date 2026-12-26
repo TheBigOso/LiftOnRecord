@@ -1,4 +1,4 @@
-// Resistance Band Shoulder Adduction (GymVisual #16111, movement reference only; the page could not be read): standing
+// Resistance Band Shoulder Adduction: standing
 // side-on to a rack, feet hip width, knees soft (planted leg contacts), left hand on the hip. The band is looped round the
 // upright on the right well above head height. The straight right arm (soft elbow, palm forward) sweeps from raised out to
 // the side about 45 degrees above shoulder height down and in to the side of the thigh (frontal plane), then rises back

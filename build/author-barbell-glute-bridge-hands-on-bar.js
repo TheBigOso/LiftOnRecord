@@ -1,5 +1,5 @@
-// Barbell Glute Bridge (hands on bar) (GymVisual #13813; page not readable here, movement from the name and standard
-// coaching): supine on a mat, knees bent, feet flat and hip width (planted leg contacts), a barbell with 45 cm plates rolled
+// Barbell Glute Bridge (hands on bar):
+// supine on a mat, knees bent, feet flat and hip width (planted leg contacts), a barbell with 45 cm plates rolled
 // over the hip crease and held there with both hands overhand just outside the hips (68 cm between the hands). The pelvis
 // rolls up about the upper back (as in the bodyweight glute bridge: the upper back and head stay on the mat) until knees,
 // hips and shoulders form one line (about 1.2 s), a 0.8 s squeeze, 2 s down. Lying, the hip crease is below the plate

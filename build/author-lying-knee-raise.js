@@ -1,4 +1,4 @@
-// Lying Knee Raise (GymVisual 19022, movement reference only; the page could not be read at authoring time). Supine on
+// Lying Knee Raise. Supine on
 // a mat, arms by the sides palms down (planted hands), legs long with the heels hovering just off the mat. Bend the
 // knees and draw them in toward the chest (hips about 115 degrees), pause, then push the legs back out long to the
 // hover. The pelvis stays on the mat (curling it up would be the reverse crunch). Bilateral.

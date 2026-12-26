@@ -1,4 +1,4 @@
-// Otis-Up (GymVisual #8755; page not readable here, movement from the name and standard coaching). Bilateral: supine on
+// Otis-Up. Bilateral: supine on
 // a mat, knees bent about 90 degrees, feet flat (planted contacts), one dumbbell held across the chest squeezed between
 // the flat palms (two-hand item, palms on the end plates as the svend press). Curl up and keep sitting up while pressing
 // the dumbbell toward the ceiling, finishing with the trunk about 80 degrees up and the arms straight overhead; then bring

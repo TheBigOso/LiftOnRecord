@@ -1,4 +1,4 @@
-// Crab Twist Toe Touch (GymVisual #5123; page not readable here, movement from the name and standard coaching). Crab
+// Crab Twist Toe Touch. Crab
 // position: knees bent about 90 degrees, feet flat (planted), hands on the floor behind the shoulders with the fingers
 // forward (planted), hips lifted. Kick the right leg up nearly straight and reach the left hand across to touch the right
 // toes, the trunk twisting toward the leg; return both to the floor, then the left leg and right hand. The free hand and
@@ -10,7 +10,7 @@ const C = require('./families/core-a');
 const F = require('./families/b7-39');
 const M = require('./families/b8-58');
 const meta = M.fromMeta('crab-knee-to-elbow', {
-  id: 'crab-twist-toe-touch', name: 'Crab Twist Toe Touch', url: 'https://gymvisual.com/videos/5123-crab-twist-toe-touch.html',
+  id: 'crab-twist-toe-touch', name: 'Crab Twist Toe Touch', url: '',
   aliases: ['Crab toe touch', 'Crab kick with opposite toe touch', 'Reverse tabletop toe tap'],
   ex: { mechanics: 'Compound (crab hold with a straight-leg kick and cross-body reach)', secondaryBodyParts: ['Shoulders', 'Hips (glutes, hip flexors)', 'Triceps'],
     breathing: { pattern: 'Breathe out as the hand reaches the toes, in as you return.', cadence: 'About 1.4 s per side' },

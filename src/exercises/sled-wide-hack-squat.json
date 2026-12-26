@@ -11,14 +11,6 @@
       "Hack squat, wide stance",
       "Machine wide hack squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11218",
-      "title": "Sled Wide Hack Squat",
-      "url": "https://gymvisual.com/videos/11218-sled-wide-hack-squat-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips and thighs (glutes, adductors, quadriceps)",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Sled Wide Hack Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11218-sled-wide-hack-squat-male.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",
@@ -1752,23 +1739,23 @@
       "pose": "top"
     },
     {
-      "t": 0.341,
+      "t": 1.133,
       "pose": "d1"
     },
     {
-      "t": 0.675,
+      "t": 1.467,
       "pose": "d2"
     },
     {
-      "t": 1.008,
+      "t": 1.8,
       "pose": "d3"
     },
     {
-      "t": 1.341,
+      "t": 2.133,
       "pose": "d4"
     },
     {
-      "t": 1.675,
+      "t": 2.467,
       "pose": "d5"
     },
     {
@@ -1780,23 +1767,23 @@
       "pose": "bottom"
     },
     {
-      "t": 0.231,
+      "t": 3.3,
       "pose": "u1"
     },
     {
-      "t": 0.431,
+      "t": 3.5,
       "pose": "u2"
     },
     {
-      "t": 0.631,
+      "t": 3.7,
       "pose": "u3"
     },
     {
-      "t": 0.831,
+      "t": 3.9,
       "pose": "u4"
     },
     {
-      "t": 1.031,
+      "t": 4.1,
       "pose": "u5"
     },
     {

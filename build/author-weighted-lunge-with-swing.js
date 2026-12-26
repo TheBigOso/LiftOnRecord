@@ -1,4 +1,4 @@
-// Weighted Lunge with Swing (GymVisual #12863; page not readable here, movement from the name and standard coaching):
+// Weighted Lunge with Swing:
 // stand tall with a dumbbell in each hand in front of the thighs (palms in). Step the right foot forward into a lunge
 // (heel first, left heel rolling up onto the ball) and, as you lower, swing both straight arms forward up to shoulder
 // height; push back to standing as the arms swing down. Lunge keys from author-dumbbell-lunge.js (lunge.js family); the
@@ -66,7 +66,7 @@ set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kn
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Arm swing', 'setup', 'Dumbbells in front of the thighs, palms in'); set('Arm swing', 'peak', `Shoulder flexion ≈${Math.round(poses.bottom.ch.shoulder_r.elev)}°, hands ${r1(Wb.wrist_r.p[1] - Wb.shoulder_r.p[1])} cm from shoulder height at the bottom`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = H.NOTE;
+
 console.log(`${meta.exercise.name}: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5) { console.error('FAIL: dumbbell passes through the legs or the floor'); process.exitCode = 1; }
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

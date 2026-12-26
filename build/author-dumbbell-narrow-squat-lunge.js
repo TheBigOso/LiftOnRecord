@@ -1,5 +1,5 @@
-// Dumbbell Narrow Squat Lunge (GymVisual "Dumbbell Narrow Squat Lunge", movement reference only; the page could not be read,
-// so the movement is taken from the name): a squat-plus-lunge combination with a dumbbell hanging in each hand at the sides.
+// Dumbbell Narrow Squat Lunge:
+// a squat-plus-lunge combination with a dumbbell hanging in each hand at the sides.
 // Feet close together (ankle centres 14 cm apart): squat down to about parallel with the knees travelling forward and stand
 // up; then step the left foot straight back into a reverse lunge (landing on the ball of the foot), lower until the right
 // knee is about 90 degrees and the back knee is just above the floor, drive up through the right heel and step back in.
@@ -41,7 +41,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.2,
   { t: 7.5, pose: 'stand' }, { t: 8.2, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r'), B.heldProp('l')], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r', 'leg_l', 'ball_l'] });
 const fr = F.report(ex), Ws = F.fk(poses.stand), Wq = F.fk(poses.sBottom), Wb = F.fk(poses.bottom);
 const lim = G.limits(ex), set = G.setKin(ex);

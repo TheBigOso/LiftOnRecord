@@ -1,5 +1,5 @@
-// Resistance Band Plank March (GymVisual #14520; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): high plank on a mat with a mini band looped around both feet (just above the
+// Resistance Band Plank March:
+// high plank on a mat with a mini band looped around both feet (just above the
 // ankles): hands under the shoulders (planted), arms straight, body in one line on the balls of the feet. Slowly march the
 // right knee in toward the chest against the band, pause, and set the foot back on its mat point; then the left. The hips
 // stay level with only a small rise while a knee is in. Built like author-plank-leg-lift-mountain-climber.js (b7-37

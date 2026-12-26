@@ -1,4 +1,4 @@
-// Twisted Leg Raise (GymVisual #14523; page not readable here, movement from the name and standard coaching). Supine on a
+// Twisted Leg Raise. Supine on a
 // mat, arms out at about 45 degrees palms down (planted hands), straight legs together with the heels hovering just off the
 // mat. Raise both straight legs toward vertical while rolling the pelvis so the legs travel up and over to the right,
 // lower them back to the hover through the middle, then raise them up and over to the left. The upper back and shoulders
@@ -12,7 +12,7 @@ const P = require('./families/b8-64');
 const ID = 'twisted-leg-raise';
 
 const meta = P.derive('lying-leg-raise', ID, {
-  url: 'https://gymvisual.com/videos/14523-twisted-leg-raise.html', name: 'Twisted Leg Raise',
+  url: '', name: 'Twisted Leg Raise',
   aliases: ['Lying leg raise with a twist', 'Rotating leg raise', 'Side-to-side lying leg raise'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip flexion with trunk rotation)', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides',
   muscles: { target: ['hip_flexors*', 'core', 'obliques*'], synergist: ['adductors*'], stabilizer: ['quads*', 'lats*', 'post_deltoid*'] },
@@ -25,7 +25,7 @@ const meta = P.derive('lying-leg-raise', ID, {
   sources: undefined,
 });
 // sources: keep the lying leg raise list and add McGill for the rotation caution
-{ const fs = require('fs'), path = require('path'), G = require('./families/g3-meta'); const e = meta.exercise; if (!e.sources.some((s) => s.id === 'mcgill1998')) e.sources.push(G.source('mcgill1998')); fs.writeFileSync(path.join(__dirname, 'meta', `${ID}.json`), JSON.stringify(meta, null, 1)); }
+{ const fs = require('fs'), path = require('path'), G = require('./families/g3-meta'); const e = meta.exercise; if (!e.sources.some((s) => s.id === 'mcgill1998')) e.sources.push(G.source('mcgill1998')); fs.writeFileSync(path.join(__dirname, 'meta', `${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1)); }
 
 const HC = C.handContacts();
 let base0 = K.supine90(0);
@@ -43,7 +43,7 @@ meta.timeline.duration = 7.4;
 Object.assign(T.setup, { start: 0, end: 0.5 }); Object.assign(T.raise, { start: 0.5, end: 1.9 }); Object.assign(T.top, { start: 1.9, end: 2.3 }); Object.assign(T.lower, { start: 2.3, end: 3.7 }); Object.assign(T.reset, { start: 3.7, end: 7.4 });
 for (const k of Object.keys(meta.activation)) { const c = meta.activation[k]; const pk = Math.max(...c.map((x) => x[1])), lo = c[0][1]; meta.activation[k] = [[0, lo], [0.5, lo], [1.9, pk], [2.3, pk], [3.7, lo + (pk - lo) * 0.3], [5.1, pk], [5.5, pk], [6.9, lo + (pk - lo) * 0.3], [7.4, lo]]; }
 meta.checks.stillJoints = [];
-require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta', `${ID}.json`), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = C.buildModule(meta, poses, keyframes, HC);
 const W0 = L.fk(poses.hover, HC), T6 = W0.spine_t6.p;
 const rep = K.finish(ID, ex, { lo: 4, hi: 4, fns: { upperBack: (W) => V.len(V.sub(W.spine_t6.p, T6)), tilt: K.hipTilt, heel: (W) => C.minOf(W, ['foot_r', 'foot_l', 'calf_r', 'calf_l']), leg: (W) => C.legFromFloor(W) },

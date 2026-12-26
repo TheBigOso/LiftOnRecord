@@ -1,5 +1,5 @@
-// Dumbbell Hammer Press on Exercise Ball (GymVisual #21517; page not readable here, movement from the name and standard
-// coaching): upper back on a 55 cm stability ball (gear pack stability_ball), hips lifted about level with the knees, feet
+// Dumbbell Hammer Press on Exercise Ball:
+// upper back on a 55 cm stability ball (gear pack stability_ball), hips lifted about level with the knees, feet
 // flat (planted leg contacts) - the ball bridge of build/families/b8-45.js ballBridge. Neutral grip (palms facing): the
 // dumbbells lower beside the chest with the elbows tucked about 30 degrees and press straight up over the shoulders. Press
 // path from b6-04.js pressPathAx (neutral handle axis), rep keys from b3-chest.js repKeys, as

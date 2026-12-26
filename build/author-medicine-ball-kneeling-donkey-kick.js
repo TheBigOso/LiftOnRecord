@@ -1,5 +1,5 @@
-// Medicine Ball Kneeling Donkey Kick (GymVisual #24267, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): all fours on a mat (hands under the shoulders, left knee under the
+// Medicine Ball Kneeling Donkey Kick:
+// all fours on a mat (hands under the shoulders, left knee under the
 // hip, both planted). A small medicine ball is squeezed in the crease behind the right knee (knee bent about 110
 // degrees), the right knee hovering just above the mat. The hip extends and the sole presses up toward the ceiling
 // until the thigh is level with the floor, short squeeze, controlled return; the ball stays pinched between the calf and
@@ -14,7 +14,7 @@ const F = require('./families/b4-calvesglutes');
 const F8 = require('./families/b8-50');
 const { G, GA } = F8;
 const meta = F8.meta({
-  id: 'medicine-ball-kneeling-donkey-kick', name: 'Medicine Ball Kneeling Donkey Kick', url: 'https://gymvisual.com/videos/24267-medicine-ball-kneeling-donkey-kick-female.html', refTitle: 'Medicine Ball Kneeling Donkey Kick',
+  id: 'medicine-ball-kneeling-donkey-kick', name: 'Medicine Ball Kneeling Donkey Kick', url: '', refTitle: 'Medicine Ball Kneeling Donkey Kick',
   aliases: ['Weighted donkey kick', 'Ball-behind-knee kickback', 'Quadruped hip extension with medicine ball'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Medicine ball', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['core', ...G.both('spinal_extensors'), 'glute_med_l', ...G.both('serratus')], lengthened: ['hip_flexors_r'] },

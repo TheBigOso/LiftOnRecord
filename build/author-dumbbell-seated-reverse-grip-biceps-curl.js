@@ -1,5 +1,5 @@
-// Dumbbell Seated Reverse Grip Biceps Curl (GymVisual #9930; page not readable here, movement from the name and standard
-// coaching): sitting tall on the end of a flat bench, feet flat, a dumbbell in each hand hanging beside the bench with an
+// Dumbbell Seated Reverse Grip Biceps Curl:
+// sitting tall on the end of a flat bench, feet flat, a dumbbell in each hand hanging beside the bench with an
 // overhand grip (palms facing back). Both arms curl together, knuckles leading and elbows by the sides; short pause, slow
 // lower. Bilateral. The seated curl path is the authored module's (src/exercises/seated-dumbbell-curl.json, built by
 // author-seated-dumbbell-curl.js); every pose is turned palms down (as the lowering half of

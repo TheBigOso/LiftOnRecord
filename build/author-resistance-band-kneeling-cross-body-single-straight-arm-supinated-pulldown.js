@@ -1,5 +1,5 @@
-// Resistance Band Kneeling Cross Body Single Straight Arm Supinated Pulldown (GymVisual 16149; movement reference only,
-// page not readable): tall kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the
+// Resistance Band Kneeling Cross Body Single Straight Arm Supinated Pulldown:
+// tall kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the
 // knees (planted leg contacts, b5-cablepush tallKneel), left hand on the hip. Kneeling version of
 // author-resistance-band-cross-body-single-straight-arm-supinated-pulldown.js (the band anchor sits lower).
 // The band is looped round the left rack upright high up, in front and to the left. The right hand holds it underhand

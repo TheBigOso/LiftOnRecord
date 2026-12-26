@@ -41,10 +41,10 @@ function meta(s) {
   const notes = {};
   for (const m of all) { const n = (s.notes || {})[m] || (s.notes || {})[m.replace(/_[rl]$/, '')]; if (n) notes[m] = n; }
   const srcIds = [...new Set([...(s.sources || []), ...s.kin.flatMap((k) => k[2] || [])])];
-  const sources = [{ id: 'gymvisual', title: `GymVisual #${num}, ${title}, video (movement reference)`, url: s.url }, ...srcIds.map((id) => { const x = F39.SRC[id]; if (!x) throw new Error(`${s.id}: unknown source ${id}`); return x; })];
+  const sources = [{ id: 'movement-reference', title: `${title}, video (movement reference)`, url: s.url }, ...srcIds.map((id) => { const x = F39.SRC[id]; if (!x) throw new Error(`${s.id}: unknown source ${id}`); return x; })];
   const ex = {
     id: s.id, name: s.name, aliases: s.aliases || [],
-    reference: { source: 'GymVisual', productRef: num, title, url: s.url, listing: s.listing || 'Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).', note: '' },
+    reference: { source: '', productRef: num, title, url: s.url, listing: s.listing || 'Video page, movement reference only (the page could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).', note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary || [], equipment: s.equipment, difficulty: s.difficulty || 'Beginner',
     mechanics: s.mechanics || 'Compound', plane: s.plane || 'Sagittal', laterality: s.laterality || (s.side === 'bilateral' ? 'Bilateral' : 'Unilateral'), authoredSide: s.side || 'right',
     muscles: Object.assign({ lengthened: [] }, s.muscles), breathing: s.breathing,
@@ -59,7 +59,7 @@ function meta(s) {
   const presets = Object.assign(clone(CAM), s.camPresets || {});
   const m = { exercise: ex, camera: { default: s.cam || 'threeQuarter', presets }, props: s.props || [], timeline: { duration, fps: 60, loop: true, interpolation: 'monotoneCubic', phases }, activation, guides: s.guides || [], checks: Object.assign({ floorTolerance: 0.5, stillJoints: [], plantedContacts: [] }, s.checks || {}) };
   if (/§/.test(JSON.stringify(m))) throw new Error(`${s.id}: section symbol`);
-  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 

@@ -1,5 +1,5 @@
-// Band side triceps extension (GymVisual #2470, movement reference only; page not readable, so the movement follows the
-// name and standard coaching): standing side-on to a rack, feet hip width (planted leg contacts), knees soft, left hand
+// Band side triceps extension:
+// standing side-on to a rack, feet hip width (planted leg contacts), knees soft, left hand
 // on the hip. A band looped round the rack upright on the left at shoulder height is held in the right hand. The right
 // upper arm is held horizontal at shoulder height, pointing forward and out; from the elbow bent with the hand in front
 // of the chest (toward the anchor) only the elbow straightens, sweeping the forearm out to the side in a horizontal arc
@@ -15,7 +15,7 @@ const SRC = 'cable-standing-single-arm-horizontal-triceps-extension';
 const src = require(`./meta/${SRC}.json`).exercise;
 const kin = src.kinematics.map((k) => (k.measure === 'Cable' ? { measure: 'Band', setup: '', peak: '', norm: 'Anchored at shoulder height on the opposite side; elastic resistance (Andersen 2010)', sources: ['andersen2010'] } : Object.assign({}, k, { setup: '', peak: '' })));
 const meta = D.mkMeta(SRC, {
-  id: 'band-side-triceps-extension', name: 'Band side triceps extension', url: 'https://gymvisual.com/animated-gifs/2470-band-side-triceps-extension.html',
+  id: 'band-side-triceps-extension', name: 'Band side triceps extension', url: '',
   aliases: ['Band cross-body triceps extension', 'Standing band horizontal triceps extension', 'Single-arm band side extension'],
   exercise: { equipment: ['Resistance band', 'Rack upright (band anchor at shoulder height)'], prescription: Object.assign({}, src.prescription, { progression: 'Add reps, then a stronger band or step farther from the rack' }),
     sources: src.sources.concat(src.sources.some((s) => s.id === 'andersen2010') ? [] : [{ id: 'andersen2010', title: 'Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)', url: 'https://pubmed.ncbi.nlm.nih.gov/?term=Andersen+2010+muscle+activation+perceived+loading+dumbbells+elastic+resistance' }]) },

@@ -1,5 +1,5 @@
-// Band Standing Face Pull to Y Raise (GymVisual #23338, movement reference only; page not readable, so the movement follows
-// the name and standard coaching): standing tall facing a power rack, feet about hip width (planted leg contacts), knees
+// Band Standing Face Pull to Y Raise:
+// standing tall facing a power rack, feet about hip width (planted leg contacts), knees
 // soft. A band is looped round the rack's upright at about face height; the hands hold the two strands, overhand, arms
 // reaching toward the upright. Face pull first (author-band-face-pull.js keys: elbows high and wide, hands to the sides of
 // the face, shoulders turned out so the forearms point up), then the arms press up and out overhead into a Y (about 145
@@ -15,7 +15,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-standing-face-pull-to-y-raise', name: 'Band Standing Face Pull to Y Raise', url: 'https://gymvisual.com/videos/23338-band-standing-face-pull-to-y-raise.html',
+  id: 'band-standing-face-pull-to-y-raise', name: 'Band Standing Face Pull to Y Raise', url: '',
   aliases: ['Band face pull to Y press', 'Band face pull and Y raise combo', 'Standing band pull to Y'], bodyPart: 'Shoulders (rear and side delts, rotator cuff)', secondary: ['Upper back (rhomboids, trapezius)'],
   equipment: ['Resistance band', 'Rack upright (band anchor at face height)'], mechanics: 'Compound (horizontal pull, external rotation, overhead raise)', plane: 'Multiplanar', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], synergist: ['infraspinatus_r', 'infraspinatus_l', 'lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l'], stabilizer: ['biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l', 'core'] },

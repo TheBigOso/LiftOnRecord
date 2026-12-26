@@ -1,4 +1,4 @@
-// Dumbbell Seated Neutral Wrist Curl (GymVisual #5052, page not readable here): seated on the end of a flat bench, feet flat
+// Dumbbell Seated Neutral Wrist Curl: seated on the end of a flat bench, feet flat
 // (planted leg contacts), trunk leaning forward from the hips so the forearms lie along the tops of the thighs with the
 // thumbs up (neutral grip, the dumbbells upright), wrists just past the knees. The forearms stay still (one constant arm
 // pose); only the wrists move, in deviation: from ulnar deviation (hands tipped down toward the little finger) to radial

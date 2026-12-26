@@ -1,4 +1,4 @@
-// Hamstring Bridge March (GymVisual #20677; page not readable here, movement from the name and standard coaching): the
+// Hamstring Bridge March: the
 // hamstring bridge set-up (author-hamstring-bridge.js: heels planted well past the knees, toes pulled up, knees about 45
 // degrees at the top). Lift into the bridge, then keep the pelvis high and level while the right foot lifts off (knee
 // bends, thigh rises toward vertical), set it back on the heel, then the left; lower. One march per leg per loop. Hands
@@ -10,7 +10,7 @@ const X = require('./families/b6-14');
 const F = require('./families/b7-17');
 
 const meta = F.meta({
-  id: 'hamstring-bridge-march', name: 'Hamstring Bridge March', url: 'https://gymvisual.com/videos/20677-hamstring-bridge-march-male.html', refTitle: 'Hamstring Bridge March',
+  id: 'hamstring-bridge-march', name: 'Hamstring Bridge March', url: '', refTitle: 'Hamstring Bridge March',
   aliases: ['Heel bridge march', 'Long-lever bridge march', 'Marching hamstring bridge'], bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Core'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (hip extension, single-leg holds)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['hamstrings*', 'glute_max*'], synergist: ['adductors*', 'calves*'], stabilizer: ['glute_med*', 'core', 'obliques*', 'spinal_extensors*', 'hip_flexors*'] },

@@ -11,14 +11,6 @@
       "Push-up with forward lunge step",
       "Plank lunge push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2107",
-      "title": "Lunge Push up",
-      "url": "https://gymvisual.com/animated-gifs/2107-lunge-push-up.html",
-      "listing": "Animated GIF (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hip flexors and quadriceps) and chest",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2107, Lunge Push up, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2107-lunge-push-up.html"
-      },
       {
         "id": "kim2016",
         "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

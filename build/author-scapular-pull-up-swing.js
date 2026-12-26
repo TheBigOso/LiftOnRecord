@@ -1,4 +1,4 @@
-// Scapular Pull-up Swing (GymVisual #23871; page not readable here, movement from the name and standard coaching): a
+// Scapular Pull-up Swing: a
 // straight-arm swing drill on a free-standing pull-up bar, overhand grip a little wider than the shoulders. From a dead
 // hang, press the bar down with straight arms (shoulder blades depressed) into a hollow body as the legs swing forward,
 // then let the shoulders rise a little and open into an arch as the legs swing back (chest through in front of the bar).
@@ -12,7 +12,7 @@ const { B, PULL } = F;
 
 const ID = 'scapular-pull-up-swing';
 const meta = F.meta({
-  id: ID, name: 'Scapular Pull-up Swing', url: 'https://gymvisual.com/videos/23871-scapular-pull-up-swing-male.html',
+  id: ID, name: 'Scapular Pull-up Swing', url: '',
   aliases: ['Kip swing', 'Hollow-arch swing', 'Straight-arm scapular swing'], bodyPart: 'Back (lats, lower trapezius) and abdominals', secondary: ['Abdominals and hip flexors', 'Shoulders', 'Forearms (grip)'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Compound (scapular depression, straight-arm shoulder extension, trunk hollow and arch)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: [...F.both('lats', 'rhomboids_midtrap'), 'core'], synergist: F.both('serratus', 'pec', 'hip_flexors', 'post_deltoid', 'spinal_extensors', 'glute_max'), stabilizer: F.both('forearm_flexors', 'triceps', 'obliques', 'infraspinatus'), lengthened: [] },

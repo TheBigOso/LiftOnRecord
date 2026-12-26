@@ -1,4 +1,4 @@
-// Dumbbell Standing Shoulder Press to Pec Dec (GymVisual #19620, movement reference only; the page could not be read):
+// Dumbbell Standing Shoulder Press to Pec Dec:
 // standing, feet hip width. Dumbbells at shoulder height with the forearms vertical and palms forward (the bottom of a
 // standing dumbbell press). Press both dumbbells overhead and lower back to the shoulders; then, keeping the elbows at
 // shoulder height and bent 90 degrees, bring the elbows and forearms together in front of the face (a pec-dec squeeze),
@@ -18,7 +18,7 @@ const OPEN = { sh: { plane: -2, elev: 86, axial: -88 }, el: 90, wr: { pron: 85 }
 const SHUT = { sh: { plane: CLOSE, elev: 88, axial: -90 }, el: 88, wr: { pron: 0 }, sc: { protract: 10, elevate: 4 } };
 const arms = { open: OPEN, mid: Y.lerpArm(OPEN, SHUT, 0.5), shut: SHUT, sq: { ...SHUT, sc: { protract: 12, elevate: 4 } } };
 B.standArms({
-  id: 'dumbbell-standing-shoulder-press-to-pec-dec', name: 'Dumbbell Standing Shoulder Press to Pec Dec', url: 'https://gymvisual.com/videos/19620-dumbbell-standing-shoulder-press-to-pec-dec-male.html',
+  id: 'dumbbell-standing-shoulder-press-to-pec-dec', name: 'Dumbbell Standing Shoulder Press to Pec Dec', url: '',
   aliases: ['Dumbbell press to elbow squeeze', 'Shoulder press to goalpost squeeze', 'Standing press and pec-deck combo'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Chest (pecs)', 'Upper arms (triceps)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (overhead press plus horizontal adduction)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

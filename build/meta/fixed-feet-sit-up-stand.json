@@ -7,14 +7,6 @@
    "Roll-up to stand",
    "Floor sit-up to squat stand"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14817",
-   "title": "Fixed Feet Sit-Up Stand",
-   "url": "https://gymvisual.com/videos/14817-fixed-feet-sit-up-stand-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14817, Fixed Feet Sit-Up Stand, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14817-fixed-feet-sit-up-stand-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

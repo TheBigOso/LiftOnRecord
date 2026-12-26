@@ -7,14 +7,6 @@
    "Push press from the front rack",
    "Leg-drive overhead press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1410",
-   "title": "Push Press",
-   "url": "https://gymvisual.com/videos/1410-push-press.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -184,11 +176,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 1410, Push Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/1410-push-press.html"
-   },
    {
     "id": "soriano2024",
     "title": "Soriano, Jimenez-Ormeno, Lake, McMahon, Gallo-Salazar, Mundy & Comfort 2024, kinetics and kinematics of the push press, push jerk, and split jerk (J Strength Cond Res 38(8):1359-1365)",

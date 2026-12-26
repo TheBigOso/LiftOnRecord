@@ -1,6 +1,6 @@
 // Batch 7 package b7-38: metadata generator. Each spec below becomes build/meta/<id>.json (exercise text, timeline,
 // activation curves, guides, checks). Run `node build/families/b7-38-meta.js [ids]` to (re)write the meta files; the
-// authors fill the measured kinematics rows and the check measure. GymVisual is a movement reference only: the pages could
+// authors fill the measured kinematics rows and the check measure. The outside reference is a movement reference only: the pages could
 // not be read here (the proxy refuses the site), so each movement follows the exercise name and standard coaching.
 // Literature is cited only from sources already used in the repo (titles and links copied from existing meta files).
 const fs = require('fs'), path = require('path');
@@ -44,10 +44,10 @@ function build(s) {
   }
   const muscles = s.muscles, all = new Set(Object.values(muscles).flat());
   for (const m of Object.keys(activation)) if (!all.has(m)) throw new Error(`${s.id}: activation for ${m} not listed in muscles`);
-  const sources = [{ id: 'gymvisual', title: `GymVisual #${productRef}, ${s.name}, video (movement reference; page not readable here)`, url: s.url }, ...(s.sources || []).map((k) => { if (!SRC[k]) throw new Error(k); return SRC[k]; })];
+  const sources = [{ id: 'movement-reference', title: `${s.name}, video (movement reference; page not readable here)`, url: s.url }, ...(s.sources || []).map((k) => { if (!SRC[k]) throw new Error(k); return SRC[k]; })];
   const exercise = {
     id: s.id, name: s.name, aliases: s.aliases || [],
-    reference: { source: 'GymVisual', productRef, title: `${s.name} (male)`, url: s.url, listing: LISTING, note: '' },
+    reference: { source: '', productRef, title: `${s.name} (male)`, url: s.url, listing: LISTING, note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary || [], equipment: s.equipment || ['Body weight', 'Mat'],
     difficulty: s.difficulty || 'Beginner', mechanics: s.mechanics, plane: s.plane, laterality: s.laterality || 'Bilateral', authoredSide: s.side || 'bilateral',
     muscles, breathing: s.breathing, prescription: s.rx, cues,
@@ -58,7 +58,7 @@ function build(s) {
   };
   if (s.notes) exercise.muscleNotes = s.notes;
   const m = { exercise, camera: s.camera || CAMERA, props: s.props || [MAT], timeline: { duration: D, fps: 60, loop: true, interpolation: 'monotoneCubic', phases }, activation, guides: s.guides || [], checks: Object.assign({ stillJoints: [], plantedContacts: [], floorTolerance: 0.5 }, s.checks || {}) };
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes('§')) throw new Error(`section symbol in ${s.id}`);
   fs.writeFileSync(path.join(META, `${s.id}.json`), txt + '\n');
   return m;

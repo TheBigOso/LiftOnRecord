@@ -1,5 +1,5 @@
-// Single Leg Bridge with Hip Flexion (GymVisual #8492, animated GIF; page not readable here, movement from the name and
-// standard coaching): supine, both knees bent with the feet flat. As the right heel drives the hips up into a single-leg
+// Single Leg Bridge with Hip Flexion:
+// supine, both knees bent with the feet flat. As the right heel drives the hips up into a single-leg
 // bridge, the left knee drives up toward the chest (hip flexion, knee bent about 90 degrees); at the top the right hip
 // is extended while the left hip is flexed. Lower the hips and set the left foot back down each rep. Hands planted
 // beside the hips. Authored on the right (working) leg. Bridge solve: b6-14 makeBridge; the driving leg leaves its
@@ -9,7 +9,7 @@ const { L, H, X, r1, deg } = B;
 const G = require('./families/gear-g3attach');
 
 const meta = B.bm({
-  id: 'single-leg-bridge-with-hip-flexion', name: 'Single Leg Bridge with Hip Flexion', url: 'https://gymvisual.com/animated-gifs/8492-single-leg-bridge-with-hip-flexion.html',
+  id: 'single-leg-bridge-with-hip-flexion', name: 'Single Leg Bridge with Hip Flexion', url: '',
   aliases: ['Single-leg bridge with knee drive', 'Bridge with opposite hip flexion', 'Glute bridge knee drive'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension), single leg, with opposite hip flexion', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r', 'hip_flexors_l'], stabilizer: ['core', 'obliques*', 'spinal_extensors*'], lengthened: ['hip_flexors_r'] },

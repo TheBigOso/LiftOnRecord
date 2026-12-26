@@ -7,14 +7,6 @@
    "Swiss ball hip lift",
    "Heels-on-ball glute bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "996",
-   "title": "Lying Hip Lift (on stability ball)",
-   "url": "https://gymvisual.com/videos/996-lying-hip-lift-on-stability-ball.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #996, Lying Hip Lift (on stability ball), video (movement reference)",
-    "url": "https://gymvisual.com/videos/996-lying-hip-lift-on-stability-ball.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

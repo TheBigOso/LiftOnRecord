@@ -1,4 +1,4 @@
-// Mountain Climber Lunge (GymVisual #14622, page not readable; movement from the name and standard coaching): from a high
+// Mountain Climber Lunge: from a high
 // plank on the hands, the right foot steps forward and lands flat on the floor just outside the right hand (a low lunge
 // position, knee outside the elbow), pause, then steps back to the plank. Hands and the left foot stay planted; the hips
 // rise about 5 cm and the lower back rounds slightly so the hip stays within its range. The foot travels on FK channels (knee folding first so it clears the floor), then plants with
@@ -13,7 +13,7 @@ const B4 = require('./families/b4-floorpush');
 const K = require('./families/b7-27');
 const ID = 'mountain-climber-lunge';
 const meta = C.spec({
-  id: ID, name: 'Mountain Climber Lunge', url: 'https://gymvisual.com/videos/14622-mountain-climber-lunge-male.html', bodyPart: 'Hips',
+  id: ID, name: 'Mountain Climber Lunge', url: '', bodyPart: 'Hips',
   aliases: ['Plank step-up to lunge', 'Lunge mountain climber', 'Plank to low lunge step'], secondary: ['Waist', 'Thighs'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip flexion from a plank, plank hold)', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['hip_flexors_r', 'core'], synergist: ['obliques*', 'quads_r', 'serratus*'], stabilizer: ['ant_deltoid*', 'pec*', 'triceps*', 'glute_med_l', 'glute_max_l', 'adductors_l'] },

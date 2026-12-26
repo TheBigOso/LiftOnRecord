@@ -11,14 +11,6 @@
       "Hip-supported dumbbell hinge",
       "Supported Romanian deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24192",
-      "title": "Dumbbell Hip Supported Romanian Deadlift",
-      "url": "https://gymvisual.com/videos/24192-dumbbell-hip-supported-romanian-deadlift-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hamstrings, glutes)",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24192, Dumbbell Hip Supported Romanian Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/24192-dumbbell-hip-supported-romanian-deadlift-male.html"
-      },
       {
         "id": "lee2018",
         "title": "Lee et al. 2018, an electromyographic and kinetic comparison of conventional and Romanian deadlifts (J Exerc Sci Fit; PMC6323186)",

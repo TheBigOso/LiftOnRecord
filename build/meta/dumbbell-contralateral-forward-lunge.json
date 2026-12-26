@@ -7,14 +7,6 @@
    "Single dumbbell contralateral lunge",
    "Opposite-hand dumbbell forward lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7916",
-   "title": "Dumbbell Contralateral Forward Lunge",
-   "url": "https://gymvisual.com/animated-gifs/7916-dumbbell-contralateral-forward-lunge.html",
-   "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored as the forward lunge with one dumbbell in the hand opposite the front leg (right leg forward, dumbbell in the left hand))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7916, Dumbbell Contralateral Forward Lunge, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/7916-dumbbell-contralateral-forward-lunge.html"
-   },
    {
     "id": "lopez2023",
     "title": "López-de-Celis, Labata-Lezaun et al. 2023, effect of load distribution on trunk muscle activity with lunge exercises in amateur athletes (Healthcare 11(6):916)",

@@ -1,4 +1,4 @@
-// Cable Seated Rear Delt Fly with Chest Support (GymVisual #21837; movement reference only, the page could not be read):
+// Cable Seated Rear Delt Fly with Chest Support:
 // seated on a box between two pulleys set at shoulder height in front (a crossover), feet flat (planted leg contacts),
 // the trunk leaned about 18 degrees forward with the chest resting on an inclined chest pad (an adjustable bench set in
 // front of the knees with its back pad leaning toward the athlete; the pad's upper edge stays below the shoulders so the
@@ -17,7 +17,7 @@ const EQ = require('./families/equip');
 
 const ID = 'cable-seated-rear-delt-fly-with-chest-support';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Seated Rear Delt Fly with Chest Support', url: 'https://gymvisual.com/videos/21837-cable-seated-rear-delt-fly-with-chest-support.html',
+  id: ID, name: 'Cable Seated Rear Delt Fly with Chest Support', url: '',
   aliases: ['Chest-supported cable reverse fly', 'Seated cable rear delt fly on a chest pad', 'Supported crossover rear delt fly'],
   bodyPart: 'Shoulders (rear deltoid)', secondary: ['Upper back'], equipment: ['Cable machine (two pulleys)', 'D-handles', 'Box', 'Adjustable bench (chest pad)'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder)', plane: 'Transverse',

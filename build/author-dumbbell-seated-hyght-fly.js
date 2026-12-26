@@ -1,4 +1,4 @@
-// Dumbbell Seated Hyght Fly (GymVisual #22985; page not read, movement from the name): seated tall on an adjustable bench
+// Dumbbell Seated Hyght Fly: seated tall on an adjustable bench
 // with the back pad near upright (80 degrees), glutes in the crease, upper back and head on the pad, feet planted (leg
 // contacts). A dumbbell in each hand with the palms turned up and the elbows softly bent. From the arms out to the sides at
 // shoulder level, the dumbbells sweep up and in until they meet overhead, a little in front of the face (the arms form a V),

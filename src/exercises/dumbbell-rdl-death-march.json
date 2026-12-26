@@ -11,14 +11,6 @@
       "Dumbbell walking Romanian deadlift",
       "Single-leg RDL walk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22113",
-      "title": "Dumbbell RDL Death March",
-      "url": "https://gymvisual.com/videos/22113-dumbbell-rdl-death-march.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes, hamstrings)",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22113, Dumbbell RDL Death March, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22113-dumbbell-rdl-death-march.html"
-      },
       {
         "id": "mcallister2014",
         "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

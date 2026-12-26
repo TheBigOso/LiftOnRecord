@@ -1,4 +1,4 @@
-// Russian Twist (GymVisual #068712), bodyweight version. Bilateral: seated, knees bent, heels/feet on the floor (planted
+// Russian Twist, bodyweight version. Bilateral: seated, knees bent, heels/feet on the floor (planted
 // contacts), trunk leaned back about 45 degrees with a long spine, hands together in front of the chest. The trunk turns
 // side to side through the spine channels (mostly thoracic); the hands travel with the chest toward the floor beside each
 // hip. The pelvis stays on the mat; two full turns each way per loop.

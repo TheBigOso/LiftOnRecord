@@ -1,4 +1,4 @@
-// Dumbbell Standing External Rotation, 90/90 (GymVisual #723412): standing tall, feet hip width (planted leg contacts).
+// Dumbbell Standing External Rotation, 90/90: standing tall, feet hip width (planted leg contacts).
 // The right upper arm is held out at shoulder height, 25 degrees in front of the frontal plane (scapular plane), elbow bent
 // 90 degrees. The forearm turns about the upper arm from pointing forward (palm down) to pointing at the ceiling (palm
 // forward) while the elbow stays put: 1.8 s up, 0.5 s at the top, 2.1 s down. The left arm hangs relaxed. Authored right.

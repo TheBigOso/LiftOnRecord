@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-seated-single-leg-squat-calf-raise-on-leg-press-machine",
-  "name": "Lever Seated Single Leg Squat Calf Raise on Leg Press Machine",
+  "name": "Machine Seated Single Leg Squat Calf Raise on Leg Press Machine",
   "aliases": [
    "Single-leg press to calf raise",
    "One-leg leg press with calf press",
    "Seated lever single-leg press calf raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17382",
-   "title": "Lever Seated Single Leg Squat Calf Raise on Leg Press Machine",
-   "url": "https://gymvisual.com/videos/17382-lever-seated-single-leg-squat-calf-raise-on-leg-press-machine-female.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Lower legs (calves)",
   "secondaryBodyParts": [],
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17382, Lever Seated Single Leg Squat Calf Raise on Leg Press Machine, video (movement reference only; page not readable here)",
-    "url": "https://gymvisual.com/videos/17382-lever-seated-single-leg-squat-calf-raise-on-leg-press-machine-female.html"
-   },
    {
     "id": "kinoshita2023",
     "title": "Kinoshita, Maeo et al. 2023, triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training (Front Physiol 14:1272106)",

@@ -1,4 +1,4 @@
-// Kneeling Pulse (GymVisual #10803; page not readable here, movement from the name and standard coaching): tall kneeling
+// Kneeling Pulse: tall kneeling
 // on a mat, knees hip width, toes tucked (planted shin/foot contacts from the b5-misc tall-kneel base), hands on the hips.
 // The hips sit back toward the heels (thighs tip back about the knees, which stay on the mat; the trunk leans forward a
 // little to balance), then pulse up and down a few centimetres near the bottom, squeezing the glutes, and finally drive

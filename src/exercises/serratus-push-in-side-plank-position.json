@@ -11,14 +11,6 @@
       "Side plank serratus press",
       "Straight-arm side plank protraction"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20482",
-      "title": "Serratus Push in Side Plank Position",
-      "url": "https://gymvisual.com/videos/20482-serratus-push-in-side-plank-position-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest (serratus anterior)",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20482, Serratus Push in Side Plank Position, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20482-serratus-push-in-side-plank-position-female.html"
-      },
       {
         "id": "ludewig2004",
         "title": "Ludewig, Hoff, Osowski, Meschke and Rundquist 2004, relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises (Am J Sports Med 32(2):484-493)",

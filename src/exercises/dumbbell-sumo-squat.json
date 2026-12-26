@@ -11,14 +11,6 @@
       "Dumbbell plié squat",
       "Wide-stance dumbbell squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "232212",
-      "title": "Dumbbell Sumo Squat (female)",
-      "url": "https://gymvisual.com/videos/15704-dumbbell-sumo-squat-female.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, adductors)",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #232212, Dumbbell Sumo Squat (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/15704-dumbbell-sumo-squat-female.html"
-      },
       {
         "id": "mccaw1999",
         "title": "McCaw & Melrose 1999, stance width and bar load effects on leg muscle activity during the parallel squat (Med Sci Sports Exerc 31:428-436)",

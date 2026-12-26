@@ -1,5 +1,5 @@
-// Barbell Seated Overhead Press (GymVisual #9221, movement reference only; page not readable here, movement from the
-// name and standard coaching): seated tall on the end of a flat 45 cm bench (no back support; b4-shoulders2 benchEnd),
+// Barbell Seated Overhead Press:
+// seated tall on the end of a flat 45 cm bench (no back support; b4-shoulders2 benchEnd),
 // feet flat and planted, trunk braced, overhand grip just outside the shoulders (58 cm between the handle centres). The bar starts at the front of the shoulders, is pressed past the face
 // (chin back a little) to straight arms overhead with the bar over the shoulders and mid-foot, held 0.4 s, and lowered
 // under control to the front of the shoulders. Press path from author-barbell-half-kneeling-shoulders-press.js

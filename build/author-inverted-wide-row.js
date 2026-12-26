@@ -1,4 +1,4 @@
-// Inverted Wide Row (GymVisual #10956; page not readable here, movement from the name and standard coaching): an inverted
+// Inverted Wide Row: an inverted
 // row under a fixed bar at about hip height with a wide overhand grip (hands well outside the shoulders). Heels on the
 // floor, body straight from the heels to the head. Pull the chest up to the bar with the elbows flaring out to the sides
 // (upper arms about 70 degrees from the trunk), squeezing the shoulder blades together, and lower to long arms. The wide
@@ -8,7 +8,7 @@
 const F = require('./families/b8-29');
 const B23 = require('./families/b7-23');
 const m = F.g3meta({
-  id: 'inverted-wide-row', name: 'Inverted Wide Row', url: 'https://gymvisual.com/animated-gifs/10956-inverted-wide-row.html',
+  id: 'inverted-wide-row', name: 'Inverted Wide Row', url: '',
   aliases: ['Wide-grip inverted row', 'Wide-grip body row', 'Wide Australian pull-up'],
   bodyPart: 'Back (latissimus dorsi, rhomboids, middle trapezius) and biceps', secondary: ['Rear shoulders', 'Core'], equipment: ['Fixed bar (set at about hip height)'],
   mechanics: 'Compound (horizontal pull, body weight)', plane: 'Sagittal', laterality: 'Bilateral', difficulty: 'Intermediate',

@@ -1,5 +1,5 @@
-// Seated Side to Side Leg Raise Crunch on Floor (GymVisual #17399; page not readable here, movement from the name and
-// standard coaching): seated on a mat leaning back on the hands (planted behind the hips), legs straight and together,
+// Seated Side to Side Leg Raise Crunch on Floor:
+// seated on a mat leaning back on the hands (planted behind the hips), legs straight and together,
 // hovering low in the middle. Raise the straight legs up toward the left while the trunk curls up a little to meet them,
 // lower them back to the middle just off the floor, then raise them toward the right. The knees stay straight and the feet
 // never touch down. Differs from the in-out version by the straight-leg raise (no knee tuck). Bilateral, alternating.
@@ -8,7 +8,7 @@ const L = require('./lib');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'seated-side-to-side-leg-raise-crunch-on-floor', name: 'Seated Side to Side Leg Raise Crunch on Floor', url: 'https://gymvisual.com/videos/17399-seated-side-to-side-leg-raise-crunch-on-floor.html',
+  id: 'seated-side-to-side-leg-raise-crunch-on-floor', name: 'Seated Side to Side Leg Raise Crunch on Floor', url: '',
   aliases: ['Seated straight-leg diagonal raise', 'Seated side leg raise crunch', 'V-sit side-to-side leg lift'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: ['Hip flexors', 'Quadriceps'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Straight-leg hip flexion to alternate diagonals with a small trunk curl', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

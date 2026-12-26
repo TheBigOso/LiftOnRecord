@@ -1,8 +1,8 @@
 // Batch 8, package b8-12: shared helpers for the package's authors.
 //  - meta(baseId, id, over): build/meta/<id>.json derived from the closest existing module's meta (b7-12.js derive:
-//    same phases, activation curves and checks; names, cues, mistakes, muscles replaced from `over`). The GymVisual block
+//    same phases, activation curves and checks; names, cues, mistakes, muscles replaced from `over`). The movement reference block
 //    is rebuilt from the package list with a listing note (page not readable here; movement from the name and standard
-//    coaching). GymVisual is a movement reference only.
+//    coaching). The outside reference is a movement reference only.
 const fs = require('fs');
 const path = require('path');
 const { derive, mus } = require('./b7-12');
@@ -10,11 +10,11 @@ const META = path.join(__dirname, '../meta');
 
 function meta(baseId, id, over) {
   const m = derive(baseId, id, over);
-  m.exercise.reference.title = over.name;
-  const s = m.exercise.sources.find((x) => x.id === 'gymvisual'); if (s) s.title = s.title.replace(/\(movement reference only\)/, '(movement reference only; page not readable here)');
+
+  const s = m.exercise.sources.find((x) => x.id === 'movement-reference'); if (s) s.title = s.title.replace(/\(movement reference only\)/, '(movement reference only; page not readable here)');
   if (over.kin) for (const k of m.exercise.kinematics) { const n = over.kin[k.measure]; if (n) { k.norm = n; } }
   if (over.renameKin) for (const k of m.exercise.kinematics) { const n = over.renameKin[k.measure]; if (n) k.measure = n; }
-  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(META, `${id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 const STOP = 'Stop if sharp pain, numbness, tingling or giving-way occurs.';
@@ -120,7 +120,6 @@ function yokePress(meta, cfg) {
   X.report(meta.exercise.id, fails);
   return ex;
 }
-
 
 /* ---------------- EZ bar arm paths ---------------- */
 // ezPath(meta, cfg): both hands on an EZ curl bar (src/gear/bars.js ez_bar) along a keyed path. The right arm is solved

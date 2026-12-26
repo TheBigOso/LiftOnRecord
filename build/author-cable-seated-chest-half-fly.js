@@ -1,4 +1,4 @@
-// Cable Seated Chest Half Fly (GymVisual 24015; movement reference only, page not readable): seated upright on a bench with
+// Cable Seated Chest Half Fly: seated upright on a bench with
 // the back pad nearly vertical, back on the pad, feet flat on the floor (planted leg contacts), between two cable towers
 // with the pulleys at about chest height a little behind the bench. One D-handle in each hand, palms forward. With the
 // elbows softly bent and fixed, the arms sweep from out to the sides (in line with the chest, the pecs stretched) forward
@@ -10,7 +10,7 @@ const { K, L, V, R, r1 } = P;
 
 const ID = 'cable-seated-chest-half-fly';
 const meta = P.meta({
-  id: ID, name: 'Cable Seated Chest Half Fly', url: 'https://gymvisual.com/videos/24015-cable-seated-chest-half-fly.html',
+  id: ID, name: 'Cable Seated Chest Half Fly', url: '',
   aliases: ['Seated partial-range cable fly', 'Seated cable fly, stretched half', 'Half-range seated cable crossover'],
   bodyPart: 'Chest (pectoralis)', secondary: ['Shoulders (front)'], equipment: ['Cable machine (two towers, pulleys at chest height)', 'D-handles', 'Bench (back pad upright)'],
   mechanics: 'Isolation (horizontal adduction)', plane: 'Transverse',

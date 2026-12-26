@@ -7,14 +7,6 @@
    "Hollow-sit alternating knee raise",
    "Lean-back knee lifts"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19206",
-   "title": "45 degrees Lean Back Alternate Knee Raise",
-   "url": "https://gymvisual.com/videos/19206-45-degrees-lean-back-alternate-knee-raise-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (lower abdominals)",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19206, 45 degrees Lean Back Alternate Knee Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19206-45-degrees-lean-back-alternate-knee-raise-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

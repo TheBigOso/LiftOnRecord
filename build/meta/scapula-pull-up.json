@@ -8,14 +8,6 @@
    "Scapular depression on the bar",
    "Shrug pull-up (reverse shrug)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12460",
-   "title": "Scapula Pull-up",
-   "url": "https://gymvisual.com/videos/12460-scapula-pull-up.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lower and middle trapezius, lats)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 12460, Scapula Pull-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/12460-scapula-pull-up.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

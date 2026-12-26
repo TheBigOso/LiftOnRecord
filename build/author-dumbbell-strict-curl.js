@@ -1,4 +1,4 @@
-// Dumbbell Strict Curl (wall curl; GymVisual #1199712 is the nearest catalog match, an alternating hammer version): standing
+// Dumbbell Strict Curl: standing
 // with the glutes, upper back and head against a wall, heels a few centimetres forward. The upper arms hang a little behind
 // the trunk so the backs of the elbows touch the wall; both arms curl (palms forward/up) with the elbows staying on the wall,
 // short squeeze, slow lower. The wall face and elbows are placed on the rig shapes (rig v2 matches the mesh). Bilateral.

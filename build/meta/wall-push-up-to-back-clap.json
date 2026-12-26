@@ -7,14 +7,6 @@
    "Explosive wall push-up, clap behind the back",
    "Wall clap push-up (behind the back)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21861",
-   "title": "Wall Push-up to Back Clap",
-   "url": "https://gymvisual.com/videos/21861-wall-push-up-to-back-clap-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (pectorals)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21861, Wall Push-up to Back Clap, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21861-wall-push-up-to-back-clap-male.html"
-   },
    {
     "id": "calatayud2015",
     "title": "Calatayud, Borreani, Colado, Martin, Tella and Andersen 2015, bench press and push-up at comparable levels of muscle activity results in similar strength gains (J Strength Cond Res 29(1):246-253; elastic-band push-ups)",

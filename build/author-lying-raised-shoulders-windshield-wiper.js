@@ -1,5 +1,5 @@
-// Lying Raised Shoulders Windshield Wiper (GymVisual #18472; page not readable here, movement from the name and standard
-// coaching). Supine on a mat, arms out to the sides palms down (planted hands), head and shoulders curled up off the mat
+// Lying Raised Shoulders Windshield Wiper.
+// Supine on a mat, arms out to the sides palms down (planted hands), head and shoulders curled up off the mat
 // and held there, straight legs together pointing up. Lower the legs to the right by rolling the pelvis (windshield
 // wiper) while the curled upper back stays put, bring them back through the middle and lower them to the left.
 // Pelvis roll with the upper back locked as author-bent-knee-lying-twist.js (b7-37 makeTwist) on a curled base.

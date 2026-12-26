@@ -227,7 +227,7 @@ function meta(spec) {
     e.kinematics = spec.kin.map(([measure, norm, src = []]) => { for (const s of src) if (!ids.has(s)) throw new Error(`${spec.id}: source ${s}`); return { measure, setup: '', peak: '', norm, sources: src }; });
   }
   if (spec.post) spec.post(m);
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${spec.id}: section symbol`);
   fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), txt);
   delete require.cache[require.resolve(path.join(__dirname, `../meta/${spec.id}.json`))];
@@ -286,14 +286,14 @@ function behindShrug(id, opt = {}) {
 module.exports.behindShrug = behindShrug;
 
 /* ---------------- bar inverted rows (feet on the floor) ---------------- */
-// Compact meta (g3-meta.js) with the GymVisual reference given here (url, number, title).
+// Compact meta (g3-meta.js) with the movement reference reference given here (url, number, title).
 function gmeta(spec, url) {
   const fs = require('fs'), G3M = require('./g3-meta');
-  const num = url.match(/\/(\d+)-/)[1];
+  const num = (url.match(/\/(\d+)-/) || [])[1];
   const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [num, url, spec.name, false] });
   const m = G3M.write(s);
-  m.exercise.reference.listing = 'Video (movement reference only; the page could not be read from this environment (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching)';
-  const txt = JSON.stringify(m, null, 1);
+
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes(String.fromCharCode(0xa7))) throw new Error(`${spec.id}: section symbol`);
   fs.writeFileSync(require('path').join(__dirname, '../meta', `${spec.id}.json`), txt);
   return m;

@@ -1,4 +1,4 @@
-// Dumbbell Lying Pronation (GymVisual #1848; page not readable here, movement from the name and standard coaching): lying
+// Dumbbell Lying Pronation: lying
 // on the left side on a mat, hips and knees bent and stacked, the left hand under the head. The right upper arm rests
 // along the side of the trunk, elbow bent 90 degrees, forearm pointing forward just above horizontal. The right hand holds
 // a light dumbbell near one end, with the long, loaded end on the little-finger side hanging down below the hand (palm
@@ -7,7 +7,7 @@
 // rotKeys, as in the side-lying external rotation).
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-external-rotation', id: 'dumbbell-lying-pronation', name: 'Dumbbell Lying Pronation', url: 'https://gymvisual.com/animated-gifs/1848-dumbbell-lying-pronation.html',
+  base: 'dumbbell-external-rotation', id: 'dumbbell-lying-pronation', name: 'Dumbbell Lying Pronation', url: '',
   aliases: ['Side-lying dumbbell pronation', 'Lying forearm pronation', 'Dumbbell pronation, side lying', 'Lying pronator lift'],
   bodyPart: 'Forearms (pronators)', secondaryBodyParts: ['Wrist flexors'], equipment: ['Dumbbell (held off-centre)', 'Exercise mat'], mechanics: 'Isolation (forearm pronation)', plane: 'Transverse', difficulty: 'Beginner',
   breathing: { pattern: 'Exhale as the loaded end rises, inhale as it lowers.', cadence: 'About 1.6 s up, 0.5 s hold, 2.2 s down' },

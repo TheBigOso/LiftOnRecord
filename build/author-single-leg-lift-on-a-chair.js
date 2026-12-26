@@ -1,4 +1,4 @@
-// Single Leg Lift on a Chair (GymVisual #25375; page not readable here, movement from the name and standard coaching):
+// Single Leg Lift on a Chair:
 // sitting tall near the front of a chair, hands holding the sides of the seat (planted hand contacts), feet flat. Straighten
 // the right knee until the leg is long, then lift the straight leg a few centimetres off the seat (hip flexion), toes up;
 // pause, lower the thigh and bend the knee to set the foot down. The right leg is FK; the left foot stays planted.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'single-leg-lift-on-a-chair', name: 'Single Leg Lift on a Chair', url: 'https://gymvisual.com/videos/25375-single-leg-lift-on-a-chair-male.html',
+  id: 'single-leg-lift-on-a-chair', name: 'Single Leg Lift on a Chair', url: '',
   aliases: ['Seated straight leg raise', 'Seated leg extension and lift', 'Chair leg lift'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (hip flexors)', 'Core'], equipment: ['Chair'],
   mechanics: 'Isolation (knee extension, then hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['quads_r'], synergist: ['hip_flexors_r'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['hamstrings_r'] },

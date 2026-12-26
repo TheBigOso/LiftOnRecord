@@ -1,4 +1,4 @@
-// Spider to Cross Body Plank (GymVisual #23048, page not readable; movement from the name and standard coaching): high
+// Spider to Cross Body Plank: high
 // plank on the hands, body in one line. The right knee is drawn forward and out to the right elbow (spider), back to the
 // plank, then drawn forward and across under the body toward the left elbow (cross-body), and back. Hands and the left foot
 // planted, pelvis still. Built with build/families/b8-25.js plankFlow (as b7-27 spiderPlank). Authored on the right leg.
@@ -9,7 +9,7 @@ const C = require('./families/b8-25');
 const X = require('./families/b6-14');
 const ID = 'spider-to-cross-body-plank';
 const meta = C.spec({
-  id: ID, name: 'Spider to Cross Body Plank', url: 'https://gymvisual.com/videos/23048-spider-to-cross-body-plank-male.html', bodyPart: 'Waist',
+  id: ID, name: 'Spider to Cross Body Plank', url: '', bodyPart: 'Waist',
   aliases: ['Spider plank to cross-body knee', 'Plank knee to same and opposite elbow', 'Spiderman to cross-body plank'], secondary: ['Hips', 'Shoulders'], difficulty: 'Intermediate',
   mechanics: 'Compound (anti-extension and anti-rotation plank with hip flexion)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['core', 'obliques*'], synergist: ['hip_flexors_r', 'serratus*'], stabilizer: ['ant_deltoid*', 'pec*', 'triceps*', 'glute_med_l', 'quads_l'] },

@@ -1,4 +1,4 @@
-// Cable Seated Neck Extension (with head harness) (GymVisual 5429; movement reference only, the page could not be read):
+// Cable Seated Neck Extension (with head harness):
 // seated on the end of a flat bench facing a low pulley, feet flat (planted leg contacts), trunk leaning about 20 degrees
 // forward with both hands resting on the thighs. A head harness (drawn as the gear-pack strap cuff sized as a band round
 // the head, src/gear/attach.js, body-mounted on head_c1 with its D-ring at the front of the forehead) is clipped to the

@@ -11,14 +11,6 @@
       "Tall-kneeling diagonal band lat pulldown",
       "Kneeling single-arm cross-body band pulldown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19218",
-      "title": "Resistance Band Kneeling Cross Body Lat Pulldown",
-      "url": "https://gymvisual.com/videos/19218-resistance-band-kneeling-cross-body-lat-pulldown-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19218, Resistance Band Kneeling Cross Body Lat Pulldown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19218-resistance-band-kneeling-cross-body-lat-pulldown-male.html"
-      },
       {
         "id": "lehman2004",
         "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

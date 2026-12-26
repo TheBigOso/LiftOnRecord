@@ -1,4 +1,4 @@
-// Cable 45 degrees Single Arm Reverse Grip Reverse Fly (GymVisual 24273; movement reference only, page not readable):
+// Cable 45 degrees Single Arm Reverse Grip Reverse Fly:
 // standing with the cable tower 45 degrees to the front-left, the pulley at shoulder height, feet hip width (planted leg
 // contacts), knees soft, left hand on the hip. The right hand holds a D-handle with a reverse (underhand, palm up) grip,
 // reaching across the body toward the pulley. With the elbow soft and fixed, the arm sweeps out and back at shoulder
@@ -11,7 +11,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-45-degrees-single-arm-reverse-grip-reverse-fly';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable 45 degrees Single Arm Reverse Grip Reverse Fly', url: 'https://gymvisual.com/videos/24273-cable-45-degrees-single-arm-reverse-grip-reverse-fly-male.html',
+  id: ID, name: 'Cable 45 degrees Single Arm Reverse Grip Reverse Fly', url: '',
   aliases: ['Single-arm underhand cable reverse fly', 'Cable rear delt fly, supinated, 45 degree set-up', 'One-arm reverse-grip cable rear delt fly'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Transverse', uni: true,

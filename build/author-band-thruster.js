@@ -1,5 +1,5 @@
-// Band Thruster (GymVisual #14457; movement reference only, the page could not be read here, so the movement follows the
-// name and standard coaching): standing on the middle of a band, feet about shoulder width, toes slightly out; one band end
+// Band Thruster:
+// standing on the middle of a band, feet about shoulder width, toes slightly out; one band end
 // in each hand at the front of the shoulders, palms in, elbows forward (one strand per hand, anchored under the ball of its
 // own foot: anchorJoint toe_r / toe_l). Front squat to just below parallel, then one continuous drive: as the legs
 // straighten the hands leave the shoulders and press straight overhead to lockout, then come back to the shoulders before
@@ -64,7 +64,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: ph.lower.start, pose: 'stand' }, {
   { t: 2.12, pose: 'bottomSettle' }, { t: ph.bottom.end, pose: 'bottom' }, { t: 2.5, pose: 'rise50' }, { t: 2.75, pose: 'rise20' }, { t: 2.92, pose: 'p1' }, { t: 3.1, pose: 'p2' }, { t: ph.drive.end, pose: 'lock' },
   { t: ph.lockout.end, pose: 'lockHold' }, { t: 4.1, pose: 'p2' }, { t: 4.45, pose: 'p1' }, { t: ph.return.end, pose: 'stand' }, { t: D, pose: 'stand' }];
 ex.props = B.feetBands();
-X.rebase(ex, meta); ex.exercise.reference.note = K.NOTE;
+X.rebase(ex, meta);
 // strands clear of the body; skipped: the feet (on the band), the hands, and the arms, along which the strand runs in the
 // press as a real band does (the viewer draws straight strands, so they would cut a few cm into the inside of the upper arm
 // as the hands pass the head; legs, trunk and head are checked)

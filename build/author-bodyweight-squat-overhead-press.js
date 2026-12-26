@@ -1,4 +1,4 @@
-// Bodyweight Squat Overhead Press (GymVisual #20502, page not readable; movement from the name and standard coaching): feet
+// Bodyweight Squat Overhead Press: feet
 // about shoulder width, toes slightly out, fists at the front of the shoulders with the palms in and the elbows forward.
 // Squat to just below parallel, stand all the way up, then press both empty hands straight overhead to lockout and bring
 // them back to the shoulders. Built as author-band-squat-to-overhead-press.js (front squat solve, build/families/squat.js)
@@ -10,7 +10,7 @@ const K = require('./families/b4-squats2');
 const C = require('./families/eq-cable');
 const B = require('./families/b5-bandpull');
 const meta = require('./families/b8-25').spec({
-  id: 'bodyweight-squat-overhead-press', name: 'Bodyweight Squat Overhead Press', url: 'https://gymvisual.com/videos/20502-bodyweight-squat-overhead-press-male.html', bodyPart: 'Thighs',
+  id: 'bodyweight-squat-overhead-press', name: 'Bodyweight Squat Overhead Press', url: '', bodyPart: 'Thighs',
   aliases: ['Air squat to overhead reach', 'Bodyweight squat and press', 'Squat to press, no load'], secondary: ['Shoulders', 'Hips'],
   mechanics: 'Compound (squat, then shoulder flexion and elbow extension)',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['ant_deltoid*', 'lat_deltoid*', 'triceps*', 'hamstrings*', 'adductors*'], stabilizer: ['core', 'spinal_extensors*', 'serratus*', 'upper_traps*', 'calves*'] },
@@ -33,7 +33,6 @@ const meta = require('./families/b8-25').spec({
   safety: { cautions: ['Shoulder pain overhead: press only as high as comfortable.'], modify: ['Squat to a box.'], regressions: ['Bodyweight squat.', 'Wall slide.'], progressions: ['Dumbbell thruster.', 'Band squat to overhead press.'] },
   planted: ['leg_r', 'leg_l'], still: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], measure: 'kneeFlexion', camera: 'threeQuarter',
 });
-
 
 const STANCE = +(process.env.ST ?? 12), TOE = +(process.env.TOE ?? 10);
 const WX = +(process.env.WX ?? 3), LZ = +(process.env.LZ ?? 6); // extra lateral offset of the hands (cm) over the dumbbell rack
@@ -60,7 +59,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: ph.lower.start, pose: 'stand' }, {
   { t: 2.12, pose: 'bottomSettle' }, { t: ph.bottom.end, pose: 'bottom' }, { t: 2.5, pose: 'rise50' }, { t: 2.75, pose: 'rise20' }, { t: ph.rise.end, pose: 'stand' },
   { t: 3.3, pose: 'p1' }, { t: 3.55, pose: 'p2' }, { t: ph.press.end, pose: 'lock' }, { t: ph.lockout.end, pose: 'lockHold' }, { t: 4.55, pose: 'p2' }, { t: 4.9, pose: 'p1' }, { t: ph.return.end, pose: 'stand' }, { t: D, pose: 'stand' }];
 ex.props = [];
-ex.exercise.reference.note = K.NOTE;
+
 const H = require('./families/hips'), X = require('./families/b6-14');
 const rep = H.loopReport(ex, { planted: ['leg_r', 'leg_l'] });
 C.limits(poses);

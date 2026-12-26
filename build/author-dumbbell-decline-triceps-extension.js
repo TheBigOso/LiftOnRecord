@@ -1,5 +1,5 @@
-// Dumbbell Decline Triceps Extension (GymVisual #000962; page not readable here, movement from the name and standard
-// coaching): lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a dumbbell in each
+// Dumbbell Decline Triceps Extension:
+// lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a dumbbell in each
 // hand straight up over the shoulders, palms facing. Only the elbows bend: the upper arms stay vertical (elbows pinned),
 // the dumbbells swing down beside the head to about 110 degrees of elbow flexion and back up. Built by
 // g3-benches.declineArms (grip on the forearm arc about the pinned elbow, neutral palms). Bilateral.

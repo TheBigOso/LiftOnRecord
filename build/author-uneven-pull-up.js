@@ -1,4 +1,4 @@
-// Uneven Pull-up (GymVisual #17160; page not readable here, movement from the name and standard coaching): one hand on
+// Uneven Pull-up: one hand on
 // the bar, the other lower. The right hand grips a free-standing pull-up bar overhand; the left hand holds a strap handle
 // (a towel or strap looped over the bar) about 40 cm lower, palm facing in. Pull up mainly with the right arm, the left
 // arm helping from below, until the chin clears the bar; lower to a straight right arm. A step toward the one-arm pull-up.
@@ -13,7 +13,7 @@ const { B, PULL } = F;
 
 const ID = 'uneven-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Uneven Pull-up', url: 'https://gymvisual.com/videos/17160-uneven-pull-up-male.html',
+  id: ID, name: 'Uneven Pull-up', url: '',
   aliases: ['Uneven-grip pull-up', 'Towel-assisted one-arm pull-up', 'Offset pull-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core and obliques'],
   equipment: ['Pull-up bar', 'Strap or towel'], difficulty: 'Advanced', mechanics: 'Compound (asymmetric shoulder extension and adduction, elbow flexion)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['lats_r', 'biceps_r'], synergist: ['lats_l', 'biceps_l', 'rhomboids_midtrap_r', 'post_deltoid_r', 'pec_r', 'forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'triceps_r', 'infraspinatus_r', 'serratus_r'], lengthened: [] },

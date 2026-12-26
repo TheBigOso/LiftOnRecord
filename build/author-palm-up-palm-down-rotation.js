@@ -1,4 +1,4 @@
-// Palm Up - Palm Down Rotation (GymVisual #11810; page not readable here, movement from the name and standard coaching).
+// Palm Up - Palm Down Rotation.
 // Stand tall, feet hip width (both feet planted). Raise the straight arms out to the sides to shoulder height, palms
 // down; turn the palms up to the ceiling and back down three times, the whole arm rotating from the shoulder (about 60
 // degrees of shoulder rotation) with the forearm turning the rest (about 120 degrees, from pronated to supinated), the
@@ -53,6 +53,6 @@ set('Arm rotation', 'setup', `Palms down (palm ${Math.round(palmAng(Wo))}° from
 set('Elbow', 'setup', 'Soft'); set('Elbow', 'peak', `≈${out.ch.elbow_r.flex}° (nearly straight)`);
 set('Trunk', 'setup', 'Tall'); set('Trunk', 'peak', 'Unchanged');
 set('Tempo', 'setup', '1 s to raise the arms'); set('Tempo', 'peak', 'Three palm-up and palm-down turns of 1.6 s, 1 s to lower');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Palm Up - Palm Down Rotation: wrote ${L.write(ex)}  costs ${COST} out=${JSON.stringify(out.ch.shoulder_r)}/${out.ch.wrist_r.pron} up=${JSON.stringify(up.ch.shoulder_r)}/${up.ch.wrist_r.pron} mid=${JSON.stringify(mid.ch.shoulder_r)}/${mid.ch.wrist_r.pron}\n  ${JSON.stringify(rep)} limits ${lim.length}`);
 if (rep.slide > 0.05 || rep.floor < -0.5 || lim.length) { console.error('FAIL palm-up-palm-down-rotation', lim.slice(0, 4)); process.exitCode = 1; }

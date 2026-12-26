@@ -1,4 +1,4 @@
-// Rainbow Side Plank (GymVisual #21865; page not readable here, movement from the name and standard coaching): forearm side
+// Rainbow Side Plank: forearm side
 // plank on the right side (the player mirrors), right elbow under the shoulder, legs straight and stacked, top (left) hand
 // on the hip. The top arm sweeps in a big arc (the rainbow) up past the ceiling and on over the head until it reaches
 // long beyond the head, the hips held high as the side of the body lengthens; short reach, then the arm arcs
@@ -7,7 +7,7 @@
 const F = require('./families/b7-38');
 const { L, V, r1, clone } = F;
 const meta = require('./families/b8-28-meta').derive('star-plank', {
-  id: 'rainbow-side-plank', name: 'Rainbow Side Plank', url: 'https://gymvisual.com/videos/21865-rainbow-side-plank-male.html',
+  id: 'rainbow-side-plank', name: 'Rainbow Side Plank', url: '',
   aliases: ['Side plank arm arc', 'Side plank overhead reach', 'Forearm side plank rainbow reach'],
   ex: { difficulty: 'Intermediate', mechanics: 'Isometric side plank (anti-lateral flexion) with an overhead arc of the top arm', secondaryBodyParts: ['Hips (gluteus medius)', 'Shoulders (both sides)', 'Back (latissimus dorsi, top side)'],
     breathing: { pattern: 'Exhale as the arm arcs over the head, inhale as it returns to the hip.', cadence: 'One breath per arc' },

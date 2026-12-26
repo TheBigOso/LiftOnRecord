@@ -11,14 +11,6 @@
       "Flat bench pullover",
       "DB pullover"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "037512",
-      "title": "Dumbbell Pullover",
-      "url": "https://gymvisual.com/videos/2888-dumbbell-pullover.html",
-      "listing": "Video; data sheet: body part Chest, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -175,11 +167,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #037512, Dumbbell Pullover, video (movement reference)",
-        "url": "https://gymvisual.com/videos/2888-dumbbell-pullover.html"
-      },
       {
         "id": "campos2014",
         "title": "Campos and Silva 2014, comparison of electromyographic activity during the bench press and barbell pullover exercises (Motriz 20(2):200-205)",

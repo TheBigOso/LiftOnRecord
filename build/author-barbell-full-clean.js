@@ -1,4 +1,4 @@
-// Barbell Full Clean (GymVisual #14003; page not readable here, movement from the name and standard coaching): the squat
+// Barbell Full Clean: the squat
 // clean from the floor. Feet hip width, toes out 8 degrees, planted throughout (heels rise in the jump); overhand grip just
 // outside the legs (58 cm between the handle centres). First pull with the back angle held to above the knees; jump with a
 // shrug; pull under fast and catch the bar on the front of the shoulders in a full front squat (hips below the knees,

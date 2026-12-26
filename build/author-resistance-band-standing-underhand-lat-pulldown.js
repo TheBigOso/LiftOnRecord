@@ -1,4 +1,4 @@
-// Resistance Band Standing Underhand Lat Pulldown (GymVisual 25122; movement reference only, page not readable): standing
+// Resistance Band Standing Underhand Lat Pulldown: standing
 // facing a pull-up bar, feet about hip width (planted leg contacts), knees soft. A band is looped over the bar in front of
 // and above the head and held in both hands (two-hand band with one anchor: a strand to each hand), underhand (palms
 // toward the face) with the hands about shoulder width. From the arms long, reaching up and forward toward the bar with the

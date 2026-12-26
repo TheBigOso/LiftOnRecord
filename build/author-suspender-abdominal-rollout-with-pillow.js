@@ -1,5 +1,5 @@
-// Suspender Abdominal Rollout with Pillow (GymVisual #21872; page not readable here, movement from the name and standard
-// coaching): kneeling on a pillow (a soft pad under the knees, toes tucked; planted leg contacts), facing away from a
+// Suspender Abdominal Rollout with Pillow:
+// kneeling on a pillow (a soft pad under the knees, toes tucked; planted leg contacts), facing away from a
 // suspension trainer anchored on a pull-up bar behind and above, handles in front at about chest height with straight
 // arms, hips slightly bent. Lean forward in one line from the knees while the straight arms rise overhead (the handles
 // swing forward and up on the strap arcs about the anchor), hold, then press the handles down to pull back up.

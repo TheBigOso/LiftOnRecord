@@ -1,4 +1,4 @@
-// Isometric Slightly Pistol Squat (GymVisual #21972; page not readable here, movement from the name and standard coaching):
+// Isometric Slightly Pistol Squat:
 // stand on the right foot with the left leg held straight out in front just off the floor and the arms reaching forward;
 // sit the hips back into a shallow pistol (stance knee about 62 degrees), hold it still for 5 s (tiny breathing settles),
 // then stand. The centre of mass stays over the middle of the right foot. Authored on the right leg (the player mirrors).
@@ -46,7 +46,7 @@ set('Stance hip', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`); set
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Free leg', 'setup', `Straight out in front (knee ≈${Math.round(F.kneeOf(Wt, 'l'))}°), foot ${r1(H.bottomOf(Wt, 'foot_l'))} cm up`); set('Free leg', 'peak', `Hip ≈${Math.round(poses.bottom.ch.hip_l.flex)}°, knee ≈${Math.round(F.kneeOf(Wb, 'l'))}°, lowest ${r1(freeMin)} cm off the floor`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '1.5 s down, 5 s hold, 1.2 s up, 0.8 s reset');
-ex.exercise.reference.note = H.NOTE;
+
 const peak = Math.max(F.kneeOf(Wb, 'r'), F.kneeOf(F.fk(poses.settle), 'r'));
 ex.checks.measure = { name: 'kneeFlexion', min: Math.floor(peak - 6), max: Math.ceil(peak + 4) };
 const c1 = com(Wb);

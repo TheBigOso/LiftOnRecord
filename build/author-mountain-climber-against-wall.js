@@ -1,5 +1,5 @@
-// Mountain Climber against Wall (GymVisual #24107, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Standing incline plank: hands on a wall at about chest height, arms straight,
+// Mountain Climber against Wall.
+// Standing incline plank: hands on a wall at about chest height, arms straight,
 // feet back so the body leans in one line (about 24 degrees from vertical). Drive the right knee straight up toward the
 // chest, step it back, then the left knee; two drives per leg per loop at a running rhythm. Hands planted on the wall;
 // each foot is planted (weight 1) while down and released (weight 0) for its drive, channels fitted to the planted leg
@@ -8,7 +8,7 @@ const K = require('./families/b8-24');
 const { L, V, r1, clone, both } = K;
 const ID = 'mountain-climber-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Mountain Climber against Wall', url: 'https://gymvisual.com/videos/24107-mountain-climber-against-wall-male.html',
+  id: ID, name: 'Mountain Climber against Wall', url: '',
   aliases: ['Wall mountain climber', 'Standing incline mountain climber', 'Wall knee drive'], bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors)', 'Shoulders'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (incline plank with alternating knee drives)', plane: 'Sagittal', side: 'bilateral', laterality: 'Bilateral, alternating', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: -40, pitch: 12, label: '3/4' } },

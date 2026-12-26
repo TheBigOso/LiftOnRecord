@@ -1,4 +1,4 @@
-// Incline Dumbbell Front Raise (GymVisual #117612): lying back on the adjustable bench with the back pad at 40 degrees,
+// Incline Dumbbell Front Raise: lying back on the adjustable bench with the back pad at 40 degrees,
 // buttocks in the seat crease, upper back and head on the pad, feet planted (leg contacts). The arms start hanging straight
 // down to the floor beside the bench, palms in (neutral grip, so the plates clear the pad), elbows soft; both arms rise
 // forward in one arc until they point straight up over the shoulders: 2 s up, 0.4 s pause, 2.2 s down. Bilateral, handle

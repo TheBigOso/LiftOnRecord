@@ -1,5 +1,5 @@
-// Kettlebell Glute Bridge (GymVisual #24321; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): lying on the back on a mat, knees bent, feet flat and hip width (planted leg
+// Kettlebell Glute Bridge:
+// lying on the back on a mat, knees bent, feet flat and hip width (planted leg
 // contacts). A kettlebell lies on its side on the belly just above the hips, the handle toward the chest,
 // both hands on the handle holding it in place. Press through the heels and drive the hips up until knees, hips and
 // shoulders line up, squeeze the glutes, lower slowly. Bilateral. Built from the glute bridge author (hip path, planted
@@ -11,7 +11,7 @@ const D = require('./families/b7-09');
 const EQ = require('./families/equip');
 
 const meta = D.mkMeta('glute-bridge', {
-  id: 'kettlebell-glute-bridge', name: 'Kettlebell Glute Bridge', url: 'https://gymvisual.com/videos/24321-kettlebell-glute-bridge-male.html',
+  id: 'kettlebell-glute-bridge', name: 'Kettlebell Glute Bridge', url: '',
   aliases: ['Weighted glute bridge with a kettlebell', 'Kettlebell hip bridge', 'KB glute bridge'],
   exercise: { equipment: ['Kettlebell', 'Exercise mat (optional)'], difficulty: 'Beginner' },
   labels: ['Lie with the bell on the hips', 'Drive the hips up', 'Squeeze at the top', 'Lower slowly', 'Touch down, reset'],

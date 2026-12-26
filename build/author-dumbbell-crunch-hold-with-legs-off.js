@@ -1,4 +1,4 @@
-// Dumbbell Crunch Hold with Legs Off (GymVisual #13321; page not read, movement from the name): supine on a mat with the legs
+// Dumbbell Crunch Hold with Legs Off: supine on a mat with the legs
 // off the floor in a tabletop (hips and knees about 90 degrees, shins level), one dumbbell held by its ends in both hands
 // with straight arms over the chest (b7-14 wheelKey, palms on the plates). Curl the head, shoulders and shoulder blades off
 // the mat, reaching the dumbbell toward the ceiling, hold the crunch for 3 s, then lower with control; the legs stay up.

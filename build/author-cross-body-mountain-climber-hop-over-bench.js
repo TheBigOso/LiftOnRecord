@@ -1,5 +1,5 @@
-// Cross Body Mountain Climber Hop over Bench (GymVisual #23128, page not readable; movement from the name and standard
-// coaching; the reading is flagged as uncertain): an incline plank with the hands on the edge of a 45 cm bench, feet on
+// Cross Body Mountain Climber Hop over Bench:
+// an incline plank with the hands on the edge of a 45 cm bench, feet on
 // their balls on the floor. The right knee drives across the body toward the left elbow (hip flexion with adduction),
 // then the legs switch with a quick hop: the right foot returns as the left knee drives across toward the right elbow;
 // two drives per leg per loop. Hips stay level. Built as author-elevated-mountain-climber-with-hands-on-a-bench.js
@@ -13,7 +13,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'cross-body-mountain-climber-hop-over-bench';
 const meta = G.meta({
-  id: ID, name: 'Cross Body Mountain Climber Hop over Bench', url: 'https://gymvisual.com/videos/23128-cross-body-mountain-climber-hop-over-bench.html',
+  id: ID, name: 'Cross Body Mountain Climber Hop over Bench', url: '',
   aliases: ['Incline cross-body mountain climber', 'Bench cross-body mountain climber', 'Hands-elevated cross mountain climber'], bodyPart: 'Waist', secondary: ['Hip flexors', 'Shoulders'], equipment: ['Flat bench'],
   mechanics: 'Compound (hip flexion with adduction from an incline plank)', plane: 'Transverse', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...G.both('hip_flexors')], synergist: [...G.both('obliques', 'quads')], stabilizer: G.both('ant_deltoid', 'serratus', 'triceps', 'pec', 'glute_max'), lengthened: [] },

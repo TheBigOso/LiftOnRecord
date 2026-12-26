@@ -1,4 +1,4 @@
-// Cable Reverse grip Straight Back Seated High Row (GymVisual #5022, movement reference only; the page could not be read):
+// Cable Reverse grip Straight Back Seated High Row:
 // seated tall on a box facing a pulley set above head height, feet flat on the floor (planted leg contacts), back
 // straight and upright throughout. A straight bar (cable attachment 'bar', 100 cm) is held UNDERHAND (palms up, about
 // 50 cm between the grip points). From the arms long, reaching up toward the pulley with the shoulder blades forward and
@@ -14,7 +14,7 @@ const B = require('./families/b5-cablepull');
 const M = require('./families/b7-05');
 const ID = 'cable-reverse-grip-straight-back-seated-high-row';
 const meta = M.meta({
-  id: ID, name: 'Cable Reverse grip Straight Back Seated High Row', url: 'https://gymvisual.com/videos/5022-cable-reverse-grip-straight-back-seated-high-row.html',
+  id: ID, name: 'Cable Reverse grip Straight Back Seated High Row', url: '',
   aliases: ['Seated underhand high cable row', 'Reverse-grip high-pulley row', 'Seated supinated high row'], bodyPart: 'Back (latissimus dorsi)', secondary: ['Middle back (rhomboids, middle trapezius)', 'Biceps', 'Rear deltoids'], equipment: ['Cable machine (high pulley)', 'Straight bar', 'Box or bench (seat)'],
   mechanics: 'Compound (shoulder extension, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['lats_r', 'lats_l'], synergist: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'biceps_r', 'biceps_l', 'post_deltoid_r', 'post_deltoid_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['lats_r', 'lats_l'] },

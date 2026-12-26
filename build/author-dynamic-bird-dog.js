@@ -1,5 +1,5 @@
-// Dynamic Bird Dog (GymVisual 20161, movement reference only; the page could not be read, so the movement follows the name
-// and standard coaching: bird dog with an elbow-to-knee crunch). All fours; reach the right arm forward and the left leg
+// Dynamic Bird Dog.
+// All fours; reach the right arm forward and the left leg
 // back to level, hold, then round the back and draw the right elbow and left knee together under the body, reach long
 // again and return. Authored with the right arm and left leg (the player mirrors). Pelvis fixed; the support hand and knee
 // stay planted. All-fours base, reach poses and leg level from author-bird-dog.js; the crunch places the elbow and knee at

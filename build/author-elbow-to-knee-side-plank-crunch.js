@@ -1,4 +1,4 @@
-// Elbow to Knee Side Plank Crunch (GymVisual #11214, movement reference only; page not readable here). Forearm side plank
+// Elbow to Knee Side Plank Crunch. Forearm side plank
 // on the right forearm (authored on the right; the player mirrors), feet stacked, left fingertips behind the head with
 // the elbow pointing up. Holding the hips up, draw the top (left) knee forward and up while the trunk curls and turns
 // down toward it so the left elbow meets the left knee in front of the body; return to the straight side plank and
@@ -111,7 +111,6 @@ const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clo
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
 const hipPk = Math.max(...Object.values(poses).map((p) => Math.max(p.ch.hip_r.flex, p.ch.hip_l.flex)));
 ex.checks.measure = { name: 'hipFlexion', min: Math.floor(hipPk) - 4, max: Math.ceil(hipPk) + 4 };
-ex.exercise.reference.note = P.NOTE;
 
 const deg = (v) => `≈${Math.round(v)}°`;
 const Wh = L.fk(poses.c0, contacts), Wc = L.fk(poses.c100, contacts);

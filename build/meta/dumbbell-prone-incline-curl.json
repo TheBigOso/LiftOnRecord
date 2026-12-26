@@ -14,14 +14,6 @@
    "Chest-supported incline curl",
    "Incline prone dumbbell curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "037412",
-   "title": "Dumbbell Prone Incline Curl",
-   "url": "https://gymvisual.com/videos/917-dumbbell-prone-incline-curl.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Bench, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "difficulty": "Intermediate",
   "equipment": [
    "Dumbbell",
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #037412, Dumbbell Prone Incline Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/917-dumbbell-prone-incline-curl.html"
-   },
    {
     "id": "moon2013",
     "title": "Moon, Shin, Kang, Kim, Lee, Park, Kim, Hong, Koo and O'Sullivan 2013, the effect of shoulder flexion angles on the recruitment of upper-extremity muscles during isometric contraction (J Phys Ther Sci 25(10):1299-1301; PMC3820192)",

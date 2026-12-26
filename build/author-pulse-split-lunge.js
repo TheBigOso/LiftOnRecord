@@ -1,4 +1,4 @@
-// Pulse Split Lunge (GymVisual #11916; page not readable here, movement from the name and standard coaching): long split
+// Pulse Split Lunge: long split
 // stance, right foot forward and flat, left heel up on the ball of the foot, hands on hips. Lower into the split lunge until
 // the back knee is just above the floor, then pulse: rise a few centimetres and sink back to the bottom three times without
 // standing up, then drive all the way up. Both feet planted the whole loop. Authored right leg forward (the player mirrors
@@ -9,7 +9,7 @@ const { makeFamily } = require('./families/lunge');
 const P = require('./families/b8-64');
 const ID = 'pulse-split-lunge';
 const meta = P.derive('split-squat', ID, {
-  url: 'https://gymvisual.com/videos/11916-pulse-split-lunge-female.html', name: 'Pulse Split Lunge',
+  url: '', name: 'Pulse Split Lunge',
   aliases: ['Split lunge pulses', 'Pulsing split squat', 'Static lunge pulse'],
   retime: { setup: [0, 0.6], lower: [0.6, 1.8], bottom: [1.8, 4.2], rise: [4.2, 5.1], reset: [5.1, 5.6] },
   labels: { bottom: 'Pulse at the bottom (3 pulses)' },

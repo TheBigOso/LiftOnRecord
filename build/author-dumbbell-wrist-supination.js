@@ -1,4 +1,4 @@
-// Dumbbell Wrist Supination (GymVisual #21906; page not readable here, movement from the name and standard coaching):
+// Dumbbell Wrist Supination:
 // seated on the end of a flat bench, feet flat (planted leg contacts), leaning forward a little, the right forearm resting
 // along the top of the right thigh with the hand just past the knee, a light dumbbell in the right hand. From palm down
 // the forearm turns the palm up (supination) with the elbow and wrist still on the thigh, pauses, and turns back under
@@ -13,7 +13,7 @@ const M = require('./families/b7-05');
 
 const ID = 'dumbbell-wrist-supination';
 const meta = M.meta({
-  id: ID, name: 'Dumbbell Wrist Supination', url: 'https://gymvisual.com/videos/21906-dumbbell-wrist-supination.html',
+  id: ID, name: 'Dumbbell Wrist Supination', url: '',
   aliases: ['Seated dumbbell supination', 'Dumbbell forearm supination', 'Forearm-on-thigh supination', 'Dumbbell forearm rotation, palm up'], bodyPart: 'Forearms (supinators)', secondary: ['Biceps', 'Wrist extensors'], equipment: ['Dumbbell', 'Flat bench'],
   mechanics: 'Isolation (forearm supination)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['forearm_extensors_r', 'biceps_r'], synergist: [], stabilizer: ['forearm_flexors_r', 'triceps_r'], lengthened: [] },

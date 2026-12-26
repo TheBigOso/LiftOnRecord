@@ -1,5 +1,5 @@
-// Seated Alternate In Out Leg Raise on Floor (GymVisual #16973; page not readable here, movement from the name and
-// standard coaching): sitting on a mat leaning back about 30 degrees on the hands (planted behind and outside the hips),
+// Seated Alternate In Out Leg Raise on Floor:
+// sitting on a mat leaning back about 30 degrees on the hands (planted behind and outside the hips),
 // both feet lifted off the floor. The legs work like a slow scissor in the sagittal plane: the right knee pulls in toward
 // the chest while the left leg pushes out long, then they switch; the feet never touch down. Both legs are channel-driven
 // (their floor contacts released after the lean-back setup). Base: b7-29 sitBack (hands planted), as

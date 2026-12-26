@@ -10,14 +10,6 @@
       "Lying flutter kicks",
       "Scissor flutters"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "045912",
-      "title": "Flutter Kicks",
-      "url": "https://gymvisual.com/videos/14581-flutter-kicks.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors) and waist",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #045912, Flutter Kicks, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14581-flutter-kicks.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

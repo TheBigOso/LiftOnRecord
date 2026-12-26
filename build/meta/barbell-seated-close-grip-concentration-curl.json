@@ -7,14 +7,6 @@
    "Close-grip seated barbell curl, elbows on thighs",
    "Seated close-grip concentration curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "921",
-   "title": "Barbell Seated Close grip Concentration Curl",
-   "url": "https://gymvisual.com/videos/921-barbell-seated-close-grip-concentration-curl.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Biceps",
   "secondaryBodyParts": [
@@ -190,11 +182,6 @@
    "post_deltoid_l": "Keeps the upper arms hanging still."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #921, Barbell Seated Close grip Concentration Curl, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/921-barbell-seated-close-grip-concentration-curl.html"
-   },
    {
     "id": "ace2014",
     "title": "Young, Porcari, Camic, Kovacs and Foster 2014, ACE-sponsored EMG study of eight biceps exercises, University of Wisconsin-La Crosse (ACE ProSource, August 2014)",

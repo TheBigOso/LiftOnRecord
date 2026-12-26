@@ -5,7 +5,7 @@ const S = [];
 const add = (src, o) => S.push([src, o]);
 
 add('dumbbell-prone-incline-curl', {
-  id: 'dumbbell-prone-incline-twist-curl', name: 'Dumbbell Prone Incline Twist Curl', url: 'https://gymvisual.com/videos/19834-dumbbell-prone-incline-twist-curl.html',
+  id: 'dumbbell-prone-incline-twist-curl', name: 'Dumbbell Prone Incline Twist Curl', url: '',
   aliases: ['Prone incline supinating curl', 'Chest-supported twist curl', 'Incline prone hammer-to-supinated curl'],
   interp: 'authored as the prone incline curl starting from a neutral (palms-in) grip and turning the palms up during the curl',
   cues: ['Set the back pad to about 45 degrees. Lie chest-down on it with the chin just over the top, feet on the floor behind, arms hanging straight down, palms facing each other.',
@@ -18,7 +18,7 @@ add('dumbbell-prone-incline-curl', {
 });
 
 add('dumbbell-lying-biceps-curl', {
-  id: 'dumbbell-lying-wide-curl', name: 'Dumbbell Lying Wide Curl', url: 'https://gymvisual.com/animated-gifs/3599-dumbbell-lying-wide-curl.html',
+  id: 'dumbbell-lying-wide-curl', name: 'Dumbbell Lying Wide Curl', url: '',
   aliases: ['Lying wide-arm dumbbell curl', 'Supine wide curl', 'Flat bench wide lying curl'],
   interp: 'authored as the supine flat-bench curl with the upper arms hanging out wide to the sides (well abducted) below the bench line',
   cues: ['Lie on your back on a flat bench, feet flat on the floor. Let the arms hang down and well out to the sides below the bench, palms up toward the ceiling.',
@@ -41,11 +41,11 @@ const TWF = (incline) => ({
   mistakes: [['Turning the fly into a press (elbows bending and straightening)', 'Fix a soft bend in the elbows and keep it all the way down and up.'], ['Twisting with the wrists only', 'Let the whole forearm and upper arm turn smoothly through the arc; keep the wrists straight.'], ['Lowering too far', 'Stop when the upper arms are about level with the bench.'], ['Too heavy a weight', 'Use a much lighter dumbbell than for a press.']],
   mod: (m) => { m.exercise.kinematics.find((k) => k.measure.startsWith('Grip')).norm = 'Palms toward the feet at the top, turning to palms up in the stretch (the twist; clinical opinion, as the decline twist fly in this library)'; m.guides[0].label = 'Wide arc with a twist, elbows fixed'; },
 });
-add('dumbbell-fly', Object.assign(TWF(false), { id: 'dumbbell-twisted-fly', name: 'Dumbbell Twisted Fly', url: 'https://gymvisual.com/animated-gifs/12128-dumbbell-twisted-fly.html' }));
-add('incline-dumbbell-fly', Object.assign(TWF(true), { id: 'dumbbell-incline-twisted-flyes', name: 'Dumbbell Incline Twisted Flyes', url: 'https://gymvisual.com/animated-gifs/1832-dumbbell-incline-twisted-flyes.html' }));
+add('dumbbell-fly', Object.assign(TWF(false), { id: 'dumbbell-twisted-fly', name: 'Dumbbell Twisted Fly', url: '' }));
+add('incline-dumbbell-fly', Object.assign(TWF(true), { id: 'dumbbell-incline-twisted-flyes', name: 'Dumbbell Incline Twisted Flyes', url: '' }));
 
 add('hyght-dumbbell-fly', {
-  id: 'dumbbell-seated-hyght-fly', name: 'Dumbbell Seated Hyght Fly', url: 'https://gymvisual.com/videos/22985-dumbbell-seated-hyght-fly.html',
+  id: 'dumbbell-seated-hyght-fly', name: 'Dumbbell Seated Hyght Fly', url: '',
   aliases: ['Seated Hyght fly', 'Seated palms-up V raise', 'Upright supinated V fly'],
   bodyPart: 'Shoulders (front and middle deltoid)', secondaryBodyParts: ['Upper chest (clavicular pectoralis)', 'Upper trapezius and serratus anterior', 'Biceps'],
   interp: 'authored seated on an adjustable bench with the back pad near upright (80 degrees): palms up, arms from out to the sides at shoulder level up and in to a V overhead, in front of the face',
@@ -66,7 +66,7 @@ add('hyght-dumbbell-fly', {
 });
 
 add('dumbbell-prone-w-raise', {
-  id: 'dumbbell-rear-delt-fly-45-degrees', name: 'Dumbbell Rear Delt Fly (45 degrees)', url: 'https://gymvisual.com/animated-gifs/12440-dumbbell-rear-delt-fly-45-degrees.html',
+  id: 'dumbbell-rear-delt-fly-45-degrees', name: 'Dumbbell Rear Delt Fly (45 degrees)', url: '',
   aliases: ['Chest-supported rear delt fly', 'Incline prone reverse fly', '45-degree incline rear delt raise'],
   bodyPart: 'Shoulders (posterior deltoid)', secondaryBodyParts: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff (infraspinatus, teres minor)'],
   mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse',
@@ -91,7 +91,7 @@ add('dumbbell-prone-w-raise', {
 });
 
 add('dumbbell-rear-delt-fly', {
-  id: 'dumbbell-rotation-reverse-fly', name: 'Dumbbell Rotation Reverse Fly', url: 'https://gymvisual.com/animated-gifs/1887-dumbbell-rotation-reverse-fly.html',
+  id: 'dumbbell-rotation-reverse-fly', name: 'Dumbbell Rotation Reverse Fly', url: '',
   aliases: ['Rotating reverse fly', 'Bent-over reverse fly with rotation', 'Pronated-to-neutral rear delt fly'],
   interp: 'authored as the bent-over reverse fly starting with the palms facing back (handles in line) and rotating the forearms through the sweep so the palms face the floor, thumbs toward the head, at the top',
   cues: ['Feet hip width, knees soft, hinge at the hips until the trunk is nearly parallel to the floor with a flat back. Dumbbells hang under the shoulders, palms facing back, handles in line.',
@@ -104,7 +104,7 @@ add('dumbbell-rear-delt-fly', {
 });
 
 add('dumbbell-alternate-shoulder-press', {
-  id: 'dumbbell-half-kneeling-filly-press', name: 'Dumbbell Half Kneeling Filly Press', url: 'https://gymvisual.com/videos/25623-dumbbell-half-kneeling-filly-press.html',
+  id: 'dumbbell-half-kneeling-filly-press', name: 'Dumbbell Half Kneeling Filly Press', url: '',
   aliases: ['Half-kneeling alternating dumbbell press', 'Filly press (half kneeling)', 'Half-kneeling one-up one-down press'],
   equipment: ['Dumbbell', 'Mat (knee pad)'], secondaryBodyParts: ['Triceps', 'Core (anti-lateral flexion)', 'Glutes (half-kneeling hip)'],
   interp: 'authored half kneeling (right knee down on a pad, left foot forward), both dumbbells racked at the shoulders; one arm presses while the other holds at the shoulder, then the other arm (the filly press)',
@@ -130,7 +130,7 @@ add('dumbbell-alternate-shoulder-press', {
 });
 
 add('dumbbell-front-raise-shoulders-press-combo', {
-  id: 'dumbbell-standing-hammer-curl-to-press', name: 'Dumbbell Standing Hammer Curl to Press', url: 'https://gymvisual.com/videos/17823-dumbbell-standing-hammer-curl-to-press.html',
+  id: 'dumbbell-standing-hammer-curl-to-press', name: 'Dumbbell Standing Hammer Curl to Press', url: '',
   aliases: ['Hammer curl and press', 'Neutral-grip curl to overhead press', 'Dumbbell hammer curl press combo'],
   bodyPart: 'Shoulders (anterior and middle deltoid)', secondaryBodyParts: ['Biceps and brachioradialis', 'Triceps', 'Upper trapezius'],
   mechanics: 'Compound combo (hammer curl, then a neutral-grip overhead press)',
@@ -155,7 +155,7 @@ add('dumbbell-front-raise-shoulders-press-combo', {
 });
 
 add('flutter-kicks', {
-  id: 'weighted-dumbbell-flutter-kick', name: 'Weighted Dumbbell Flutter Kick', url: 'https://gymvisual.com/videos/25620-weighted-dumbbell-flutter-kick-female.html',
+  id: 'weighted-dumbbell-flutter-kick', name: 'Weighted Dumbbell Flutter Kick', url: '',
   aliases: ['Dumbbell flutter kicks', 'Flutter kicks holding a dumbbell overhead', 'Weighted lying flutter kick'],
   equipment: ['Dumbbell', 'Exercise mat (optional)'], secondaryBodyParts: ['Core', 'Shoulders (isometric hold)'], difficulty: 'Intermediate',
   interp: 'authored lying on the back holding one dumbbell by its ends in both hands with straight arms over the chest while the legs flutter',
@@ -175,7 +175,7 @@ add('flutter-kicks', {
 });
 
 add('medicine-ball-crunch', {
-  id: 'dumbbell-crunch-hold-with-legs-off', name: 'Dumbbell Crunch Hold with Legs Off', url: 'https://gymvisual.com/videos/13321-dumbbell-crunch-hold-with-legs-off.html',
+  id: 'dumbbell-crunch-hold-with-legs-off', name: 'Dumbbell Crunch Hold with Legs Off', url: '',
   aliases: ['Weighted crunch hold, legs up', 'Dumbbell tabletop crunch hold', 'Isometric dumbbell crunch with legs raised'],
   equipment: ['Dumbbell', 'Mat'], difficulty: 'Intermediate', mechanics: 'Isometric (trunk flexion hold, hips held flexed)',
   interp: 'authored supine with the legs off the floor in a tabletop (hips and knees about 90 degrees), one dumbbell held by its ends over the chest on straight arms; curl up and hold the crunch, then lower',
@@ -201,7 +201,7 @@ add('medicine-ball-crunch', {
 });
 
 add('medicine-ball-crunch', {
-  id: 'dumbbell-crunch-up', name: 'Dumbbell Crunch-up', url: 'https://gymvisual.com/animated-gifs/12332-dumbbell-crunch-up.html',
+  id: 'dumbbell-crunch-up', name: 'Dumbbell Crunch-up', url: '',
   aliases: ['Dumbbell reach crunch', 'Straight-arm dumbbell crunch', 'Weighted crunch-up'],
   equipment: ['Dumbbell', 'Mat'],
   interp: 'authored supine with the knees bent and the feet flat, one dumbbell held by its ends over the chest on straight arms; curl up pushing the dumbbell toward the ceiling, lower with control',
@@ -223,7 +223,7 @@ add('medicine-ball-crunch', {
 });
 
 add('dumbbell-russian-twist-with-legs-floor-off', {
-  id: 'dumbbell-seated-tuck-twisting-crunch-on-floor', name: 'Dumbbell Seated Tuck Twisting Crunch on Floor', url: 'https://gymvisual.com/animated-gifs/12336-dumbbell-seated-tuck-twisting-crunch-on-floor.html',
+  id: 'dumbbell-seated-tuck-twisting-crunch-on-floor', name: 'Dumbbell Seated Tuck Twisting Crunch on Floor', url: '',
   aliases: ['Dumbbell seated tuck crunch with twist', 'Weighted seated knee tuck and twist', 'Seated twisting tuck-up with dumbbell'],
   bodyPart: 'Waist (abdominals and obliques)', secondaryBodyParts: ['Hip flexors', 'Obliques'], mechanics: 'Compound core (trunk flexion with rotation, hip flexion)', plane: 'Multiplanar', difficulty: 'Intermediate',
   interp: 'authored seated on the floor, leaning back with the feet off the floor, one dumbbell held by its ends at the chest: the knees tuck in while the trunk comes up to meet them and turns the dumbbell to one side, then the legs extend and the trunk leans back again; alternate sides',
@@ -241,7 +241,7 @@ add('dumbbell-russian-twist-with-legs-floor-off', {
 });
 
 add('lying-raised-shoulders-windshield-wiper', {
-  id: 'dumbbell-floor-wiper', name: 'Dumbbell Floor Wiper', url: 'https://gymvisual.com/animated-gifs/10918-dumbbell-floor-wiper.html',
+  id: 'dumbbell-floor-wiper', name: 'Dumbbell Floor Wiper', url: '',
   aliases: ['Floor wipers with a dumbbell', 'Dumbbell windshield wiper (arms locked out)', 'Lying dumbbell floor wiper'],
   equipment: ['Dumbbell', 'Mat'], secondaryBodyParts: ['Hips (hip flexors)', 'Shoulders and triceps (holding the dumbbell)'],
   interp: 'authored lying on the back with one dumbbell held by its ends on straight arms over the chest (the floor wiper usually done with a barbell pressed up), straight legs pointing up and sweeping side to side by rolling the pelvis while the upper back stays flat',
@@ -263,7 +263,7 @@ add('lying-raised-shoulders-windshield-wiper', {
 });
 
 add('band-decline-sit-up', {
-  id: 'single-dumbbell-decline-overhead-sit-up', name: 'Single Dumbbell Decline Overhead Sit-up', url: 'https://gymvisual.com/animated-gifs/11535-single-dumbbell-decline-overhead-sit-up.html',
+  id: 'single-dumbbell-decline-overhead-sit-up', name: 'Single Dumbbell Decline Overhead Sit-up', url: '',
   aliases: ['Decline sit-up with a dumbbell overhead', 'Weighted overhead decline sit-up', 'Decline straight-arm overhead sit-up'],
   equipment: ['Dumbbell', 'Decline bench'], difficulty: 'Advanced', secondaryBodyParts: ['Hip flexors', 'Obliques', 'Shoulders (holding the dumbbell overhead)'],
   interp: 'authored on a 25-degree decline bench with the feet hooked, one dumbbell held by its ends on straight arms overhead in line with the trunk throughout the sit-up',
@@ -287,7 +287,7 @@ add('band-decline-sit-up', {
 });
 
 add('dumbbell-power-clean', {
-  id: 'dumbbell-single-power-clean', name: 'Dumbbell Single Power Clean', url: 'https://gymvisual.com/videos/11830-dumbbell-single-power-clean.html',
+  id: 'dumbbell-single-power-clean', name: 'Dumbbell Single Power Clean', url: '',
   aliases: ['Single-arm dumbbell power clean', 'One-arm DB power clean', 'Dumbbell one-hand clean from the floor'],
   laterality: 'Unilateral', authoredSide: 'right', secondaryBodyParts: ['Shoulders and upper back (traps)', 'Lower back', 'Obliques (one-sided load)', 'Calves', 'Forearms (grip)'],
   interp: 'authored with one dumbbell in the right hand starting on the floor beside the right foot, the free arm relaxed at the side; caught on the right shoulder in a quarter squat',
@@ -312,7 +312,7 @@ add('dumbbell-power-clean', {
 });
 
 add('dumbbell-lying-rear-delt-row', {
-  id: 'dumbbell-lying-close-grip-parallel-row-on-rack', name: 'Dumbbell Lying Close Grip Parallel Row on Rack', url: 'https://gymvisual.com/animated-gifs/12200-dumbbell-lying-close-grip-parallel-row-on-rack.html',
+  id: 'dumbbell-lying-close-grip-parallel-row-on-rack', name: 'Dumbbell Lying Close Grip Parallel Row on Rack', url: '',
   aliases: ['Prone neutral-grip dumbbell row', 'Chest-supported close-grip dumbbell row', 'Lying parallel-grip row on a high bench'],
   bodyPart: 'Back (lats and mid back)', secondaryBodyParts: ['Upper back (rhomboids, middle trapezius)', 'Rear deltoid', 'Biceps'], mechanics: 'Compound (shoulder extension and elbow flexion)', plane: 'Sagittal',
   equipment: ['Dumbbell', 'Flat bench (raised, as on a rack)'],
@@ -335,7 +335,7 @@ add('dumbbell-lying-rear-delt-row', {
 });
 
 add('dumbbell-lunge', {
-  id: 'dumbbell-contralateral-forward-lunge', name: 'Dumbbell Contralateral Forward Lunge', url: 'https://gymvisual.com/animated-gifs/7916-dumbbell-contralateral-forward-lunge.html',
+  id: 'dumbbell-contralateral-forward-lunge', name: 'Dumbbell Contralateral Forward Lunge', url: '',
   aliases: ['Offset-load forward lunge', 'Single dumbbell contralateral lunge', 'Opposite-hand dumbbell forward lunge'],
   equipment: ['Dumbbell'], laterality: 'Unilateral (authored with the right leg forward)', secondaryBodyParts: ['Glutes (glute medius)', 'Obliques (offset load)', 'Hamstrings', 'Calves'],
   interp: 'authored as the forward lunge with one dumbbell in the hand opposite the front leg (right leg forward, dumbbell in the left hand)',
@@ -356,7 +356,7 @@ add('dumbbell-lunge', {
 });
 
 add('dumbbell-lunge', {
-  id: 'dumbbell-forward-lunge-triceps-extension', name: 'Dumbbell Forward Lunge Triceps Extension', url: 'https://gymvisual.com/animated-gifs/3744-dumbbell-forward-lunge-triceps-extension.html',
+  id: 'dumbbell-forward-lunge-triceps-extension', name: 'Dumbbell Forward Lunge Triceps Extension', url: '',
   aliases: ['Forward lunge with overhead triceps extension', 'Lunge and overhead extension combo', 'Dumbbell lunge to French press'],
   bodyPart: 'Upper arms (triceps)', secondaryBodyParts: ['Thighs (quadriceps)', 'Glutes', 'Core'], equipment: ['Dumbbell'], mechanics: 'Compound combo (forward lunge, then an overhead elbow extension in the bottom position)', difficulty: 'Intermediate',
   interp: 'authored holding one dumbbell overhead in both hands under the top plate: step into a forward lunge with the arms straight overhead, do one overhead triceps extension in the bottom position, then push back to standing',
@@ -382,7 +382,7 @@ add('dumbbell-lunge', {
 });
 
 add('dumbbell-lateral-raise', {
-  id: 'strongman-crucifix-hold', name: 'StrongMan Crucifix Hold', url: 'https://gymvisual.com/videos/25702-strongman-crucifix-hold.html',
+  id: 'strongman-crucifix-hold', name: 'StrongMan Crucifix Hold', url: '',
   aliases: ['Crucifix hold', 'Dumbbell crucifix hold', 'Strongman iron cross hold (lateral)'],
   type: 'Strength (isometric)', bodyPart: 'Shoulders (lateral deltoid)', secondaryBodyParts: ['Upper trapezius', 'Rotator cuff', 'Grip and core'], mechanics: 'Isometric (shoulder abduction hold)', difficulty: 'Advanced',
   interp: 'authored standing with a dumbbell in each hand: raise the straight arms out to the sides to shoulder height (palms down) and hold them there as long as possible, the strongman crucifix event done with dumbbells instead of hammers or axes',
@@ -404,7 +404,7 @@ add('dumbbell-lateral-raise', {
 });
 
 add('dumbbell-staggered-stance-romanian-deadlift', {
-  id: 'dumbbell-single-leg-deadlift-with-stepbox-support', name: 'Dumbbell Single Leg Deadlift with Stepbox Support', url: 'https://gymvisual.com/animated-gifs/8034-dumbbell-single-leg-deadlift-with-stepbox-support.html',
+  id: 'dumbbell-single-leg-deadlift-with-stepbox-support', name: 'Dumbbell Single Leg Deadlift with Stepbox Support', url: '',
   aliases: ['Rear-foot-supported single leg deadlift', 'Single leg RDL with the back foot on a step', 'Step-supported single leg dumbbell deadlift'],
   equipment: ['Dumbbell', 'Step box'], laterality: 'Unilateral (the front leg works; the back foot rests on a step for balance)',
   interp: 'authored as a single leg deadlift on the right leg with the ball of the left foot resting on a 20 cm step box behind for support, a dumbbell in each hand in front of the thighs',

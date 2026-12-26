@@ -1,4 +1,4 @@
-// Crunch with the hands overhead (GymVisual #026712, Crunch (hands overhead)). Bilateral: supine on a mat, knees bent
+// Crunch with the hands overhead. Bilateral: supine on a mat, knees bent
 // about 90 degrees with the feet flat (planted), arms straight overhead beside the ears, hands close together. Curl the
 // head, shoulders and shoulder blades off the mat while the arms stay in line with the upper trunk (the long lever makes
 // it harder than a crunch with the hands behind the head), squeeze, then lower: shoulder blades first, head last.

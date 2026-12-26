@@ -1,4 +1,4 @@
-// Dumbbell Bench Press (GymVisual #028912): lying on a flat bench, glutes on the seat and the upper back and head on the pad,
+// Dumbbell Bench Press: lying on a flat bench, glutes on the seat and the upper back and head on the pad,
 // feet planted (leg contacts, constant targets). A dumbbell in each hand (handle grip, palms toward the feet). From straight
 // arms over the shoulders the dumbbells lower beside the chest with the elbows about 55 degrees from the trunk and the
 // forearms vertical, pause, then press up and slightly in. Bilateral; the left arm mirrors the right. Family b3-chest.js.

@@ -1,4 +1,4 @@
-// Air Bike / bicycle crunch (GymVisual #000312). Bilateral: supine, fingertips behind the head with elbows wide, head and
+// Air Bike / bicycle crunch. Bilateral: supine, fingertips behind the head with elbows wide, head and
 // shoulder blades curled off the mat. Pedal the legs while the trunk turns: right elbow toward the left knee as the right
 // leg straightens, then the left elbow toward the right knee. Two full alternations per loop. Pelvis stays on the mat.
 const L = require('./lib');

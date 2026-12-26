@@ -1,10 +1,10 @@
-// Dumbbell One Arm Standing Hammer Curl (GymVisual #21908, page not readable here: movement from the name and standard
-// coaching). Standing, one dumbbell in the right hand with a neutral grip (thumb up) the whole way; the arm curls with
+// Dumbbell One Arm Standing Hammer Curl.
+// Standing, one dumbbell in the right hand with a neutral grip (thumb up) the whole way; the arm curls with
 // the elbow by the side, short squeeze, slow lower. The free arm hangs relaxed. Authored on the right.
 const B = require('./families/b8-44');
 const { C, M } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-standing-hammer-curl', name: 'Dumbbell One Arm Standing Hammer Curl', url: 'https://gymvisual.com/videos/21908-dumbbell-one-arm-standing-hammer-curl.html',
+  id: 'dumbbell-one-arm-standing-hammer-curl', name: 'Dumbbell One Arm Standing Hammer Curl', url: '',
   aliases: ['Single-arm hammer curl', 'One-arm neutral-grip curl', 'Unilateral standing hammer curl'],
   bodyPart: 'Upper arms (brachialis, biceps)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

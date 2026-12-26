@@ -1,5 +1,5 @@
-// Lever Ab Coaster Crunch (GymVisual 18105; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): on an ab coaster style machine the athlete kneels on a carriage seat, leaning forward
+// Machine Ab Coaster Crunch:
+// on an ab coaster style machine the athlete kneels on a carriage seat, leaning forward
 // with the forearms on arm pads and the hands on the handles, so the upper trunk stays still. Curling the pelvis under
 // and drawing the knees up toward the chest drives the carriage up its curved track; then the knees lower back under
 // control. Here the curved track is a carriage pad on a lever arm swinging about a pivot fitted to the knees' path (prop
@@ -11,7 +11,7 @@ const B7 = require('./families/b7-03');
 const ID = 'lever-ab-coaster-crunch';
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = B7.meta({
-  id: ID, name: 'Lever Ab Coaster Crunch', url: B7.gv(ID, 18105), aliases: ['Ab coaster', 'Ab coaster machine crunch', 'Kneeling ab coaster knee raise'],
+  id: ID, name: 'Machine Ab Coaster Crunch', url: B7.gv(ID, 18105), aliases: ['Ab coaster', 'Ab coaster machine crunch', 'Kneeling ab coaster knee raise'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors', 'Obliques'], equipment: ['Lever (ab coaster machine)'], difficulty: 'Beginner',
   mechanics: 'Compound (hip flexion with posterior pelvic tilt and lumbar flexion, reverse-crunch pattern)', laterality: 'Bilateral, symmetric',
   muscles: { target: ['core'], synergist: ['hip_flexors*', 'obliques*'], stabilizer: ['lats*', 'triceps*', 'forearm_flexors*', 'serratus*'] },
@@ -43,4 +43,4 @@ set('Pelvis and low back', 'setup', 'Neutral'); set('Pelvis and low back', 'peak
 set('Upper trunk', 'setup', 'Forearms on the pads, hands on the handles'); set('Upper trunk', 'peak', 'Unchanged (fixed in space)');
 set('Carriage', 'setup', `Knees on the carriage; arc pivot ${Math.round(piv[0] - Wst.knee_r.p[0])} cm ahead of and ${Math.round(piv[1] - Wst.knee_r.p[1])} cm above the knees`); set('Carriage', 'peak', `Swings ${Math.abs(A1)}°, knees ${Math.round(Wpk.knee_r.p[1] - Wst.knee_r.p[1])} cm higher`);
 set('Tempo', 'setup', 'Pause 0.6 s'); set('Tempo', 'peak', '1.3 s up, 0.4 s hold, 2 s down');
-console.log(`Lever Ab Coaster Crunch: wrote ${L.write(ex)}\n  piv ${piv} fit ${r1(fitW)} A1 ${A1} costs ${Math.max(...costs)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);
+console.log(`Machine Ab Coaster Crunch: wrote ${L.write(ex)}\n  piv ${piv} fit ${r1(fitW)} A1 ${A1} costs ${Math.max(...costs)}\n  ${JSON.stringify({ floor: rep.floor, arms: rep.arms, clear: rep.clear })}`);

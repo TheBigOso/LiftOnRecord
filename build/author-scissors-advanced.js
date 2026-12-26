@@ -1,5 +1,5 @@
-// Scissors (advanced) (GymVisual #12861; page not readable here, movement from the name and standard coaching, read as
-// the hips-lifted scissor of the Pilates repertoire, kept on the mat-supported version): supine, arms by the sides palms
+// Scissors (advanced):
+// supine, arms by the sides palms
 // down (planted hands), legs straight up to vertical. Curl the pelvis up off the mat (posterior tilt about a locked upper
 // back) and hold it there while the straight legs scissor: one leg reaches over toward the face as the other lowers
 // toward the floor, then they switch, three times; roll the pelvis down and lower the legs. Bilateral, alternating.

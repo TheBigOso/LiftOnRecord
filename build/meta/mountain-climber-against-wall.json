@@ -7,14 +7,6 @@
    "Standing incline mountain climber",
    "Wall knee drive"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24107",
-   "title": "Mountain Climber against Wall",
-   "url": "https://gymvisual.com/videos/24107-mountain-climber-against-wall-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24107, Mountain Climber against Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24107-mountain-climber-against-wall-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

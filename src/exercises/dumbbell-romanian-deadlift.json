@@ -11,14 +11,6 @@
       "DB Romanian deadlift",
       "Dumbbell stiff-leg deadlift (soft knees)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "145912",
-      "title": "Dumbbell Romanian Deadlift",
-      "url": "https://gymvisual.com/videos/2962-dumbbell-romanian-deadlift.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings) and hips",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #145912, Dumbbell Romanian Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/2962-dumbbell-romanian-deadlift.html"
-      },
       {
         "id": "mccurdy2025",
         "title": "McCurdy & Koldenhoven 2025, comparison of muscle activation and range of motion between the traditional and landmine Romanian deadlift (Int J Strength Cond 5(1))",

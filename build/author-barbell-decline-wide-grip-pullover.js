@@ -1,5 +1,5 @@
-// Barbell Decline Wide Grip Pullover (GymVisual #22759; page not readable here, movement from the name and standard
-// coaching): lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a light barbell
+// Barbell Decline Wide Grip Pullover:
+// lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a light barbell
 // held with straight arms over the chest, overhand with a wide grip (grip points 70 cm apart, well outside the shoulders).
 // The bar travels in an arc over and past the head, arms nearly straight (small fixed elbow bend), until the arms are
 // about level with the floor, then back over the chest. Built by g3-benches.declineArms (both hands on the bar at a

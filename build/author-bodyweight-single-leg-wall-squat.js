@@ -1,5 +1,5 @@
-// Bodyweight Single Leg Wall Squat (GymVisual #10139, animated GIF; page not readable here, movement from the name and
-// standard coaching): back flat against a wall, the right foot planted about 34 cm out from it, the left leg held straight
+// Bodyweight Single Leg Wall Squat:
+// back flat against a wall, the right foot planted about 34 cm out from it, the left leg held straight
 // out in front (hip flexed about 70 degrees, knee nearly straight), hands on the hips. Slide down the wall on the right leg
 // to a half squat (knee about 65 degrees), pause, slide back up. The wall squat builder (b7-33-wall wallHalfSquat, the
 // pelvis moving straight down the wall) with the left leg released from its contact and held by its channels.
@@ -12,7 +12,7 @@ const Wl = require('./families/b7-33-wall');
 const P = require('./families/b8-56');
 const HF = +(process.env.HF ?? 70), KF = +(process.env.KF ?? 6);
 const m = P.meta({
-  id: 'bodyweight-single-leg-wall-squat', name: 'Bodyweight Single Leg Wall Squat', url: 'https://gymvisual.com/animated-gifs/10139-bodyweight-single-leg-wall-squat.html',
+  id: 'bodyweight-single-leg-wall-squat', name: 'Bodyweight Single Leg Wall Squat', url: '',
   aliases: ['Single-leg wall slide', 'One-leg wall squat', 'Wall-supported single-leg squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight', 'Wall'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip and knee), single leg', laterality: 'Unilateral', side: 'right',

@@ -1,5 +1,5 @@
-// Criss Cross Arms Prayer Push (GymVisual #18299, page not readable; movement from the name and the neighbouring standing
-// bodyweight chest drills in the same series): standing tall, feet hip width (planted leg contacts), palms pressed together
+// Criss Cross Arms Prayer Push:
+// standing tall, feet hip width (planted leg contacts), palms pressed together
 // in front of the chest (prayer). Push the joined hands straight forward to arm length, open the arms a little and scissor
 // them across each other at chest height (right over, then left over), bring the palms back together in front and draw them
 // back to the chest. Bilateral: the prayer keys are solved on the right arm and copied; in the crosses each arm is solved on
@@ -10,7 +10,7 @@ const S = require('./families/b7-25');
 
 const ID = 'criss-cross-arms-prayer-push';
 const meta = S.spec({
-  id: ID, name: 'Criss Cross Arms Prayer Push', url: 'https://gymvisual.com/videos/18299-criss-cross-arms-prayer-push-male.html',
+  id: ID, name: 'Criss Cross Arms Prayer Push', url: '',
   aliases: ['Prayer push with arm scissors', 'Scissor arms palm press', 'Criss-cross prayer press'], secondary: ['Shoulders', 'Upper Arms'], plane: 'Multiplanar',
   mechanics: 'Compound (palm squeeze press, then horizontal adduction crosses)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'lat_deltoid*', 'core', 'forearm_flexors*'] },

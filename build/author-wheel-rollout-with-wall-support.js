@@ -1,5 +1,5 @@
-// Wheel Rollout with Wall Support (GymVisual 15546, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Kneeling on a thin mat facing a wall, knees about hip width, toes tucked; an ab
+// Wheel Rollout with Wall Support.
+// Kneeling on a thin mat facing a wall, knees about hip width, toes tucked; an ab
 // wheel on the floor in front, hands on its handles under the shoulders, arms straight. Brace and roll the wheel forward:
 // the thighs tilt forward about the planted knees, the hips open and the trunk lowers while the straight arms reach in
 // front, until the wheel meets the wall, which limits the range; pull it back to the start. The wheel stays on the floor

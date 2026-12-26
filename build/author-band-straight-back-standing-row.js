@@ -1,5 +1,5 @@
-// Band Straight Back Standing Row (GymVisual 2405, animated GIF; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching). Standing tall facing a rack, feet hip width, knees soft (planted
+// Band Straight Back Standing Row.
+// Standing tall facing a rack, feet hip width, knees soft (planted
 // leg contacts). A band is looped round the rack upright in the midline at lower-chest height, a band end in each hand
 // (two strands from the upright). From the arms reaching forward toward the upright (palms facing in), the elbows drive
 // straight back close to the sides until the hands reach the lower ribs and the shoulder blades squeeze together; then the
@@ -14,7 +14,7 @@ const X = require('./families/b7-07');
 const B8 = require('./families/b8-36');
 const ID = 'band-straight-back-standing-row';
 const meta = B8.meta({
-  id: ID, name: 'Band Straight Back Standing Row', url: 'https://gymvisual.com/animated-gifs/2405-band-straight-back-standing-row.html',
+  id: ID, name: 'Band Straight Back Standing Row', url: '',
   aliases: ['Standing band row', 'Band standing low row', 'Resistance band standing row'],
   bodyPart: 'Back', secondary: ['Shoulders (rear)', 'Upper Arms (biceps)'], equipment: ['Resistance band', 'Rack (band anchor)'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension, scapular retraction, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

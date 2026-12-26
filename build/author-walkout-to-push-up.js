@@ -1,4 +1,4 @@
-// Walkout to Push-up (GymVisual #22994; page not readable here, movement from the name and standard coaching): stand tall,
+// Walkout to Push-up: stand tall,
 // hinge forward with soft knees and put the palms on the floor in front of the feet; walk the hands forward one at a time
 // (four steps per hand) into a high plank with the hands under the shoulders; do one push-up (lower as one piece until the
 // chest is a few cm above the floor, press back up); walk the hands back to the feet and roll up to standing. The feet
@@ -12,7 +12,7 @@ const P = require('./families/prone');
 const H = require('./families/hips');
 const F = require('./families/b6-20');
 const meta = require('./families/b8-28-meta').derive('inchworm', {
-  id: 'walkout-to-push-up', name: 'Walkout to Push-up', url: 'https://gymvisual.com/videos/22994-walkout-to-push-up-male.html',
+  id: 'walkout-to-push-up', name: 'Walkout to Push-up', url: '',
   aliases: ['Inchworm push-up', 'Hand walkout with push-up', 'Walk-out push-up'],
   ex: { bodyPart: 'Waist (core) and chest', secondaryBodyParts: ['Chest (pectorals)', 'Arms (triceps)', 'Shoulders', 'Hamstrings (stretched in the fold)'], difficulty: 'Intermediate', mechanics: 'Compound (hip hinge to plank, push-up, and back)',
     breathing: { pattern: 'Breathe naturally while walking; inhale as you lower in the push-up, exhale as you press.', cadence: 'About one breath per two hand steps' },

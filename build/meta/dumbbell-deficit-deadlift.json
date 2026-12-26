@@ -7,14 +7,6 @@
    "Dumbbell deadlift on a step",
    "Elevated dumbbell deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1169912",
-   "title": "Dumbbell Deadlift from Deficit (male)",
-   "url": "https://gymvisual.com/videos/25225-dumbbell-deadlift-from-deficit-male.html",
-   "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and thighs",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1169912, Dumbbell Deadlift from Deficit (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/25225-dumbbell-deadlift-from-deficit-male.html"
-   },
    {
     "id": "rogacion2024",
     "title": "Rogacion, Schick, Cotter & Valenzuela 2024, differences in joint kinematics and electromyography activity among the conventional, block, and deficit deadlifts (Int J Exerc Sci Conf Proc 14(4))",

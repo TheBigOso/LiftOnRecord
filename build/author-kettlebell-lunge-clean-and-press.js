@@ -1,5 +1,5 @@
-// Kettlebell Lunge Clean and Press (GymVisual #8876; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): stand tall with one kettlebell hanging in the right hand at the side
+// Kettlebell Lunge Clean and Press:
+// stand tall with one kettlebell hanging in the right hand at the side
 // (arm long), left hand on the hip. Step the left foot back into a rear lunge (back knee just above the floor), drive up
 // and step back in; then clean the bell to the rack (a small knee dip and hip drive, elbow pulled up then tucked as the bell
 // rolls onto the back of the forearm), press it overhead to a nearly straight arm, lower it to the rack and let it swing
@@ -16,7 +16,7 @@ const H = require('./families/b7-15');
 const X = require('./families/b8-38');
 
 const m = require('./families/g3-meta').build({
-  id: 'kettlebell-lunge-clean-and-press', name: 'Kettlebell Lunge Clean and Press', ref: ['8876', 'https://gymvisual.com/animated-gifs/8876-kettlebell-lunge-clean-and-press.html', 'Kettlebell Lunge Clean and Press', false],
+  id: 'kettlebell-lunge-clean-and-press', name: 'Kettlebell Lunge Clean and Press', ref: ['', '', 'Kettlebell Lunge Clean and Press', false],
   aliases: ['Kettlebell reverse lunge, clean and press', 'KB lunge to clean and press', 'Lunge clean press complex'],
   bodyPart: 'Hips and thighs', secondary: ['Shoulders (deltoids)', 'Upper arms (triceps)', 'Core'], equipment: ['Kettlebell (one)'], difficulty: 'Intermediate',
   mechanics: 'Compound complex (rear lunge, clean, overhead press)', plane: 'Sagittal', laterality: 'Unilateral (switch sides)', side: 'right',
@@ -45,7 +45,6 @@ const m = require('./families/g3-meta').build({
   guides: [{ id: 'kneeAngle', kind: 'jointAngle', joint: 'knee_r', normBand: [85, 100], label: 'Front knee about 90' }, { id: 'bellPath', kind: 'path', joint: 'wrist_r', from: 4.1, to: 4.9, label: 'Bell travels close to the body into the rack' }],
   planted: ['leg_r'], still: ['ankle_r', 'toe_r'], measure: 'kneeFlexion',
 });
-m.exercise.reference.note = X.NOTE || 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
 
 const F = makeFamily({ toe: 6, half: 9 });
 const BACK = -80;

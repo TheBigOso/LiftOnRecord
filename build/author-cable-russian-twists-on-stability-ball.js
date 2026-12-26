@@ -1,4 +1,4 @@
-// Cable Russian Twists (on stability ball) (GymVisual #1704, movement reference only; the page could not be read): the
+// Cable Russian Twists (on stability ball): the
 // upper back (shoulder blades) rests on top of a 45 cm stability ball, hips held up level with the knees in a tabletop
 // bridge, feet flat about hip width (planted leg contacts). Both hands hold one D-handle with the arms straight up over
 // the chest; the cable comes from a pulley at the side (on the right, about chest height). Start turned toward the
@@ -19,7 +19,7 @@ const G6 = require('./families/b6-10');
 
 const ID = 'cable-russian-twists-on-stability-ball';
 const meta = M.meta({
-  id: ID, name: 'Cable Russian Twists (on stability ball)', url: 'https://gymvisual.com/animated-gifs/1704-cable-russian-twists-on-stability-ball.html',
+  id: ID, name: 'Cable Russian Twists (on stability ball)', url: '',
   aliases: ['Stability ball cable Russian twist', 'Cable tabletop twist on a Swiss ball', 'Ball bridge cable rotation'], bodyPart: 'Waist (obliques)', secondary: ['Glutes and hamstrings (isometric bridge)', 'Front of the shoulders'], equipment: ['Cable machine (pulley at about chest height)', 'D-handle', 'Stability ball (45 cm)'],
   difficulty: 'Intermediate', mechanics: 'Compound (trunk rotation)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['obliques_r', 'obliques_l'], synergist: ['core', 'ant_deltoid_r', 'ant_deltoid_l', 'pec_r', 'pec_l'], stabilizer: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l', 'spinal_extensors_r', 'spinal_extensors_l', 'quads_r', 'quads_l', 'triceps_r', 'triceps_l'], lengthened: ['obliques_r', 'obliques_l'] },

@@ -1,5 +1,5 @@
-// Band Fixed Back Close Grip Pulldown (GymVisual 6579, animated GIF; movement reference only, the page could not be read,
-// so the movement follows the name and standard coaching). Seated upright on an adjustable bench with the back pad set
+// Band Fixed Back Close Grip Pulldown.
+// Seated upright on an adjustable bench with the back pad set
 // almost vertical, the back fixed against the pad (no lean or swing), feet flat. A band is looped over a pull-up bar in
 // front and above; both hands hold it close together, palms facing. From the arms reaching up and forward toward the bar,
 // the elbows drive down and a little forward until the hands are in front of the upper chest, the shoulder blades
@@ -11,7 +11,7 @@ const F = require('./families/b3-shoulders');
 const B8 = require('./families/b8-36');
 const ID = 'band-fixed-back-close-grip-pulldown';
 const meta = B8.meta({
-  id: ID, name: 'Band Fixed Back Close Grip Pulldown', url: 'https://gymvisual.com/animated-gifs/6579-band-fixed-back-close-grip-pulldown.html',
+  id: ID, name: 'Band Fixed Back Close Grip Pulldown', url: '',
   aliases: ['Seated back-supported band close-grip pulldown', 'Band close grip pulldown (back supported)', 'Bench-supported band pulldown'],
   bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Shoulders (rear)'], equipment: ['Resistance band', 'Pull-up bar (anchor)', 'Adjustable bench'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension and adduction, elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

@@ -1,4 +1,4 @@
-// Wrist Roller (GymVisual #11610, page not readable; movement from the name and standard coaching): standing tall, feet
+// Wrist Roller: standing tall, feet
 // hip width, arms held straight out in front at shoulder height, both hands on a wrist roller handle with an overhand grip
 // about shoulder width apart; a rope wound on the handle carries a small plate. Roll the handle by turning the wrists in
 // turn (one wrist curls down and in while the other extends back, then swap) to wind the plate up, then unwind it the
@@ -20,7 +20,7 @@ const ID = 'wrist-roller';
 const DBF = require('./families/dumbbell');
 const GRIP_HANDLE = DBF.GRIP.handle.off; DBF.GRIP.handle.off = DBF.GRIP.end.off.slice();
 const meta = M.meta({
-  id: ID, name: 'Wrist Roller', url: 'https://gymvisual.com/videos/11610-wrist-roller.html',
+  id: ID, name: 'Wrist Roller', url: '',
   aliases: ['Wrist roller wind-up', 'Forearm roller', 'Rope wrist roller'], bodyPart: 'Forearms', secondary: ['Shoulders'],
   equipment: ['Wrist roller (handle, rope and a small weight plate)'], difficulty: 'Beginner', mechanics: 'Isolation (alternating wrist flexion and extension with isometric shoulder hold)', plane: 'Sagittal',
   laterality: 'Bilateral, alternating wrists', camera: 'threeQuarter', planted: ['leg_r', 'leg_l'], measure: 'trunkFlexion',

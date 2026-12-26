@@ -15,14 +15,6 @@
    "Pinwheel curl",
    "Across-the-body curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "029812",
-   "title": "Dumbbell Cross Body Hammer Curl",
-   "url": "https://gymvisual.com/videos/1358-dumbbell-cross-body-hammer-curl.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell"
   ],
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #029812, Dumbbell Cross Body Hammer Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/1358-dumbbell-cross-body-hammer-curl.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

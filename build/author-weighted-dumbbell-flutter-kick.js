@@ -1,4 +1,4 @@
-// Weighted Dumbbell Flutter Kick (GymVisual #25620; page not read, movement from the name): the flutter kicks of
+// Weighted Dumbbell Flutter Kick: the flutter kicks of
 // author-flutter-kicks.js (supine on a mat, legs straight, heels a little off the mat, small fast alternating kicks, pelvis
 // and upper back down) holding one dumbbell by its ends in both hands with straight arms over the chest (b7-14 wheelKey, a
 // two-hand dumbbell with the palms on the plates) instead of the hands pressing on the floor. Bilateral, alternating.

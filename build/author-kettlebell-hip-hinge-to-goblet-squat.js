@@ -1,5 +1,5 @@
-// Kettlebell Hip Hinge to Goblet Squat (GymVisual #25813; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): feet about shoulder width, toes slightly out, one kettlebell held by the
+// Kettlebell Hip Hinge to Goblet Squat:
+// feet about shoulder width, toes slightly out, one kettlebell held by the
 // horns against the chest. One hip hinge (soft knees, hips back, flat back, trunk tipping toward level, like a goblet good
 // morning), stand tall, then one goblet squat to below parallel with the chest up, stand. The pair teaches the difference
 // between hinging and squatting. Both feet planted. Bilateral. Both halves from the squat family (squat.js, as the
@@ -11,7 +11,7 @@ const F = require('./families/squat');
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('kettlebell-goblet-pulse-squat', {
-  id: 'kettlebell-hip-hinge-to-goblet-squat', name: 'Kettlebell Hip Hinge to Goblet Squat', url: 'https://gymvisual.com/videos/25813-kettlebell-hip-hinge-to-goblet-squat.html',
+  id: 'kettlebell-hip-hinge-to-goblet-squat', name: 'Kettlebell Hip Hinge to Goblet Squat', url: '',
   aliases: ['Goblet hinge to goblet squat', 'Kettlebell good morning to goblet squat', 'Hinge and squat combo with a kettlebell'],
   exercise: { type: 'Strength (hinge and squat combination)', bodyPart: 'Hips (glutes and hamstrings) and thighs', secondaryBodyParts: ['Thighs (quadriceps)', 'Lower back', 'Core'],
     mechanics: 'Compound (hip-dominant hinge, then knee-and-hip squat)',

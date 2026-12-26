@@ -47,7 +47,7 @@ function meta(spec) {
   if (/videos\//.test(spec.url)) return H.meta(spec);
   const m = H.meta(Object.assign({}, spec, { url: spec.url.replace('/animated-gifs/', '/videos/') }));
   const r = m.exercise.reference; r.url = spec.url; r.listing = r.listing.replace(/^Video/, 'Animated GIF');
-  const g = m.exercise.sources.find((x) => x.id === 'gymvisual'); g.url = spec.url; g.title = g.title.replace(', video (', ', animated GIF (');
+  
   return m;
 }
 

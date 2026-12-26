@@ -1,4 +1,4 @@
-// Barbell Anderson Squat (GymVisual #14133; page not readable here, movement from the name and standard coaching): a back
+// Barbell Anderson Squat: a back
 // squat that starts from the bottom. Inside a power rack the safety pins are set so the bar rests on them at about
 // parallel; the lifter squats under the bar (high bar on the upper traps, hands about 80 cm apart, feet a little wider
 // than the hips, toes out 28 degrees, planted), drives up from a dead stop, stands tall, lowers back until the bar settles

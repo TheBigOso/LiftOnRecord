@@ -1,4 +1,4 @@
-// Plie Squat Knee Tap (GymVisual #22667; page not readable here, movement from the name and standard coaching): wide
+// Plie Squat Knee Tap: wide
 // stance (ankle centres about 64 cm apart), toes turned out about 40 degrees, arms by the sides. Sit straight down between
 // the heels with the knees out over the toes, the hands sliding down the thighs; at the bottom tap both hands on the knees
 // twice (lift and set down), then stand. Both feet planted. Bilateral. Squat family (build/families/squat.js) as in

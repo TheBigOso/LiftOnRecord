@@ -1,5 +1,5 @@
-// Dumbbell Standing Alternate Hammer Curl and Press (GymVisual #7820; movement reference only, the page could not be read
-// here, so the movement follows the name and standard coaching): standing with a dumbbell in each hand at the sides, palms
+// Dumbbell Standing Alternate Hammer Curl and Press:
+// standing with a dumbbell in each hand at the sides, palms
 // in (neutral). The right arm hammer-curls the dumbbell to the shoulder (palm stays facing in), then presses it overhead
 // with the palm still facing in, lowers it back to the shoulder and down to the side; then the left arm. The idle arm hangs
 // still. Bilateral (both sides authored). Built on the b3-shoulders standing base and arm solver: the curl keys are re-solved
@@ -29,7 +29,7 @@ const side = (on, off) => [...on, ...off];
 const rOn = (c, p, h, lo, dn) => lv(c, p, h, lo, dn), idle = (v) => [v, v, v, v, v];
 const act = (base, r, l) => [base, base, ...r, ...l, base];
 const meta = G.mkMeta('dumbbell-alternate-biceps-curl', {
-  id: 'dumbbell-standing-alternate-hammer-curl-and-press', name: 'Dumbbell Standing Alternate Hammer Curl and Press', url: 'https://gymvisual.com/animated-gifs/7820-dumbbell-standing-alternate-hammer-curl-and-press.html',
+  id: 'dumbbell-standing-alternate-hammer-curl-and-press', name: 'Dumbbell Standing Alternate Hammer Curl and Press', url: '',
   aliases: ['Alternating hammer curl to press', 'Hammer curl and overhead press (alternating)', 'Dumbbell hammer curl press'],
   exercise: { bodyPart: 'Shoulders', secondaryBodyParts: ['Upper arms', 'Forearms'], mechanics: 'Compound (curl + press)', difficulty: 'Beginner',
     muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'biceps_r', 'biceps_l'], synergist: ['triceps_r', 'triceps_l', 'lat_deltoid_r', 'lat_deltoid_l', 'forearm_extensors_r', 'forearm_extensors_l', 'upper_traps_r', 'upper_traps_l', 'serratus_r', 'serratus_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'forearm_flexors_l'] } },

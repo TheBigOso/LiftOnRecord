@@ -1,5 +1,5 @@
-// Glute Bridge Abduction against Wall (GymVisual #17934; page not readable here, movement from the name and standard
-// coaching): lying on the back on a mat facing a wall, hips and knees bent about 90 degrees, soles of the feet flat on the
+// Glute Bridge Abduction against Wall:
+// lying on the back on a mat facing a wall, hips and knees bent about 90 degrees, soles of the feet flat on the
 // wall at about knee height, arms on the floor by the sides (planted). Press the feet into the wall and roll the hips up into
 // a bridge, then, holding the hips high, open both knees out to the sides and bring them back together twice (the feet stay
 // on their wall spots and roll onto their outer edges); lower the hips. Bilateral. Trunk roll from b6-13.bridge (shoulders

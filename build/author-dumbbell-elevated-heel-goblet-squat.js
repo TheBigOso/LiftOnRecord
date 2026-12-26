@@ -1,4 +1,4 @@
-// Dumbbell Elevated Heel Goblet Squat (GymVisual "Dumbbell Elevated Heel Goblet Squat", movement reference only): both
+// Dumbbell Elevated Heel Goblet Squat: both
 // heels up on a low board (feet pitched 12 degrees heel-up, the balls of the feet on the floor), feet a little narrower than
 // shoulder width with the toes out 12 degrees; one dumbbell held upright against the chest, both hands cupping the top
 // plate, elbows down. The raised heels let the knees travel further forward, so the squat sinks deep with the trunk upright:
@@ -25,7 +25,7 @@ const first = F.squatAuthor(cfg, meta);
 cfg.heel.board = F.heelBoard(L.fk(first.poses.stand, first.contacts));
 const { ex, report: r, contacts, poses } = F.squatAuthor(cfg, meta);
 ex.props = [cfg.heel.board, B.heldProp('r', 'goblet', OFF)];
-ex.exercise.reference.note = F.NOTE;
+
 const db = B.dbLoop(ex, [{ side: 'r', grip: 'goblet', offset: OFF }], ['chest', 'pecs', 'abdomen', 'ribcage', 'thigh', 'quad', 'head', 'jaw']);
 const Wb = L.fk(poses.bottom, contacts), Wt = L.fk(poses.stand, contacts);
 const lim = F.limits(ex), heel = F.heelOver(Wt, cfg.heel.board);

@@ -1,4 +1,4 @@
-// Medicine Ball Crunch (GymVisual #25783, movement reference only): lying on the back on a mat, knees bent about 90 degrees
+// Medicine Ball Crunch: lying on the back on a mat, knees bent about 90 degrees
 // with the feet flat (planted), a medicine ball held in both hands with the arms straight up over the chest. Curl the head,
 // shoulders and shoulder blades off the mat, pushing the ball toward the ceiling, while the low back and pelvis stay down;
 // squeeze, then lower with control. The arms stay locked to the trunk the whole time. Bilateral.
@@ -10,7 +10,7 @@ const C = require('./families/core-a');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'medicine-ball-crunch', name: 'Medicine Ball Crunch', url: 'https://gymvisual.com/videos/25783-medicine-ball-crunch.html',
+  id: 'medicine-ball-crunch', name: 'Medicine Ball Crunch', url: '',
   aliases: ['Crunch with medicine ball', 'Straight-arm medicine ball crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques'], equipment: ['Medicine ball', 'Mat'],
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core'], synergist: G.both('obliques'), stabilizer: [...G.both('ant_deltoid'), ...G.both('serratus'), ...G.both('triceps')], lengthened: G.both('spinal_extensors') },

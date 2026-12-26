@@ -1,4 +1,4 @@
-// L-Sit Leg Raise (GymVisual #23874; page not readable here, movement from the name and standard coaching): the seated
+// L-Sit Leg Raise: the seated
 // L-sit progression. Sit tall on a mat with the legs straight and together, hands flat beside the hips (fingers forward,
 // planted contacts), arms straight. Press the hands down, pull the shoulders down and lift both straight legs off the
 // mat (toes pointed) while the buttocks stay down, hold, lower slowly. The full L-sit (hips off the mat) is l-sit.

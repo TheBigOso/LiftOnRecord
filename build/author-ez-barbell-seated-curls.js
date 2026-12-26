@@ -1,4 +1,4 @@
-// EZ Barbell Seated Curls (GymVisual #2961; page not readable here, movement from the name and standard coaching): seated
+// EZ Barbell Seated Curls: seated
 // tall on the end of a flat 45 cm bench (the seated front raise base, b4-shoulders2.js benchEnd: buttocks on the seat,
 // trunk upright, feet flat and planted). Underhand grip on the outer cambers of an EZ curl bar (44 cm between the grip
 // points, the camber turning the hands a little toward neutral), elbows at the sides. The bar starts just above the thighs

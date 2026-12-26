@@ -1,4 +1,4 @@
-// Bodyweight Single Leg Squat (GymVisual #756012): balance on the right foot with the left foot held just off the floor
+// Bodyweight Single Leg Squat: balance on the right foot with the left foot held just off the floor
 // in front and the arms reaching forward; sit the hips back and down to about 80 degrees of knee flexion while the free
 // leg reaches further forward, pause, and stand tall. The centre of mass stays over the middle of the right foot.
 // Authored on the right leg (the player mirrors for the left).
@@ -38,7 +38,7 @@ set('Free leg', 'setup', `Foot ${r1(Wt.ankle_l.p[0])} cm ahead of the stance ank
 set('Free leg', 'peak', `Foot ${r1(Wb.ankle_l.p[0])} cm ahead, knee ≈${Math.round(F.kneeOf(Wb, 'l'))}°, hip ≈${Math.round(poses.bottom.ch.hip_l.flex)}°`);
 set('Knee alignment', 'setup', 'Knee over the foot'); set('Knee alignment', 'peak', `Knee ${r1(kneeLine(Wb))} cm outside the foot axis (over the 2nd-3rd toe)`);
 set('Tempo', 'setup', 'Balance 0.8 s'); set('Tempo', 'peak', '2.0 s down, 0.3 s pause, 1.2 s up, 1.2 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const c0 = com(Wt), c1 = com(Wb);
 console.log(`Bodyweight Single Leg Squat: top ${JSON.stringify(poses.stand.root.pos)} bottom ${JSON.stringify(poses.bottom.root.pos)} com top ${c0.map(r1)} bottom ${c1.map(r1)} dorsi ${r1(dorsiOf(Wb, 'r'))} pole ${JSON.stringify(legR.pole)} hipR ${JSON.stringify(poses.bottom.ch.hip_r)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

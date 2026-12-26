@@ -1,4 +1,4 @@
-// Safety Bar Split Squat (GymVisual #25648; page not readable here, movement from the name and standard coaching): a safety
+// Safety Bar Split Squat: a safety
 // squat bar on the upper back (padded yoke on the upper traps, cambered sleeves, the two handles over the shoulders held
 // in front of the chest with the elbows down); a long split stance, right foot forward and flat, left heel up on the ball
 // of the foot. The pelvis drops straight down until the front knee is about 90 degrees and the back knee is just above the
@@ -37,7 +37,7 @@ set('Front knee', 'setup', `≈${Math.round(F.kneeOf(Wt, 'r'))}°`); set('Front 
 set('Back knee', 'setup', `≈${Math.round(F.kneeOf(Wt, 'l'))}°`); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 1.0 s reset');
-ex.exercise.reference.note = S5.NOTE;
+
 const EQ = require('./families/equip');
 const lp = { bar: { d: 1e9 }, minY: 1e9, hand: 0 };
 { const tl = L.R.buildTimeline(ex); for (let i = 0; i <= 300; i++) { const t = (i / 300) * ex.timeline.duration, W = L.R.evalPose(L.rig, tl.pose(t), ex.contacts); const c = S7.ssbClear(W, SB.OFF); if (c.d < lp.bar.d) lp.bar = { d: r1(c.d), id: c.id, t: r1(t) }; lp.minY = Math.min(lp.minY, S7.ssbMinY(W, SB.OFF)); for (const [sd, sg] of [['r', 1], ['l', -1]]) lp.hand = Math.max(lp.hand, V.len(V.sub(EQ.gripPoint(W, sd, 'handle').p, S7.ssbGrip(W, SB.OFF, sg).p))); } }

@@ -1,4 +1,4 @@
-// Wide Push-up (wall) (GymVisual #16038, female model; movement reference only, page not readable at authoring time):
+// Wide Push-up (wall):
 // stand facing a wall, feet hip width and well back, hands on the wall at about shoulder height and wide (about one and a
 // half shoulder widths), arms straight, body in one line leaning about 15 degrees from vertical. Lean in as one piece
 // (pivoting at the ankles, heels down), the elbows opening out to the sides, until the face is a few cm from the wall,
@@ -8,7 +8,7 @@ const L = require('./lib');
 const { R, V, rig, r1, clone } = L;
 const H = require('./families/hips');
 const meta = require('./families/b8-28-meta').derive('push-up-wall', {
-  id: 'wide-push-up-wall', name: 'Wide Push-up (wall)', url: 'https://gymvisual.com/videos/16038-wide-push-up-wall-female.html',
+  id: 'wide-push-up-wall', name: 'Wide Push-up (wall)', url: '',
   aliases: ['Wide-grip wall push-up', 'Wide wall press-up', 'Wide hand wall push-up'],
   ex: { secondaryBodyParts: ['Shoulders (anterior deltoid)', 'Arms (triceps)'] },
   phases: [['Arms straight', 0.8, 'inhale', 'Stand facing a wall, feet hip width and about an arm\'s length or more back. Hands on the wall at shoulder height and wide, about one and a half shoulder widths, arms straight.'],

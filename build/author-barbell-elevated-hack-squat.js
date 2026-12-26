@@ -1,4 +1,4 @@
-// Barbell Elevated Hack Squat (GymVisual; movement reference only, the page could not be read): the barbell hack squat
+// Barbell Elevated Hack Squat: the barbell hack squat
 // (bar held behind the legs on straight arms, overhand grip just outside the thighs) done with both heels on a low block,
 // the balls of the feet on the floor (feet pitched about 12 degrees heel-up). The raised heels let the knees travel well
 // forward over the toes, so the trunk stays more upright than in the flat-foot hack squat. The squat comes from the heel
@@ -35,7 +35,7 @@ for (const k of [...FS.map((f, i) => `d${i}`), 'bottom', 'bottomSettle']) poses[
 ex.props = [BB.barbellProp(), block];
 const SKIP = /^(hand|thumb|forearm)_/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W, pz, t, o) => { const b = EQ.barAt(W, BB.GRIP).c; o.barY = Math.min(o.barY ?? 1e9, b[1]); o.legs = Math.min(o.legs ?? 1e9, S5.behindClear(W, b[0], b[1], GW / 2 - 4)); } });
-ex.exercise.reference.note = S5.NOTE;
+
 const Wt = L.fk(poses.d0, contacts), Wb = L.fk(poses.bottom, contacts), bt = EQ.barAt(Wt, BB.GRIP), bb = EQ.barAt(Wb, BB.GRIP);
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`;
 set('Heel block', 'setup', `${block.size[1]} cm block under the heels, feet ${HEEL}° heel-up with the balls of the feet on the floor`); set('Heel block', 'peak', `Unchanged; peak ankle dorsiflexion ${d(r.dorsi)} relative to the foot`);

@@ -1,4 +1,4 @@
-// Hanging Straight Leg Raise (GymVisual 2948, movement reference only; the page could not be read at authoring time).
+// Hanging Straight Leg Raise.
 // Dead hang from a free-standing pull-up bar, overhand grip a little wider than the shoulders, shoulder blades set down.
 // The straight legs rise together in front until they are level with the hips (an L), with the pelvis braced rather
 // than curled (curling past level is the hanging leg hip raise); short hold, slow lowering without swinging. Bilateral.

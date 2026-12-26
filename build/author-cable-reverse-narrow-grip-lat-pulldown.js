@@ -1,4 +1,4 @@
-// Cable Reverse Narrow Grip Lat Pulldown (GymVisual 22973; movement reference only, page not readable): seated on a box
+// Cable Reverse Narrow Grip Lat Pulldown: seated on a box
 // under a high pulley, feet flat on the floor (planted leg contacts). A lat bar (cable attachment 'bar', 120 cm) held
 // underhand (supinated, palms toward the lifter) with the hands narrow, about 26 cm between the grip points (the existing
 // cable-reverse-grip-pulldown uses a shoulder-width 44 cm grip). From the arms long overhead (shoulder blades lifted) the

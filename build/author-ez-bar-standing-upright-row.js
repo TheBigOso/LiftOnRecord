@@ -1,4 +1,4 @@
-// EZ Bar Standing Upright Row (GymVisual #17386; page not readable here, movement from the name and standard coaching).
+// EZ Bar Standing Upright Row.
 // A copy of author-barbell-shoulder-grip-upright-row.js with an EZ curl bar held overhand on its outer cambers (40 cm
 // between the grip points, small 26 cm plates so they pass outside the elbows). The bar is drawn by the gear pack (src/gear/
 // bars.js ez_bar), oriented from the hands; the arm solve is the straight-bar one, so the gripped cambers follow the fists.

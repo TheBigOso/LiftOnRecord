@@ -1,4 +1,4 @@
-// Barbell Power Snatch From Blocks (GymVisual #11622; page not readable here, movement from the name and standard coaching):
+// Barbell Power Snatch From Blocks:
 // the plates rest on pulling blocks so the bar starts at about knee height. Wide snatch grip (90 cm between the handle
 // centres), feet hip width, toes out 8 degrees, planted throughout (heels rise in the jump), arms long, shoulders over the
 // bar. A short pull off the blocks to above the knees; jump: hips, knees and ankles extend with a shrug as the bar reaches

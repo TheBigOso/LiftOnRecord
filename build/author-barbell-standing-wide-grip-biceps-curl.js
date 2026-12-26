@@ -1,5 +1,5 @@
-// Barbell Standing Wide Grip Biceps Curl (GymVisual #5292; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width (planted leg contacts), underhand grip (palms forward/up, right thumb
+// Barbell Standing Wide Grip Biceps Curl:
+// standing tall, feet about hip width (planted leg contacts), underhand grip (palms forward/up, right thumb
 // out) wider than the shoulders (60 cm between the handle points), elbows at the sides, so the forearms angle out to the
 // hands. The bar starts just off the front of the thighs; both arms curl it up about pinned elbows (a small forward drift
 // at the top), short squeeze, slow lower. The start angle is the smallest that keeps the bar shaft clear of the thighs.

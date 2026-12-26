@@ -1,4 +1,4 @@
-// Outside Leg Kick Push Up (GymVisual #2136, animated GIF; page not readable; movement from the name and standard coaching):
+// Outside Leg Kick Push Up:
 // a full push-up on the floor, and at the top the straight right leg lifts a little and kicks out to the side (hip
 // abduction), then comes back to its spot; the next rep ends with the left leg. Push-up keys from push.js makePush (all
 // four contacts planted); the kick is FK on the free leg (contact weight 0) on the fixed top pose (b8-63 legPushUp); the
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 const ID = 'outside-leg-kick-push-up';
 const T = { hold: 0.4, down: 1.4, pause: 0.15, up: 1.0, D: 2.95 }, A = 1.6, ph = F8.twoRepPh(T, A);
 const meta = F8.pushSpec({
-  id: ID, name: 'Outside Leg Kick Push Up', url: 'https://gymvisual.com/animated-gifs/2136-outside-leg-kick-push-up.html', camera: 'threeQuarter', bodyPart: 'Hips (glute medius)', secondary: ['Chest', 'Upper Arms', 'Waist'],
+  id: ID, name: 'Outside Leg Kick Push Up', url: '', camera: 'threeQuarter', bodyPart: 'Hips (glute medius)', secondary: ['Chest', 'Upper Arms', 'Waist'],
   aliases: ['Push-up with side leg kick', 'Push-up lateral leg kick', 'Push-up to side kick'], laterality: 'Bilateral, alternating kicks',
   muscles: { target: ['glute_med*', 'pec*', 'triceps*'], synergist: ['ant_deltoid*', 'serratus*', 'obliques*', 'core'], stabilizer: ['glute_max*', 'quads*', 'rhomboids_midtrap*', 'adductors*'] },
   notes: { glute_med: 'Kicks the straight leg out to the side; the support side holds the pelvis level.', pec: 'Main mover of the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs.', obliques: 'Keep the hips square as the leg swings out.', core: 'Keeps the body in one line.', glute_max: 'Keeps the hips from sagging.', quads: 'Keep the legs straight.', rhomboids_midtrap: 'Control the shoulder blades as the body lowers.', adductors: 'Bring the leg back in under control.' },

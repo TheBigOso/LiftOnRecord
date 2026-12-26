@@ -1,5 +1,5 @@
-// Lever Seated Single Arm Triceps Extension (plate loaded) (GymVisual; movement reference only, the page could not be
-// read): seated triceps extension machine (prop kind 'lever_machine', type chest_press re-fitted as in
+// Machine Seated Single Arm Triceps Extension (plate loaded):
+// seated triceps extension machine (prop kind 'lever_machine', type chest_press re-fitted as in
 // author-lever-bicep-curl.js: no back pad, a sloped arm pad in front of the chest, plates on the lever). The back of the
 // right upper arm rests on the pad sloping about 40 degrees down and forward; the lever pivot is put on the elbow joint,
 // so the handle swings about the elbow with the forearm. Palm facing in. From the arm straight the elbow bends until the
@@ -10,8 +10,8 @@ const { V, r1, clone } = L;
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-seated-single-arm-triceps-extension-plate-loaded', name: 'Lever Seated Single Arm Triceps Extension (plate loaded)', base: 'single-arm-dumbbell-triceps-extension',
-  url: 'https://gymvisual.com/videos/24353-lever-seated-single-arm-triceps-extension-plate-loaded-male.html',
+  id: 'lever-seated-single-arm-triceps-extension-plate-loaded', name: 'Machine Seated Single Arm Triceps Extension (plate loaded)', base: 'single-arm-dumbbell-triceps-extension',
+  url: '',
   aliases: ['One-arm machine triceps extension', 'Plate-loaded seated triceps extension, one arm', 'Iso-lateral triceps extension machine'],
   set: {
     'exercise.equipment': ['Plate-loaded triceps extension machine (sloped arm pad, lever pivot at the elbow)', 'Weight plates'],
@@ -51,4 +51,4 @@ const R = G3.arcPress(meta, {
 });
 const { Wb } = R;
 G3.kinPress(R, { grip: 'Right palm facing in on the handle; left hand on the left thigh', top: 'with the arm straight', bottom: 'with the elbow bent', rows: { 'Upper arm': [`On the pad, sloping ${SLOPE}° down and forward`, `Elbow within ${r1(V.len(V.sub(Wb.elbow_r.p, E)))} cm of the pivot`] }, tempo: ['Pause 0.5 s with the arm straight', '2 s bending, 0.3 s pause, 1.3 s extending'] });
-console.log(G3.summary('Lever Seated Single Arm Triceps Extension (plate loaded)', R));
+console.log(G3.summary('Machine Seated Single Arm Triceps Extension (plate loaded)', R));

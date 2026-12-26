@@ -1,4 +1,4 @@
-// Dumbbell Push-up Front Raise (GymVisual #10081; page not readable here, movement from the name and standard coaching):
+// Dumbbell Push-up Front Raise:
 // high plank with each hand gripping a hex dumbbell resting on the floor under the shoulder (overhand grip, handles
 // across), feet wider
 // than the hips. One push-up (chest lowered to just above the handles), then the right dumbbell is lifted and raised
@@ -15,7 +15,7 @@ const H = require('./families/b7-15');
 const ENV = {};
 
 const m = H.meta({
-  id: 'dumbbell-push-up-front-raise', name: 'Dumbbell Push-up Front Raise', url: 'https://gymvisual.com/videos/10081-dumbbell-push-up-front-raise.html', // b7-15.meta reads the number from a videos/ URL; the real link (animated-gifs/) is put back below
+  id: 'dumbbell-push-up-front-raise', name: 'Dumbbell Push-up Front Raise', url: '', // b7-15.meta reads the number from a videos/ URL; the real link (animated-gifs/) is put back below
   aliases: ['Push-up to front raise', 'Plank push-up with dumbbell front raise', 'Dumbbell push-up and reach'],
   bodyPart: 'Chest (pectorals)', secondary: ['Shoulders (front deltoid)', 'Upper arms (triceps)', 'Waist (core, anti-rotation)'], equipment: ['Dumbbell (two, hex)'], difficulty: 'Advanced',
   mechanics: 'Compound (push-up plus a plank front raise)', plane: 'Sagittal', laterality: 'Alternating', side: 'bilateral',
@@ -46,7 +46,7 @@ const m = H.meta({
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 3.0, to: 4.0, label: 'Straight forward' }],
   planted: ['leg_r', 'leg_l', 'hold_r', 'hold_l'], still: ['ankle_r', 'ankle_l'], measure: 'trunkFlexion',
 });
-{ const j = JSON.stringify(m).split('https://gymvisual.com/videos/10081-').join('https://gymvisual.com/animated-gifs/10081-'); Object.assign(m, JSON.parse(j)); }
+{ const j = JSON.stringify(m).split('').join(''); Object.assign(m, JSON.parse(j)); }
 
 const DIAM = +(ENV.DIAM ?? 20),   // hex head across (cm)
       SIZE = [30, DIAM, DIAM], DSZ = { length: SIZE[0], diameter: SIZE[1] };

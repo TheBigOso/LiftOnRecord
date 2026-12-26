@@ -1,4 +1,4 @@
-// Forward Step Front Plank (GymVisual #17591; page not readable here, movement from the name and standard coaching):
+// Forward Step Front Plank:
 // from a high plank on the floor (hands under the shoulders, body in one line), step the right foot forward a small step,
 // then the left, so the feet come in toward the hands and the hips rise a little into a short plank; hold, then step the
 // right foot back and the left foot back to the start. Hands do not move. Bilateral. The partner of
@@ -12,7 +12,7 @@ const F = require('./families/b7-22');
 
 const ID = 'forward-step-front-plank';
 const meta = F.meta({
-  id: ID, name: 'Forward Step Front Plank', url: 'https://gymvisual.com/videos/17591-forward-step-front-plank-female.html',
+  id: ID, name: 'Forward Step Front Plank', url: '',
   aliases: ['Plank step-in', 'Plank feet walk-in', 'High plank forward steps'], bodyPart: 'Hips (hip flexors) and core', secondary: ['Waist (core)', 'Shoulders', 'Glutes'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Compound (anti-extension core with stepping, hips flexing)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...F.both('obliques')], synergist: F.both('ant_deltoid', 'serratus', 'hip_flexors', 'glute_max'), stabilizer: F.both('triceps', 'pec', 'quads', 'glute_med', 'calves'), lengthened: [] },

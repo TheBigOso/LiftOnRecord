@@ -1,4 +1,4 @@
-// Dumbbell Romanian Deadlift (GymVisual #145912): feet hip width, soft knees, a dumbbell in each hand in front of the
+// Dumbbell Romanian Deadlift: feet hip width, soft knees, a dumbbell in each hand in front of the
 // thighs (palms facing the body). Hinge at the hips with a neutral spine, the hips travelling back so the body stays
 // balanced over the mid-foot, while the dumbbells slide down the front of the thighs to about the upper-to-mid shin
 // (hip flexion about 100 degrees, McCurdy 2025); stand tall again. Both feet planted. Bilateral.
@@ -34,7 +34,7 @@ keyframes.push({ t: D, pose: 'h0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const Wt = F.fk(poses.h0), Wb = F.fk(poses[`h${N}`]);

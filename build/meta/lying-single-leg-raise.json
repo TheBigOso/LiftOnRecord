@@ -7,14 +7,6 @@
    "Supine one-leg raise",
    "Alternating lying leg raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23830",
-   "title": "Lying Single Leg Raise (male)",
-   "url": "https://gymvisual.com/videos/23830-lying-single-leg-raise-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23830, Lying Single Leg Raise (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/23830-lying-single-leg-raise-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

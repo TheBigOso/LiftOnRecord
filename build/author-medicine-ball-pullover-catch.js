@@ -1,5 +1,5 @@
-// Medicine Ball Pullover Catch (GymVisual #23108, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying on the back on a mat, knees bent and feet flat (planted), arms straight
+// Medicine Ball Pullover Catch:
+// lying on the back on a mat, knees bent and feet flat (planted), arms straight
 // overhead with a medicine ball in both hands (the catch position, ball just off the floor behind the head). Pull the ball
 // over with straight arms to above the chest and toss it up (the release point is drawn; the ball stays between the
 // hands), then catch it with long arms and let it travel back overhead under control. Bilateral.
@@ -8,7 +8,7 @@ const B7 = require('./families/b7-16');
 const { L, H, G } = B7;
 const ID = 'medicine-ball-pullover-catch';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Pullover Catch', url: 'https://gymvisual.com/videos/23108-medicine-ball-pullover-catch-male.html', refTitle: 'Medicine Ball Pullover Catch',
+  id: ID, name: 'Medicine Ball Pullover Catch', url: '', refTitle: 'Medicine Ball Pullover Catch',
   aliases: ['Lying medicine ball pullover toss', 'Med ball pullover throw', 'Supine pullover pass'], bodyPart: 'Back', secondary: ['Chest', 'Waist'], equipment: ['Medicine ball', 'Mat'],
   mechanics: 'Compound (pull, power)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: [...G.both('lats')], synergist: [...G.both('pecs'), ...G.both('triceps'), ...G.both('teres_major')], stabilizer: ['core', ...G.both('serratus')], lengthened: [] },

@@ -1,4 +1,4 @@
-// Lying Leg Raise and Hold (GymVisual #5109, movement reference only; page not readable here). Bilateral isometric: supine
+// Lying Leg Raise and Hold. Bilateral isometric: supine
 // on a mat, arms by the sides palms down (planted hands), legs straight and together. From a hover with the heels just off
 // the mat, raise both legs to about 45 degrees, hold there for about 3 s with the low back pressed down, then lower slowly
 // back to the hover. Pelvis, upper back and head stay on the mat. Built on core-a (as lying-leg-raise).

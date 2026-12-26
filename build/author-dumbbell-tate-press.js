@@ -1,4 +1,4 @@
-// Dumbbell Tate Press (GymVisual #5220; page not readable here, movement from the name and standard coaching): lying
+// Dumbbell Tate Press: lying
 // face up on a flat 42 cm bench, head, upper back and buttocks on the pad, feet flat (planted leg contacts). Dumbbells
 // straight up over the chest, palms facing the feet. As the elbows bend they point out to the sides (the upper arms tip
 // out to about 65 degrees), bringing the forearms in across the frontal plane until the inner ends of

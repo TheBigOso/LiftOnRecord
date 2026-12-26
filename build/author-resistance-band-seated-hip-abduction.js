@@ -1,4 +1,4 @@
-// Resistance Band Seated Hip Abduction (GymVisual #11511, movement reference only): seated tall on the end of a flat bench,
+// Resistance Band Seated Hip Abduction: seated tall on the end of a flat bench,
 // hips and knees about 90 degrees, feet flat about hip width, hands resting on the thighs. A mini band sits
 // just above both knees. Both knees press out against the band, the thighs opening about 30 degrees each about the hips
 // while the feet stay where they are (they roll a little onto their outer edges); pause and return slowly. Bilateral.
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-seated-hip-abduction', name: 'Resistance Band Seated Hip Abduction', url: 'https://gymvisual.com/videos/11511-resistance-band-seated-hip-abduction.html',
+  id: 'resistance-band-seated-hip-abduction', name: 'Resistance Band Seated Hip Abduction', url: '',
   aliases: ['Mini band seated abduction', 'Banded seated knee push-out'], bodyPart: 'Hips (gluteus medius)', secondary: ['Gluteus maximus'], equipment: ['Resistance band (mini loop above the knees)', 'Flat bench'],
   mechanics: 'Isolation (hip abduction)', plane: 'Transverse', side: 'bilateral', cam: 'front',
   muscles: { target: G.both('glute_med'), synergist: G.both('glute_max'), stabilizer: ['core'], lengthened: G.both('adductors') },

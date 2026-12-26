@@ -7,14 +7,6 @@
    "Kneeling bottoms-up kettlebell shoulder hold",
    "Bottoms-up kettlebell rack hold (kneeling)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16516",
-   "title": "Kettlebell Kneeling Shoulder Bottom-up Hold",
-   "url": "https://gymvisual.com/videos/16516-kettlebell-kneeling-shoulder-bottom-up-hold.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength (isometric hold)",
   "bodyPart": "Shoulders (rotator cuff and deltoids)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16516, Kettlebell Kneeling Shoulder Bottom-up Hold, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16516-kettlebell-kneeling-shoulder-bottom-up-hold.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

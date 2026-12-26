@@ -1,4 +1,4 @@
-// Dumbbell Bent Over Curl (GymVisual #18282, movement reference only): feet hip width, knees soft, hinged forward at the
+// Dumbbell Bent Over Curl: feet hip width, knees soft, hinged forward at the
 // hips to about 45 degrees with a neutral spine, a dumbbell in each hand hanging straight down from the shoulders, palms
 // facing forward (supinated). Curl both dumbbells toward the shoulders keeping the upper arms hanging vertical, squeeze,
 // lower slowly. Both feet planted. Bilateral. Hinge and balance from build/families/b3-back.js hinge() (as in the
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-bent-over-curl', name: 'Dumbbell Bent Over Curl', url: 'https://gymvisual.com/videos/18282-dumbbell-bent-over-curl-male.html',
+  id: 'dumbbell-bent-over-curl', name: 'Dumbbell Bent Over Curl', url: '',
   aliases: ['Bent-over dumbbell biceps curl', 'Hinged dumbbell curl', 'Hanging-arm dumbbell curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms', 'Lower back (isometric)', 'Hamstrings (isometric)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

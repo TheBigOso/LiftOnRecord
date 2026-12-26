@@ -11,14 +11,6 @@
       "Tabletop bench crunch with adduction",
       "Flat bench crunch, knees open and close"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21733",
-      "title": "Lying Bench Crunch with Leg Adduction (female)",
-      "url": "https://gymvisual.com/videos/21733-lying-bench-crunch-with-leg-adduction-female.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21733, Lying Bench Crunch with Leg Adduction (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/21733-lying-bench-crunch-with-leg-adduction-female.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

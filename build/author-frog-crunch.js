@@ -1,4 +1,4 @@
-// Frog Crunch (GymVisual #897612, Lying Frog Crunch Feet Together (male)). Bilateral: supine on a mat, soles of the feet
+// Frog Crunch. Bilateral: supine on a mat, soles of the feet
 // together close to the body and the knees dropped out to the sides (hips flexed, abducted and externally rotated), the
 // feet resting on their outer edges; fingertips behind the head, elbows wide. Curl the head, shoulders and shoulder blades
 // off the mat, squeeze, lower: shoulder blades first, head last. The open-hip "frog" position keeps the legs passive; the

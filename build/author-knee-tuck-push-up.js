@@ -1,4 +1,4 @@
-// Knee Tuck Push-up (GymVisual #20042, page not readable; movement from the name and standard coaching): a full push-up on
+// Knee Tuck Push-up: a full push-up on
 // the floor (hands a little wider than the shoulders, body in one line on the balls of the feet), and at the top the right
 // knee draws straight in under the body toward the chest, then the foot goes back to its spot; the next rep ends with the
 // left knee. Push-up keys from push.js makePush (all four contacts planted); the tuck is FK on the right leg (contact weight
@@ -14,7 +14,7 @@ const ID = 'knee-tuck-push-up';
 const T = { hold: 0.4, down: 1.4, pause: 0.15, up: 1.0, D: 2.95 }, A = 1.6, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.3].map((v) => +v.toFixed(2));
 const meta = F8.pushSpec({
-  id: ID, name: 'Knee Tuck Push-up', url: 'https://gymvisual.com/videos/20042-knee-tuck-push-up-female.html', camera: 'side', bodyPart: 'Waist (abdominals)', secondary: ['Chest', 'Upper Arms', 'Hips (hip flexors)'],
+  id: ID, name: 'Knee Tuck Push-up', url: '', camera: 'side', bodyPart: 'Waist (abdominals)', secondary: ['Chest', 'Upper Arms', 'Hips (hip flexors)'],
   aliases: ['Push-up with knee tuck', 'Push-up to knee drive', 'Push-up knee-to-chest'], laterality: 'Bilateral, alternating knee tucks',
   muscles: { target: ['core', 'pec*', 'triceps*'], synergist: ['hip_flexors*', 'ant_deltoid*', 'serratus*', 'obliques*'], stabilizer: ['glute_max*', 'quads*', 'rhomboids_midtrap*'] },
   notes: { core: 'Curls the pelvis up as the knee tucks and holds the plank on three points.', hip_flexors: 'Draw the knee in toward the chest.', pec: 'Main mover of the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs.', obliques: 'Keep the hips square on one foot.', glute_max: 'Keeps the hips from sagging.', quads: 'Keep the support leg straight.', rhomboids_midtrap: 'Control the shoulder blades as the body lowers.' },

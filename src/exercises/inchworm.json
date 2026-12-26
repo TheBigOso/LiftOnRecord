@@ -12,14 +12,6 @@
       "Inchworm walkout",
       "Caterpillar walk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9044",
-      "title": "Inchworm",
-      "url": "https://gymvisual.com/videos/9044-inchworm.html",
-      "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Full body (core and shoulders)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9044, Inchworm, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/9044-inchworm.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

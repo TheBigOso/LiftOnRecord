@@ -7,14 +7,6 @@
    "Front-racked dumbbell squat",
    "Dumbbell front-rack squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "296612",
-   "title": "Dumbbell Front Squat",
-   "url": "https://gymvisual.com/videos/9336-dumbbell-front-squat.html",
-   "listing": "Video; data sheet: body part Hips; Thighs, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #296612, Dumbbell Front Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9336-dumbbell-front-squat.html"
-   },
    {
     "id": "frontsquat2009",
     "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

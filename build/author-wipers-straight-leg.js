@@ -1,4 +1,4 @@
-// Wipers (straight leg) (GymVisual #5110; page not readable here, movement from the name and standard coaching). Supine on a
+// Wipers (straight leg). Supine on a
 // mat, arms out to the sides palms down (planted hands), head and shoulders resting on the mat, straight legs together
 // pointing up. Lower both legs to the right by rolling the pelvis (windshield wiper) while the upper back and both
 // shoulders stay down, bring them back through the middle and lower them to the left. Built like
@@ -11,7 +11,7 @@ const P = require('./families/b8-64');
 const ID = 'wipers-straight-leg';
 
 const meta = P.derive('lying-raised-shoulders-windshield-wiper', ID, {
-  url: 'https://gymvisual.com/videos/5110-wipers-straight-leg.html', name: 'Wipers (straight leg)',
+  url: '', name: 'Wipers (straight leg)',
   aliases: ['Straight-leg windshield wipers', 'Lying windshield wipers', 'Supine straight-leg wipers'],
   difficulty: 'Intermediate', mechanics: 'Compound (controlled trunk rotation with the legs held vertical)',
   muscles: { target: ['obliques*', 'core'], synergist: ['hip_flexors*'], stabilizer: ['adductors*', 'quads*', 'lats*', 'post_deltoid*'] },

@@ -1,5 +1,5 @@
-// EZ Bar Lying Straight Arms Pullover (GymVisual #21509; page not readable here, movement from the name and standard
-// coaching): lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest benchBase). An
+// EZ Bar Lying Straight Arms Pullover:
+// lying along a flat bench with the head near its end, glutes on the seat, feet planted (b3-chest benchBase). An
 // EZ curl bar held with an overhand grip on the outer bends (grip points about 44 cm apart), arms straight over the chest
 // (small fixed elbow bend). The bar travels in a long arc over and past the head until the arms are about in line with
 // the body, pauses in the stretch, and is pulled back over the chest. Both hands are solved onto grip points on the arc

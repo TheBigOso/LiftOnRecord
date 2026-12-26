@@ -11,14 +11,6 @@
       "Pronated-grip pull-up",
       "Bodyweight pull-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1400",
-      "title": "Pull-up",
-      "url": "https://gymvisual.com/videos/1400-pull-up.html",
-      "listing": "Video (movement reference; page text could not be fetched at authoring time, title from the link)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -174,13 +166,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 1400, Pull-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/1400-pull-up.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness, tingling or giving-way occurs.",

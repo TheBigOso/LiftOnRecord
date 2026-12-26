@@ -1,5 +1,5 @@
-// EZ Barbell Close Grip Preacher Curl (GymVisual #4354; page not readable here, movement from the name and standard
-// coaching): seated on a preacher bench (gear pack preacher_bench), chest against the top of a 45-degree arm pad, armpits
+// EZ Barbell Close Grip Preacher Curl:
+// seated on a preacher bench (gear pack preacher_bench), chest against the top of a 45-degree arm pad, armpits
 // on its rolled top edge, the backs of both upper arms flat on the pad. Underhand close grip on the inner cambers of an EZ
 // curl bar (30 cm between the grip points), the camber turning the hands a little from flat toward neutral. From nearly
 // straight arms (bar a little above the pad) the bar curls up about the elbows, which stay on the pad, until the forearms

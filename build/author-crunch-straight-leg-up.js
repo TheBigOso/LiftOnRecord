@@ -1,5 +1,5 @@
-// Crunch (straight leg up) (GymVisual #9142, female; page not readable here, movement from the name and standard
-// coaching): supine on a mat with both legs held straight up toward the ceiling (hips about 85 degrees, knees soft and
+// Crunch (straight leg up):
+// supine on a mat with both legs held straight up toward the ceiling (hips about 85 degrees, knees soft and
 // still), fingertips behind the head with the elbows wide. Curl the head and shoulder blades off the mat, chest toward the
 // legs, squeeze, and lower with control. The legs and pelvis stay still; the curl is spine and neck flexion. Differs from
 // the vertical sit-up (arms reaching to the toes) by the hands-behind-the-head cradle. Built on b8-59 lieSeq (core-b lie
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'crunch-straight-leg-up', name: 'Crunch (straight leg up)', url: 'https://gymvisual.com/videos/9142-crunch-straight-leg-up-female.html',
+  id: 'crunch-straight-leg-up', name: 'Crunch (straight leg up)', url: '',
   aliases: ['Legs-up crunch', 'Vertical-leg crunch, hands behind the head', 'Straight-legs-raised crunch'],
   bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors (holding the legs up)'], equipment: ['Body weight', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Trunk flexion (curl-up) with the legs held vertical', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

@@ -1,4 +1,4 @@
-// Cable One Arm Reverse Fly (GymVisual #14484, movement reference only; the page could not be read): standing tall
+// Cable One Arm Reverse Fly: standing tall
 // facing forward with a cable tower off to the left front, pulley at shoulder height. The right hand holds a
 // D-handle on that cable (thumb up), so the arm starts long in front of the body, the hand just across the midline.
 // Keeping a soft fixed elbow, the right arm sweeps out in a wide horizontal arc to the side until it is in line with the
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-one-arm-reverse-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable One Arm Reverse Fly', url: 'https://gymvisual.com/videos/14484-cable-one-arm-reverse-fly-male.html',
+  id: ID, name: 'Cable One Arm Reverse Fly', url: '',
   aliases: ['Single-arm cable rear delt fly', 'Standing one-arm cable reverse fly', 'Cable cross-body rear delt fly'], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff'], equipment: ['Cable machine (pulley at shoulder height)', 'D-handle'],
   mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', side: 'right', cam: 'top',
   muscles: { target: ['post_deltoid_r'], synergist: ['rhomboids_midtrap_r', 'infraspinatus_r', 'lat_deltoid_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'upper_traps_r', 'forearm_flexors_r'], lengthened: ['pec_r'] },

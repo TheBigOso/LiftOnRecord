@@ -1,4 +1,4 @@
-// Band Deadlift with Single Arm Row (GymVisual #8949, movement reference only; the page could not be read): standing on a
+// Band Deadlift with Single Arm Row: standing on a
 // band under each foot (anchorJoint toe_r / toe_l), feet hip width, a band end in each hand in front of the thighs. Hinge
 // with a long back (Romanian deadlift) until the trunk is well forward, hold the hinge and row the right elbow up and back
 // past the ribs (forearm in line with the band to the right foot), lower the arm, then stand up. Hinge body and hanging arms

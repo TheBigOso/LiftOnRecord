@@ -1,4 +1,4 @@
-// Barbell Butterfly Z Press (GymVisual #22010; page not readable here, movement from the name and standard coaching): the Z
+// Barbell Butterfly Z Press: the Z
 // press (a strict overhead press seated on the floor with no back support) with the legs in a butterfly: soles of the feet
 // together in front of the pelvis, knees bent and out to the sides. The rig's hip limits (abduction 45, rotation 40 degrees)
 // keep the knees up rather than near the floor, as in a lifter with tight hips; the pelvis tips back until the sit bones

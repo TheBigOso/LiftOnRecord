@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Deadlift (GymVisual #17150; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a suitcase deadlift with one dumbbell. Standing tall, feet hip width,
+// Dumbbell Single Arm Deadlift:
+// a suitcase deadlift with one dumbbell. Standing tall, feet hip width,
 // one dumbbell held at the right side (neutral grip), the left arm hanging free. Push the hips back and bend the knees
 // with a flat back until the dumbbell touches the floor beside the foot, then stand up with hips and shoulders rising
 // together, trunk square (the obliques resist the side pull). Right side authored. Built like the kettlebell suitcase
@@ -11,7 +11,7 @@ const DBF = require('./families/dumbbell');
 const C = require('./families/b3-curls');
 
 const meta = D.mkMeta('dumbbell-deadlift', {
-  id: 'dumbbell-single-arm-deadlift', name: 'Dumbbell Single Arm Deadlift', url: 'https://gymvisual.com/videos/17150-dumbbell-single-arm-deadlift.html',
+  id: 'dumbbell-single-arm-deadlift', name: 'Dumbbell Single Arm Deadlift', url: '',
   aliases: ['Dumbbell suitcase deadlift', 'One-arm dumbbell deadlift', 'Single dumbbell side deadlift'],
   oneSide: true,
   exercise: { equipment: ['Dumbbell'], laterality: 'Unilateral load (right hand authored; switch sides)', authoredSide: 'right', secondaryBodyParts: ['Waist (obliques)', 'Back', 'Forearms (grip)'],

@@ -1,5 +1,5 @@
-// Cable Kneeling Side Crunch (GymVisual 16657; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching). Tall kneeling on both knees on a mat, toes tucked (planted leg contacts; hips
+// Cable Kneeling Side Crunch.
+// Tall kneeling on both knees on a mat, toes tucked (planted leg contacts; hips
 // stay over the knees), side-on to a cable tower with the pulley high on the athlete's right. The right hand holds a
 // D-handle beside the right temple (grip point fixed in the head frame), the left hand rests on the left hip. The trunk
 // bends sideways to the left (spine lateral flexion, about 30 degrees in total, with a little flexion), lengthening the

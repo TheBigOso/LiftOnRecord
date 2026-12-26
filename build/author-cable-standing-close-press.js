@@ -1,4 +1,4 @@
-// Cable Standing Close Press (GymVisual 14460; movement reference only, the page could not be read): standing facing away
+// Cable Standing Close Press: standing facing away
 // from two cable towers, feet hip width (planted leg contacts), knees soft, a slight forward lean, trunk braced. A D-handle
 // in each hand on its own cable from a pulley behind at about chest height, neutral grip (palms facing) with the hands
 // held close together. From the hands beside the lower chest, elbows tucked close to the sides and well bent, the handles
@@ -10,7 +10,7 @@ const K = require('./families/b7-06');
 const ID = 'cable-standing-close-press';
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Close Press', url: 'https://gymvisual.com/videos/14460-cable-standing-close-press.html',
+  id: ID, name: 'Cable Standing Close Press', url: '',
   aliases: ['Standing cable close-grip press', 'Cable close-grip chest press (standing)', 'Standing neutral-grip cable press, elbows in'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Chest', 'Shoulders (anterior deltoid)'], equipment: ['Cable machine (two towers)', 'Two D-handles'],
   difficulty: 'Beginner', mechanics: 'Compound (push)', plane: 'Sagittal',

@@ -7,14 +7,6 @@
    "Prone arm lift (arms by the sides)",
    "Prone straight-arm extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19806",
-   "title": "Lyine Prone Shoulder Extension",
-   "url": "https://gymvisual.com/videos/19806-lyine-prone-shoulder-extension-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoids)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19806, Lyine Prone Shoulder Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19806-lyine-prone-shoulder-extension-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

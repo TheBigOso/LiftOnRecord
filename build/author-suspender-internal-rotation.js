@@ -1,4 +1,4 @@
-// Suspender Internal Rotation (GymVisual #17985; page not readable here, movement from the name and standard coaching):
+// Suspender Internal Rotation:
 // read here as a suspension-strap 90/90 internal rotation. The athlete faces away from a pull-up bar, a handle in each
 // hand, and leans forward on the balls of the feet with the body straight, upper arms out to the sides at shoulder height
 // and elbows bent 90 degrees. From forearms pointing up (shoulders turned out, hands beside the head), rotate the
@@ -15,7 +15,7 @@ const ID = 'suspender-internal-rotation', ENV = (k, d) => +(process.env[k] ?? d)
 const unit = B.unit;
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Internal Rotation', url: 'https://gymvisual.com/videos/17985-suspender-internal-rotation.html', refTitle: 'Suspender Internal Rotation', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender Internal Rotation', url: '', refTitle: 'Suspender Internal Rotation', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
   aliases: ['TRX 90/90 internal rotation', 'Suspension shoulder internal rotation', 'Strap internal rotation press'], bodyPart: 'Chest and shoulders (internal rotators)', secondary: ['Rotator cuff (subscapularis)', 'Core'], mechanics: 'Isolation (shoulder internal rotation at 90 degrees of abduction)', plane: 'Transverse', difficulty: 'Intermediate',
   T: [0.6, 1.8, 2.2, 4.0, 4.6], labels: ['Forearms up', 'Rotate forward', 'Hold', 'Rotate back up', 'Forearms up'], phaseIds: ['setup', 'rotate', 'top', 'return', 'reset'],
   muscles: { target: ['pec*', 'lats*'], synergist: ['ant_deltoid*', 'serratus*'], stabilizer: ['core', 'glute_max*', 'quads*', 'infraspinatus*', 'triceps*', 'forearm_flexors*'], lengthened: ['infraspinatus*'] },

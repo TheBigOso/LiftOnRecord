@@ -7,14 +7,6 @@
    "Cable V-handle curl",
    "Standing cable curl with a V-bar"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13805",
-   "title": "Cable Curl with Multipurpose V bar",
-   "url": "https://gymvisual.com/videos/13805-cable-curl-with-multipurpose-v-bar.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (biceps, brachialis)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13805, Cable Curl with Multipurpose V bar, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13805-cable-curl-with-multipurpose-v-bar.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

@@ -1,4 +1,4 @@
-// Cable Donkey Diagonal Kickback (GymVisual #18106, movement reference only; the page could not be read): on all fours
+// Cable Donkey Diagonal Kickback: on all fours
 // on a mat (hands under the shoulders, knees under the hips), an ankle strap on the right ankle clipped to a low pulley
 // behind the athlete and a little to the left. Keeping the right knee bent about 90 degrees, the hip extends and abducts
 // together so the thigh rises up and out on a diagonal (sole toward the ceiling, knee drifting out about 25 degrees) until
@@ -17,7 +17,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-donkey-diagonal-kickback';
 const meta = M.meta({
-  id: ID, name: 'Cable Donkey Diagonal Kickback', url: 'https://gymvisual.com/videos/18106-cable-donkey-diagonal-kickback-male.html',
+  id: ID, name: 'Cable Donkey Diagonal Kickback', url: '',
   aliases: ['Quadruped cable diagonal kickback', 'Ankle-strap donkey kick, diagonal', 'Cable donkey kick out to the side'], bodyPart: 'Hips (gluteus maximus and medius)', secondary: ['Hamstrings', 'Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   mechanics: 'Isolation (hip extension with abduction)', plane: 'Multiplanar', side: 'right', cam: 'back',
   muscles: { target: ['glute_max_r', 'glute_med_r'], synergist: ['hamstrings_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'serratus_r', 'serratus_l', 'triceps_r', 'triceps_l'], lengthened: ['hip_flexors_r', 'adductors_r'] },

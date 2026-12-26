@@ -1,4 +1,4 @@
-// Weighted Hang Chin-up (GymVisual #14319, page not readable; movement from the name and standard coaching): the chin-up
+// Weighted Hang Chin-up: the chin-up
 // from a dead hang with a dumbbell squeezed upright between the feet. Underhand grip about shoulder width on a pull-up bar
 // set higher than usual (EQ.pullupBar, 232 cm) so the dumbbell clears the floor; legs hang together with a slight knee bend
 // (thighs adducted to pinch the dumbbell). Built as author-chin-up.js; the dumbbell is body-mounted on the right ankle
@@ -8,7 +8,7 @@ const { R, V, Q, rig, r1, clone } = L;
 const H = require('./families/hips');
 const EQ = require('./families/equip');
 const meta = require('./families/b8-25').spec({
-  id: 'weighted-hang-chin-up', name: 'Weighted Hang Chin-up', url: 'https://gymvisual.com/videos/14319-weighted-hang-chin-up.html', bodyPart: 'Back',
+  id: 'weighted-hang-chin-up', name: 'Weighted Hang Chin-up', url: '', bodyPart: 'Back',
   aliases: ['Weighted chin-up', 'Dumbbell-between-the-feet chin-up', 'Loaded underhand pull-up'], secondary: ['Upper arms'], equipment: ['Pull-up bar', 'Dumbbell (between the feet)'], difficulty: 'Advanced',
   mechanics: 'Compound (shoulder extension and adduction, elbow flexion)', plane: 'Sagittal',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'pec*', 'forearm_flexors*'], stabilizer: ['core', 'obliques*', 'triceps*', 'infraspinatus*', 'serratus*', 'hip_flexors*', 'adductors*'] },

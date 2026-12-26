@@ -1,5 +1,5 @@
-// Dumbbell Standing Alternating Arnold Press (GymVisual #25612, page not readable here: movement from the name and
-// standard coaching). Standing tall, feet about hip width (planted leg contacts), both dumbbells in front of the shoulders
+// Dumbbell Standing Alternating Arnold Press.
+// Standing tall, feet about hip width (planted leg contacts), both dumbbells in front of the shoulders
 // at chin height, palms facing you. The right arm opens, turns and presses overhead (palm forward) and comes back down while
 // the left holds at the chin; then the left arm does the same. Arm keys shared with the standing Arnold press. Bilateral
 // loop (one rep per arm), handle grip in both hands.
@@ -13,7 +13,7 @@ const A = require('./author-dumbbell-standing-arnold-press');
 const { base, P, err } = A;
 
 const meta = M.meta({
-  id: 'dumbbell-standing-alternating-arnold-press', name: 'Dumbbell Standing Alternating Arnold Press', url: 'https://gymvisual.com/videos/25612-dumbbell-standing-alternating-arnold-press-male.html',
+  id: 'dumbbell-standing-alternating-arnold-press', name: 'Dumbbell Standing Alternating Arnold Press', url: '',
   aliases: ['Alternating standing Arnold press', 'Standing alternate Arnold press'],
   bodyPart: 'Shoulders (deltoids)', secondary: ['Upper arms (triceps)', 'Upper back (trapezius)', 'Core (obliques)'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (shoulder and elbow, with forearm rotation)', plane: 'Multiplanar', laterality: 'Bilateral (alternating)', side: 'bilateral',

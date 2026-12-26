@@ -11,14 +11,6 @@
       "Standing single-arm band overhead press",
       "Resistance band one-arm press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13951",
-      "title": "Band Single Arm Shoulder Press",
-      "url": "https://gymvisual.com/videos/13951-band-single-arm-shoulder-press.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -174,11 +166,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band Single Arm Shoulder Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13951-band-single-arm-shoulder-press.html"
-      },
       {
         "id": "saeterbakken2012",
         "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

@@ -7,14 +7,6 @@
    "Tuck crunch from hollow",
    "Hollow-to-tuck crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5037",
-   "title": "Cocoons",
-   "url": "https://gymvisual.com/videos/5037-cocoons.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5037, Cocoons, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5037-cocoons.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

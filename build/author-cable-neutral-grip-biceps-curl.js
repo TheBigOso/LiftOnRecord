@@ -1,4 +1,4 @@
-// Cable Neutral Grip Biceps Curl (GymVisual 17198; movement reference only, page not readable): standing tall facing a low
+// Cable Neutral Grip Biceps Curl: standing tall facing a low
 // pulley, feet hip width (planted leg contacts), knees soft. Both hands hold the ends of a rope attachment with a neutral
 // (hammer) grip, palms facing each other, thumbs up. The upper arms stay pinned at the sides while the elbows bend,
 // bringing the rope ends from the thighs up to the front of the shoulders, then lowering under control: a cable hammer
@@ -8,7 +8,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-neutral-grip-biceps-curl';
 const meta = P.meta({
-  id: ID, name: 'Cable Neutral Grip Biceps Curl', url: 'https://gymvisual.com/videos/17198-cable-neutral-grip-biceps-curl.html',
+  id: ID, name: 'Cable Neutral Grip Biceps Curl', url: '',
   aliases: ['Cable rope hammer curl', 'Standing cable hammer curl', 'Neutral-grip rope curl'],
   bodyPart: 'Upper arms (biceps, brachialis, brachioradialis)', secondary: ['Forearms'], equipment: ['Cable machine (low pulley)', 'Rope attachment'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal',

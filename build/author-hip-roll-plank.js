@@ -1,4 +1,4 @@
-// Hip Roll Plank (GymVisual #12168, animated GIF; page not readable; movement from the name and standard coaching): a
+// Hip Roll Plank: a
 // forearm plank (elbows under the shoulders, forearms parallel, on the balls of the feet, body in one line). Keeping the
 // shoulders square over the forearms, roll the hips to the right so the right hip drops toward the mat, back through the
 // middle, then to the left; the feet pivot with the hips. Bilateral, alternating. Forearm plank frame from b6-18
@@ -14,7 +14,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'hip-roll-plank';
 const meta = F8.spec({
-  id: ID, name: 'Hip Roll Plank', url: 'https://gymvisual.com/animated-gifs/12168-hip-roll-plank.html', camera: 'threeQuarter',
+  id: ID, name: 'Hip Roll Plank', url: '', camera: 'threeQuarter',
   aliases: ['Plank hip dips', 'Forearm plank hip twists', 'Plank hip rotations'], bodyPart: 'Waist (obliques)', secondary: ['Waist (abdominals)', 'Shoulders'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Intermediate', mechanics: 'Compound (forearm plank with hip rotation)', plane: 'Transverse', laterality: 'Bilateral, alternating',
   muscles: { target: ['obliques*', 'core'], synergist: ['glute_med*', 'ant_deltoid*', 'serratus*'], stabilizer: ['glute_max*', 'quads*', 'pec*', 'spinal_extensors*'] },

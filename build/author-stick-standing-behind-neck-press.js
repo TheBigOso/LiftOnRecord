@@ -1,4 +1,4 @@
-// Stick Standing Behind Neck Press (GymVisual #20491, page not readable; movement from the name and standard coaching):
+// Stick Standing Behind Neck Press:
 // standing tall, feet hip width, a light stick (dowel) held overhand with the hands wider than the shoulders, resting
 // behind the neck on the upper trapezius, elbows under the hands. Press the stick straight up behind the head to straight
 // arms overhead, pause, and lower it back behind the neck. The head stays neutral (chin slightly tucked) so the stick
@@ -10,7 +10,7 @@ const B = require('./families/b7-31');
 const C = require('./families/b8-25');
 const ID = 'stick-standing-behind-neck-press';
 const meta = C.spec({
-  id: ID, name: 'Stick Standing Behind Neck Press', url: 'https://gymvisual.com/videos/20491-stick-standing-behind-neck-press-male.html', bodyPart: 'Shoulders',
+  id: ID, name: 'Stick Standing Behind Neck Press', url: '', bodyPart: 'Shoulders',
   aliases: ['Dowel behind-the-neck press', 'PVC behind-neck press', 'Stick behind-the-head press'], secondary: ['Upper arms', 'Back'], equipment: ['Stick (dowel)'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder abduction, elbow extension, scapular upward rotation)', plane: 'Frontal',
   muscles: { target: ['lat_deltoid*', 'ant_deltoid*'], synergist: ['triceps*', 'upper_traps*', 'serratus*'], stabilizer: ['core', 'rhomboids_midtrap*', 'infraspinatus*'] },

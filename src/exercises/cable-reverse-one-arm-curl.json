@@ -11,14 +11,6 @@
       "One-arm overhand cable curl",
       "Cable pronated curl, one arm"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19554",
-      "title": "Cable Reverse One Arm Curl",
-      "url": "https://gymvisual.com/videos/19554-cable-reverse-one-arm-curl.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19554, Cable Reverse One Arm Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19554-cable-reverse-one-arm-curl.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

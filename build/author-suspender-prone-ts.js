@@ -1,4 +1,4 @@
-// Suspender Prone Ts (GymVisual #17988; page not readable here, movement from the name and standard coaching): the
+// Suspender Prone Ts: the
 // suspension-strap T raise. Straps with handles hang from close anchors on a pull-up bar; the athlete faces the anchor
 // and leans back with the body straight from heels to head (prone to the straps), heels planted, arms long in front at
 // chest height. With straight elbows, open the arms out to the sides into a T at shoulder height while the palms turn
@@ -14,7 +14,7 @@ const ID = 'suspender-prone-ts', ENV = (k, d) => +(process.env[k] ?? d);
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Prone Ts', url: 'https://gymvisual.com/videos/17988-suspender-prone-ts.html', refTitle: 'Suspender Prone Ts', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender Prone Ts', url: '', refTitle: 'Suspender Prone Ts', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
   aliases: ['TRX T raise', 'Suspension T fly', 'Strap prone T'], bodyPart: 'Shoulders (rear deltoids)', secondary: ['Upper back', 'Core'], mechanics: 'Isolation (horizontal abduction, straight arms)', plane: 'Transverse',
   labels: ['Arms long in front', 'Open into a T', 'Hold the T', 'Bring the arms together', 'Arms long'], phaseIds: ['setup', 'open', 'top', 'close', 'reset'],
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*'], synergist: ['infraspinatus*', 'lat_deltoid*', 'upper_traps*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'triceps*'] },

@@ -1,4 +1,4 @@
-// Close Grip Pull-up (GymVisual #14648; page not readable here, movement from the name and standard coaching): overhand
+// Close Grip Pull-up: overhand
 // (pronated) grip with the hands close together (grip points 16 cm apart, well inside the shoulders) on a free-standing
 // pull-up bar. From a dead hang set the shoulder blades down, pull with the elbows travelling down and slightly forward
 // until the chin clears the bar, hold briefly, lower under control to a full hang. Legs hang with a slight knee bend.
@@ -8,7 +8,7 @@ const { B, PULL } = F;
 
 const ID = 'close-grip-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Close Grip Pull-up', url: 'https://gymvisual.com/videos/14648-close-grip-pull-up.html',
+  id: ID, name: 'Close Grip Pull-up', url: '',
   aliases: ['Close-grip pull-up', 'Narrow overhand pull-up', 'Close pronated-grip pull-up'], bodyPart: 'Back (lats) and arms', secondary: ['Arms (biceps, brachialis, forearms)', 'Mid-back', 'Core'],
   equipment: ['Pull-up bar'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder extension and adduction, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: PULL.muscles, notes: PULL.notes, breathing: PULL.breathing, rx: PULL.rx,

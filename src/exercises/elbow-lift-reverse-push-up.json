@@ -11,14 +11,6 @@
       "Reverse push-up on the elbows",
       "Lying elbow press-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5138",
-      "title": "Elbow Lift - Reverse Push-Up",
-      "url": "https://gymvisual.com/videos/5138-elbow-lift-reverse-push-up.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (mid-back and rear shoulders)",
     "secondaryBodyParts": [
@@ -149,13 +141,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5138, Elbow Lift - Reverse Push-Up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5138-elbow-lift-reverse-push-up.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if you feel sharp, pinching or radiating pain.",

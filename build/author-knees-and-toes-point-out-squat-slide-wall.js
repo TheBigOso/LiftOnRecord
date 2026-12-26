@@ -1,5 +1,5 @@
-// Knees and Toes Point Out Squat Slide Wall (GymVisual #20142; page not readable here, movement from the name and standard
-// coaching): back flat on a wall, feet hip width and about a thigh length out, toes and knees turned out about 30 degrees.
+// Knees and Toes Point Out Squat Slide Wall:
+// back flat on a wall, feet hip width and about a thigh length out, toes and knees turned out about 30 degrees.
 // Slide down the wall to about 90 degrees of knee bend with the knees following the toes out, brief hold, slide up.
 // Wall squat base (b7-28 wallSquat over squat.js); the wall face touches the rearmost back point. Both feet planted.
 const L = require('./lib');

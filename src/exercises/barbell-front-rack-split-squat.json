@@ -11,14 +11,6 @@
       "Front-loaded barbell split squat",
       "Front rack static lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16381",
-      "title": "Barbell Front Rack Split Squat",
-      "url": "https://gymvisual.com/videos/16381-barbell-front-rack-split-squat-female.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Front Rack Split Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16381-barbell-front-rack-split-squat-female.html"
-      },
       {
         "id": "song2023",
         "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

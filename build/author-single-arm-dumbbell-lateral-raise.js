@@ -1,4 +1,4 @@
-// Single-Arm Dumbbell Lateral Raise (GymVisual #035512): standing tall, feet about hip width (planted leg contacts), knees
+// Single-Arm Dumbbell Lateral Raise: standing tall, feet about hip width (planted leg contacts), knees
 // soft, left hand on the hip. The right arm rises out to the side in the scapular plane (30 degrees in front of the frontal
 // plane) to about shoulder height with the thumb forward (neutral humerus) and a soft elbow: 1.8 s up, 0.4 s pause, 2 s down
 // (Coratella 2020 used 2-0.5-2). Authored right (the player mirrors), one dumbbell (handle grip).

@@ -2,7 +2,7 @@
 
 One page of what Ryan's decisions add up to, so nobody has to read the full log. The log, `docs/decisions.md`, holds his words, dates and reasons, and its newest entry wins over this page. For detail, grep the GYM number there. Keep this page under 150 lines: change lines, don't add history.
 
-Last brought up to date: 2026-12-21.
+Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Direction
 - Simplify the app, then build up from there (2026-12-21).
@@ -10,7 +10,9 @@ Last brought up to date: 2026-12-21.
 - Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
 - No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
 - Sign-in is required; there is no guest mode.
-- Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list out of the repo and get a legal check. No license is added yet.
+- Exercise names that began with "Lever" now begin with "Machine" (GYM-367). This is the one exception to never renaming library exercises.
+- The new red-muscle 3D models go into the phone app together as one group, later. Until then they are reviewed in the demo (2026-12-25).
+- Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list (`visual-catalog/`) out of the repo and get a legal check. The exercises themselves carry no GymVisual name or links (GYM-365). No license is added yet.
 - Daily walkthrough and daily meetup are off. The app build on pull requests stays on.
 
 ## Sign in
@@ -46,9 +48,11 @@ Last brought up to date: 2026-12-21.
 - Set checks start unchecked; checking the first one starts the workout (GYM-88).
 
 ## Exercise page
-- Order: sets and reps, picked for today, the 3D model, how to, why it works, your stats (GYM-283). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
+- Order: sets and reps, today's muscles, the 3D model, how to, why it works, your stats (GYM-283, GYM-351). Picked for today is hidden (GYM-357). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
-- Previous and Next go round in a circle. The big Finish workout button always floats above the bottom bar (GYM-72).
+- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). The big Finish workout button is white and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
+- The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356).
+- Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
 - Videos play inside the page (GYM-56).
 

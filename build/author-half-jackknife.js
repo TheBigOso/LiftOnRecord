@@ -1,5 +1,5 @@
-// Half Jackknife (GymVisual 17786, movement reference only; the page could not be read, so the movement follows the name
-// and standard coaching: a half-range V-up). Supine, legs long, arms straight overhead on the mat. Lift both straight legs
+// Half Jackknife.
+// Supine, legs long, arms straight overhead on the mat. Lift both straight legs
 // to about 45 degrees while the head and shoulders curl up and the arms swing forward to reach toward the shins; the low
 // back and pelvis stay on the mat (half range); lower both under control. Body shapes from the b7-39 V-up body (copied to
 // b7-40): trunk angle from the floor, legs by angle, torso grounded.

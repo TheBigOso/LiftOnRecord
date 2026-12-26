@@ -1,4 +1,4 @@
-// Kneeling Rotational Push-Up (GymVisual #7643, page not readable; movement from the name and standard coaching): a knee
+// Kneeling Rotational Push-Up: a knee
 // push-up (knees on the mat, shins flat, body straight from the knees to the head), and at the top the chest turns open
 // to the right as the right hand lifts off and reaches straight up to the ceiling (a "T"), eyes following the hand; turn
 // back, plant the hand, next rep opens to the left. Push-up keys from b6-14 makeKneePush (palms planted, knees on their mat
@@ -17,7 +17,7 @@ const F8 = require('./families/b8-63');
 const ID = 'kneeling-rotational-push-up';
 const T = { hold: 0.3, down: 1.3, pause: 0.1, up: 1.0, D: 2.7 }, A = 2.0, ph = F8.twoRepPh(T, A, 0.2);
 const meta = F8.pushSpec({
-  id: ID, name: 'Kneeling Rotational Push-Up', url: 'https://gymvisual.com/videos/7643-kneeling-rotational-push-up.html', knees: true, camera: 'threeQuarter', bodyPart: 'Chest', secondary: ['Waist (obliques)', 'Shoulders', 'Upper Arms'],
+  id: ID, name: 'Kneeling Rotational Push-Up', url: '', knees: true, camera: 'threeQuarter', bodyPart: 'Chest', secondary: ['Waist (obliques)', 'Shoulders', 'Upper Arms'],
   aliases: ['Knee push-up with rotation', 'Kneeling T push-up', 'Modified push-up to T rotation'], laterality: 'Bilateral, alternating', plane: 'Multiplanar',
   muscles: { target: ['pec*', 'triceps*', 'obliques*'], synergist: ['ant_deltoid*', 'serratus*', 'core', 'lat_deltoid*'], stabilizer: ['rhomboids_midtrap*', 'glute_max*', 'glute_med*', 'infraspinatus*'] },
   notes: { obliques: 'Turn the chest open and bring it back.', lat_deltoid: 'Raises the free arm to the ceiling.', infraspinatus: 'Steadies the support shoulder as the body turns over it.', pec: 'Main mover of the push-up.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the support shoulder blade on the ribs.', core: 'Keeps the line from the knees.', rhomboids_midtrap: 'Draw the free shoulder blade back in the turn.', glute_max: 'Keeps the hips from piking.', glute_med: 'Holds the pelvis steady on the knees.' },

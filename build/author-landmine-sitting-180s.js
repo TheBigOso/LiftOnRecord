@@ -1,5 +1,5 @@
-// Landmine Sitting 180s (GymVisual #22843 "Landmine Sitting 180s (male)"; page not readable here, movement from the name
-// and standard coaching): seated on the floor on a mat facing a landmine pivot, knees bent about 60 degrees with the feet planted
+// Landmine Sitting 180s:
+// seated on the floor on a mat facing a landmine pivot, knees bent about 60 degrees with the feet planted
 // close together (the shins stay clear of the bar), trunk leaned back about 10 degrees with a long spine. Both hands hold the end of the
 // bar's sleeve at arm's length in front of the chest (right hand at the end, left hand just behind it, one plate on the
 // sleeve). The bar end sweeps in an arc down to the outside of the right hip and back up through the middle, then to the

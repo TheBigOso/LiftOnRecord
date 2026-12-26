@@ -1,5 +1,5 @@
-// Romanian Deadlift Twist (GymVisual #18376, female; page not readable here, movement from the name and standard
-// coaching). Bodyweight: feet hip width, soft knees, arms long in front. Hinge at the hips with a long spine, the hips
+// Romanian Deadlift Twist.
+// Bodyweight: feet hip width, soft knees, arms long in front. Hinge at the hips with a long spine, the hips
 // travelling back, and as the trunk lowers turn the chest toward the left so both hands reach down to the outside of the
 // left shin; drive the hips forward to stand tall, then repeat turning to the right. Both feet planted. Bilateral,
 // alternating. Hinge solve: b3-back hinge (balance over the mid-foot, as author-bodyweight-standing-romanian-deadlift.js);
@@ -12,7 +12,7 @@ const F38 = require('./families/b7-38');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'romanian-deadlift-twist', name: 'Romanian Deadlift Twist', url: 'https://gymvisual.com/videos/18376-romanian-deadlift-twist-female.html',
+  id: 'romanian-deadlift-twist', name: 'Romanian Deadlift Twist', url: '',
   aliases: ['RDL with rotation', 'Bodyweight Romanian deadlift with twist', 'Rotational hip hinge'],
   bodyPart: 'Hips (glutes, hamstrings)', secondary: ['Waist (obliques)', 'Lower back (erector spinae)'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip hinge with trunk rotation)', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

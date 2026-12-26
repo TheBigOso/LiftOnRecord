@@ -1,4 +1,4 @@
-// Smith Frankenstein Squat (GymVisual #22818; movement reference only, the page could not be read): a hands-free front
+// Smith Frankenstein Squat: a hands-free front
 // squat in the Smith machine. The bar rests on the front of the shoulders against the throat while both arms reach
 // straight forward at shoulder height, palms down (no hands on the bar: balance and an upright trunk keep it in place).
 // Feet about shoulder width, toes out a little; sit straight down to full depth with a tall chest and drive back up. The
@@ -15,7 +15,7 @@ const X = require('./families/b8-01');
 const ID = 'smith-frankenstein-squat';
 const meta = X.meta({
   id: ID, name: 'Smith Frankenstein Squat', base: 'barbell-front-chest-squat',
-  url: 'https://gymvisual.com/videos/22818-smith-frankenstein-squat.html',
+  url: '',
   aliases: ['Smith machine Frankenstein squat', 'Smith zombie squat', 'Smith hands-free front squat'],
   set: {
     'exercise.equipment': ['Smith machine'],

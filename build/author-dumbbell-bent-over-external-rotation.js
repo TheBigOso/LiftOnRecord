@@ -1,5 +1,5 @@
-// Dumbbell Bent Over External Rotation (GymVisual #21520 "Dumbbell Bent Over External Rotation (male)"; page not readable
-// here, movement from the name and standard coaching): feet hip width and planted, soft knees, hip hinge with a flat back
+// Dumbbell Bent Over External Rotation:
+// feet hip width and planted, soft knees, hip hinge with a flat back
 // until the trunk is nearly level (about 20 degrees above), left hand braced on the left thigh. The right upper arm is held
 // straight out to the side at about 90 degrees from the trunk (elbow about level with the shoulder), elbow bent 90 degrees,
 // the forearm hanging straight down with the dumbbell (overhand, palm toward the feet). Keeping the elbow still, the

@@ -1,4 +1,4 @@
-// Cable Standing Single Arm Fly (GymVisual #15556, movement reference only; the page could not be read): standing tall,
+// Cable Standing Single Arm Fly: standing tall,
 // feet hip width (planted leg contacts), knees soft, with a cable tower on the right and its pulley at about shoulder
 // height. The right hand holds a D-handle (palm facing forward at the start). From the arm open out to the side, a
 // little behind the shoulder (stretch across the chest), the arm sweeps forward and in on a wide horizontal arc with a
@@ -13,7 +13,7 @@ const P = require('./families/b8-07');
 
 const ID = 'cable-standing-single-arm-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable Standing Single Arm Fly', url: 'https://gymvisual.com/videos/15556-cable-standing-single-arm-fly.html',
+  id: ID, name: 'Cable Standing Single Arm Fly', url: '',
   aliases: ['One-arm standing cable fly', 'Single-arm cable chest fly', 'Unilateral cable pec fly'], bodyPart: 'Chest (pectoralis major)', secondary: ['Front of the shoulder', 'Core (anti-rotation)'], equipment: ['Cable machine (pulley at shoulder height)', 'D-handle'],
   mechanics: 'Isolation (shoulder horizontal adduction)', plane: 'Transverse', side: 'right', cam: 'top',
   muscles: { target: ['pec_r'], synergist: ['ant_deltoid_r', 'biceps_r', 'serratus_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'forearm_flexors_r', 'triceps_r'], lengthened: ['pec_r', 'ant_deltoid_r'] },

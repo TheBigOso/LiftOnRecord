@@ -1,5 +1,5 @@
-// Clamshell Sit agains Wall (GymVisual #20151; the catalog title is spelled this way; page not readable here, movement from
-// the name and standard coaching): sitting on the floor with the back upright against a wall, knees bent and together,
+// Clamshell Sit agains Wall:
+// sitting on the floor with the back upright against a wall, knees bent and together,
 // feet flat and together in front, hands clasped in front of the chest. Keeping the feet together on the floor (they roll
 // onto their outer edges), open both knees out to the sides like a clamshell (hip abduction and external rotation), pause,
 // and close them. Three reps per loop. Bilateral. Legs are FK: each key solves the leg channels so the ankle stays on its

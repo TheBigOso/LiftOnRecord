@@ -1,4 +1,4 @@
-// Forearms to Wide Grip Wall Push-up (GymVisual 17067, movement reference only; page not readable at authoring time).
+// Forearms to Wide Grip Wall Push-up.
 // Facing a wall, feet hip width and planted well back, body in one straight line. Start leaning on both forearms
 // (upper arms level, elbows on the wall at shoulder height, forearms up the wall, palms flat, fingers up). Place the right
 // hand on the wall wide of the shoulder, then the left, and press up to straight arms with the hands wide; then lower back

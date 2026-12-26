@@ -1,4 +1,4 @@
-// Back Steps Plank (GymVisual #17622; page not readable here, movement from the name and standard coaching): from a
+// Back Steps Plank: from a
 // high plank on the floor (hands under the shoulders, body in one line), step the right foot back a small step, then the
 // left, so the shoulders travel forward of the hands into a longer plank; hold, then step the right foot forward and the
 // left foot forward back to the start. Hips stay level and in line; the hands do not move. Bilateral. Palms planted
@@ -11,7 +11,7 @@ const F = require('./families/b7-22');
 
 const ID = 'back-steps-plank';
 const meta = F.meta({
-  id: ID, name: 'Back Steps Plank', url: 'https://gymvisual.com/videos/17622-back-steps-plank-male.html',
+  id: ID, name: 'Back Steps Plank', url: '',
   aliases: ['Plank step-back', 'Plank walk back', 'High plank back steps'], bodyPart: 'Waist (core)', secondary: ['Shoulders', 'Hip flexors', 'Glutes'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Compound (anti-extension core with stepping)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...F.both('obliques')], synergist: F.both('ant_deltoid', 'serratus', 'hip_flexors', 'glute_max'), stabilizer: F.both('triceps', 'pec', 'quads', 'glute_med', 'calves'), lengthened: [] },

@@ -1,11 +1,11 @@
-// Prone Cervical Extension Isometric Hold (GymVisual #11791; page not readable here, movement from the name and standard coaching):
+// Prone Cervical Extension Isometric Hold:
 // lying face down on a mat, arms along the sides with the palms up, the forehead resting on a folded towel. Keeping the
 // chin gently tucked and the eyes on the floor, lift the head off the towel by extending the neck (split between the C7
 // and C1 channels), hold the lifted position still for 5 s, lower. Only the head moves. A neck-extensor strengthening exercise. Built with b8-57
 // proneNeck (g3attach proneLie).
 const B = require('./families/b8-57');
 const meta = B.bm({
-  id: 'prone-cervical-extension-isometric-hold', name: 'Prone Cervical Extension Isometric Hold', url: 'https://gymvisual.com/videos/11791-prone-cervical-extension-isometric-hold.html',
+  id: 'prone-cervical-extension-isometric-hold', name: 'Prone Cervical Extension Isometric Hold', url: '',
   aliases: ['Prone neck extension hold', 'Isometric prone head lift', 'Face-down neck extensor hold'], bodyPart: 'Neck', secondary: ['Upper back'],
   mechanics: 'Isolation (isometric cervical extension)', camera: 'side', side: 'bilateral', sources: [],
   muscles: { target: ['upper_traps*'], synergist: ['spinal_extensors*'], stabilizer: ['rhomboids_midtrap*', 'core'] },

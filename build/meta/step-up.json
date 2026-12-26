@@ -7,14 +7,6 @@
    "Forward step-up",
    "Bench step-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "080112",
-   "title": "Step-up (female)",
-   "url": "https://gymvisual.com/videos/12466-step-up-female.html",
-   "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -177,11 +169,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #080112, Step-up (female), video (movement reference)",
-    "url": "https://gymvisual.com/videos/12466-step-up-female.html"
-   },
    {
     "id": "smutnick2009",
     "title": "Smutnick & Bohannon 2009, hip and knee flexion of lead and trail limbs during ascent of a step of different heights by normal adults (Physiotherapy 95(4))",

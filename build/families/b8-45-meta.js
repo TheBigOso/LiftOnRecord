@@ -1,10 +1,10 @@
 // Batch 8, package b8-45: metadata generator. Each spec derives build/meta/<id>.json from the meta of the closest
 // existing module (same author engine, so phases, timeline and kinematics rows line up; build/families/b7-12.js derive),
-// then rewrites the names, reference, muscles, cues and mistakes. GymVisual is a movement reference only: the pages could
+// then rewrites the names, reference, muscles, cues and mistakes. The outside reference is a movement reference only: the pages could
 // not be read here, so every movement follows the exercise name and standard coaching.
 // Run `node build/families/b8-45-meta.js [id ...]`; the authors fill the measured kinematics rows.
 const { derive } = require('./b7-12');
-const GV = (kind, n, slug) => `https://gymvisual.com/${kind}/${n}-${slug}.html`;
+const GV = (kind, n, slug) => '';
 const A = (n, slug) => GV('animated-gifs', n, slug), VD = (n, slug) => GV('videos', n, slug);
 
 // spec: [baseId, { url, name, aliases, cues: [text per base cue, in order], mistakes: [[m, fix]], ...exercise fields }]

@@ -1,4 +1,4 @@
-// Dumbbell Prone Full Can Exercise (GymVisual #15722; page not read, movement from the name): adjustable bench with the
+// Dumbbell Prone Full Can Exercise: adjustable bench with the
 // back pad at 45 degrees; straddle the seat and lie chest-down on the pad, chin just over the top, balls of the feet
 // planted behind. The arms hang straight down beside the pad, thumbs forward. The straight arms (soft elbows) rise forward
 // and out, between a T and a Y (about 60 degrees out from the line of the trunk), to about level with the back with the

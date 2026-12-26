@@ -1,4 +1,4 @@
-// Cable Seated One Arm Alternate Row (GymVisual; movement reference only, the page could not be read): seated on a box
+// Cable Seated One Arm Alternate Row: seated on a box
 // facing a low pulley, feet braced on a box foot plate (planted leg contacts), trunk tall and a little forward. Each hand
 // holds its own D-handle (cable attachment 'handle', neutral thumbs-up grip) on the low pulley. One arm at a time: the
 // right handle is rowed to the side of the stomach, elbow close to the body and the shoulder blade drawn back, while the
@@ -24,7 +24,7 @@ act.core = B7.altActivation({ c: base0.activation.lats_r }, BB, RW, LW, D).c.map
 act.obliques_r = act.core; act.obliques_l = act.core;
 const meta = B7.metaFrom({
   id: ID, name: 'Cable Seated One Arm Alternate Row', base: 'cable-low-seated-row',
-  url: 'https://gymvisual.com/videos/5025-cable-seated-one-arm-alternate-row.html',
+  url: '',
   aliases: ['Alternating seated cable row', 'Seated cable row, one arm at a time', 'Alternating D-handle low row'],
   set: {
     'exercise.equipment': ['Cable machine (low pulley)', 'Two D-handles', 'Box or bench seat', 'Foot plate'],

@@ -8,14 +8,6 @@
    "Bent-over lateral raise",
    "Dumbbell rear fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "037812",
-   "title": "Dumbbell Rear Fly",
-   "url": "https://gymvisual.com/videos/5049-dumbbell-rear-fly.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -164,11 +156,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #037812, Dumbbell Rear Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5049-dumbbell-rear-fly.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

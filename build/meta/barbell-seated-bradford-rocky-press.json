@@ -7,14 +7,6 @@
    "Seated Rocky press",
    "Seated front-to-back barbell press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1581",
-   "title": "Barbell Seated Bradford Rocky Press",
-   "url": "https://gymvisual.com/animated-gifs/1581-barbell-seated-bradford-rocky-press.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1581, Barbell Seated Bradford Rocky Press, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/1581-barbell-seated-bradford-rocky-press.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

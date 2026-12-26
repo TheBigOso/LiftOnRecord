@@ -1,4 +1,4 @@
-// Cable Alternative Fly (GymVisual 20624; movement reference only, page not readable): standing between two cable towers,
+// Cable Alternative Fly: standing between two cable towers,
 // feet about hip width (planted leg contacts), knees soft, trunk leaning slightly forward. One D-handle in each hand, each
 // on its own cable from its own pulley a little above shoulder height (tower_r on the right, tower_l on the left). Both
 // arms start open in the stretch (hands about in line with the shoulders, soft fixed elbow bend of about 20 degrees). The

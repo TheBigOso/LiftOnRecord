@@ -1,5 +1,5 @@
-// Arms Overhead Full Sit-up (GymVisual 20809, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching). Supine, knees bent about 90 degrees, feet flat (planted contacts), arms straight
+// Arms Overhead Full Sit-up.
+// Supine, knees bent about 90 degrees, feet flat (planted contacts), arms straight
 // overhead on the mat. Lift the arms with the head, curl up and keep curling into a full sit-up, the arms staying overhead
 // in line with the trunk (biceps by the ears), then roll back down low back first, arms last back to the mat. Trunk and
 // planted-feet machinery copied from author-sit-up.js (pelvis rolls on the buttocks, legs re-fitted to the anchored feet);

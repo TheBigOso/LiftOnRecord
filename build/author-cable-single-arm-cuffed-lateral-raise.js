@@ -1,4 +1,4 @@
-// Cable Single Arm Cuffed Lateral Raise (GymVisual 24010; movement reference only, page not readable): standing side-on
+// Cable Single Arm Cuffed Lateral Raise: standing side-on
 // to a low pulley on the left, feet hip width (planted leg contacts), knees soft, left hand on the hip. A cuff (the
 // gear-pack ankle-strap cuff, worn on the right forearm just above the wrist) is clipped to the cable, which runs IN FRONT
 // of the body from the pulley to the right wrist, so the hand starts just in front of the right thigh and stays open.
@@ -13,7 +13,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-single-arm-cuffed-lateral-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Single Arm Cuffed Lateral Raise', url: 'https://gymvisual.com/videos/24010-cable-single-arm-cuffed-lateral-raise-male.html',
+  id: ID, name: 'Cable Single Arm Cuffed Lateral Raise', url: '',
   aliases: ['One-arm cable lateral raise with a wrist cuff', 'Cuffed cable side raise', 'Single-arm strap cable lateral raise'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper back (trapezius)', 'Core'], equipment: ['Cable machine', 'Wrist cuff (ankle strap)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Frontal', uni: true,

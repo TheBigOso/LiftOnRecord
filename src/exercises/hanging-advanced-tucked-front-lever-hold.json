@@ -11,14 +11,6 @@
       "Flat-back tuck front lever",
       "Advanced tuck lever hold"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20297",
-      "title": "Hanging Advanced Tucked Front Lever Hold",
-      "url": "https://gymvisual.com/videos/20297-hanging-advanced-tucked-front-lever-hold-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals) and back (lats)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20297, Hanging Advanced Tucked Front Lever Hold, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20297-hanging-advanced-tucked-front-lever-hold-male.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

@@ -1,4 +1,4 @@
-// Bodyweight Row in Doorway (GymVisual #17951, page not readable; movement from the name and standard coaching): standing in a
+// Bodyweight Row in Doorway: standing in a
 // doorway with the feet just inside the frame, each hand holding a door jamb at chest height (neutral grip, thumbs up), the
 // body straight from the heels and leaning back on long arms; row the chest into the doorway by driving the elbows back past
 // the ribs and squeezing the shoulder blades, then lean back slowly. The hands stay fixed on the frame while the body turns
@@ -10,7 +10,7 @@ const P = require('./families/b8-56');
 const ID = 'bodyweight-row-in-doorway', ENV = (k, d) => +(process.env[k] ?? d);
 const ROW = require('./families/b8-56-rowmeta');
 const meta = P.meta(ROW.spec({
-  id: ID, name: 'Bodyweight Row in Doorway', url: 'https://gymvisual.com/videos/17951-bodyweight-row-in-doorway.html',
+  id: ID, name: 'Bodyweight Row in Doorway', url: '',
   aliases: ['Doorway row', 'Door frame row', 'Door jamb row'], equipment: ['Body weight', 'Sturdy door frame'],
   setup: 'Stand in the doorway, feet just inside the frame, hold a jamb with each hand at chest height and lean back with straight arms and a straight body.',
   extraMistake: ['Hands slipping on the frame', 'Grip the jamb edges firmly (dry hands); keep the lean modest at first.'],

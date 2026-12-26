@@ -1,4 +1,4 @@
-// Dumbbell Banded Wall Sit (GymVisual #16383, movement reference only; page not readable): back flat on a wall, feet
+// Dumbbell Banded Wall Sit: back flat on a wall, feet
 // about shoulder width and one thigh length out, a mini band just above both knees, one dumbbell held upright against the
 // chest with both hands (goblet hold). Slide down until the thighs are level (knees about 90 degrees, shins vertical),
 // hold for 5 s while pressing the knees out against the band, slide back up. Body from the squat family exactly as
@@ -13,7 +13,7 @@ const G = require('./families/gear-g3attach');
 const K = require('./families/b7-08');
 
 const m = K.meta({ band: false,
-  id: 'dumbbell-banded-wall-sit', name: 'Dumbbell Banded Wall Sit', url: 'https://gymvisual.com/videos/16383-dumbbell-banded-wall-sit-male.html',
+  id: 'dumbbell-banded-wall-sit', name: 'Dumbbell Banded Wall Sit', url: '',
   aliases: ['Goblet banded wall sit', 'Weighted wall sit with mini band', 'Dumbbell wall squat hold with knee band'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes, gluteus medius)'],
   equipment: ['Dumbbell', 'Resistance band (mini loop above the knees)', 'Wall'], mechanics: 'Compound (isometric squat hold)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 50, pitch: 14, label: '3/4' } }, difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'quads_l'], synergist: ['glute_max_r', 'glute_max_l', 'glute_med_r', 'glute_med_l'], stabilizer: ['hamstrings_r', 'hamstrings_l', 'adductors_r', 'adductors_l', 'calves_r', 'calves_l', 'core', 'biceps_r', 'biceps_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

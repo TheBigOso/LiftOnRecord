@@ -12,14 +12,6 @@
       "Opposite hand to foot crunch",
       "Alternating toe reach"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11780",
-      "title": "Lying Alternate Toe Touch Floor",
-      "url": "https://gymvisual.com/videos/11780-lying-alternate-toe-touch-floor.html",
-      "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11780, Lying Alternate Toe Touch Floor, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/11780-lying-alternate-toe-touch-floor.html"
-      },
       {
         "id": "crommert2021",
         "title": "Crommert, Bjerkefors, Tarassova and Ekblom 2021, abdominal muscle activation during common modifications of the trunk curl-up exercise (J Strength Cond Res 35(2):428-435; PMID 29319600)",

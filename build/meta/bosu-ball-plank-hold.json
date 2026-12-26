@@ -7,14 +7,6 @@
    "Unstable forearm plank",
    "Plank on a bosu dome"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23234",
-   "title": "Bosu Ball Plank Hold",
-   "url": "https://gymvisual.com/videos/23234-bosu-ball-plank-hold-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core)",
   "secondaryBodyParts": [
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23234, Bosu Ball Plank Hold, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23234-bosu-ball-plank-hold-male.html"
-   },
    {
     "id": "behm2010",
     "title": "Behm, Drinkwater, Willardson and Cowley 2010, the use of instability to train the core musculature (Appl Physiol Nutr Metab 35(1):91-108)",

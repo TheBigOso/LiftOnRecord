@@ -13,7 +13,7 @@ const B = require('./b4-floorpush');
 const H = require('./hips');
 const P = require('./prone');
 
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const dist = (a, b) => V.len(V.sub(a, b));
 const ease = (f) => f * f * (3 - 2 * f);
 
@@ -82,7 +82,7 @@ function pushAuthor(meta, F, opt) {
   const sw = F.sweep(ex, opt.sweepProps || []), top = F.stats(poses.top), bot = F.stats(poses.bottom);
   const set = H.setKin(ex);
   if (opt.kin) opt.kin(set, top, bot, F, poses);
-  ex.exercise.reference.note = NOTE;
+
   const pk = fitMeasure(ex, 'trunkFlexion');
   const f1 = (s) => `elbow ${s.elbow.toFixed(0)} flare ${s.flare.toFixed(0)} wristExt ${s.wristExt.toFixed(0)} chest ${s.chestY.toFixed(1)} sh ${s.sh.toFixed(1)} shAhead ${s.shAhead.toFixed(1)} body ${s.bodyAng.toFixed(1)} bend ${s.bend.toFixed(1)} knee ${s.knee.toFixed(0)} dorsi ${s.dorsi.toFixed(0)}`;
   console.log(`${meta.exercise.name}: wrote ${L.write(ex)}\n  top: ${f1(top)}\n  bottom: ${f1(bot)}\n  sweep ${JSON.stringify(sw)} trunkFlexion peak ${pk.toFixed(1)}`);
@@ -103,7 +103,6 @@ function pushKin(set, top, bot, { handNote, botNote, T }) {
 }
 // Right palm turned about the vertical by yaw degrees (+ turns the fingers toward -z, i.e. inward for the right hand)
 const handYaw = (s, yaw) => { const q = Q.mul(Q.axis([0, 1, 0], yaw), L.handRotR); return (s === 'r' ? q : Q.mirrorZ(q)).map((v) => +v.toFixed(6)); };
-
 
 /* ---------------- push-ups on the knees ---------------- */
 // Knees on the mat (knee joint at the shank radius), shins flat, insteps down (the all-fours leg set-up from prone.js):

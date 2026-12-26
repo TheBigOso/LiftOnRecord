@@ -1,5 +1,5 @@
-// Dumbbell Preacher Curl over Exercise Ball (GymVisual #008716; page not readable here, movement from the name and
-// standard coaching): kneeling on the mat behind a stability ball (gear pack stability_ball, sized so its surface meets
+// Dumbbell Preacher Curl over Exercise Ball:
+// kneeling on the mat behind a stability ball (gear pack stability_ball, sized so its surface meets
 // the upper arm at a 32-degree slope: about 53 cm), the right upper arm draped over it, the left hand on the ball; one dumbbell curled
 // underhand about the elbow on the ball. Built by g3-benches.preacher with the kneeling base and the ball as the pad.
 // Authored on the right.

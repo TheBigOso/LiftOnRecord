@@ -8,14 +8,6 @@
    "Bent-over T raise",
    "Bodyweight reverse fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14318",
-   "title": "Bodyweight Bent Over Rear Delt Fly",
-   "url": "https://gymvisual.com/videos/14318-bodyweight-bent-over-rear-delt-fly.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 14318, Bodyweight Bent Over Rear Delt Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14318-bodyweight-bent-over-rear-delt-fly.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

@@ -7,14 +7,6 @@
    "Plank walk back",
    "High plank back steps"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17622",
-   "title": "Back Steps Plank",
-   "url": "https://gymvisual.com/videos/17622-back-steps-plank-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17622, Back Steps Plank, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17622-back-steps-plank-male.html"
-   },
    {
     "id": "schoenfeld2014",
     "title": "Schoenfeld et al. 2014, an electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise (Sports Biomechanics, doi 10.1080/14763141.2014.942355)",

@@ -11,14 +11,6 @@
       "Standing glute kickback",
       "Standing leg extension to the back"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "646212",
-      "title": "Bodyweight Standing Hip Extension (VERSION 2)",
-      "url": "https://gymvisual.com/videos/16148-bodyweight-standing-hip-extension-version-2.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -147,11 +139,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #646212, Bodyweight Standing Hip Extension (VERSION 2), video (movement reference)",
-        "url": "https://gymvisual.com/videos/16148-bodyweight-standing-hip-extension-version-2.html"
-      },
       {
         "id": "macadam2019",
         "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

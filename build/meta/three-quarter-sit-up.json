@@ -7,14 +7,6 @@
       "Partial sit-up",
       "3/4 sit-up, hands behind head"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "247613",
-      "title": "3/4 Sit-up (female)",
-      "url": "https://gymvisual.com/animated-gifs/5924-3-4-sit-up-female.html",
-      "listing": "Animated GIF; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-      "note": ""
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -149,7 +141,6 @@
         "peak": "",
         "norm": "About 60-70 degrees from the floor (three-quarters of the way up); no study defines the 3/4 end point",
         "sources": [
-          "gymvisual",
           "fitnessvolt"
         ]
       },
@@ -185,7 +176,6 @@
         "peak": "",
         "norm": "About 90 degrees, feet flat, hip-width, not anchored",
         "sources": [
-          "gymvisual",
           "fitnessvolt"
         ]
       },
@@ -200,11 +190,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #247613, 3/4 Sit-up (female), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/5924-3-4-sit-up-female.html"
-      },
       {
         "id": "fitnessvolt",
         "title": "FitnessVolt, 3/4 sit-up guide (partial-ascent reading; hands behind head, elbows wide, feet not anchored)",

@@ -10,14 +10,6 @@
       "Double elbow touch and elbow raise",
       "Hands-on-shoulders elbow raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17065",
-      "title": "Elbow Touch and Lift (male)",
-      "url": "https://gymvisual.com/videos/17065-elbow-touch-and-lift-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17065, Elbow Touch and Lift (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/17065-elbow-touch-and-lift-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

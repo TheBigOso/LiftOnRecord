@@ -1,4 +1,4 @@
-// V Hold (beginner level) (GymVisual #19940; page not readable here, movement from the name and standard coaching): seated
+// V Hold (beginner level): seated
 // on the mat, knees bent and feet flat (planted), sitting fairly tall with the arms reaching forward. The trunk leans back
 // to about 45 degrees with a long spine (the pelvis rolls back on the sit bones) and the feet lift until the shins are
 // about level (knees bent about 90 degrees: the bent-knee, beginner V); the arms reach forward beside the knees. Hold with

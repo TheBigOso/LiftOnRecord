@@ -1,4 +1,4 @@
-// Cable Seated Scapular Retraction (GymVisual 24191; movement reference only, page not readable): seated on a box facing a
+// Cable Seated Scapular Retraction: seated on a box facing a
 // low pulley, feet braced on a box foot plate (knees bent about 25 degrees, planted leg contacts), trunk tall and still
 // (about 2 degrees forward). Both hands hold a close-grip V-handle (drawn as a short cable 'bar' attachment, neutral grip)
 // with straight arms. Only the shoulder blades move: from reaching forward (protracted 12) they draw back and together

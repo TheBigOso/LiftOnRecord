@@ -1,4 +1,4 @@
-// Dumbbell One Arm Reverse Fly (with support) (GymVisual #22127; page not readable here, movement from the name): supported
+// Dumbbell One Arm Reverse Fly (with support): supported
 // on a flat bench like the one-arm row: left knee and left hand on the bench, right foot planted on the floor out to the side,
 // back flat about 16 degrees above the floor. The right arm hangs under the shoulder (palm in, thumb toward the head) and sweeps
 // out to the side with a soft, fixed elbow bend until the upper arm is about level with the back, palm turning down, the
@@ -43,7 +43,7 @@ kf.push({ t: D, pose: 'r0' });
 const keyframes = [...new Map(kf.map((k) => [+k.t.toFixed(3), { t: +k.t.toFixed(3), pose: k.pose }])).values()].sort((a, b) => a.t - b.t);
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [bench.prop, B.heldProp('r', 'handle', SIZE)], contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = B.NOTE;
+
 const rep = B.sweep(ex, { held: [{ side: 'r', grip: 'handle', size: DSZ }], fixed: ['knee_l', 'ankle_l', 'pelvis'], boxes, bodySkip: ['hand_l', 'thumb_l', 'forearm_l', 'shank_l', 'calf_l', 'foot_l', 'thigh_l', 'quad_l'] });
 const W0 = L.fk(poses.r0, contacts), W1 = L.fk(poses[`r${N}`], contacts);
 const fromDown = (W) => V.angle(V.sub(W.elbow_r.p, W.shoulder_r.p), [0, -1, 0]);

@@ -1,4 +1,4 @@
-// Kettlebell Strong Russian Twist (GymVisual #22534; page not readable here, movement from the name and standard coaching).
+// Kettlebell Strong Russian Twist.
 // Copied from author-russian-twist.js with a kettlebell held by the handle in both hands (two-hand kettlebell, grips 10 cm
 // apart, the bell past the knuckles). Bilateral: seated, knees bent, heels/feet on the floor (planted contacts), trunk
 // leaned back about 45 degrees with a long spine, the bell in front of the chest. The trunk turns

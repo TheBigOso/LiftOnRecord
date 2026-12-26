@@ -1,4 +1,4 @@
-// Ring Bent Knee Inverted Row (GymVisual #15630; page not readable here, movement from the name and standard coaching):
+// Ring Bent Knee Inverted Row:
 // gymnastic rings hang from a pull-up bar at shoulder width. The athlete hangs under them with the feet flat on the
 // floor, knees bent about 90 degrees, and the body straight from the knees to the head (hips extended), overhand grip
 // (palms toward the feet), arms long. Pull the chest up to the rings, elbows about 45 degrees from the body, squeeze the
@@ -13,7 +13,7 @@ const F = require('./families/b7-17');
 const ID = 'ring-bent-knee-inverted-row', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.rowMeta({
-  id: ID, name: 'Ring Bent Knee Inverted Row', url: 'https://gymvisual.com/videos/15630-ring-bent-knee-inverted-row-male.html', refTitle: 'Ring Bent Knee Inverted Row',
+  id: ID, name: 'Ring Bent Knee Inverted Row', url: '', refTitle: 'Ring Bent Knee Inverted Row',
   aliases: ['Bent-knee ring row', 'Ring row, feet flat', 'Table-top ring row'], bodyPart: 'Back (lats, upper back)', equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'], difficulty: 'Beginner',
   cues: ['Rings at shoulder width, overhand grip; feet flat, knees bent about 90 degrees, body straight from knees to head, arms long.', 'Breathe out and pull the chest up to the rings, elbows about 45 degrees from the body.', 'Squeeze the shoulder blades together; keep the hips up.', 'Breathe in and lower under control to long arms.', 'Keep the glutes tight; repeat.'],
   mistakes: [['Hips sagging', 'Squeeze the glutes: knees, hips and shoulders stay in line.'], ['Pulling with the chin', 'Lead with the chest; keep the neck long.'], ['Shrugging', 'Shoulder blades back and down.'], ['Feet sliding', 'Keep the feet flat and the knees over the ankles.']],

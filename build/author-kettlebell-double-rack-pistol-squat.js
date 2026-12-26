@@ -1,4 +1,4 @@
-// Kettlebell Double Rack Pistol Squat (GymVisual #21555; page not readable here, movement from the name and standard coaching):
+// Kettlebell Double Rack Pistol Squat:
 // two kettlebells racked at the shoulders (grip 'rack'; build/families/b7-10.js rackBoth), standing on the right foot with the
 // left leg held straight out in front; sit down on one leg to a full-depth pistol (the bells in front let the trunk stay
 // fairly upright), hold briefly, stand back up on the same leg. The free leg rises as the hips drop and stays off the floor;

@@ -1,5 +1,5 @@
-// Front Plank with Arm and Leg Lift, push-up position (GymVisual #9097; page not readable here, movement from the name and
-// standard coaching): a high plank on the hands (arms straight, hands under the shoulders, feet hip width or a little wider).
+// Front Plank with Arm and Leg Lift, push-up position:
+// a high plank on the hands (arms straight, hands under the shoulders, feet hip width or a little wider).
 // The right arm reaches straight forward to about shoulder level while the straight left leg lifts a little past the body
 // line; hold, return; then the left arm and the right leg. The pelvis and trunk stay still and square (root fixed), so the
 // supporting hand and foot stay planted. Both sides in one loop. High-plank frame from prone.plank with foot contacts added;

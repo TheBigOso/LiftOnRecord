@@ -1,4 +1,4 @@
-// Front Plank with Leg Lift (GymVisual #12543; page not readable here, movement from the name and standard coaching).
+// Front Plank with Leg Lift.
 // Forearm plank on a mat (elbows under the shoulders, body in one line, on the balls of the feet). The straight right leg
 // lifts from the hip a little past the body line, holds, lowers; then the left leg. The pelvis and trunk stay still and
 // square (root fixed), so the forearms and the supporting foot stay planted. Both sides in one loop (bilateral).
@@ -36,7 +36,7 @@ set('Hip extension', 'setup', `Hip ${B.deg(lineHip)} (in line with the trunk)`);
 set('Elbow position', 'setup', `Directly under the shoulders, ${Math.round(2 * E.r[2])} cm apart`); set('Elbow position', 'peak', 'Unchanged (forearms planted)');
 set('Pelvis', 'setup', 'Level, square to the mat'); set('Pelvis', 'peak', 'Unchanged (no rotation toward the lifted leg)');
 set('Tempo', 'setup', '0.8 s plank'); set('Tempo', 'peak', '1 s up, 1 s hold, 1 s down per leg');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Front Plank with Leg Lift: wrote ${L.write(ex)}  hipTop=${poses.rTop.ch.hip_r.flex} measure=${JSON.stringify(ex.checks.measure)}`);
 const fixed = ['r', 'l'].map((s) => ({ joint: `elbow_${s}`, p: E[s] }));
 const sw = P.sweep(ex, fixed);

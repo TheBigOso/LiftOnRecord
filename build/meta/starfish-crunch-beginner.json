@@ -7,14 +7,6 @@
    "Cross-body star crunch",
    "Starfish twist crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "8965",
-   "title": "Starfish Crunch (beginner) (male)",
-   "url": "https://gymvisual.com/videos/8965-starfish-crunch-beginner-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, obliques)",
   "secondaryBodyParts": [
@@ -146,11 +138,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #8965, Starfish Crunch (beginner) (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/8965-starfish-crunch-beginner-male.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

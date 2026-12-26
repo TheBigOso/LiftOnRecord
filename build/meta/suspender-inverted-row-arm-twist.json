@@ -7,14 +7,6 @@
    "TRX row with supination",
    "Suspension neutral-to-underhand row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16342",
-   "title": "Suspender Inverted Row Arm Twist",
-   "url": "https://gymvisual.com/videos/16342-suspender-inverted-row-arm-twist-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16342, Suspender Inverted Row Arm Twist, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16342-suspender-inverted-row-arm-twist-female.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

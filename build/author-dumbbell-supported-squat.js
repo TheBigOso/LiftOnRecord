@@ -1,5 +1,5 @@
-// Dumbbell Supported Squat (GymVisual #14594; page not readable here, movement from the name, read as a squat with one
-// hand holding a fixed support for balance): feet about shoulder width, toes out 15 degrees, both feet planted. The left
+// Dumbbell Supported Squat:
+// feet about shoulder width, toes out 15 degrees, both feet planted. The left
 // hand grips a rack upright beside the body at about hip height (planted hand contact, constant target); the right arm
 // hangs with a dumbbell at the side (neutral grip). 2 s down to thighs about parallel with the trunk fairly upright, short
 // pause, 1.2 s up. Authored with the dumbbell in the right hand (the player mirrors). Squat family (squat.js author) with a

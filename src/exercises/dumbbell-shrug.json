@@ -10,14 +10,6 @@
       "Dumbbell shoulder shrug",
       "Standing dumbbell shrug"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "040612",
-      "title": "Dumbbell Shrug",
-      "url": "https://gymvisual.com/videos/1370-dumbbell-shrug.html",
-      "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (upper trapezius)",
     "secondaryBodyParts": [
@@ -129,11 +121,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #040612, Dumbbell Shrug, video (movement reference)",
-        "url": "https://gymvisual.com/videos/1370-dumbbell-shrug.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

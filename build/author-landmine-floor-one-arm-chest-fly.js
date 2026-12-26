@@ -1,5 +1,5 @@
-// Landmine Floor One Arm Chest Fly (GymVisual #16677; page not readable here, movement from the name and standard
-// coaching): lying on the mat, knees bent and feet flat (planted leg contacts, b4-floorpush lieFloor), the left hand resting
+// Landmine Floor One Arm Chest Fly:
+// lying on the mat, knees bent and feet flat (planted leg contacts, b4-floorpush lieFloor), the left hand resting
 // on the stomach. The right hand holds the end of a landmine bar's sleeve (one small plate on it) with the palm up; the
 // pivot sits on the floor beyond the head, in line with the right shoulder, so the bar runs back past the right side of
 // the head. From the arm straight up over the shoulder (soft elbow, about 20 degrees), the arm opens out to the side in a

@@ -513,7 +513,7 @@ function buildPanel() {
   $('sideTag').textContent = sideLabel();
   $('meta').innerHTML = [META.type, META.bodyPart, META.equipment[0], META.difficulty, `${META.plane} plane`].map((x) => `<span class="tag">${esc(x)}</span>`).join('');
   const ref = META.reference;
-  $('ref').innerHTML = `Movement reference: <a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.source)}${ref.productRef ? ` #${esc(ref.productRef)}` : ''}</a>. Rig, model and motion here are original.`;
+  $('ref').innerHTML = ref && ref.url ? `Movement reference: <a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.source)}${ref.productRef ? ` #${esc(ref.productRef)}` : ''}</a>. Rig, model and motion here are original.` : 'Rig, model and motion here are original.';
   const pr = META.prescription;
   $('facts').innerHTML = prescriptionFacts(pr).concat([['Equipment', META.equipment.join(', ')], ['Laterality', META.laterality]]).filter(([, v]) => v != null && v !== '').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('breathing').innerHTML = `<b>Breathing.</b> ${esc(META.breathing.pattern)}`;

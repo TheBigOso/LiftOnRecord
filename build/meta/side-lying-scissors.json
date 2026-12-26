@@ -8,14 +8,6 @@
    "Side-lying scissor kicks",
    "Lateral scissors"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10802",
-   "title": "Side Lying Scissors",
-   "url": "https://gymvisual.com/videos/10802-side-lying-scissors.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (outer and inner thighs)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10802, Side Lying Scissors, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/10802-side-lying-scissors.html"
-   },
    {
     "id": "boren2011",
     "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

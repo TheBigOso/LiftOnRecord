@@ -1,5 +1,5 @@
-// Chin up (in squatting position) (GymVisual #10905 animated GIF, page not readable; movement from the name and standard
-// coaching): a feet-assisted chin-up on a low bar (147 cm). Feet flat on the floor about hip width, toes a little out, the
+// Chin up (in squatting position):
+// a feet-assisted chin-up on a low bar (147 cm). Feet flat on the floor about hip width, toes a little out, the
 // body in a deep squat under the bar, hanging from it with an underhand grip about shoulder width and straight arms. Pull
 // with the arms (the legs help) until the chin clears the bar, the knees straightening to about 30 degrees, then lower back
 // into the deep squat. Hands fixed on the bar (underhand frames as author-chin-up.js), feet planted
@@ -12,7 +12,7 @@ const C = require('./families/b8-25');
 const X = require('./families/b6-14');
 const ID = 'chin-up-in-squatting-position', BAR = 147;
 const meta = C.spec({
-  id: ID, name: 'Chin up (in squatting position)', url: 'https://gymvisual.com/animated-gifs/10905-chin-up-in-squatting-position.html', bodyPart: 'Back',
+  id: ID, name: 'Chin up (in squatting position)', url: '', bodyPart: 'Back',
   aliases: ['Squat chin-up on a low bar', 'Feet-assisted chin-up', 'Low-bar squat pull-up'], secondary: ['Upper arms', 'Thighs'], equipment: ['Low bar'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder extension and adduction, elbow flexion; leg-assisted)',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'quads*', 'glute_max*'], stabilizer: ['core', 'serratus*', 'calves*'] },

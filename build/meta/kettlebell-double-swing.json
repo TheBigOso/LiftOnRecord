@@ -7,14 +7,6 @@
    "Two-kettlebell swing",
    "Double KB Russian swing"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21557",
-   "title": "Kettlebell Double Swing",
-   "url": "https://gymvisual.com/videos/21557-kettlebell-double-swing-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Power (ballistic hip hinge)",
   "bodyPart": "Hips (glutes and hamstrings)",
   "secondaryBodyParts": [
@@ -180,11 +172,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21557, Kettlebell Double Swing, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21557-kettlebell-double-swing-male.html"
-   },
    {
     "id": "mcgill2012",
     "title": "McGill & Marshall 2012, kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads (J Strength Cond Res 26(1):16-27)",

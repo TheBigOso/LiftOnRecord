@@ -7,14 +7,6 @@
    "Filly press (half kneeling)",
    "Half-kneeling one-up one-down press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25623",
-   "title": "Dumbbell Half Kneeling Filly Press",
-   "url": "https://gymvisual.com/videos/25623-dumbbell-half-kneeling-filly-press.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored half kneeling (right knee down on a pad, left foot forward), both dumbbells racked at the shoulders; one arm presses while the other holds at the shoulder, then the other arm (the filly press))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -181,11 +173,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25623, Dumbbell Half Kneeling Filly Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25623-dumbbell-half-kneeling-filly-press.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

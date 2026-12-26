@@ -1,4 +1,4 @@
-// Dumbbell Empty Can Exercise (GymVisual #21132; page not read, movement from the name): standing tall, feet hip width
+// Dumbbell Empty Can Exercise: standing tall, feet hip width
 // (planted), knees soft, light dumbbells at the sides with the arms turned in (thumbs toward the thighs). The straight
 // arms (soft elbows) rise in the scapular plane, 30 degrees in front of the frontal plane, to shoulder height with the
 // thumbs pointing down (internal rotation: the "empty can" of Reinold 2007); pause; slow lowering. Bilateral.

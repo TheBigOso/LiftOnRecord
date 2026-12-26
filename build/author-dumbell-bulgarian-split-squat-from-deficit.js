@@ -1,4 +1,4 @@
-// Dumbell Bulgarian Split Squat from Deficit (GymVisual #18133, movement reference only): the authored dumbbell Bulgarian
+// Dumbell Bulgarian Split Squat from Deficit: the authored dumbbell Bulgarian
 // split squat (author-dumbbell-bulgarian-split-squat.js) with the front foot standing on a 10 cm step, so the hips can drop
 // lower than the front foot for a longer range. The top of the left foot (laces) rests on a flat 45 cm bench behind, a
 // dumbbell hangs in each hand at the sides; the pelvis drops until the front thigh is a little below parallel, then rises.
@@ -10,7 +10,7 @@ const B = require('./families/b3-legs');
 const M = require('./families/b7-32');
 const DEF = 10;
 const meta = M.meta({
-  id: 'dumbell-bulgarian-split-squat-from-deficit', name: 'Dumbell Bulgarian Split Squat from Deficit', url: 'https://gymvisual.com/videos/18133-dumbell-bulgarian-split-squat-from-deficit-male.html',
+  id: 'dumbell-bulgarian-split-squat-from-deficit', name: 'Dumbell Bulgarian Split Squat from Deficit', url: '',
   aliases: ['Deficit Bulgarian split squat', 'Dumbbell rear-foot-elevated split squat from a step'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Forearms (grip)'], equipment: ['Dumbbells', 'Flat bench', 'Step or plate (10 cm)'],
   difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l'], lengthened: ['hip_flexors_l', 'quads_l'] },

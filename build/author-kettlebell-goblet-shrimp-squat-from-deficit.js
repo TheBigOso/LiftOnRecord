@@ -1,5 +1,5 @@
-// Kettlebell Goblet Shrimp Squat from Deficit (GymVisual #25817; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): standing on the right foot on a low step (deficit), the left knee
+// Kettlebell Goblet Shrimp Squat from Deficit:
+// standing on the right foot on a low step (deficit), the left knee
 // bent with the heel up behind, one kettlebell held by the horns against the chest (it also counterbalances the hips
 // sitting back). Sit the hips back and down on the right leg until the left knee drops beside the step to about its height (lower than the floor-level version allows),
 // then drive up through the right heel to stand tall. Right foot planted. Right leg working (the player mirrors). Built from
@@ -10,7 +10,7 @@ const { r1, clone } = L;
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('shrimp-squat', {
-  id: 'kettlebell-goblet-shrimp-squat-from-deficit', name: 'Kettlebell Goblet Shrimp Squat from Deficit', url: 'https://gymvisual.com/videos/25817-kettlebell-goblet-shrimp-squat-from-deficit.html',
+  id: 'kettlebell-goblet-shrimp-squat-from-deficit', name: 'Kettlebell Goblet Shrimp Squat from Deficit', url: '',
   aliases: ['Deficit goblet shrimp squat', 'Kettlebell goblet shrimp squat on a step', 'Elevated goblet shrimp squat'],
   exercise: { equipment: ['Kettlebell', 'Low step or plate'], difficulty: 'Advanced' },
   addMuscles: { stabilizer: ['biceps_r', 'biceps_l'] },

@@ -7,14 +7,6 @@
    "Band wrist extension, forearms on thighs",
    "Palms-down band wrist curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25474",
-   "title": "Resistance Band Seated Wrist Extension",
-   "url": "https://gymvisual.com/videos/25474-resistance-band-seated-wrist-extension.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25474, Resistance Band Seated Wrist Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25474-resistance-band-seated-wrist-extension.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

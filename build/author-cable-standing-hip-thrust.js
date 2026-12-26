@@ -1,5 +1,5 @@
-// Cable Standing Hip Thrust (GymVisual 16253; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): standing facing away from a low pulley, a rope attachment running forward between the
+// Cable Standing Hip Thrust:
+// standing facing away from a low pulley, a rope attachment running forward between the
 // legs to both hands (cable attachment 'rope', attach wrist_r with wrist_l). Feet wider than the hips, toes out (planted
 // contacts). Hip hinge with a flat back and soft knees: the hands, on long arms, are drawn back between the thighs; then
 // the hips thrust forward to stand tall with a glute squeeze, hands in front of the hips. Body and straight-arm solve of

@@ -1,5 +1,5 @@
-// Lying Front Raise (GymVisual 20162, movement reference only; the page could not be read at authoring time; taken as the
-// body-weight prone version). Prone on a mat, forehead just off the mat, legs long and relaxed, arms straight overhead
+// Lying Front Raise.
+// Prone on a mat, forehead just off the mat, legs long and relaxed, arms straight overhead
 // a little wider than the shoulders with the thumbs up. The straight arms lift off the mat in front of the head (shoulder
 // flexion past overhead with the shoulder blades rotating up and set down, Ekstrom 2003); hold about 2 s, lower. Chest,
 // pelvis and legs stay on the mat (the root is the same in every key; unlike the superman the legs do not lift). Bilateral.

@@ -7,14 +7,6 @@
    "Seated band overhead press",
    "Banded seated military press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16995",
-   "title": "Band Seated Shoulder Press",
-   "url": "https://gymvisual.com/videos/16995-band-seated-shoulder-press.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Seated Shoulder Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16995-band-seated-shoulder-press.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

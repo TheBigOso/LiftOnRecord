@@ -1,5 +1,5 @@
-// Seated Hover Legs Swings on a Chair (GymVisual #25383; page not readable here, movement from the name and standard
-// coaching): sitting on the chair with the trunk leaned back a little, hands holding the seat beside the hips. Both feet
+// Seated Hover Legs Swings on a Chair:
+// sitting on the chair with the trunk leaned back a little, hands holding the seat beside the hips. Both feet
 // hover a few cm off the floor (knees partly straightened) and the legs swing apart and back together, twice per loop,
 // without the feet touching down. Hip flexors and abdominals hold the legs up; the hip abductors and adductors swing them.
 // Bilateral (both legs move together, mirror images).
@@ -11,7 +11,7 @@ const F = require('./families/b7-21');
 
 const ID = 'seated-hover-legs-swings-on-a-chair';
 const meta = G.meta({
-  id: ID, name: 'Seated Hover Legs Swings on a Chair', url: 'https://gymvisual.com/videos/25383-seated-hover-legs-swings-on-a-chair-male.html',
+  id: ID, name: 'Seated Hover Legs Swings on a Chair', url: '',
   aliases: ['Seated hovering leg open and close', 'Chair leg swings, feet off the floor', 'Seated hover leg abduction'], bodyPart: 'Thighs (hip abductors and adductors)', secondary: ['Hip flexors', 'Abdominals'], equipment: ['Chair'],
   mechanics: 'Isolation (hip abduction and adduction with the legs held up)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: [...G.both('glute_med', 'adductors')], synergist: G.both('hip_flexors', 'quads'), stabilizer: ['core', ...G.both('obliques', 'forearm_flexors')], lengthened: [] },

@@ -1,5 +1,5 @@
-// Dumbbell Step-up with Knee Raise (GymVisual #12557; page not readable here, movement from the name and standard
-// coaching): stand facing the end of a flat 45 cm bench with a dumbbell hanging in each hand
+// Dumbbell Step-up with Knee Raise:
+// stand facing the end of a flat 45 cm bench with a dumbbell hanging in each hand
 // (neutral grip, arms hanging straight down). Lift the right foot onto the bench, drive through it to stand up (the left
 // heel peels up and the left knee keeps driving up to hip height in front: thigh level, knee raise held for a moment), set
 // the left foot down on the bench, stand tall, then step the left foot down behind (the right leg lowers the body,
@@ -12,7 +12,7 @@ const { makeSingle, com, dorsiOf } = require('./families/single');
 const B = require('./families/b3-legs');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-step-up', id: 'dumbbell-step-up-with-knee-raise', name: 'Dumbbell Step-up with Knee Raise', url: 'https://gymvisual.com/videos/12557-dumbbell-step-up-with-knee-raise.html',
+  base: 'dumbbell-step-up', id: 'dumbbell-step-up-with-knee-raise', name: 'Dumbbell Step-up with Knee Raise', url: '',
   aliases: ['Step-up to knee drive', 'Dumbbell step-up knee-up', 'Bench step-up with knee raise', 'Weighted step-up and knee drive'],
   bodyPart: 'Hips and thighs (glutes, quadriceps)', difficulty: 'Intermediate',
   muscles: { synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l', 'hip_flexors_l'] },
@@ -121,7 +121,7 @@ set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Mat
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 const Wk = W('kneeUp'); set('Knee raise', 'setup', 'Left foot on the floor'); set('Knee raise', 'peak', `Left hip ≈${Math.round(poses.kneeUp.ch.hip_l.flex)}°, knee ≈${Math.round(F.kneeOf(Wk, 'l'))}°, knee ${r1(Wk.knee_l.p[1] - Wk.hip_l.p[1])} cm from hip height; held 0.6 s`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive and knee up 0.9 s, hold 0.6 s, foot to the bench 0.6 s, step down 1.55 s, right foot down 0.75 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 console.log(`Dumbbell Step-up with Knee Raise: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(info)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5 || db.dbBox < 0) { console.error('FAIL: dumbbell passes through the legs, the bench or the floor'); process.exitCode = 1; }

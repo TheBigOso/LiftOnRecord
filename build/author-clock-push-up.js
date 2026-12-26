@@ -1,4 +1,4 @@
-// Clock Push-up (GymVisual #9043; page not readable here, movement from the name and standard coaching): a push-up, then
+// Clock Push-up: a push-up, then
 // the hands walk around the feet like a clock hand (the feet pivot in place), a push-up in the new position, and the hands
 // walk back. High plank on the balls of the feet, hands a little wider than the shoulders. Here the body turns 16 degrees
 // about the feet in four hand steps (right, left, right, left), each hand lifting and re-planting, then returns. Push-up
@@ -12,7 +12,7 @@ const { makePush } = require('./families/push');
 
 const ID = 'clock-push-up';
 const meta = F.meta({
-  id: ID, name: 'Clock Push-Up', url: 'https://gymvisual.com/videos/9043-video.html',
+  id: ID, name: 'Clock Push-Up', url: '',
   aliases: ['Around the clock push-up', 'Rotating push-up', 'Clock walk push-up'], bodyPart: 'Chest', secondary: ['Shoulders', 'Triceps', 'Core'],
   equipment: ['Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (push-up with lateral hand walking)', plane: 'Multiplanar', side: 'bilateral', cam: 'top',
   muscles: { target: F.both('pec', 'triceps', 'ant_deltoid'), synergist: [...F.both('serratus', 'obliques'), 'core'], stabilizer: F.both('glute_med', 'glute_max', 'quads', 'rhomboids_midtrap'), lengthened: [] },

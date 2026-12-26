@@ -1,5 +1,5 @@
-// 45 degrees Back Extension Scapula Adduction (GymVisual #20046; page not readable here, movement from the name and
-// standard coaching): 45-degree back extension bench (gear pack hyperextension_bench), soles on the foot plate under the
+// 45 degrees Back Extension Scapula Adduction:
+// 45-degree back extension bench (gear pack hyperextension_bench), soles on the foot plate under the
 // heel roller, thighs on the hip pad. The trunk hinges down with the arms hanging toward the floor and the shoulder blades
 // spread, then rises back to the leg line; at the top the shoulder blades squeeze together and the elbows bend and pull
 // back beside the ribs (a body-weight row at the top), hold, and the arms release as the next rep starts. Bilateral.

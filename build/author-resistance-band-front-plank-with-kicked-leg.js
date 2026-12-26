@@ -1,5 +1,5 @@
-// Resistance Band Front Plank With Kicked Leg (GymVisual #4747, movement reference only; page not readable, so the
-// movement follows the name and standard coaching): forearm plank on a mat (elbows under the shoulders, body in one line,
+// Resistance Band Front Plank With Kicked Leg:
+// forearm plank on a mat (elbows under the shoulders, body in one line,
 // on the balls of the feet), a mini band looped round both ankles. Keeping the pelvis square and still, the straight
 // right leg kicks up and back against the band to about 20 degrees above the body line, short squeeze, and lowers under
 // control until the toes almost touch; repeat, then switch legs. Authored on the right. Plank base and leg lift from
@@ -15,7 +15,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({ band: false,
-  id: 'resistance-band-front-plank-with-kicked-leg', name: 'Resistance Band Front Plank With Kicked Leg', url: 'https://gymvisual.com/animated-gifs/4747-resistance-band-front-plank-with-kicked-leg.html',
+  id: 'resistance-band-front-plank-with-kicked-leg', name: 'Resistance Band Front Plank With Kicked Leg', url: '',
   aliases: ['Banded plank leg kick', 'Forearm plank glute kick with mini band', 'Plank kickback with band'], bodyPart: 'Hips (glutes)', secondary: ['Waist (core)', 'Shoulders'],
   equipment: ['Resistance band (mini loop around the ankles)', 'Mat'], mechanics: 'Compound (hip extension in an anti-extension hold)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r', 'core'], synergist: ['hamstrings_r', 'obliques_r', 'obliques_l'], stabilizer: ['glute_med_l', 'serratus_r', 'serratus_l', 'ant_deltoid_r', 'ant_deltoid_l', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l'] },

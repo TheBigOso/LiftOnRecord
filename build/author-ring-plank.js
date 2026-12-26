@@ -1,4 +1,4 @@
-// Ring Plank (GymVisual #18610; page not readable here, movement from the name and standard coaching): gymnastic rings
+// Ring Plank: gymnastic rings
 // hang a hand's height above the floor at shoulder width (one strap per ring from a pull-up bar). High plank on the rings:
 // arms straight, wrists under the shoulders in a neutral ring grip (palms in), balls of the feet on the floor, body
 // straight. Brace (shoulder blades pushed forward, shoulders a little ahead of the hands), hold, ease off. Hands planted

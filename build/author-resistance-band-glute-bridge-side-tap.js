@@ -1,5 +1,5 @@
-// Resistance Band Glute Bridge Side Tap (GymVisual 20228; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): lying on the back, a mini band just above both knees, feet flat
+// Resistance Band Glute Bridge Side Tap:
+// lying on the back, a mini band just above both knees, feet flat
 // (planted leg contacts), hands on the floor beside the hips (planted). Bridge up until knee, hip and shoulder line up;
 // holding the hips up, the left foot lifts a little and steps out to the side against the band, taps the floor and comes
 // back in; then the hips lower. The pelvis stays level throughout (the right glute holds the bridge and keeps the pelvis
@@ -15,7 +15,7 @@ const K = require('./families/b7-08');
 const B8 = require('./families/b8-36');
 const ID = 'resistance-band-glute-bridge-side-tap';
 const meta = B8.meta({
-  id: ID, name: 'Resistance Band Glute Bridge Side Tap', url: 'https://gymvisual.com/videos/20228-resistance-band-glute-bridge-side-tap-female.html', band: false,
+  id: ID, name: 'Resistance Band Glute Bridge Side Tap', url: '', band: false,
   aliases: ['Banded bridge side tap', 'Mini band glute bridge foot tap-out', 'Glute bridge with lateral foot tap'],
   bodyPart: 'Hips', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Resistance band (mini loop above the knees)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (hip extension hold with hip abduction)', plane: 'Multiplanar', laterality: 'Unilateral (left foot taps; mirrored for the right)', side: 'right',

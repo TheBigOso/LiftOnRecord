@@ -1,5 +1,5 @@
-// Jack Step (GymVisual #13449, animated GIF; page not readable here, movement from the name and standard coaching: the
-// low-impact step jack). Stand tall, feet together, arms by the sides. Step the right foot out wide to the side while
+// Jack Step.
+// Stand tall, feet together, arms by the sides. Step the right foot out wide to the side while
 // sweeping both straight arms out and overhead (frontal plane), then step back in and sweep the arms down; then the same
 // to the left (mirror). Both feet are leg contacts; the stepping foot hands over to FK (released key with channels fitted
 // to the planted IK), lifts a few cm on the way out and in (gear-g3attach standLeg on the left leg), and is planted again

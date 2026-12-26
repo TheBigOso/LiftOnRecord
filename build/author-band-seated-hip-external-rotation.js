@@ -1,5 +1,5 @@
-// Band Seated Hip External Rotation (GymVisual #14268, movement reference only; page not readable, so the movement follows
-// the name and standard rehab coaching): seated tall on the end of a flat bench, hands on the bench behind the hips
+// Band Seated Hip External Rotation:
+// seated tall on the end of a flat bench, hands on the bench behind the hips
 // (planted), left foot flat on the floor (planted), feet a little wider than the hips. A band looped round a rack upright
 // on the right, at ankle height, is cuffed round the right shin just above the ankle; the right foot hovers just off the
 // floor with the knee bent 90 degrees. Keeping the thigh still on the bench, the hip turns out: the foot swings in toward
@@ -8,7 +8,7 @@
 const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 const m = K.meta({
-  id: 'band-seated-hip-external-rotation', name: 'Band Seated Hip External Rotation', url: 'https://gymvisual.com/videos/14268-band-seated-hip-external-rotation.html',
+  id: 'band-seated-hip-external-rotation', name: 'Band Seated Hip External Rotation', url: '',
   aliases: ['Seated banded hip external rotation', 'Seated band hip ER', 'Banded seated hip rotation, out'], bodyPart: 'Hips (deep rotators, glutes)', secondary: ['Thighs'],
   equipment: ['Resistance band', 'Rack upright (low band anchor)', 'Flat bench'], mechanics: 'Isolation (hip external rotation)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['glute_max_r'], synergist: ['glute_med_r'], stabilizer: ['core', 'hamstrings_r', 'quads_l'], lengthened: ['adductors_r'] },

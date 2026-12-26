@@ -1,5 +1,5 @@
-// One Arm Slam (with medicine ball) (GymVisual #2134, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): standing with the feet a little wider than the hips (planted), a small
+// One Arm Slam (with medicine ball):
+// standing with the feet a little wider than the hips (planted), a small
 // medicine ball held up overhead in the right hand, the arm long. Slam it down hard in front of the right foot: the arm
 // sweeps forward and down, the hips hinge back and the knees bend, the trunk turns slightly toward the throwing side; the
 // ball touches the floor (it is drawn staying in the hand rather than bouncing). Squat down with it, stand up and raise
@@ -15,7 +15,7 @@ const GB = require('./families/gear-bars');
 const EQ = require('./families/equip');
 const ID = 'one-arm-slam-with-medicine-ball';
 const meta = G.meta({
-  id: ID, name: 'One Arm Slam (with medicine ball)', url: 'https://gymvisual.com/animated-gifs/2134-one-arm-slam-with-medicine-ball.html', refTitle: 'One Arm Slam (with medicine ball)',
+  id: ID, name: 'One Arm Slam (with medicine ball)', url: '', refTitle: 'One Arm Slam (with medicine ball)',
   aliases: ['Single-arm medicine ball slam', 'One-hand ball slam', 'Unilateral med ball slam'], bodyPart: 'Waist (core) and shoulders', secondary: ['Lats', 'Hips', 'Triceps'], equipment: ['Small medicine ball or slam ball (about 18 cm)'],
   mechanics: 'Compound (power, one arm)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['core', 'lats_r', 'obliques_r', 'obliques_l'], synergist: ['triceps_r', 'post_deltoid_r', ...G.both('glute_max'), ...G.both('hamstrings')], stabilizer: [...G.both('quads'), ...G.both('spinal_extensors'), 'forearm_flexors_r', ...G.both('calves')], lengthened: [] },

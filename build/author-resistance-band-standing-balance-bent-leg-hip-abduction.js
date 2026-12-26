@@ -1,4 +1,4 @@
-// Resistance Band Standing Balance Bent Leg Hip Abduction (GymVisual #23630, movement reference only; page not readable):
+// Resistance Band Standing Balance Bent Leg Hip Abduction:
 // a mini band just above both knees. Balance tall on the left leg (stance knee soft), hands on the hips. The right knee is
 // bent about 90 degrees with the foot lifted behind and the thigh a little forward; the bent leg swings out to the side
 // against the band (knee leading) to about 30 degrees of hip abduction, pauses and returns under control without the foot
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3attach');
 const K = require('./families/b7-08');
 
 const meta = K.meta({ band: false,
-  id: 'resistance-band-standing-balance-bent-leg-hip-abduction', name: 'Resistance Band Standing Balance Bent Leg Hip Abduction', url: 'https://gymvisual.com/videos/23630-resistance-band-standing-balance-bent-leg-hip-abduction-male.html',
+  id: 'resistance-band-standing-balance-bent-leg-hip-abduction', name: 'Resistance Band Standing Balance Bent Leg Hip Abduction', url: '',
   aliases: ['Bent-knee banded standing abduction', 'Mini band standing fire hydrant (upright)', 'Single-leg balance bent-knee hip abduction'], bodyPart: 'Hips (gluteus medius)', secondary: ['Thighs', 'Core'], equipment: ['Resistance band (mini loop above the knees)'],
   mechanics: 'Isolation (hip abduction) with single-leg balance', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['glute_med_r', 'glute_med_l'], synergist: ['glute_max_r', 'glute_max_l'], stabilizer: ['quads_l', 'core', 'obliques_l', 'calves_l'], lengthened: ['adductors_r'] },

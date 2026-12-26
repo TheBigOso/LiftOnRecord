@@ -1,4 +1,4 @@
-// Cable Lying Incline Single Leg Kickback (GymVisual 21855; movement reference only, page not readable): lying face down
+// Cable Lying Incline Single Leg Kickback: lying face down
 // on an adjustable bench set at about 45 degrees (chest on the pad, straddling the seat, the left foot planted on its ball
 // behind: planted leg contact; b3/gear-g3-bars proneIncline base), the pulley low behind the feet with an ankle strap on
 // the right ankle. From the right knee bent about 85 degrees under the hip, foot hovering, the right leg drives back and

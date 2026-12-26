@@ -1,4 +1,4 @@
-// Side Plank Plus (GymVisual #15969; page not readable here, movement from the name and standard coaching): a forearm side
+// Side Plank Plus: a forearm side
 // plank with the "plus" of the push-up plus. Right side down (the player mirrors), right elbow under the shoulder, legs
 // straight and stacked. From the hips resting on the mat the hips lift into one straight line; holding the line, the
 // supporting shoulder blade lets the trunk sink a little toward the forearm (retraction), then pushes the forearm into the
@@ -8,7 +8,7 @@
 const F = require('./families/b7-38');
 const { L, V, Q, r1 } = F;
 const meta = require('./families/b8-28-meta').derive('side-bend-plank', {
-  id: 'side-plank-plus', name: 'Side Plank Plus', url: 'https://gymvisual.com/videos/15969-side-plank-plus-male.html',
+  id: 'side-plank-plus', name: 'Side Plank Plus', url: '',
   aliases: ['Side plank with scapular protraction', 'Side plank serratus push', 'Forearm side plank plus'],
   ex: { bodyPart: 'Waist (obliques) and serratus anterior', mechanics: 'Isometric side plank with scapular protraction and retraction of the supporting shoulder', difficulty: 'Intermediate', secondaryBodyParts: ['Shoulder (serratus anterior, supporting side)', 'Hips (gluteus medius)'],
     breathing: { pattern: 'Exhale as you push the floor away, inhale as the trunk sinks.', cadence: 'One breath per push' },

@@ -1,4 +1,4 @@
-// Lever Seated Upper Back Row (GymVisual 24427; movement reference only, the page could not be read): seated on a
+// Machine Seated Upper Back Row: seated on a
 // plate-loaded iso-lateral row machine (prop kind 'lever_machine', type seated_row re-fitted: arms hanging from a pivot
 // high above, chest pad), feet flat, chest against the pad. Both hands take the horizontal handles overhand (palms down),
 // wider than the shoulders, at shoulder height. From the arms reaching forward the handles are rowed back along the lever
@@ -14,8 +14,8 @@ const B7 = require('./families/b7-01');
 const Bp = require('./families/b5-cablepull');
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = B7.metaFrom({
-  id: 'lever-seated-upper-back-row', name: 'Lever Seated Upper Back Row', base: 'lever-seated-single-arm-row',
-  url: 'https://gymvisual.com/videos/24427-lever-seated-upper-back-row-male.html',
+  id: 'lever-seated-upper-back-row', name: 'Machine Seated Upper Back Row', base: 'lever-seated-single-arm-row',
+  url: '',
   aliases: ['Machine high row, elbows wide', 'Plate-loaded upper back row', 'Seated wide-grip lever row'],
   cues: ['Sit with the chest against the pad and the feet flat; reach forward and take both handles overhand, wider than the shoulders, at shoulder height.',
     'Breathe out and row the handles back with the elbows high and wide, about level with the shoulders.',
@@ -62,4 +62,4 @@ set('Lever', 'setup', `Pivot ${M.P.pivot[1]} cm high, ${r1(M.P.pivot[0] - R.S[0]
 set('Shoulder blades', 'setup', 'Protracted (reaching)'); set('Shoulder blades', 'peak', 'Retracted (squeezed)');
 set('Tempo', 'setup', 'Pause 0.5 s with the arms long'); set('Tempo', 'peak', '1.3 s back, 0.4 s squeeze, 2 s forward');
 G3.fillDash(R.ex);
-console.log(G3.summary('Lever Seated Upper Back Row', R));
+console.log(G3.summary('Machine Seated Upper Back Row', R));

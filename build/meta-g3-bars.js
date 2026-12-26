@@ -14,7 +14,7 @@ const baseId = (m) => m.replace(/_(r|l)$/, '');
 // source records reused from existing metas (by id), so titles and links match the rest of the library
 const SRC = {};
 for (const f of fs.readdirSync(metaDir)) {
-  try { const m = JSON.parse(fs.readFileSync(path.join(metaDir, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'gymvisual' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ }
+  try { const m = JSON.parse(fs.readFileSync(path.join(metaDir, f), 'utf8')); for (const s of m.exercise.sources || []) if (s.id !== 'movement-reference' && !SRC[s.id]) SRC[s.id] = s; } catch (e) { /* skip */ }
 }
 const CAMERA = { default: 'threeQuarter', presets: { threeQuarter: { yaw: 35, pitch: 10, label: '3/4' }, side: { yaw: 0, pitch: 6, label: 'Side' }, front: { yaw: 90, pitch: 8, label: 'Front' }, back: { yaw: -120, pitch: 16, label: 'Back' }, top: { yaw: 60, pitch: 70, label: 'Top' } } };
 
@@ -55,7 +55,7 @@ const NOTES = {
 };
 const expandNotes = (muscles, notes = {}) => { const o = {}; for (const role of ['target', 'synergist', 'stabilizer']) for (const m of muscles[role] || []) o[m] = notes[m] || notes[baseId(m)] || NOTES[baseId(m)] || 'Assists.'; return o; };
 
-const ref = (num, slug, kind = 'videos') => ({ num, url: `https://gymvisual.com/${kind}/${num}-${slug}.html` });
+const ref = (num, slug, kind = 'videos') => ({ num, url: '' });
 const LISTING = 'Video (title from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)';
 const CAUTION_GLOW = 'Muscle glow colours and activation curves are illustrative, not measured EMG.';
 const STOP = 'Stop if sharp pain, numbness or tingling occurs.';
@@ -318,13 +318,13 @@ function build(id, s) {
   if (s.muscles.lengthened && s.muscles.lengthened.length) muscles.lengthened = expand(s.muscles.lengthened);
   Object.assign(e, {
     id, name: s.name, aliases: s.aliases,
-    reference: { source: 'GymVisual', productRef: String(s.ref.num), title: s.name, url: s.ref.url, listing: LISTING, note: '' },
+    reference: { source: '', productRef: String(s.ref.num), title: s.name, url: s.ref.url, listing: LISTING, note: '' },
     type: 'Strength', bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty, mechanics: s.mechanics,
     plane: s.plane, laterality: s.laterality, authoredSide: s.authoredSide, muscles, breathing: s.breathing, prescription: s.prescription,
     cues: s.cues.map(([phase, text], i) => ({ id: `c${i + 1}`, phase, text })),
     mistakes: s.mistakes.map(([mistake, fix], i) => ({ id: `m${i + 1}`, mistake, fix })),
     kinematics: s.kin.map(([measure, norm, sources]) => ({ measure, setup: '', peak: '', norm, sources })),
-    sources: [{ id: 'gymvisual', title: `GymVisual #${s.ref.num}, ${s.name}, video (movement reference)`, url: s.ref.url }, ...s.sources.map((k) => { if (!SRC[k]) throw new Error(`${id}: unknown source ${k}`); return clone(SRC[k]); })],
+    sources: [{ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.ref.url }, ...s.sources.map((k) => { if (!SRC[k]) throw new Error(`${id}: unknown source ${k}`); return clone(SRC[k]); })],
     safety: s.safety, muscleNotes: expandNotes(muscles, s.notes),
   });
   if (s.camera) m.camera = Object.assign(clone(CAMERA), { default: s.camera.default });
@@ -349,7 +349,7 @@ const only = process.argv.slice(2);
 for (const [id, s] of Object.entries(SPECS)) {
   if (only.length && !only.includes(id)) continue;
   const m = build(id, s);
-  fs.writeFileSync(path.join(metaDir, `${id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(metaDir, `${id}.json`), JSON.stringify(require('./clean-meta')(m), null, 1) + '\n');
   console.log(`meta ${id}`);
 }
 module.exports = { SPECS };

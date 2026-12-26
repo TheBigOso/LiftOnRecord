@@ -1,4 +1,4 @@
-// EZ Barbell Anti-Gravity Press (GymVisual #5059; page not readable here, movement from the name and standard coaching):
+// EZ Barbell Anti-Gravity Press:
 // lying face down on an adjustable bench set to 45 degrees, chest on the pad with the chin just over the top, straddling
 // the seat on the balls of the feet. Both hands hold an EZ curl bar overhand on the outer cambers (44 cm between the grip
 // points) at forehead level in front of the face, elbows bent and out. Press the bar out past the head in line with the

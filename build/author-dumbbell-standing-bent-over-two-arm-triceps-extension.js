@@ -1,5 +1,5 @@
-// Dumbbell Standing Bent Over Two Arm Triceps Extension (GymVisual #22829, page not readable here: movement from the name
-// and standard coaching). Standing bent over: feet hip width (planted), knees soft, hip hinge with a flat back until the
+// Dumbbell Standing Bent Over Two Arm Triceps Extension.
+// Standing bent over: feet hip width (planted), knees soft, hip hinge with a flat back until the
 // trunk is about 30 degrees above horizontal. Both upper arms are held along the trunk close to the ribs (still), forearms
 // hanging at about 90 degrees with a neutral grip. Both elbows straighten together until the arms are straight back
 // along the body, squeeze, then bend slowly back to 90 (a two-arm kickback). Bilateral.
@@ -9,7 +9,7 @@ const B = require('./families/b8-43');
 const { F, S } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-standing-bent-over-two-arm-triceps-extension', name: 'Dumbbell Standing Bent Over Two Arm Triceps Extension', url: 'https://gymvisual.com/videos/22829-dumbbell-standing-bent-over-two-arm-triceps-extension.html',
+  id: 'dumbbell-standing-bent-over-two-arm-triceps-extension', name: 'Dumbbell Standing Bent Over Two Arm Triceps Extension', url: '',
   aliases: ['Two-arm dumbbell kickback', 'Bent-over double triceps kickback', 'Standing bent-over triceps extension'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (rear deltoid)', 'Back (erectors)', 'Hips (hamstrings, isometric)'], equipment: ['Dumbbell'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

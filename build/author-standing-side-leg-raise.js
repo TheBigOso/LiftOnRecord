@@ -1,4 +1,4 @@
-// Standing Side Leg Raise (GymVisual #9132, movement reference only; page not readable here). Standing hip abduction with
+// Standing Side Leg Raise. Standing hip abduction with
 // body weight: stand tall on the left leg (planted contact), hands on the hips. The straight right leg lifts out to the
 // side to about 35 degrees of hip abduction with the toes pointing forward; the trunk stays tall, tipping only a few
 // degrees toward the stance side as the pelvis hitches. Short pause, controlled return with the foot just off the floor.

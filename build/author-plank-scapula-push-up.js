@@ -1,4 +1,4 @@
-// Plank Scapula Push-up (GymVisual #18953; page not readable here, movement from the name and standard coaching): high plank
+// Plank Scapula Push-up: high plank
 // on the toes, hands under the shoulders, arms straight throughout, body in one line. Only the shoulder blades move: the
 // chest sinks between the arms as they draw together (retraction), then the hands push the floor away so they spread
 // around the rib cage (protraction) and the upper back rises. Bilateral. Palms and the balls of the feet planted (family
@@ -11,7 +11,7 @@ const { makePush } = require('./families/push');
 const B = require('./families/b6-15');
 const X = require('./families/b6-14');
 const meta = require('./families/b8-28-meta').derive('kneeling-scapular-push-up', {
-  id: 'plank-scapula-push-up', name: 'Plank Scapula Push-up', url: 'https://gymvisual.com/videos/18953-plank-scapula-push-up-male.html',
+  id: 'plank-scapula-push-up', name: 'Plank Scapula Push-up', url: '',
   aliases: ['Scapular push-up (full plank)', 'Plank scapular push-up', 'Serratus push-up on the toes'],
   ex: { bodyPart: 'Back (scapular stabilisers) and serratus anterior', difficulty: 'Beginner', prescription: { sets: '2-3', reps: '10-15', tempo: '1-1-1-1', frequency: '2-4 times a week (often in a warm-up)', progression: 'Pause 2 s in each position, then the push-up plus' } },
   phases: [['High plank, arms straight', 0.8, 'natural', 'High plank on the toes: hands under the shoulders, arms straight, body in one line from head to heels.'],
@@ -48,7 +48,7 @@ set('Scapular travel', 'setup', `Shoulder blades drawn together (protraction cha
 set('Chest travel', 'setup', 'Chest sunk between the arms'); set('Chest travel', 'peak', `Upper back (C7) +${r1(rise)} cm when spread`);
 set('Body line', 'setup', `Trunk ${d(sS.bodyAng)} above horizontal; trunk-to-leg bend ${sS.bend.toFixed(1)}°`); set('Body line', 'peak', `Trunk ${d(sP.bodyAng)}; bend ${sP.bend.toFixed(1)}°`);
 set('Tempo', 'setup', `${ph[0]} s settle`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s sink, ${r1(ph[2] - ph[1])} s hold, ${r1(ph[3] - ph[2])} s push, ${r1(D - ph[3])} s hold`);
-ex.exercise.reference.note = X.NOTE;
+
 X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Plank Scapula Push-up: wrote ${L.write(ex)} rise ${rise.toFixed(1)} elbow ${sS.elbow.toFixed(1)}/${sP.elbow.toFixed(1)} sweep ${JSON.stringify(sw)}`);
 X.finishChecks(ex, 'plank-scapula-push-up', { arm: sw.arm, leg: sw.leg, floor: sw.floor });

@@ -1,4 +1,4 @@
-// Reverse Plank on Elbows (GymVisual #11775; page not readable here, movement from the name and standard coaching): the
+// Reverse Plank on Elbows: the
 // supine forearm plank. Sitting back on a mat propped on the forearms (elbows under the shoulders, forearms flat and
 // pointing toward the feet, palms down), legs straight, heels on the mat. Press the forearms and heels down and lift the
 // hips until shoulders, hips and heels make one straight line, face up; hold with steady breathing, lower the hips.
@@ -14,7 +14,7 @@ const H = require('./families/hips');
 const X = require('./families/b6-14');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('reverse-plank-leg-lift', {
-  id: 'reverse-plank-on-elbows', name: 'Reverse Plank on Elbows', url: 'https://gymvisual.com/videos/11775-reverse-plank-on-elbows.html',
+  id: 'reverse-plank-on-elbows', name: 'Reverse Plank on Elbows', url: '',
   breathing: { pattern: 'Breathe out as the hips lift, breathe steadily through the hold, in as they lower.', cadence: 'About one breath every 3 s in the hold' },
   rx: { sets: '3', reps: '1 hold per set', tempo: 'Hold 10-30 s, build toward 45 s', frequency: '2-3 times a week', progression: 'Longer holds, then Reverse Plank Leg Lift' },
   aliases: ['Reverse forearm plank', 'Supine elbow plank', 'Reverse elbow bridge'],
@@ -87,7 +87,7 @@ set('Body line', 'setup', `Hips on the mat (${deg(BP.bodyLine(Wd))} bend at the 
 set('Hip flexion', 'setup', deg(poses.down.ch.hip_r.flex)); set('Hip flexion', 'peak', deg(top.ch.hip_r.flex));
 set('Forearms', 'setup', `Elbows under the shoulders, ${Math.round(2 * E.r[2])} cm apart`); set('Forearms', 'peak', `Unchanged; elbow ${deg(P.elbowAngle(Wt, 'r'))}`);
 set('Tempo', 'setup', '1 s propped'); set('Tempo', 'peak', '1.2 s lift, 6 s hold, 1.2 s lower');
-ex.exercise.reference.note = P.NOTE;
+
 X.fitMeasure(ex, 'hipFlexion', 3);
 const sw = P.sweep(ex, ['r', 'l'].map((s) => ({ joint: `elbow_${s}`, p: E[s] })));
 console.log(`Reverse Plank on Elbows: wrote ${L.write(ex)}\n  sweep ${JSON.stringify(sw)} top ${JSON.stringify(top.root)} hip ${top.ch.hip_r.flex} down hip ${poses.down.ch.hip_r.flex} butt ${r1(butt(Wd))} elbow ${r1(P.elbowAngle(Wt, 'r'))} sh ${JSON.stringify(top.ch.shoulder_r)}`);

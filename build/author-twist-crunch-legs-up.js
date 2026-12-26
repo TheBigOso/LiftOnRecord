@@ -1,4 +1,4 @@
-// Twist Crunch Legs-Up (GymVisual #13837; page not readable here, movement from the name and standard coaching). Built
+// Twist Crunch Legs-Up. Built
 // from the twisting crunch with the legs raised: supine on a mat, both legs straight up (hips about 80-85 degrees, knees
 // soft, feet together over the hips), fingertips behind the head with the elbows wide. Curl up and rotate the upper trunk so the right
 // shoulder travels toward the left knee, squeeze, lower; repeat to the other side. The low back and pelvis stay down;

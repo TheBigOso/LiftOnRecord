@@ -1,4 +1,4 @@
-// Dumbbell Change Plyo Side Lunge (GymVisual #17646, movement reference only): wide stance (ankles 80 cm apart, toes a
+// Dumbbell Change Plyo Side Lunge: wide stance (ankles 80 cm apart, toes a
 // little out), one dumbbell held upright at the chest (goblet hold). Sink into a side lunge over the right foot (right knee
 // about 85 degrees, left leg straight, hips back), then jump: both feet leave the floor, the hips travel across, and land
 // softly straight into a side lunge over the left foot; jump back to the right, then stand up. "Change" = the switch in
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-change-plyo-side-lunge', name: 'Dumbbell Change Plyo Side Lunge', url: 'https://gymvisual.com/videos/17646-dumbbell-change-plyo-side-lunge-male.html',
+  id: 'dumbbell-change-plyo-side-lunge', name: 'Dumbbell Change Plyo Side Lunge', url: '',
   aliases: ['Jumping lateral lunge switch', 'Plyometric side lunge with dumbbell', 'Goblet lateral lunge jump'],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)', 'Calves', 'Core'], equipment: ['Dumbbell (one)'], difficulty: 'Advanced',
   mechanics: 'Compound (plyometric frontal-plane lunge)', plane: 'Frontal', laterality: 'Alternating', side: 'bilateral',

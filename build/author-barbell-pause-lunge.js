@@ -1,5 +1,5 @@
-// Barbell Pause Lunge (GymVisual #11758; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): a forward lunge with the barbell across the upper back (high bar) and a dead pause at
+// Barbell Pause Lunge:
+// a forward lunge with the barbell across the upper back (high bar) and a dead pause at
 // the bottom: step forward with the right foot, lower until the front knee is about 90 degrees and the back knee hovers just
 // above the floor, hold still for about a second, then push back to standing. Authored right leg stepping. Built from the
 // barbell front rack lunge author (step, roll of the back foot, push back) with the arms re-solved onto a high-bar back
@@ -8,7 +8,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('barbell-front-rack-lunge', {
-  id: 'barbell-pause-lunge', name: 'Barbell Pause Lunge', url: 'https://gymvisual.com/videos/11758-barbell-pause-lunge.html',
+  id: 'barbell-pause-lunge', name: 'Barbell Pause Lunge', url: '',
   aliases: ['Barbell paused lunge', 'Paused forward lunge with a barbell', 'Back-loaded pause lunge'],
   exercise: { difficulty: 'Intermediate', equipment: ['Barbell', 'Squat rack (to unrack the bar)'],
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'upper_traps_r', 'upper_traps_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'] } },

@@ -7,14 +7,6 @@
    "Weighted V-up hand-to-feet pass",
    "Pad pass V-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13835",
-   "title": "Weighted V-up Passes with Pad",
-   "url": "https://gymvisual.com/videos/13835-weighted-v-up-passes-with-pad.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13835, Weighted V-up Passes with Pad, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13835-weighted-v-up-passes-with-pad.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

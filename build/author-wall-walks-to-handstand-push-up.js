@@ -1,5 +1,5 @@
-// Wall Walks to Handstand Push Up (GymVisual #23855; page not readable here, movement from the name and standard
-// coaching): start in a push-up position with the feet against the base of a wall. Walk the feet up the wall while
+// Wall Walks to Handstand Push Up:
+// start in a push-up position with the feet against the base of a wall. Walk the feet up the wall while
 // walking the hands back toward it, one limb at a time, until the body is in a chest-to-wall handstand with the hands
 // about a forearm from the wall. Do one handstand push-up there (lower the head toward the floor with the toes sliding on
 // the wall, press back up), then walk back down to the push-up position. Bilateral. Hands and feet are planted (arm and
@@ -14,7 +14,7 @@ const C = require('./families/b8-62');
 const ID = 'wall-walks-to-handstand-push-up';
 const TOP = 3.0, T = C.wallWalkTimes(TOP);
 const meta = F.meta({
-  id: ID, name: 'Wall Walks to Handstand Push Up', url: 'https://gymvisual.com/videos/23855-wall-walks-to-handstand-push-up.html',
+  id: ID, name: 'Wall Walks to Handstand Push Up', url: '',
   aliases: ['Wall walk with handstand push-up', 'Wall climb to HSPU', 'Wall walk to chest-to-wall handstand push-up'], bodyPart: 'Shoulders and chest', secondary: ['Arms (triceps)', 'Upper back and trapezius', 'Core'],
   equipment: ['Wall', 'Mat'], difficulty: 'Advanced', mechanics: 'Compound (weight-bearing on the hands through a change of body angle, then overhead pressing)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   camPresets: { side: { yaw: 0, pitch: 8, label: 'Side' } },

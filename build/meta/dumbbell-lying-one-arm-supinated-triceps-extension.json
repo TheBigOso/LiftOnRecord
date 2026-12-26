@@ -7,14 +7,6 @@
    "Single-arm supinated skull crusher",
    "Lying one-arm underhand dumbbell extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7447",
-   "title": "Dumbbell Lying One Arm Supinated Triceps Extension",
-   "url": "https://gymvisual.com/videos/7447-dumbbell-lying-one-arm-supinated-triceps-extension.html",
-   "listing": "Page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching practice",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [],
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual Dumbbell Lying One Arm Supinated Triceps Extension, video page (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/7447-dumbbell-lying-one-arm-supinated-triceps-extension.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

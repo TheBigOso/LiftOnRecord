@@ -1,4 +1,4 @@
-// Side Lying Reverse Clamshell (GymVisual #20732; page not readable here, movement from the name and standard coaching):
+// Side Lying Reverse Clamshell:
 // lying on the left side on a mat, head on the outstretched left arm, right hand on the floor in front of the chest
 // (planted contact), hips flexed about 45 degrees and knees about 90 degrees with the knees and feet stacked. Keeping the
 // knees together and the pelvis stacked, the top (right) foot lifts toward the ceiling about 35 degrees by rotating the
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const M = require('./families/b8-58');
 const REG = ['Smaller foot lift.'], PROG = ['Reverse clamshell with a mini band around the ankles.', 'Clamshell plus reverse clamshell (clam and reverse clam).'];
 const meta = M.fromMeta('band-clamshell', {
-  id: 'side-lying-reverse-clamshell', name: 'Side Lying Reverse Clamshell', url: 'https://gymvisual.com/videos/20732-side-lying-reverse-clamshell-female.html',
+  id: 'side-lying-reverse-clamshell', name: 'Side Lying Reverse Clamshell', url: '',
   aliases: ['Reverse clamshell', 'Side-lying hip internal rotation', 'Reverse clam'],
   ex: { muscles: { target: ['glute_med_r'], synergist: ['tfl_r'], stabilizer: ['obliques_r', 'obliques_l', 'core'], lengthened: ['glute_max_r'] }, muscleNotes: { glute_med_r: 'Anterior fibres rotate the thigh inward to lift the foot (clinical opinion).', tfl_r: 'Assists hip internal rotation (clinical opinion).', obliques_r: 'Keep the pelvis stacked (clinical opinion).', obliques_l: 'Keep the pelvis stacked (clinical opinion).', core: 'Holds the trunk still (clinical opinion).', glute_max_r: 'Lengthens as the thigh turns inward (clinical opinion).' }, equipment: ['Body weight', 'Exercise mat (optional)'],
     safety: { cautions: ['Stop if sharp pain, numbness or cramping occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.'], modify: ['Hip pressure on the floor: lie on a mat or a folded towel.', 'Neck strain: put a small pillow under the head.'], regressions: REG, progressions: PROG } },
@@ -22,7 +22,7 @@ const meta = M.fromMeta('band-clamshell', {
   mistakes: [['Rolling the pelvis forward to lift higher', 'Keep the hips stacked; lift only as far as the pelvis stays still.'], ['Knees coming apart', 'Keep the knees pressed together; only the foot moves.'], ['Dropping the foot', 'Lower slowly under control.']],
 });
 meta.activation = { glute_med_r: meta.activation.glute_med_r, tfl_r: meta.activation.glute_max_r, obliques_r: meta.activation.obliques_r, obliques_l: meta.activation.obliques_l, core: meta.activation.core };
-meta.exercise.sources = meta.exercise.sources.filter((s) => s.id === 'gymvisual');
+meta.exercise.sources = meta.exercise.sources.filter((s) => s.id === 'movement-reference');
 const ROT = { yaw: -90, roll: -90 }; // head toward +X, front of the body toward +Z, right side up
 const zero = () => ({ rot: 0, flex: 0, latFlex: 0 });
 const HF = 45, KF = 90, OPEN = +(process.env.OPEN || 35);

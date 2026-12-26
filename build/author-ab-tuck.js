@@ -1,4 +1,4 @@
-// Ab Tuck (GymVisual #15167; page not readable here, movement from the name and standard coaching): the seated knee tuck.
+// Ab Tuck: the seated knee tuck.
 // Sit on the mat leaning back to about 50 degrees, balanced on the buttocks, hands planted on the mat behind and beside
 // the hips (palms down, fingers forward), feet off the floor. Draw both knees in toward the chest, then extend the legs
 // out long and low (feet just off the mat) without touching down; repeat. The trunk stays at about the same angle.
@@ -14,7 +14,7 @@ const B = require('./families/b7-36');
 
 const NOTE = (t) => `${t} (clinical opinion).`;
 const meta = G.meta({
-  id: 'ab-tuck', name: 'Ab Tuck', url: 'https://gymvisual.com/videos/15167-ab-tuck-male.html',
+  id: 'ab-tuck', name: 'Ab Tuck', url: '',
   aliases: ['Seated knee tuck', 'Seated tuck and extend', 'Seated knee-in'], bodyPart: 'Waist (abdominals)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Exercise mat (optional)'],
   mechanics: 'Isolation (hip flexion with a held trunk lean)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['core', 'hip_flexors_r', 'hip_flexors_l'], synergist: ['obliques_r', 'obliques_l', 'quads_r', 'quads_l'], stabilizer: ['triceps_r', 'triceps_l', 'post_deltoid_r', 'post_deltoid_l'], lengthened: [] },

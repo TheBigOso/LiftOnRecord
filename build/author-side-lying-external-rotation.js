@@ -1,4 +1,4 @@
-// Side Lying External Rotation (GymVisual #23850; page not readable here, movement from the name and standard rehab coaching):
+// Side Lying External Rotation:
 // the bodyweight version of the side-lying external rotation. Authored on the right: lying on the left side on a mat, hips
 // and knees bent and stacked, the bottom (left) hand under the side of the head. The right upper arm rests along the side
 // of the trunk with the elbow bent 90 degrees; the forearm starts across the belly and turns up about the upper arm (humeral

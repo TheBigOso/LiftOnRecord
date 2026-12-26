@@ -1,5 +1,5 @@
-// Dumbbell Standing Front Raise Twist (GymVisual #22489, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing tall, feet hip width (planted), one dumbbell held by its ends
+// Dumbbell Standing Front Raise Twist:
+// standing tall, feet hip width (planted), one dumbbell held by its ends
 // in both hands in front of the thighs. Raise it with long arms to shoulder height (front raise), then, keeping the arms
 // level and the hips facing forward, turn the trunk to the right, back to the centre, to the left and back to the centre;
 // lower the dumbbell to the thighs. Bilateral (one rep turns both ways).
@@ -9,7 +9,7 @@ const { L, H, G } = B7;
 const B5 = require('./families/b5-misc');
 const ID = 'dumbbell-standing-front-raise-twist';
 const meta = G.meta({
-  id: ID, name: 'Dumbbell Standing Front Raise Twist', url: 'https://gymvisual.com/videos/22489-dumbbell-standing-front-raise-twist-male.html', refTitle: 'Dumbbell Standing Front Raise Twist',
+  id: ID, name: 'Dumbbell Standing Front Raise Twist', url: '', refTitle: 'Dumbbell Standing Front Raise Twist',
   aliases: ['Front raise with trunk rotation', 'Dumbbell front raise to twist', 'Standing dumbbell raise and rotate'], bodyPart: 'Waist', secondary: ['Shoulders'], equipment: ['Dumbbell'],
   mechanics: 'Compound', plane: 'Transverse', side: 'bilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: [...G.both('obliques'), ...G.both('ant_deltoid')], synergist: ['core', ...G.both('serratus'), ...G.both('upper_traps')], stabilizer: [...G.both('spinal_extensors'), ...G.both('glute_med'), ...G.both('quads')], lengthened: [] },

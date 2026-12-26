@@ -1,5 +1,5 @@
-// Straight Arm Side Plank (GymVisual #18796, movement reference only; page not readable here, movement from the name and
-// standard coaching): side plank on the right hand (the player mirrors). Hand under the shoulder, arm straight, feet
+// Straight Arm Side Plank:
+// side plank on the right hand (the player mirrors). Hand under the shoulder, arm straight, feet
 // stacked, top hand on the hip. From hips low (sagging toward the mat), lift the hips until the body is one straight line,
 // hold with steady breathing, then lower the hips again. Contacts: right hand (the root solve keeps the shoulder straight
 // above it) and both feet. Built from author-star-plank.js (b7-38 sidePlank, hand support).
@@ -8,7 +8,7 @@ const { L, V, r1, clone, both } = K;
 const F = K.F38;
 const ID = 'straight-arm-side-plank';
 const meta = K.meta({
-  id: ID, name: 'Straight Arm Side Plank', url: 'https://gymvisual.com/videos/18796-straight-arm-side-plank-male.html',
+  id: ID, name: 'Straight Arm Side Plank', url: '',
   aliases: ['High side plank', 'Side plank on the hand', 'Extended-arm side bridge'], bodyPart: 'Waist (obliques)', secondary: ['Shoulders (delts, serratus)', 'Hips (glute medius)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Compound (isometric lateral trunk hold)', plane: 'Frontal', side: 'right', laterality: 'Unilateral (on the right hand; switch sides)', cam: 'front', camPresets: { front: { yaw: 70, pitch: 14, label: 'Front' } },
   muscles: { target: both('obliques'), synergist: ['core', 'glute_med_r', 'glute_med_l'], stabilizer: ['serratus_r', 'lat_deltoid_r', 'triceps_r', 'adductors_l', 'spinal_extensors_r'] },

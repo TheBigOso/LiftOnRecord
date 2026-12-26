@@ -1,5 +1,5 @@
-// Decline Sit-up and Russian Twist (GymVisual #11332; page not readable here, movement from the name and standard
-// coaching): feet hooked on the decline bench, hands crossed at the chest. Sit up, turn the chest to the right, through
+// Decline Sit-up and Russian Twist:
+// feet hooked on the decline bench, hands crossed at the chest. Sit up, turn the chest to the right, through
 // the middle to the left, back to the middle, and roll down. Bilateral. Decline bench set-up and sit-up solve copied from
 // author-decline-sit-up.js (g3-benches declineSitup); the twist is thoracic-heavy rotation as in author-russian-twist.js.
 const B = require('./families/b8-53');

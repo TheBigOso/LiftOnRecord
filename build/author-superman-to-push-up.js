@@ -1,4 +1,4 @@
-// Superman to Push-up (GymVisual #22011; page not readable here, movement from the name and standard coaching): prone on a
+// Superman to Push-up: prone on a
 // mat, arms straight overhead. Superman: lift the arms, chest and legs, hold, lower. Then sweep the arms out and down so the
 // palms land beside the lower chest and tuck the toes, push up from the mat to a straight-arm plank, lower the chest back
 // to the mat, and sweep the arms back overhead (feet untuck) for the next superman. Bilateral.
@@ -12,7 +12,7 @@ const F = require('./families/b7-29');
 const BF = require('./families/b4-floorpush');
 const H = F.H, r1 = F.r1;
 const meta = F.meta({
-  id: 'superman-to-push-up', name: 'Superman to Push-up', url: 'https://gymvisual.com/videos/22011-superman-to-push-up-male.html',
+  id: 'superman-to-push-up', name: 'Superman to Push-up', url: '',
   aliases: ['Superman push-up combo', 'Prone superman into push-up', 'Back extension to push-up'],
   bodyPart: 'Hips (glutes)', secondary: ['Lower back (erector spinae)', 'Chest', 'Upper arms (triceps)', 'Shoulders', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (back extension plus push-up)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

@@ -1,5 +1,5 @@
-// Resitance Band Standing Serratus Push (GymVisual #20478, the catalog spells it "Resitance"; movement reference only, the
-// page could not be read here, so the movement follows the name and standard coaching): standing tall, feet about hip
+// Resitance Band Standing Serratus Push:
+// standing tall, feet about hip
 // width, knees soft, facing away from a power rack. A band is tied round each rack upright behind at shoulder height and
 // one end is held in each hand, arms straight out in front at shoulder height, palms facing in. Keeping the elbows
 // straight, the shoulder blades let the hands drift back (retraction), then push the hands forward (protraction, a

@@ -1,5 +1,5 @@
-// Dumbbell Over the Bench Supination (GymVisual #16814; page not readable here, movement from the name and standard
-// coaching): kneeling at the side of a flat bench, the right forearm lying across the pad with the hand just past the far
+// Dumbbell Over the Bench Supination:
+// kneeling at the side of a flat bench, the right forearm lying across the pad with the hand just past the far
 // edge, holding a light dumbbell palm down. Keeping the forearm on the pad, rotate the forearm to turn the palm up
 // (supination), pause, then turn it back palm down under control. The left forearm rests on the pad. Authored right
 // (the player mirrors). Kneeling base and checks from b6-05.js wristCurl, channel = forearm rotation (wrist pron).
@@ -8,7 +8,7 @@ const F = require('./families/b6-05');
 const X = require('./families/b8-19');
 const id = 'dumbbell-over-the-bench-supination';
 const m = X.meta({
-  id, name: 'Dumbbell Over the Bench Supination', url: 'https://gymvisual.com/videos/16814-dumbbell-over-the-bench-supination.html',
+  id, name: 'Dumbbell Over the Bench Supination', url: '',
   aliases: ['Dumbbell forearm supination over a bench', 'Kneeling dumbbell supination', 'One-arm dumbbell forearm rotation (palm down to palm up)'],
   bodyPart: 'Forearms (supinators)', secondary: ['Upper arms (biceps)', 'Grip'], equipment: ['Dumbbell (one, light)', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (forearm rotation)', plane: 'Transverse', laterality: 'Unilateral (one arm at a time)', side: 'right',
@@ -29,7 +29,7 @@ const m = X.meta({
   guides: [{ id: 'wristRot', kind: 'jointAngle', joint: 'wrist_r', label: 'Forearm turns palm down to palm up' }],
   planted: ['leg_r', 'leg_l'], still: [], measure: 'trunkFlexion',
 });
-fs.writeFileSync(`${__dirname}/meta/${id}.json`, JSON.stringify(m, null, 1));
+fs.writeFileSync(`${__dirname}/meta/${id}.json`, JSON.stringify(require('./clean-meta')(m), null, 1));
 const DOWN = 165, UP = 8;
 F.wristCurl(m, {
   base: 'kneel', baseOpt: { lean: 44.5, uaFwd: 12, palm: 'down', over: +(process.env.OVER ?? 7), dz: -2 }, channel: 'pron', sides: ['r'], held: ['r'], free: true,

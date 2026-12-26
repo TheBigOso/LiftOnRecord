@@ -11,14 +11,6 @@
       "Lying windshield wipers",
       "Supine straight-leg wipers"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5110",
-      "title": "Wipers (straight leg)",
-      "url": "https://gymvisual.com/videos/5110-wipers-straight-leg.html",
-      "listing": "Video (movement reference only. The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -135,11 +127,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5110, Wipers (straight leg), video (movement reference only)",
-        "url": "https://gymvisual.com/videos/5110-wipers-straight-leg.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

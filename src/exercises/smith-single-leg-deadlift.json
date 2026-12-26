@@ -11,14 +11,6 @@
       "Smith machine single-leg Romanian deadlift",
       "Smith one-leg deadlift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16533",
-      "title": "Smith Single Leg Deadlift",
-      "url": "https://gymvisual.com/videos/16533-smith-single-leg-deadlift.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes) and back of the thighs",
     "secondaryBodyParts": [
@@ -208,11 +200,6 @@
       "hamstrings_l": "Help lift and hold the back leg."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Single Leg Deadlift, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16533-smith-single-leg-deadlift.html"
-      },
       {
         "id": "mausehund2019",
         "title": "Mausehund, Skard & Krosshaug 2019, muscle activation in unilateral barbell exercises: implications for strength training and rehabilitation (J Strength Cond Res 33(7S):S85-S94)",

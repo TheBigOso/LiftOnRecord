@@ -1,5 +1,5 @@
-// Side Plank Pull (GymVisual #15160; page not readable here, movement from the name and standard coaching, read as a side
-// plank with an overhead pull of the top arm): forearm side plank on the right elbow (authored on the right; the player
+// Side Plank Pull:
+// forearm side plank on the right elbow (authored on the right; the player
 // mirrors), feet stacked. The top (left) arm reaches long overhead in line with the body, then the elbow drives down to
 // the ribs as in a one-arm pulldown (hand ending beside the shoulder, forearm toward the head), and reaches back up;
 // three pulls. Only the top arm moves: the pelvis, trunk and legs hold the side plank (root fixed), so the right forearm

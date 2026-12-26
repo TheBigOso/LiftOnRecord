@@ -7,14 +7,6 @@
    "Dumbbell military press",
    "Standing DB press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "042612",
-   "title": "Dumbbell Standing Overhead Press",
-   "url": "https://gymvisual.com/videos/2947-dumbbell-standing-overhead-press.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #042612, Dumbbell Standing Overhead Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/2947-dumbbell-standing-overhead-press.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

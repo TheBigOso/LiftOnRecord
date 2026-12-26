@@ -2,7 +2,7 @@
 // twoRepsWithAction, push-up meta defaults), g3-meta.js (meta build), b6-14.js (makeKneePush) and push / b4-floorpush
 // without changing them.
 //  - spec(o) / pushSpec(o): meta for a drill (g3-meta build) written to build/meta/<id>.json; accepts both the
-//    gymvisual.com/videos/ and /animated-gifs/ links (the number before the first dash is the product reference).
+//    the site/videos/ and /animated-gifs/ links (the number before the first dash is the product reference).
 //  - stagKneePush(opt): b6-14 makeKneePush with the hands staggered (right hand dx cm ahead, left hand dx cm behind).
 const fs = require('fs'), path = require('path');
 const L = require('../lib');
@@ -24,9 +24,9 @@ function spec(o) {
   }, o);
   s.safety = Object.assign({ cautions: ['Stop if sharp pain, numbness or tingling occurs.'], modify: [], regressions: [], progressions: [] }, s.safety || {});
   const m = GM.build(s);
-  m.exercise.reference.note = NOTE;
+
   m.props = clone(o.props || [MAT]);
-  fs.writeFileSync(path.join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

@@ -1,4 +1,4 @@
-// Barbell Reverse Grip Floor Press (GymVisual #10033; page not readable here, movement from the name and standard coaching):
+// Barbell Reverse Grip Floor Press:
 // lying face up on the floor, knees bent and feet flat (planted leg contacts; b4-floorpush.js lieFloor). Underhand
 // (supinated) grip about shoulder width (50 cm between the handle centres), palms toward the face, thumbs pointing out.
 // From straight arms over the shoulders the bar lowers toward the lower chest with the elbows tucked (about 25 degrees from

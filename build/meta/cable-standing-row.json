@@ -3,14 +3,6 @@
   "id": "cable-standing-row",
   "name": "Cable Standing Row",
   "aliases": ["Standing cable row", "Standing mid cable row", "Standing straight-bar cable row", "Cable row, standing"],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11819",
-   "title": "Cable Standing Row",
-   "url": "https://gymvisual.com/videos/11819-cable-standing-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": ["Shoulders (rear deltoid)", "Upper arms (biceps)", "Core", "Legs (bracing)"],
@@ -61,7 +53,6 @@
    {"measure": "Tempo", "setup": "", "peak": "", "norm": "Controlled, about 1 s pull and 2 s return (clinical opinion)", "sources": []}
   ],
   "sources": [
-   {"id": "gymvisual", "title": "GymVisual, Cable Standing Row, video (movement reference)", "url": "https://gymvisual.com/videos/11819-cable-standing-row.html"},
    {"id": "fenwick2009", "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)", "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"},
    {"id": "oyama2010", "title": "Oyama, Myers, Wassinger and Lephart 2010, three-dimensional scapular and clavicular kinematics and scapular muscle activity during retraction exercises (J Orthop Sports Phys Ther 40(3):169-179)", "url": "https://chs.uky.edu/sites/default/files/2023-12/Oyama_2010_Three-Dimensional%20Scapular%20and%20Clavicular%20Kinematics.pdf"}
   ],

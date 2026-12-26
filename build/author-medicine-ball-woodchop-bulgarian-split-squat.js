@@ -1,4 +1,4 @@
-// Medicine Ball Woodchop Bulgarian Split Squat (GymVisual #21991; page not read, movement from the name): the top of the left
+// Medicine Ball Woodchop Bulgarian Split Squat: the top of the left
 // foot rests on a 45 cm flat bench behind, the right foot planted a long step ahead (both planted). Standing tall, a 24 cm
 // medicine ball is held in both hands high over the left shoulder with long arms, chest turned a little to the left. As the
 // body lowers into the split squat (front thigh about parallel), the ball chops diagonally down across the body to beside

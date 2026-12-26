@@ -1,4 +1,4 @@
-// Side Bridge with Bent Leg (GymVisual #11777, page not readable; movement from the name): the bent-knee (modified) side
+// Side Bridge with Bent Leg: the bent-knee (modified) side
 // bridge, authored on the right side (the player mirrors). Lying on the right side (head toward -X, chest facing +Z),
 // propped on the right forearm with the elbow under the shoulder, top hand on the hip; knees bent about 90 degrees with the shins behind
 // (the right shin on its outer side on the mat, the left leg stacked on it). Lift the hips off the mat until shoulder, hip
@@ -87,7 +87,7 @@ set('Elbow position', 'setup', 'On the mat under the shoulder, forearm pointing 
 set('Knee flexion', 'setup', `Right ≈${Math.round(ms.knee)}°, left ≈${Math.round(ms.kneeL)}°`); set('Knee flexion', 'peak', `Right ≈${Math.round(mh.knee)}° (knee and shin on the mat)`);
 set('Pelvis lift', 'setup', 'Pelvis resting on the mat'); set('Pelvis lift', 'peak', `Lowest hip point ${Math.round(mh.pelvisY)} cm off the mat`);
 set('Tempo', 'setup', `${ph[0]} s propped`); set('Tempo', 'peak', `${(ph[1] - ph[0]).toFixed(1)} s lift, ${(ph[2] - ph[1]).toFixed(1)} s hold with a breathing settle, ${(ph[3] - ph[2]).toFixed(1)} s lower`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'rootTravel', 2);
 console.log(`Side Bridge with Bent Leg: wrote ${L.write(ex)} E=${E} K=${K}\n  setup line ${ms.line.toFixed(1)} sag ${ms.latFlex.toFixed(1)} pelvisY ${ms.pelvisY.toFixed(1)} elbow ${ms.elbow.toFixed(0)}; hold line ${mh.line.toFixed(1)} pelvisY ${mh.pelvisY.toFixed(1)} knee ${mh.knee.toFixed(0)} kneeL ${mh.kneeL.toFixed(0)}\n  sweep ${JSON.stringify(sw)} kneeDrift ${swK.drift} travel ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'side-bridge-with-bent-leg', sw);

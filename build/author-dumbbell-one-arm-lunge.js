@@ -1,4 +1,4 @@
-// Dumbbell One Arm Lunge (GymVisual #8354, page not readable here: movement from the name and standard coaching): a
+// Dumbbell One Arm Lunge: a
 // forward lunge holding a single dumbbell. Stand tall with one dumbbell hanging in the left hand (palm in), the right arm
 // hanging free; take a long step forward with the right foot, land heel first while the left heel rolls up onto the ball,
 // lower until the front knee is about 90 degrees and the back knee is just above the floor, push off the front foot to
@@ -6,7 +6,7 @@
 // it. Authored right leg stepping. Copied from the dumbbell lunge author (one dumbbell instead of two).
 const D9 = require('./families/b7-09');
 const meta = D9.mkMeta('dumbbell-lunge', {
-  id: 'dumbbell-one-arm-lunge', name: 'Dumbbell One Arm Lunge', url: 'https://gymvisual.com/animated-gifs/8354-dumbbell-one-arm-lunge.html',
+  id: 'dumbbell-one-arm-lunge', name: 'Dumbbell One Arm Lunge', url: '',
   aliases: ['Single-dumbbell forward lunge', 'Contralateral-load dumbbell lunge', 'One-arm loaded lunge'],
   exercise: { laterality: 'Unilateral, one-sided load (right leg steps, dumbbell in the left hand; switch sides)', secondaryBodyParts: ['Waist (obliques: resist the side lean)', 'Hips (glutes)'],
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_l', 'upper_traps_l'] } },
@@ -22,7 +22,7 @@ for (const [id, src] of [['forearm_flexors_l', 'forearm_flexors_l'], ['upper_tra
 for (const id of ['forearm_flexors_r', 'upper_traps_r']) delete meta.activation[id];
 meta.exercise.kinematics.find((k) => k.measure.startsWith('Dumbbells')).norm = 'The one dumbbell hangs straight down from the left hand, clear of the thigh and the floor; shoulders stay level (clinical opinion)';
 if (meta.exercise.muscleNotes) for (const id of ['forearm_flexors_r', 'upper_traps_r']) delete meta.exercise.muscleNotes[id];
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/dumbbell-one-arm-lunge.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/dumbbell-one-arm-lunge.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const L = require('./lib');
 const { r1, clone } = L;
 const { makeFamily, BALL_SHIFT } = require('./families/lunge');

@@ -11,14 +11,6 @@
       "Single-leg raise with hover",
       "Scissor leg raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11008",
-      "title": "Alternate Leg Raise",
-      "url": "https://gymvisual.com/videos/11008-alternate-leg-raise-male.html",
-      "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors) and waist",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual 11008, Alternate Leg Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11008-alternate-leg-raise-male.html"
-      },
       {
         "id": "mcgill1998",
         "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,4 +1,4 @@
-// Smith Bent Knee Good morning (GymVisual #13916; movement reference only, the page could not be read): standing under
+// Smith Bent Knee Good morning: standing under
 // the Smith bar with the bar on the upper traps (high-bar position, 80 cm overhand grip, elbows down), feet about hip
 // width. Unlock the knees to about 35 degrees, then push the hips back and tip the trunk forward with a flat back until it
 // is about 30 degrees above level; drive the hips forward to stand tall. The hinge is the balanced barbell hinge of
@@ -18,7 +18,7 @@ const X = require('./families/b8-01');
 const ID = 'smith-bent-knee-good-morning';
 const meta = X.meta({
   id: ID, name: 'Smith Bent Knee Good morning', base: 'safety-bar-good-morning',
-  url: 'https://gymvisual.com/videos/13916-smith-bent-knee-good-morning.html',
+  url: '',
   aliases: ['Smith machine bent-knee good morning', 'Smith good morning (knees bent)', 'Smith seated-hip good morning'],
   set: {
     'exercise.equipment': ['Smith machine'],

@@ -88,7 +88,7 @@ function timeline(meta, dur, phases, cues) {
 }
 
 // rewrite build/meta/<id>.json after in-memory edits to the meta
-function saveMeta(meta) { require('fs').writeFileSync(require('path').join(__dirname, `../meta/${meta.exercise.id}.json`), JSON.stringify(meta, null, 1)); return meta; }
+function saveMeta(meta) { require('fs').writeFileSync(require('path').join(__dirname, `../meta/${meta.exercise.id}.json`), JSON.stringify(require('../clean-meta')(meta), null, 1)); return meta; }
 // activation curve derived from another (scaled)
 function actFrom(meta, id, from, f = 1) { meta.activation[id] = meta.activation[from].map(([t, v]) => [t, +Math.min(1, v * f).toFixed(2)]); }
 
@@ -215,7 +215,7 @@ function fixText(ex) {
 }
 function fixMetaFile(ex) {
   const f = require('path').join(__dirname, `../meta/${ex.exercise.id}.json`), fs = require('fs'); const m = JSON.parse(fs.readFileSync(f, 'utf8'));
-  fixText(m); fs.writeFileSync(f, JSON.stringify(m, null, 1));
+  fixText(m); fs.writeFileSync(f, JSON.stringify(require('../clean-meta')(m), null, 1));
 }
 module.exports.fixText = fixText; module.exports.fixMetaFile = fixMetaFile;
 // Activation curves re-timed to this exercise's own phases: every muscle keeps its source peak and floor; each phase gets

@@ -1,5 +1,5 @@
-// Elevated Seated Calf Raise (GymVisual #11302, animated GIF; page not readable here, movement from the name and standard
-// coaching): body-weight seated calf raise with the balls of the feet on a low step (8 cm) so the heels can drop below
+// Elevated Seated Calf Raise:
+// body-weight seated calf raise with the balls of the feet on a low step (8 cm) so the heels can drop below
 // it. Seated on the end of a 45 cm bench, trunk tall, feet hip width with the shins about vertical, hands resting on the
 // lower thighs. From the heels lowered below the step, roll up onto the balls of the feet as high as possible, pause,
 // lower slowly into the stretch. Each foot pivots about a fixed point under the ball of the foot (b4-calvesglutes
@@ -12,7 +12,7 @@ const G3 = require('./families/gear-g3attach');
 const B8 = require('./families/b8-57');
 
 const meta = B8.bm({
-  id: 'elevated-seated-calf-raise', name: 'Elevated Seated Calf Raise', url: 'https://gymvisual.com/animated-gifs/11302-elevated-seated-calf-raise.html',
+  id: 'elevated-seated-calf-raise', name: 'Elevated Seated Calf Raise', url: '',
   aliases: ['Seated calf raise on a step', 'Bodyweight seated calf raise (feet elevated)', 'Seated deficit heel raise'], bodyPart: 'Calves', secondary: [],
   equipment: ['Body weight', 'Flat bench', 'Step or low box (8 cm)'], difficulty: 'Beginner', mechanics: 'Isolation (ankle plantarflexion with the knees bent)', camera: 'threeQuarter',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['core', 'quads*'], lengthened: ['calves*'] },

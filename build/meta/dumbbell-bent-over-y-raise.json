@@ -7,14 +7,6 @@
    "Standing hinged Y raise",
    "Dumbbell Y-T raise (Y only)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19371",
-   "title": "Dumbbell Bent over Y Raise (male)",
-   "url": "https://gymvisual.com/videos/19371-dumbbell-bent-over-y-raise-male.html",
-   "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper back and shoulders (lower and middle trapezius, rear and middle deltoid)",
   "secondaryBodyParts": [
@@ -165,11 +157,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19371, Dumbbell Bent over Y Raise (male), video (movement reference only; page not read)",
-    "url": "https://gymvisual.com/videos/19371-dumbbell-bent-over-y-raise-male.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

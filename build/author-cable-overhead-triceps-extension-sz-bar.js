@@ -1,4 +1,4 @@
-// Cable Overhead Triceps Extension SZ Bar (GymVisual #24128, movement reference only; the page could not be read):
+// Cable Overhead Triceps Extension SZ Bar:
 // standing facing away from a high pulley, feet about hip width (planted leg contacts), knees soft, trunk leaning forward
 // about 25 degrees from the hips. An SZ (EZ) cable bar (b8-07 shaped cable bar, hands on the angled grips about 30 cm
 // apart, overhand / semi-pronated) is held behind the head; the upper arms point forward and up beside the head and stay
@@ -14,7 +14,7 @@ const GB = require('./families/gear-b8-07');
 
 const ID = 'cable-overhead-triceps-extension-sz-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Overhead Triceps Extension SZ Bar', url: 'https://gymvisual.com/videos/24128-cable-overhead-triceps-extension-sz-bar-male.html',
+  id: ID, name: 'Cable Overhead Triceps Extension SZ Bar', url: '',
   aliases: ['EZ-bar cable overhead triceps extension', 'High-pulley overhead extension with an SZ bar', 'Cable French press (standing, SZ bar)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine (high pulley)', 'SZ (EZ) cable bar'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

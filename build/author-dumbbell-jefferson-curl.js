@@ -1,4 +1,4 @@
-// Dumbbell Jefferson Curl (GymVisual #732912): standing on a 30 cm box with the toes at its front edge, knees straight (not
+// Dumbbell Jefferson Curl: standing on a 30 cm box with the toes at its front edge, knees straight (not
 // locked), one light dumbbell hanging upright in front of the thighs, both hands cupping its top plate (grip 'end', carried by the right hand). Slowly roll down one segment at a time:
 // chin to chest, then the upper back, the lower back and finally the hips fold, the arms hanging straight so the dumbbell
 // passes in front of the box and below its top; hang in the stretch, then roll back up from the bottom (hips, lower back,

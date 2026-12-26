@@ -1,5 +1,5 @@
-// Standing Plate Press (GymVisual #13920, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching): standing tall, feet hip width (planted), knees soft, a weight plate held flat-on in front
+// Standing Plate Press:
+// standing tall, feet hip width (planted), knees soft, a weight plate held flat-on in front
 // of the chest with the hands on the rim at 3 and 9 o'clock, squeezing it. Press the plate straight forward at chest
 // height until the elbows are straight, squeezing the hands together, pause, and bring it back to the chest. The chest
 // version of the plate press (the shoulder version presses overhead: standing-plate-presses). Bilateral. Built on b7-16
@@ -8,7 +8,7 @@ const F = require('./families/b8-51');
 const { H33, B7, L, r1 } = F;
 const ID = 'standing-plate-press';
 const m = F.meta({
-  id: ID, name: 'Standing Plate Press', url: 'https://gymvisual.com/videos/13920-standing-plate-press.html',
+  id: ID, name: 'Standing Plate Press', url: '',
   aliases: ['Standing plate front press', 'Plate chest press (standing)', 'Standing plate squeeze press'],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Upper Arms'], equipment: ['Weight plate'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder flexion and elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

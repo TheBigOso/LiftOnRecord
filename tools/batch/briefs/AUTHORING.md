@@ -2,11 +2,10 @@
 
 
 > Kept from batch 6. Where this differs from HELPER.md, HELPER.md wins: helpers no longer touch package.json (the integrator appends authors to build/authors.txt), verify runs through tools/batch/vids.mjs, and browser steps go through tools/batch/heavy.
-You author new exercise modules for the RepRig library (/home/claude/gym). Your family list (ids, names, GymVisual reference links) is in /home/claude/batch/<family>.md. Work in your own worktree and branch, given in your task.
+You author new exercise modules for the RepRig library (/home/claude/gym). Your family list (ids and names) is in /home/claude/batch/<family>.md. Work in your own worktree and branch, given in your task.
 
 ## Ground rules (non-negotiable)
-- **GymVisual is a MOVEMENT REFERENCE ONLY.** Never download, copy, save or trace any GIF, video or image. gymvisual.com is usually blocked by the proxy; if you can't read a page, take the movement from the exercise name and standard coaching knowledge.
-  - Put the link in meta `reference` (url, title from the name; productRef from the URL number) with a `listing` note saying whether the page could be read.
+- **GymVisual is never a source.** Don't put its name or links in an exercise, its meta or its author. Never download, copy, save or trace any GIF, video or image. Take the movement from the exercise name and standard coaching knowledge.
   - Cite literature only from sources already used in the repo (grep build/meta/*.json for "sources") or well-known ones you can name accurately.
 - Never use the section-sign symbol (U+00A7) anywhere; write "section".
 - Do NOT edit shared files: src/*.js, src/rig.json, src/schema.json, build/lib.js, test/verify.mjs, build/families/equip.js, build/families/dumbbell.js, build/families/barbell.js, build/families/eq-cable.js.

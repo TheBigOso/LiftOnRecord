@@ -1,4 +1,4 @@
-// Smith JM Bench Press (GymVisual; movement reference only, the page could not be read): JM press on a flat bench in a Smith
+// Smith JM Bench Press: JM press on a flat bench in a Smith
 // machine. Overhand grip a little inside shoulder width (34 cm between the bar grips). The rails run straight up and down
 // over the top of the chest (7 cm toward the head from the shoulder joints), so the bar can only travel on that line: as the
 // elbows bend, the elbows travel toward the feet (upper arms tilting to about 45-55 degrees from vertical, elbow target

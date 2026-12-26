@@ -1,4 +1,4 @@
-// Resistance Band Single Leg Bridge (GymVisual #22705, movement reference only; page not readable): lying on the back, a
+// Resistance Band Single Leg Bridge: lying on the back, a
 // mini band just above both knees, right foot flat (planted leg contact), hands on the floor beside the hips (planted).
 // The left leg is held straight, its thigh in line with the right thigh. Press through the right heel and lift the pelvis
 // until the right knee, hip and shoulder line up, squeeze, lower, keeping the pelvis level and the knees pressed apart
@@ -13,7 +13,7 @@ const G = require('./families/gear-g3attach');
 const K = require('./families/b7-08');
 
 const m = K.meta({ band: false,
-  id: 'resistance-band-single-leg-bridge', name: 'Resistance Band Single Leg Bridge', url: 'https://gymvisual.com/videos/22705-resistance-band-single-leg-bridge-male.html',
+  id: 'resistance-band-single-leg-bridge', name: 'Resistance Band Single Leg Bridge', url: '',
   aliases: ['Banded single-leg glute bridge', 'Mini band one-leg hip bridge', 'Single-leg bridge with knee band'], bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Core'],
   equipment: ['Resistance band (mini loop above the knees)', 'Mat'], mechanics: 'Isolation (hip extension), single leg', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r'], stabilizer: ['glute_med_l', 'spinal_extensors_r', 'spinal_extensors_l', 'core', 'obliques_r', 'obliques_l', 'hip_flexors_l', 'quads_l'] },

@@ -1,4 +1,4 @@
-// Dumbbell Narrow Squat (GymVisual "Dumbbell Narrow Squat", movement reference only): feet close together (ankle centres
+// Dumbbell Narrow Squat: feet close together (ankle centres
 // 16 cm apart, toes out 6 degrees), a dumbbell hanging in each hand at the sides (neutral grip, arms long). 2 s down with
 // the knees travelling forward over the toes and the trunk leaning a little more than in a hip-width squat (the narrow
 // base and the rig's 35-degree ankle range limit the depth to about parallel), short pause, 1.2 s up. The dumbbells hang
@@ -21,7 +21,7 @@ const { ex, report: r, contacts, poses } = F.squatAuthor({
     { t: 3.0, pose: 'bottomSettle' }, { t: 3.2, pose: 'bottom' }, { t: 3.8, pose: 'rise50' }, { t: 4.4, pose: 'stand' }, { t: 6, pose: 'stand' }],
 }, meta);
 ex.props = [B.heldProp('r'), B.heldProp('l')];
-ex.exercise.reference.note = F.NOTE;
+
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r', 'leg_l'] });
 const Wt = L.fk(poses.stand, contacts);
 const lim = F.limits(ex), set = F.setKin(ex);

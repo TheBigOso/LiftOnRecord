@@ -7,14 +7,6 @@
    "Straight-arm plank",
    "Push-up position plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11881",
-   "title": "Plank on Hands",
-   "url": "https://gymvisual.com/videos/11881-plank-on-hands.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abs)",
   "secondaryBodyParts": [
@@ -154,11 +146,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11881, Plank on Hands, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11881-plank-on-hands.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

@@ -1,5 +1,5 @@
-// Dumbbell Deadlift Bent-over Row (GymVisual #11380; animated GIF page not readable here, movement from the name and
-// standard coaching): feet hip width, a dumbbell in each hand at the sides (palms in). One dumbbell deadlift (hips back
+// Dumbbell Deadlift Bent-over Row:
+// feet hip width, a dumbbell in each hand at the sides (palms in). One dumbbell deadlift (hips back
 // and down, knees bent about 95 degrees, flat back, dumbbells beside the shins near the floor) and stand up; then hinge
 // over with soft knees until the trunk is about 30 degrees above the floor, row both dumbbells to the lower ribs, lower
 // them, and stand. Both feet planted. Bilateral. Hinge frames from b3-back hinge with hangToLegs 'side' (as the RDL to
@@ -29,7 +29,7 @@ const m = X.meta(Object.assign(X.ROW_SPEC({
   camera: 'side', cameraOver: { side: { yaw: 0, pitch: 6, label: 'Side' }, threeQuarter: { yaw: 50, pitch: 14, label: '3/4' } },
   guides: [{ id: 'hipPath', kind: 'path', joint: 'pelvis', from: 0.6, to: 2.2, label: 'Hips back and down in the deadlift' }],
   still: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], measure: 'kneeFlexion',
-}), { id: 'dumbbell-deadlift-bent-over-row', name: 'Dumbbell Deadlift Bent-over Row', url: 'https://gymvisual.com/animated-gifs/11380-dumbbell-deadlift-bent-over-row.html',
+}), { id: 'dumbbell-deadlift-bent-over-row', name: 'Dumbbell Deadlift Bent-over Row', url: '',
   aliases: ['Dumbbell deadlift to bent-over row', 'Dumbbell deadlift and row complex', 'Deadlift row combo'] }));
 const PB = +(process.env.P ?? -60), KB = 20, PD = +(process.env.PD ?? -58), KD = +(process.env.KD ?? 95);
 const hk = (f) => { const g = f * f * (3 - 2 * f) * 0.35 + f * 0.65; return [r1(PB * g), r1(6 + (KB - 6) * Math.min(1, f / 0.35)), { l5: r1(-3 * g), t12: 0, t6: r1(1 * g) }]; };

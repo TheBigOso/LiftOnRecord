@@ -1,5 +1,5 @@
-// Downward Dog Crunch (GymVisual 19009, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Downward dog; lift the straight right leg up behind (three-legged dog); then shift the
+// Downward Dog Crunch.
+// Downward dog; lift the straight right leg up behind (three-legged dog); then shift the
 // shoulders forward over the hands toward a plank, round the back and drive the right knee in toward the nose; push back
 // to the three-legged dog and lower the foot. Authored with the right leg (the player mirrors). Hands planted throughout.
 // Dog, three-legged dog, plank-to-dog roll (trunk re-solved for the arm bend and leg reach, FK standing leg with its toes

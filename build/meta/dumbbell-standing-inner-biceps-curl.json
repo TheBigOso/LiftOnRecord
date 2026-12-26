@@ -15,14 +15,6 @@
    "Standing wide dumbbell curl",
    "Standing inner-head curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13786",
-   "title": "Dumbbell Standing Inner Biceps Curl",
-   "url": "https://gymvisual.com/videos/13786-dumbbell-standing-inner-biceps-curl.html",
-   "listing": "Page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching practice",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell"
   ],
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual Dumbbell Standing Inner Biceps Curl, video page (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/13786-dumbbell-standing-inner-biceps-curl.html"
-   },
    {
     "id": "oliveira2009",
     "title": "Oliveira, Matta, Alves, Garcia and Vieira 2009, effect of the shoulder position on the biceps brachii EMG in different dumbbell curls (J Sports Sci Med 8(1):24-29; PMC3737788)",

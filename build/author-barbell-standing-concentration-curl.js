@@ -1,5 +1,5 @@
-// Barbell Standing Concentration Curl (GymVisual #5605; page not readable here, movement from the name and standard
-// coaching): feet about hip width and planted, soft knees, hip hinge with a flat back until the trunk is well inclined
+// Barbell Standing Concentration Curl:
+// feet about hip width and planted, soft knees, hip hinge with a flat back until the trunk is well inclined
 // (about 60 degrees from vertical); underhand grip (palms forward, right thumb out) about shoulder width (42 cm between
 // the handle points). The upper arms hang straight down under the shoulders and stay there; the forearms curl the bar up
 // in an arc toward the face, short squeeze, slow lower to straight arms. The hinge is held still (balanced over mid-foot

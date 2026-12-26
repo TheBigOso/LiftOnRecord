@@ -1,4 +1,4 @@
-// Weighted Straight Bar Dip (GymVisual #7216; page not readable here, movement from the name and standard coaching):
+// Weighted Straight Bar Dip:
 // supported on straight arms on top of a single straight bar (130 cm high, in front of the hips), overhand grip about
 // shoulder width, a dumbbell held upright between the feet (legs together, knees bent). Lean forward over the bar as the elbows bend back and
 // out a little, lowering until the upper arms are about parallel to the floor and the bar is near the lower chest, then
@@ -9,7 +9,7 @@ const { DIP } = require('./families/b7-22-dips');
 const S = require('./families/b8-55');
 
 const meta = F.meta({
-  id: 'weighted-straight-bar-dip', name: 'Weighted Straight Bar Dip', url: 'https://gymvisual.com/animated-gifs/7216-weighted-straight-bar-dip.html',
+  id: 'weighted-straight-bar-dip', name: 'Weighted Straight Bar Dip', url: '',
   aliases: ['Straight bar dip with a dumbbell', 'Weighted single bar dip', 'Loaded bar dip'], bodyPart: 'Chest (lower pecs)', secondary: ['Upper arms (triceps)', 'Front shoulders', 'Core'],
   equipment: ['Straight bar (dip or pull-up bar at hip height)', 'Dumbbell (between the feet)'], difficulty: 'Advanced', mechanics: 'Compound (shoulder flexion from extension, elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: F.both('pec'), synergist: F.both('triceps', 'ant_deltoid'), stabilizer: [...F.both('lats', 'rhomboids_midtrap', 'forearm_flexors', 'serratus'), 'core'], lengthened: [] },

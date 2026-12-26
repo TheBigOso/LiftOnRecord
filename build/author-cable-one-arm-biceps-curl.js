@@ -1,4 +1,4 @@
-// Cable One Arm Biceps Curl (GymVisual, Cable One Arm Biceps Curl version 2; movement reference only): standing tall
+// Cable One Arm Biceps Curl: standing tall
 // facing a low pulley, feet about hip width (planted leg contacts), knees soft, left hand on the hip. The right hand
 // holds a D-handle (cable attachment 'handle') with the palm forward; the cable runs forward and down to the pulley at
 // the hand's line. The upper arm stays pinned at the side (the shoulder's plane and elevation are held, so the elbow

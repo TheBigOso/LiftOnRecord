@@ -1,5 +1,5 @@
-// Resistance Band Kneeling Elbow Extension (GymVisual #25810, movement reference only; page not readable, so the movement
-// follows the name and standard coaching: a kneeling band triceps pushdown). Tall kneeling on a mat facing a pull-up bar,
+// Resistance Band Kneeling Elbow Extension.
+// Tall kneeling on a mat facing a pull-up bar,
 // both knees down about hip width, toes tucked, hips over the knees (planted leg contacts, b5-cablepush tallKneel). A band
 // is looped over the bar and held in both hands, overhand. The upper arms stay pinned at the sides; only the elbows move,
 // straightening from about 90 degrees to nearly straight against the band, then bending back under control. Bilateral.
@@ -15,7 +15,7 @@ const CP = require('./families/b5-cablepush');
 const D9 = require('./families/b7-09');
 const X6 = require('./families/b6-14');
 const meta = D9.mkMeta('resistance-band-triceps-pushdown', {
-  id: 'resistance-band-kneeling-elbow-extension', name: 'Resistance Band Kneeling Elbow Extension', url: 'https://gymvisual.com/videos/25810-resistance-band-kneeling-elbow-extension.html',
+  id: 'resistance-band-kneeling-elbow-extension', name: 'Resistance Band Kneeling Elbow Extension', url: '',
   aliases: ['Kneeling band triceps pushdown', 'Tall-kneeling band elbow extension', 'Kneeling band pressdown'],
   exercise: { equipment: ['Resistance band', 'Pull-up bar (band anchor)', 'Mat'] },
   cues: [

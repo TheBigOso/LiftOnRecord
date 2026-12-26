@@ -11,14 +11,6 @@
       "Kneeling ab wheel rollout",
       "Ab roller rollout"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "4159",
-      "title": "Wheel Rollout",
-      "url": "https://gymvisual.com/videos/4159-wheel-rollout.html",
-      "listing": "Video (movement reference only); the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, anti-extension)",
     "secondaryBodyParts": [
@@ -151,11 +143,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #4159, Wheel Rollout, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/4159-wheel-rollout.html"
-      },
       {
         "id": "escamilla2006",
         "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

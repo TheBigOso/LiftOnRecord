@@ -1,4 +1,4 @@
-// Standing Scapula Rotation (GymVisual #17583; page not readable here, movement from the name and standard coaching):
+// Standing Scapula Rotation:
 // shoulder blade circles. Stand tall, feet hip width (both feet planted), arms hanging relaxed. The shoulder blades trace
 // two slow circles: up toward the ears (elevation), back and together (retraction), down (depression), forward around
 // the ribs (protraction). Each circle is eight keys on an ellipse in the clavicle channels (protraction about +-18
@@ -44,6 +44,6 @@ set('Scapular retraction', 'setup', 'Neutral'); set('Scapular retraction', 'peak
 set('Arms', 'setup', 'Hanging, elbows soft'); set('Arms', 'peak', 'Ride along with the shoulder blades');
 set('Trunk and head', 'setup', 'Tall'); set('Trunk and head', 'peak', 'Unchanged apart from a slight upper-back extension in the squeeze');
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Two circles of about 2.6 s');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Standing Scapula Rotation: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} limits ${lim.length}`);
 if (rep.slide > 0.05 || rep.floor < -0.5 || lim.length) { console.error('FAIL standing-scapula-rotation', lim.slice(0, 4)); process.exitCode = 1; }

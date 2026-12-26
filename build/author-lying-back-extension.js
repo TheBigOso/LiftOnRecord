@@ -1,4 +1,4 @@
-// Lying Back Extension (GymVisual #13999; page not readable here, movement from the name and standard coaching): prone on a
+// Lying Back Extension: prone on a
 // mat, legs straight, hands lifted beside the shoulders with the elbows bent back (the hand position of g3-benches floorExt's
 // band variant, without the band). Lift the head and chest a few centimetres by spine extension, hold briefly, lower.
 // Built by g3-benches.floorExt (prone pose of author-superman.js; pelvis fixed, the chest lifts). Bilateral.

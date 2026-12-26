@@ -1,4 +1,4 @@
-// Superman Swing (GymVisual #22547; page not readable here, movement from the name and standard coaching): prone on a mat,
+// Superman Swing: prone on a mat,
 // arms straight overhead, legs straight. Lift the arms, chest and legs into a superman, then rock forward and back on the
 // belly while holding the arched shape (chest dips toward the mat as the legs rise, then the legs dip as the chest rises),
 // two rocks, and lower. Symmetric. No planted contacts. Machinery copied from author-superman.js: the rocks are the held
@@ -7,7 +7,7 @@ const L = require('./lib');
 const { R, V, Q, rig, clone } = L;
 const P = require('./families/prone');
 const meta = require('./families/b8-28-meta').derive('superman', {
-  id: 'superman-swing', name: 'Superman Swing', url: 'https://gymvisual.com/videos/22547-superman-swing-male.html',
+  id: 'superman-swing', name: 'Superman Swing', url: '',
   aliases: ['Superman rock', 'Rocking superman', 'Prone superman rock'],
   ex: { bodyPart: 'Hips (glutes) and lower back', secondaryBodyParts: ['Back (erector spinae)', 'Hamstrings', 'Shoulders (posterior deltoid)'], difficulty: 'Intermediate', mechanics: 'Isometric arched hold (trunk and hip extension) with a rocking motion',
     breathing: { pattern: 'Breathe steadily through the rocks; exhale as you lift into the superman.', cadence: 'About one breath per rock' },
@@ -110,7 +110,7 @@ set('Hip extension', 'setup', `${deg(m0.hip)}`); set('Hip extension', 'peak', `$
 set('Shoulder flexion', 'setup', `${deg(m0.elev)} (arms overhead, hands on the mat)`); set('Shoulder flexion', 'peak', `${deg(m1.elev)}`);
 set('Rock', 'setup', 'Held superman'); set('Rock', 'peak', `Rolls ${Math.round(ROCK * 6.2) / 10}° head-down and ${ROCK}° head-up: chest ${cm(mf.chest)} / feet ${cm(mf.feet)} off the mat rocked one way, chest ${cm(mb.chest)} / feet ${cm(mb.feet)} the other`);
 set('Tempo', 'setup', '1 s relaxed'); set('Tempo', 'peak', '1 s up, two rocks in 3 s, 1 s down, 0.8 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 ex.checks.measure = { name: 'hipFlexion', min: Math.floor(Math.min(...Object.values(poses).map((p) => p.ch.hip_r.flex)) - 3), max: Math.ceil(Math.max(...Object.values(poses).map((p) => p.ch.hip_r.flex)) + 3) };
 console.log(`Superman Swing: wrote ${L.write(ex)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(6)} chest=${m.chest.toFixed(1)} hands=${m.hands.toFixed(1)} feet=${m.feet.toFixed(1)} knee=${m.knee.toFixed(1)} head=${m.head.toFixed(1)} spine=${m.spine.toFixed(1)} hip=${m.hip} elev=${m.elev} pron=${poses[n].ch.wrist_r.pron} min=${m.min.y.toFixed(2)}(${m.min.id}) rootY=${poses[n].root.pos[1]}`); }

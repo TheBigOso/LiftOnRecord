@@ -1,4 +1,4 @@
-// Cable Reverse Grip Biceps Curl (SZ-bar) (GymVisual #3472; movement reference only, the page could not be read):
+// Cable Reverse Grip Biceps Curl (SZ-bar):
 // standing tall facing a low pulley, feet about hip width (planted leg contacts), knees soft, an SZ (EZ) curl bar on the
 // cable held overhand (palms down) on the angled grips about shoulder width. The upper arms stay pinned at the sides
 // while the elbows curl the bar from just in front of the thighs to about chest height, knuckles leading and wrists
@@ -9,7 +9,7 @@ const P = require('./families/b8-30');
 
 const ID = 'cable-reverse-grip-biceps-curl-sz-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Reverse Grip Biceps Curl (SZ-bar)', url: 'https://gymvisual.com/animated-gifs/3472-cable-reverse-grip-biceps-curl-sz-bar.html',
+  id: ID, name: 'Cable Reverse Grip Biceps Curl (SZ-bar)', url: '',
   aliases: ['Cable reverse curl with EZ bar', 'Standing cable reverse curl (SZ bar)', 'Overhand cable EZ-bar curl'],
   bodyPart: 'Upper arms (biceps, brachialis)', secondary: ['Forearms'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

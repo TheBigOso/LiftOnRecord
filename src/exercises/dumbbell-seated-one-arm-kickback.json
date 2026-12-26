@@ -11,14 +11,6 @@
       "One-arm bench-seated kickback",
       "Seated bent-over one-arm kickback"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1899",
-      "title": "Dumbbell Seated One Arm Kickback",
-      "url": "https://gymvisual.com/animated-gifs/1899-dumbbell-seated-one-arm-kickback.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (triceps)",
     "secondaryBodyParts": [
@@ -143,11 +135,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1899, Dumbbell Seated One Arm Kickback, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/1899-dumbbell-seated-one-arm-kickback.html"
-      },
       {
         "id": "boehler2011",
         "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

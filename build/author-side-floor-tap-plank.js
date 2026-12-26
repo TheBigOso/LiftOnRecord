@@ -1,5 +1,5 @@
-// Side Floor Tap Plank (GymVisual #19311; page not readable here, movement from the name and standard coaching, read as
-// side plank hip dips): forearm side plank on the right elbow (authored on the right; the player mirrors), feet stacked,
+// Side Floor Tap Plank:
+// forearm side plank on the right elbow (authored on the right; the player mirrors), feet stacked,
 // top hand on the hip. Lower the bottom hip until it lightly taps the mat (trunk side-bending toward the ceiling), then
 // lift it back to the straight side plank; three taps. Right forearm and both feet stay planted. Every key comes from the
 // side plank family's between(u) path (hips on the mat -> hold), solved so the elbow keeps its mat point.

@@ -7,14 +7,6 @@
    "Banded incline lying triceps extension",
    "Band incline overhead extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16984",
-   "title": "Band Incline Triceps Extension",
-   "url": "https://gymvisual.com/videos/16984-band-incline-triceps-extension.html",
-   "listing": "Video (movement reference; the page could not be fetched from the authoring environment (proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Incline Triceps Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16984-band-incline-triceps-extension.html"
-   },
    {
     "id": "maeo_desc",
     "title": "Maeo and Kanehisa, triceps hypertrophy after 12 weeks of elbow extension training with the shoulder at 180 versus 0 degrees of flexion (Descente Sports Science vol 41; full paper: Maeo et al. 2023, Eur J Sport Sci 23(7):1240-1250, PubMed 35819335)",

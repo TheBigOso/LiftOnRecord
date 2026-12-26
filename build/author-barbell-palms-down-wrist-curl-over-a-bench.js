@@ -1,5 +1,5 @@
-// Barbell Palms Down Wrist Curl over a bench (GymVisual #5119; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): a reverse wrist curl. Kneeling on both knees behind a flat bench
+// Barbell Palms Down Wrist Curl over a bench:
+// a reverse wrist curl. Kneeling on both knees behind a flat bench
 // (toes tucked, thighs about vertical, both leg contacts planted), trunk leaning forward so both forearms lie across the
 // pad, palms down, the wrists a few cm past the far edge; a light barbell in an overhand grip about shoulder width. The
 // forearms stay still (one constant pose); only the wrists move: from flexion (bar hanging below the edge) up into

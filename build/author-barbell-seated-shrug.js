@@ -1,4 +1,4 @@
-// Barbell Seated Shrug (GymVisual #16187; page not readable here, movement from the name and standard coaching): seated
+// Barbell Seated Shrug: seated
 // tall on the end of a flat 45 cm bench (buttocks on the seat, trunk upright, feet flat and planted). Overhand grip on the
 // bar about shoulder width (48 cm between the handle centres), arms straight; the bar hangs just in front of the thighs
 // (the lowest arm angle at which the bar and the hands clear the thighs, by bisection, as in

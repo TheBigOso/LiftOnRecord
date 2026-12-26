@@ -1,5 +1,5 @@
-// Landmine Decline Single Arm Chest Press (GymVisual #22095; page not readable here, movement from the name and standard
-// coaching): lying on a 25-degree decline bench (gear pack decline_bench, head low, feet hooked under the rollers), the right
+// Landmine Decline Single Arm Chest Press:
+// lying on a 25-degree decline bench (gear pack decline_bench, head low, feet hooked under the rollers), the right
 // hand holds the end of a landmine bar's sleeve beside the lower chest (the sleeve runs from the thumb side to the pivot,
 // one plate on it); the left hand rests on the stomach. Press the bar end up along its arc to a straight arm over the
 // chest, then lower it back with the elbow about 45 degrees from the trunk. The pivot sits on the floor beyond the head and

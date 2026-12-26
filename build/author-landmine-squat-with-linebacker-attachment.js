@@ -1,5 +1,5 @@
-// Landmine Squat with Linebacker Attachment (GymVisual #19677; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about shoulder width (toes out 12 degrees, planted), facing a landmine pivot on the floor.
+// Landmine Squat with Linebacker Attachment:
+// standing tall, feet about shoulder width (toes out 12 degrees, planted), facing a landmine pivot on the floor.
 // A linebacker yoke sits on the end of the bar (two long neutral handles 56 cm apart, hinged on a crossbar; gear plug-in
 // src/gear/b8-12-handles.js). Both hands hold the handles in front of the chest, palms facing in, elbows down. Squat down
 // (hips back and down, chest up, about 105 degrees of knee bend) and stand back up. The yoke follows the bar's arc: as the

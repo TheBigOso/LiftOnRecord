@@ -1,5 +1,5 @@
-// Lying Bent Knee Alternating Glute Raise (GymVisual #20840; page not readable here, movement from the name and standard
-// coaching): prone on a mat, arms overhead. The right knee bends to about 90 degrees (sole to the ceiling) and the thigh
+// Lying Bent Knee Alternating Glute Raise:
+// prone on a mat, arms overhead. The right knee bends to about 90 degrees (sole to the ceiling) and the thigh
 // lifts off the mat by hip extension, holds and lowers as the leg straightens back down; then the left. Pelvis stays on
 // the mat. Bilateral (both sides in one loop). Prone base from author-lying-alternate-hip-extension.js (b7-27 prone family).
 const B = require('./families/b8-53');

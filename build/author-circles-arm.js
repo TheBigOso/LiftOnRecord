@@ -1,4 +1,4 @@
-// Circles Arm (GymVisual 9277, movement reference only; page not readable at authoring time). Standing tall, feet hip
+// Circles Arm. Standing tall, feet hip
 // width (planted). The straight arms rise out to the sides to shoulder height, palms down, and draw small circles with
 // the hands (about a hand span across): four forward circles, then four backward, then the arms lower. The trunk stays
 // upright and still. Bilateral, symmetric. Each circle is keyed every 45 degrees so the interpolation stays round.

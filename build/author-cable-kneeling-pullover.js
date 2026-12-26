@@ -1,4 +1,4 @@
-// Cable Kneeling Pullover (GymVisual 25321; movement reference only, the page could not be read): tall kneeling on a mat
+// Cable Kneeling Pullover: tall kneeling on a mat
 // facing a high pulley, knees about hip width under the hips, toes tucked (planted leg contacts), the hips pushed back a
 // little so the trunk leans about 25 degrees forward with a flat back. A rope (cable attachment 'rope') in both hands,
 // palms facing, arms reaching up and forward toward the pulley with the elbows soft (fixed at 15 degrees). The arms sweep
@@ -19,7 +19,7 @@ const M = K.M;
 const ID = 'cable-kneeling-pullover';
 const meta = M.meta({
   id: ID, name: 'Cable Kneeling Pullover', aliases: ['Kneeling cable rope pullover', 'Kneeling straight-arm rope pulldown', 'Tall-kneeling cable pullover'],
-  ref: K.ref('https://gymvisual.com/videos/25321-cable-kneeling-pullover.html', 'Cable Kneeling Pullover'),
+  ref: K.ref('', 'Cable Kneeling Pullover'),
   bodyPart: 'Back (lats)', secondary: ['Chest (lower pectoral)', 'Upper arms (triceps long head)', 'Core'], difficulty: 'Intermediate',
   mechanics: 'Isolation (shoulder extension with straight arms)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',
   equipment: ['Cable machine (high pulley)', 'Rope attachment', 'Mat'],

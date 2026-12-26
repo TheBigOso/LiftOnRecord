@@ -11,14 +11,6 @@
       "Lateral crunch",
       "Side-lying trunk lift"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "070812",
-      "title": "Side Crunch",
-      "url": "https://gymvisual.com/videos/1004-side-crunch.html",
-      "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #070812, Side Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/1004-side-crunch.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

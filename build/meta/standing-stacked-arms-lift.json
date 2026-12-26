@@ -7,14 +7,6 @@
    "Stacked arms raise",
    "Standing forearm stack lift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19748",
-   "title": "Standing Stacked Arms Lift",
-   "url": "https://gymvisual.com/videos/19748-standing-stacked-arms-lift-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19748, Standing Stacked Arms Lift, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19748-standing-stacked-arms-lift-male.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

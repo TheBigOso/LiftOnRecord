@@ -1,5 +1,5 @@
-// Cable Vertical Pallof Press (GymVisual 22792; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): standing tall side-on to a cable tower, feet about hip width (planted leg
+// Cable Vertical Pallof Press:
+// standing tall side-on to a cable tower, feet about hip width (planted leg
 // contacts), the pulley at chest height on the athlete's right (authored right; the player mirrors). Both hands hold the
 // D-handle together against the middle of the chest (attach wrist_r with wrist_l), press it straight up until the arms are
 // overhead, hold square against the cable's turning and side-bending pull, and bring it back down. The pelvis, trunk and

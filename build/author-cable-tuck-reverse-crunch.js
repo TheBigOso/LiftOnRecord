@@ -1,4 +1,4 @@
-// Cable Tuck Reverse Crunch (GymVisual 2890; movement reference only, page not readable): lying face up on a mat with the
+// Cable Tuck Reverse Crunch: lying face up on a mat with the
 // feet toward a cable tower, hands flat beside the hips (planted arm contacts), an ankle strap on each ankle clipped to
 // one low pulley past the feet. From the legs long with the heels hovering, both knees tuck in toward the chest and, at
 // the end, the pelvis curls up off the mat (posterior tilt: the root pitches while the lumbar and lower thoracic spine

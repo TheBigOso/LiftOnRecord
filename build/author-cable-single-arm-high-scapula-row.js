@@ -1,4 +1,4 @@
-// Cable Single Arm High Scapula Row (GymVisual 16321; movement reference only, page not readable): seated tall on a box
+// Cable Single Arm High Scapula Row: seated tall on a box
 // facing a high pulley set in front and above, feet flat on the floor (planted leg contacts), left hand on the hip. The
 // right hand holds a D-handle (neutral grip) with the arm long, reaching up and forward along the cable. The arm stays
 // straight: only the shoulder blade moves, drawing back and down from a forward, lifted reach, so the handle travels a
@@ -8,7 +8,7 @@ const P = require('./families/b8-33');
 
 const ID = 'cable-single-arm-high-scapula-row';
 const meta = P.meta({
-  id: ID, name: 'Cable Single Arm High Scapula Row', url: 'https://gymvisual.com/videos/16321-cable-single-arm-high-scapula-row.html',
+  id: ID, name: 'Cable Single Arm High Scapula Row', url: '',
   aliases: ['Single-arm high cable scapular retraction', 'One-arm high pulley scap row', 'Straight-arm high cable shoulder blade pull'],
   bodyPart: 'Back (mid and lower trapezius, rhomboids)', secondary: ['Shoulders (rear)'], equipment: ['Cable machine (high pulley)', 'D-handle', 'Box seat'],
   mechanics: 'Isolation (shoulder blade)', plane: 'Sagittal', uni: true,

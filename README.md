@@ -24,7 +24,7 @@ Data-driven 3D exercise animations for the gym app. One shared rig, one JSON mod
 
 ## Exercises
 
-- **A — Kneeling Back Rotation Stretch**: hands and knees, straight arm sweeps from under the chest up to the ceiling. Peak ≈40° thoracic + ≈5° lumbar rotation. Movement reference: GymVisual #429713.
+- **A — Kneeling Back Rotation Stretch**: hands and knees, straight arm sweeps from under the chest up to the ceiling. Peak ≈40° thoracic + ≈5° lumbar rotation.
 - **B — Quadruped Thoracic Rotation**: hips sat back toward the heels (lumbar-locked), hand behind the head, elbow down toward the opposite hand, then rotate up. Peak ≈46° thoracic, ≈2° lumbar.
 
 ## Run it
@@ -67,8 +67,8 @@ Muscle glow strength follows illustrative activation curves, not EMG data.
 
 | Part | Choice | Where |
 |---|---|---|
-| App (phone, tablet, web) | React Native with Expo (Expo Router), one codebase exported to the web | `gymbro/` |
-| App and edge function language | TypeScript | `gymbro/`, Supabase edge functions |
+| App (phone, tablet, web) | React Native with Expo (Expo Router), one codebase exported to the web | `liftonrecord/` |
+| App and edge function language | TypeScript | `liftonrecord/`, Supabase edge functions |
 | Backend services | Rust | `services/` (created with the first service) |
 | Data, sign-in, storage | Postgres on Supabase, row-level security on every table | Supabase project |
 

@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-glute-press",
-  "name": "Lever Glute Press",
+  "name": "Machine Glute Press",
   "aliases": [
    "Glute press machine",
    "Kneeling glute kickback machine",
    "Glute kickback machine"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16529",
-   "title": "Lever Glute Press",
-   "url": "https://gymvisual.com/videos/16529-lever-glute-press-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Lever Glute Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16529-lever-glute-press-male.html"
-   },
    {
     "id": "macadam2019",
     "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

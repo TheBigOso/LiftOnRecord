@@ -1,5 +1,5 @@
-// Barbell Zercher Squat Hold (GymVisual #20803, movement reference only; page not readable here, movement from the name
-// and standard coaching): an isometric Zercher squat. A loaded barbell cradled in the crooks of the elbows, hands clasped
+// Barbell Zercher Squat Hold:
+// an isometric Zercher squat. A loaded barbell cradled in the crooks of the elbows, hands clasped
 // in front of the chest, trunk tall, feet about shoulder width, toes out. Squat down to about parallel (thighs level,
 // elbows just inside the knees), hold the bottom still for 5 s while breathing behind the brace, then stand up. Both feet planted. The bar is
 // a body-mounted barbell between the two elbow joints (attach elbow_r with elbow_l, lifted into the crook by the attach

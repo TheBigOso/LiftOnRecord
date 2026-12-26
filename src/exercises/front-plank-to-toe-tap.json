@@ -11,14 +11,6 @@
       "Pike plank toe tap",
       "High plank cross toe tap"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9324",
-      "title": "Front Plank to Toe Tap (male)",
-      "url": "https://gymvisual.com/videos/9324-front-plank-to-toe-tap-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); title and number from the package list, movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, obliques)",
     "secondaryBodyParts": [
@@ -165,13 +157,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9324, Front Plank to Toe Tap (male), video (movement reference only; page not readable here)",
-        "url": "https://gymvisual.com/videos/9324-front-plank-to-toe-tap-male.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Stop if sharp pain, numbness or tingling occurs.",

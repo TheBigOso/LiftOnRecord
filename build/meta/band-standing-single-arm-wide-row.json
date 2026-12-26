@@ -7,14 +7,6 @@
    "Band single-arm wide-elbow row",
    "One-arm band rear delt row (standing)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25323",
-   "title": "Band Standing Single Arm Wide Row",
-   "url": "https://gymvisual.com/videos/25323-band-standing-single-arm-wide-row.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (rear deltoid)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Band Standing Single Arm Wide Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25323-band-standing-single-arm-wide-row.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

@@ -1,5 +1,5 @@
-// Dumbbell Ipsilateral Split Squat (GymVisual #10115; page not readable here, movement from the name and standard
-// coaching): long split stance, right foot forward and flat, left heel up on the ball of the foot, one dumbbell hanging in
+// Dumbbell Ipsilateral Split Squat:
+// long split stance, right foot forward and flat, left heel up on the ball of the foot, one dumbbell hanging in
 // the RIGHT hand (same side as the front leg: ipsilateral load), the left arm hanging free (b3-legs armsHang). The pelvis drops straight down until the front knee is about
 // 90 degrees and the back knee is just above the floor, then rises; the trunk stays tall and level against the one-sided
 // load. Both feet
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const G = require('./families/b6-03');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'dumbbell-goblet-split-squat', id: 'dumbbell-ipsilateral-split-squat', name: 'Dumbbell Ipsilateral Split Squat', url: 'https://gymvisual.com/animated-gifs/10115-dumbbell-ipsilateral-split-squat.html',
+  base: 'dumbbell-goblet-split-squat', id: 'dumbbell-ipsilateral-split-squat', name: 'Dumbbell Ipsilateral Split Squat', url: '',
   aliases: ['Ipsilateral-load split squat', 'Same-side loaded split squat', 'One-dumbbell split squat, same side', 'Single-arm dumbbell split squat (ipsilateral)'], equipment: ['Dumbbell (one)'],
   muscles: { stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'obliques_l', 'obliques_r', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'upper_traps_r'] },
   act: { obliques_l: [0.12, 0.35], obliques_r: [0.08, 0.2], upper_traps_r: [0.15, 0.3] },
@@ -39,7 +39,7 @@ const keyframes = [{ t: 0, pose: 'top' }, { t: 0.8, pose: 'top' }, { t: 1.25, po
   { t: 2.75, pose: 'settle' }, { t: 2.9, pose: 'bottom' }, { t: 3.45, pose: 'r50' }, { t: 4.0, pose: 'top' }, { t: 5.0, pose: 'top' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [B.heldProp('r')], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = G.NOTE;
+
 const rep = F.report(ex), Wt = F.fk(poses.top), Wb = F.fk(poses.bottom);
 const db = B.dbLoop(ex, [{ side: 'r', grip: 'handle' }], ['thigh', 'quad', 'buttock', 'pelvis', 'shank', 'calf', 'foot']);
 const lim = G.limits(ex), set = G.setKin(ex);

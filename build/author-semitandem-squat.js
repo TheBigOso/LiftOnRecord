@@ -1,10 +1,10 @@
-// Semitandem Squat (GymVisual #22185, page not readable; movement from the name and standard coaching): a bodyweight squat
+// Semitandem Squat: a bodyweight squat
 // in the semi-tandem stance used in balance training: the feet close together with the right foot half a foot length
 // ahead, so the heel of the front foot sits beside the big toe of the back foot; arms reach forward for balance; sit
 // down to about 90-100 degrees of knee bend and stand up. Both feet planted. Authored right foot forward (the player
 // mirrors). Built on build/families/b8-65-squat.js (squat.js with staggered feet) through b8-65.js squatAuthor.
 require('./families/b8-65').squatAuthor({
-  id: 'semitandem-squat', name: 'Semitandem Squat', url: 'https://gymvisual.com/videos/22185-semitandem-squat-female.html',
+  id: 'semitandem-squat', name: 'Semitandem Squat', url: '',
   aliases: ['Semi-tandem squat', 'Staggered-stance balance squat', 'Half-tandem squat'], laterality: 'Bilateral (authored right foot forward; switch the front foot)', side: 'right',
   mechanics: 'Compound (squat on a narrow staggered base)', secondary: ['Hips', 'Calves'],
   stanceNorm: 'Feet nearly together, front heel beside the back big toe (semi-tandem stance used in balance tests, clinical opinion)',

@@ -1,4 +1,4 @@
-// Barbell Clean Pull (GymVisual #11205; page not readable here, movement from the name and standard coaching): from the floor
+// Barbell Clean Pull: from the floor
 // with the clean grip (overhand, 58 cm between the handle centres), feet hip width, toes out 8 degrees, planted throughout
 // (heels rise in the extension). First pull with the back angle held to above the knees; then an explosive extension of
 // the hips, knees and ankles onto the balls of the feet with a shrug, the arms staying straight (no arm pull, no catch).

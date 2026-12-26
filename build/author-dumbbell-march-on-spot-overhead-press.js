@@ -1,5 +1,5 @@
-// Dumbbell March on Spot Overhead Press (GymVisual #19136; page not readable here, movement from the name and standard
-// coaching): standing tall with dumbbells at the shoulders, palms forward. Lift the right knee to about hip height while
+// Dumbbell March on Spot Overhead Press:
+// standing tall with dumbbells at the shoulders, palms forward. Lift the right knee to about hip height while
 // pressing both dumbbells overhead, put the foot down as the dumbbells come back to the shoulders, then the same with the
 // left knee. The stance foot stays planted (leg contact); the lifting leg leaves its contact (weight 0) and is driven by
 // its channels from the fitted standing pose to the knee-up pose (b8-22.js kneeUp). Press path: b4-shoulders2.js

@@ -11,14 +11,6 @@
       "Dumbbell windmill (weight in the low hand)",
       "Bottom-hand dumbbell windmill"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14327",
-      "title": "Dumbbell Low Windmill",
-      "url": "https://gymvisual.com/videos/14327-dumbbell-low-windmill.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (windmill hinge with the dumbbell in the low hand, free arm straight up).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14327, Dumbbell Low Windmill, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14327-dumbbell-low-windmill.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

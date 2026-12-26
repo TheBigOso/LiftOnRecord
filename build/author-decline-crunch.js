@@ -1,4 +1,4 @@
-// Decline Crunch (GymVisual #000913; page not readable here, movement from the name and standard coaching): lying on a
+// Decline Crunch: lying on a
 // 25-degree decline board (gear pack decline_bench), feet hooked under the roller, fingertips behind the head, elbows
 // wide. Curl the head and shoulder blades off the board (low back stays down), pause, uncurl. The curl keys of
 // author-decline-sit-up.js without the sit-up (g3-benches.declineSitup). Bilateral.

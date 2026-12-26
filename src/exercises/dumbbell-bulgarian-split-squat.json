@@ -12,14 +12,6 @@
       "DB Bulgarian squat",
       "Bulgarian split squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "229012",
-      "title": "Dumbbell Bulgarian Split Squat (female)",
-      "url": "https://gymvisual.com/videos/9747-dumbbell-bulgarian-split-squat-female.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #229012, Dumbbell Bulgarian Split Squat (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/9747-dumbbell-bulgarian-split-squat-female.html"
-      },
       {
         "id": "helme2022",
         "title": "Helme, Emmonds & Low 2022, is the rear foot elevated split squat unilateral? An investigation into the kinetic and kinematic demands (J Strength Cond Res 36(7):1781-1787)",

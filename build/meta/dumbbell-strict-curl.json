@@ -15,14 +15,6 @@
    "Back-to-wall dumbbell curl",
    "Strict dumbbell curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1199712",
-   "title": "Dumbbell Alternate Hammer Strict Curl (female)",
-   "url": "https://gymvisual.com/videos/25858-dumbbell-alternate-hammer-strict-curl-female.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, Wall, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "equipment": [
    "Dumbbell",
    "Wall"
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1199712, Dumbbell Alternate Hammer Strict Curl (female), video (movement reference)",
-    "url": "https://gymvisual.com/videos/25858-dumbbell-alternate-hammer-strict-curl-female.html"
-   },
    {
     "id": "jfmk2023",
     "title": "Bilateral biceps curl shows distinct biceps brachii and anterior deltoid excitation comparing straight vs. EZ barbell coupled with arms flexion/no-flexion (J Funct Morphol Kinesiol 8(1):13, 2023; PubMed 36810497)",

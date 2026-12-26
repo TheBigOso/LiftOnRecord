@@ -1,4 +1,4 @@
-// Seated Scapula Adduction (GymVisual #691312): sitting tall on the end of a flat bench, feet flat (planted leg contacts).
+// Seated Scapula Adduction: sitting tall on the end of a flat bench, feet flat (planted leg contacts).
 // Elbows bent about 90 degrees with the upper arms about 35 degrees out from the sides, forearms forward, palms facing in.
 // The shoulder blades squeeze back and together (clavicle retraction about 15-18 degrees, Oyama 2010) so the elbows travel
 // back a little; 1.2 s in, 3 s hold, 1.2 s out. Bilateral, body weight only.

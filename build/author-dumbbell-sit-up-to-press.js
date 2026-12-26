@@ -1,4 +1,4 @@
-// Dumbbell Sit-up to Press (GymVisual #20654; page not readable here, movement from the name and standard coaching):
+// Dumbbell Sit-up to Press:
 // supine, knees bent about 90 degrees, feet flat (planted contacts), a dumbbell at each shoulder (palms in, elbows by
 // the ribs). Curl up into a full sit-up with the dumbbells staying at the shoulders, press both overhead from the seated
 // top, lower them to the shoulders, then roll back down low back first. Trunk and planted-feet machinery from

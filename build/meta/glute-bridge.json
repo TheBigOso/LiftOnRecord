@@ -8,14 +8,6 @@
    "Supine bridge",
    "Two-leg glute bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "247112",
-   "title": "Glute Bridge Two Legs on Floor (female)",
-   "url": "https://gymvisual.com/videos/7905-glute-bridge-two-legs-on-floor-female.html",
-   "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #247112, Glute Bridge Two Legs on Floor (female), video (movement reference)",
-    "url": "https://gymvisual.com/videos/7905-glute-bridge-two-legs-on-floor-female.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

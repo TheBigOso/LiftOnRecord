@@ -1,4 +1,4 @@
-// Cable Seated on Floor Underhand Pulldown (GymVisual 25844; movement reference only, page not readable): seated on a
+// Cable Seated on Floor Underhand Pulldown: seated on a
 // mat on the floor in front of a cable tower, knees bent and feet flat (planted leg contacts), trunk tall with a slight
 // lean back. A straight bar hangs from the high pulley above and in front; the hands hold it underhand (palms facing the
 // athlete) about shoulder width. From the arms long overhead, the elbows drive down and a little forward beside the ribs
@@ -11,7 +11,7 @@ const B38 = require('./families/b7-38');
 
 const ID = 'cable-seated-on-floor-underhand-pulldown';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Seated on Floor Underhand Pulldown', url: 'https://gymvisual.com/videos/25844-cable-seated-on-floor-underhand-pulldown.html',
+  id: ID, name: 'Cable Seated on Floor Underhand Pulldown', url: '',
   aliases: ['Floor-seated reverse-grip cable pulldown', 'Seated-on-floor supinated lat pulldown', 'Floor cable underhand pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Upper arms (biceps)', 'Back (mid-back)'], equipment: ['Cable machine (high pulley)', 'Straight bar', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Compound (shoulder extension and adduction, elbow flexion)', plane: 'Sagittal',

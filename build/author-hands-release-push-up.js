@@ -1,4 +1,4 @@
-// Hands Release Push-up (GymVisual #11374; page not readable here, movement from the name and standard coaching): high plank on
+// Hands Release Push-up: high plank on
 // the balls of the feet, hands a little wider than the shoulders and level with the lower chest. Lower as one piece until
 // the chest rests on the mat, then lift both hands a few cm off the mat while the shoulder blades squeeze together, put the
 // palms back on the same spot and press the whole body back up in one line. The feet stay planted; the palms are planted
@@ -40,7 +40,7 @@ X.pushKin(H.setKin(ex), st, sb, { botNote: 'chest resting on the mat', handNote:
 const set = H.setKin(ex);
 set('Hand release', 'setup', 'Palms planted'); set('Hand release', 'peak', `Wrists about ${r1(liftCm)} cm up for ${r1(ph[2] - ph[1] - 0.6)} s with the shoulder blades squeezed (clavicle retraction ${poses.rel3.ch.sc_r.protract}°); palms back on the same spot`);
 set('Tempo', 'setup', `Top ${ph[0]} s`); set('Tempo', 'peak', `${r1(ph[1] - ph[0])} s down, ${r1(ph[2] - ph[1])} s on the mat with the hands lifted, ${r1(ph[3] - ph[2])} s up, ${r1(D - ph[3])} s at the top`);
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`Hands Release Push-up: wrote ${L.write(ex)}\n  top elbow ${st.elbow.toFixed(0)} chest ${cTop.toFixed(1)}; rest elbow ${sb.elbow.toFixed(0)} chest ${sb.chestY.toFixed(1)}; lift ${r1(liftCm)}\n  sweep ${JSON.stringify(sw)} peak ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'Hands Release Push-up', { slide: Math.max(sw.arm, sw.leg), floor: sw.floor });

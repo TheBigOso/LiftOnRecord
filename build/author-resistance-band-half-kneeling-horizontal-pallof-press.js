@@ -1,5 +1,5 @@
-// Resistance Band Half Kneeling Horizontal Pallof Press (GymVisual #25197, movement reference only; page not readable, so
-// the movement follows the name and standard coaching): half-kneeling side-on to a rack, the inside knee down on a pad
+// Resistance Band Half Kneeling Horizontal Pallof Press:
+// half-kneeling side-on to a rack, the inside knee down on a pad
 // and the outside foot flat in front (planted leg contacts). A band looped round the rack upright at chest height on the
 // right is held in both hands at the middle of the chest. The hands press straight out to arm's length and hold while
 // the trunk resists the band's turning pull, then come back to the chest, still square. Body and arm keys are the cable
@@ -16,7 +16,7 @@ const kin = src.kinematics.map((k) => Object.assign({}, k, { setup: '', peak: ''
 const meta = D.mkMeta(SRC, {
   kinematics: kin,
   muscleNotes: Object.fromEntries(Object.entries(src.muscleNotes).map(([k, v]) => [k, v.replace(/the handle/g, 'the band').replace(/pulley/g, 'anchor')])),
-  id: 'resistance-band-half-kneeling-horizontal-pallof-press', name: 'Resistance Band Half Kneeling Horizontal Pallof Press', url: 'https://gymvisual.com/videos/25197-resistance-band-half-kneeling-horizontal-pallof-press.html',
+  id: 'resistance-band-half-kneeling-horizontal-pallof-press', name: 'Resistance Band Half Kneeling Horizontal Pallof Press', url: '',
   aliases: ['Half-kneeling band Pallof press', 'Kneeling band anti-rotation press', 'Half-kneeling band press-out'],
   exercise: { laterality: src.laterality.replace('cable', 'band'), equipment: ['Resistance band', 'Rack upright (band anchor at chest height)', 'Knee pad or mat'],
     prescription: Object.assign({}, src.prescription, { load: 'User-chosen: the band should pull hard but never twist you; step farther from the rack for more tension', progression: 'Longer holds, then a stronger band or a step farther away, then tall kneeling or standing with the feet together' }),

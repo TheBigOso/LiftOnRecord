@@ -1,4 +1,4 @@
-// Lever Triceps Dip (plate loaded) (GymVisual; movement reference only, the page could not be read): seated dip machine
+// Machine Triceps Dip (plate loaded): seated dip machine
 // (prop kind 'lever_machine', type chest_press preset re-fitted: iso-lateral arms pivoting low in front, handles running
 // fore and aft, plates on the horns), back on the pad, feet flat. Neutral grip; from the arms straight beside the hips the
 // handles rise on the lever arc until the elbows bend to about 90 degrees (pointing back), then the athlete presses them
@@ -17,4 +17,4 @@ const R = G3.arcPress(meta, {
   partSkip: { seat: /^(hand|thumb|forearm)_/, back: /^(hand|thumb|forearm|upperarm|biceps|triceps|elbow)_/ },
 });
 G3.kinPress(R, { grip: 'Neutral (palms in) on fore-aft handles', top: 'with the arms straight', bottom: 'at the top of the arc', rows: { 'Shoulder extension': ['Upper arms beside the trunk', `Elbows ${r1(R.S[0] - R.Wb.elbow_r.p[0])} cm behind the shoulders`] }, tempo: ['Pause 0.5 s with the arms straight', '2 s up, 0.3 s pause, 1.3 s press'] });
-console.log(G3.summary('Lever Triceps Dip (plate loaded)', R));
+console.log(G3.summary('Machine Triceps Dip (plate loaded)', R));

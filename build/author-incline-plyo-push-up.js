@@ -1,4 +1,4 @@
-// Incline Plyo Push-up (GymVisual #20326; page not readable here, movement from the name and standard coaching): hands on
+// Incline Plyo Push-up: hands on
 // the edge of a 45 cm bench, a little wider than the shoulders, body in one line on the balls of the feet; lower the chest
 // toward the bench edge, then push explosively so the hands leave the bench for a moment, land softly on the same spot with
 // the elbows giving, and reset. Copied from author-plyo-push-up.js with the palms on the bench (makePushG handY, as

@@ -7,14 +7,6 @@
    "Standing palm squeeze press",
    "Prayer press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11010",
-   "title": "Prayer Push",
-   "url": "https://gymvisual.com/videos/11010-prayer-push.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the proxy). Online descriptions of a \"prayer push\" differ (a standing palm press versus a push-up with the hands in a prayer position); the standing palm press is authored here and the reading is flagged as uncertain.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -140,13 +132,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11010, Prayer Push (movement reference only)",
-    "url": "https://gymvisual.com/videos/11010-prayer-push.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Wrists: pressing with the wrists bent back can strain them; keep the pressure comfortable (from the source description).",

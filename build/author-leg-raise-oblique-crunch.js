@@ -1,4 +1,4 @@
-// Leg Raise Oblique Crunch (GymVisual #11256; page not readable here, movement from the name and standard coaching):
+// Leg Raise Oblique Crunch:
 // supine on a mat, legs straight and together just off the floor, fingertips behind the head with the elbows wide. Raise
 // the straight legs to vertical, then curl up and turn the upper trunk so the left elbow travels toward the outside of
 // the right knee (an oblique crunch with the legs up); lower the shoulders, lower the legs back to just off the floor, and
@@ -9,7 +9,7 @@ const { V, r1 } = L;
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'leg-raise-oblique-crunch', name: 'Leg Raise Oblique Crunch', url: 'https://gymvisual.com/videos/11256-leg-raise-oblique-crunch.html',
+  id: 'leg-raise-oblique-crunch', name: 'Leg Raise Oblique Crunch', url: '',
   aliases: ['Leg raise to twisting crunch', 'Lying leg raise with cross crunch', 'Legs-up oblique crunch combo'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: ['Hip flexors'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Hip flexion (leg raise) then trunk flexion with rotation', plane: 'Multiplanar', laterality: 'Bilateral, alternating sides', side: 'bilateral',

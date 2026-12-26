@@ -7,14 +7,6 @@
    "Goblet curtsy lunge",
    "Goblet crossover lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11686",
-   "title": "Dumbbell Gobelt Curtsey Lunge",
-   "url": "https://gymvisual.com/videos/11686-dumbbell-gobelt-curtsey-lunge.html",
-   "listing": "Page could not be read (gymvisual.com blocked from this environment); movement taken from the exercise name and standard coaching",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes)",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11686, Dumbbell Gobelt Curtsey Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11686-dumbbell-gobelt-curtsey-lunge.html"
-   },
    {
     "id": "hoogenboom2024",
     "title": "Hoogenboom, Ferguson, Krauss & Tran 2024, the reverse lunge: a descriptive electromyographic study (Applied Sciences 14(24):11480)",

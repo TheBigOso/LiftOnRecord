@@ -1,4 +1,4 @@
-// Side Kick Burpee (GymVisual #6682; page not readable here, movement from the name and standard coaching): a burpee
+// Side Kick Burpee: a burpee
 // finished with a side kick. From standing, squat and plant both hands on the floor, jump the feet back to a high plank,
 // jump them back in, stand up, then shift onto the left leg, chamber the right knee and kick the right leg out to the side
 // (hip abduction, knee extending, heel leading, trunk leaning away), re-chamber and set the foot down. Authored with the
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const C = require('./families/b7-20');
 
 const meta = C.meta({
-  id: 'side-kick-burpee', name: 'Side Kick Burpee', url: 'https://gymvisual.com/videos/6682-side-kick-burpee.html',
+  id: 'side-kick-burpee', name: 'Side Kick Burpee', url: '',
   aliases: ['Burpee with side kick', 'Burpee side kick', 'Squat thrust to side kick'], bodyPart: 'Plyometrics (full body)', secondary: ['Thighs', 'Hips (glute medius)', 'Chest', 'Shoulders', 'Core'], equipment: ['Body weight'],
   mechanics: 'Compound (squat thrust, single-leg balance, hip abduction kick)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'glute_med_r', 'glute_med_l'], synergist: ['hamstrings_r', 'hamstrings_l', 'pec_r', 'pec_l', 'triceps_r', 'triceps_l', 'ant_deltoid_r', 'ant_deltoid_l', 'calves_r', 'calves_l', 'hip_flexors_r', 'hip_flexors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'serratus_r', 'serratus_l'] },

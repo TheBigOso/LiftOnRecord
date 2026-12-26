@@ -1,4 +1,4 @@
-// Long Lever Decline Sit-up (GymVisual 11308; movement reference only, the page could not be read): the decline sit-up
+// Long Lever Decline Sit-up: the decline sit-up
 // with the arms held straight overhead beside the ears (a long lever: the arms' weight sits far from the hips, so the sit-up
 // is harder). Lying on a 25-degree decline board (gear pack decline_bench), head toward the low end, knees bent about 90
 // degrees, feet hooked under the ankle roller (planted contacts). The arms stay in line with the trunk, by the ears,
@@ -12,13 +12,13 @@ const G = require('./families/g3-benches');
 const H = require('./families/hips');
 const K = require('./families/b8-31');
 const ID = 'long-lever-decline-sit-up';
-const URL = 'https://gymvisual.com/animated-gifs/11308-long-lever-decline-sit-up-female.html';
+const URL = '';
 K.metaVariant('decline-sit-up', ID, (m) => {
   const e = m.exercise;
   e.name = 'Long Lever Decline Sit-up';
   e.aliases = ['Decline sit-up with arms overhead', 'Long-lever decline sit-up', 'Overhead-arm decline sit-up'];
   e.reference = K.refBlock(URL, 'Long Lever Decline Sit-up (female)');
-  e.sources = [K.gvSource(URL, 'Long Lever Decline Sit-up (female)'), ...e.sources.filter((s) => s.id !== 'gymvisual')];
+  e.sources = [K.gvSource(URL, 'Long Lever Decline Sit-up (female)'), ...e.sources.filter((s) => s.id !== 'movement-reference')];
   e.difficulty = 'Advanced';
   e.cues[0].text = 'Lie on the decline board head-down, knees bent about 90 degrees, feet flat on the board and hooked under the roller; arms straight overhead beside the ears.';
   e.cues[1].text = 'Breathe out, tuck the chin a little and curl the head, shoulder blades and arms up together; the arms stay by the ears.';

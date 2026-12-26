@@ -1,5 +1,5 @@
-// Barbell Standing Ab Rollout (GymVisual #1601; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): an advanced rollout from the feet. Standing with the feet hip width and planted,
+// Barbell Standing Ab Rollout:
+// an advanced rollout from the feet. Standing with the feet hip width and planted,
 // knees soft, the hips folded so both hands hold a loaded barbell resting on its plates (45 cm) on the floor ahead of the
 // feet (overhand grip about shoulder width, arms straight). Brace and roll the bar forward: the hips travel forward and
 // down about the planted ankles, the knees straighten and the trunk lowers toward one line from the feet to the shoulders

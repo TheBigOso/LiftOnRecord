@@ -1,4 +1,4 @@
-// Dumbbell Lying One Arm Rear Lateral Raise (GymVisual #5043; page not read, movement from the name): side-lying rear delt
+// Dumbbell Lying One Arm Rear Lateral Raise: side-lying rear delt
 // raise. Authored on the right: lying on the left side on a mat, hips and knees bent and stacked, the bottom (left) hand
 // under the side of the head. The right arm, long with a soft fixed elbow and a neutral grip (thumb toward the head),
 // starts in front of the chest angled down toward the floor and sweeps up and back in the body's transverse plane

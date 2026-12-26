@@ -1,4 +1,4 @@
-// Barbell Power Clean from Blocks (GymVisual #11619; page not readable here, movement from the name and standard coaching):
+// Barbell Power Clean from Blocks:
 // the plates rest on pulling blocks so the bar starts at about knee height. Feet hip width, toes out 8 degrees, planted
 // throughout (heels rise in the jump); overhand grip just outside the legs (58 cm between the handle centres), arms long,
 // shoulders over the bar, back flat. A short first pull off the blocks to above the knees, then the jump: hips, knees and

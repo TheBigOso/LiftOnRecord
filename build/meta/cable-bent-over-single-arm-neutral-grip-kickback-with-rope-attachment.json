@@ -7,14 +7,6 @@
    "Single-arm cable triceps kickback",
    "Bent-over cable kickback"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14731",
-   "title": "Cable Bent Over Single Arm Neutral Grip Kickback with Rope Attachment",
-   "url": "https://gymvisual.com/videos/14731-cable-bent-over-single-arm-neutral-grip-kickback-with-rope-attachment.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching). The schema rope is two-handed, so the one-hand rope end is drawn as a D-handle held with the same neutral grip.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Bent Over Single Arm Neutral Grip Kickback with Rope Attachment, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14731-cable-bent-over-single-arm-neutral-grip-kickback-with-rope-attachment.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

@@ -1,5 +1,5 @@
-// Triceps Press (low bar position) (GymVisual #14499; page not readable here, movement from the name and standard
-// coaching): a bodyweight triceps extension on a low bar. Hands overhand about 30 cm apart on top of a bar at 95 cm, body
+// Triceps Press (low bar position):
+// a bodyweight triceps extension on a low bar. Hands overhand about 30 cm apart on top of a bar at 95 cm, body
 // straight and inclined on the balls of the feet, arms straight and roughly perpendicular to the body. Bend only the
 // elbows (pointing down toward the floor) so the head lowers toward the hands at the bar, then press back to straight
 // arms. The body stays straight and turns about the toes; the hands stay planted (arm contacts, palm down, fingers over
@@ -11,7 +11,7 @@ const D = require('./families/dumbbell');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'triceps-press-low-bar-position', name: 'Triceps Press (low bar position)', url: 'https://gymvisual.com/videos/14499-triceps-press-low-bar-position.html',
+  id: 'triceps-press-low-bar-position', name: 'Triceps Press (low bar position)', url: '',
   aliases: ['Bodyweight triceps extension on a bar', 'Bar skull crusher (bodyweight)', 'Low bar triceps press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core', 'Shoulders'], equipment: ['Low bar (Smith or rack bar at hip height)', 'Body weight'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow extension under body weight)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

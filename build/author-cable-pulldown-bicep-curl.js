@@ -1,4 +1,4 @@
-// Cable Pulldown Bicep Curl (GymVisual animated GIF 3575; movement reference only, the page could not be read): seated on
+// Cable Pulldown Bicep Curl: seated on
 // the end of a flat bench under a high pulley (the lat pulldown station; thigh pads not modelled), feet flat (planted leg
 // contacts), trunk leaning back a little. A lat bar (cable attachment 'bar', 120 cm) is held underhand about shoulder width
 // with the arms reaching up and forward. The upper arms stay still (about 140 degrees forward of hanging); only the elbows
@@ -15,7 +15,7 @@ const B8 = require('./families/b8-03');
 const K = require('./families/b7-06');
 const ID = 'cable-pulldown-bicep-curl';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Pulldown Bicep Curl', url: 'https://gymvisual.com/animated-gifs/3575-cable-pulldown-bicep-curl.html',
+  id: ID, name: 'Cable Pulldown Bicep Curl', url: '',
   aliases: ['High cable curl at the lat pulldown', 'Overhead cable bar curl (seated)', 'Lat pulldown biceps curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Cable machine (high pulley / lat pulldown station)', 'Lat bar attachment', 'Bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

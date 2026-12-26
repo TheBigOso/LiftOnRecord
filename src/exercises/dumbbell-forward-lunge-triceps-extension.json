@@ -11,14 +11,6 @@
       "Lunge and overhead extension combo",
       "Dumbbell lunge to French press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3744",
-      "title": "Dumbbell Forward Lunge Triceps Extension",
-      "url": "https://gymvisual.com/animated-gifs/3744-dumbbell-forward-lunge-triceps-extension.html",
-      "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored holding one dumbbell overhead in both hands under the top plate: step into a forward lunge with the arms straight overhead, do one overhead triceps extension in the bottom position, then push back to standing)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (triceps)",
     "secondaryBodyParts": [
@@ -178,11 +170,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3744, Dumbbell Forward Lunge Triceps Extension, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/3744-dumbbell-forward-lunge-triceps-extension.html"
-      },
       {
         "id": "lopez2023",
         "title": "López-de-Celis, Labata-Lezaun et al. 2023, effect of load distribution on trunk muscle activity with lunge exercises in amateur athletes (Healthcare 11(6):916)",

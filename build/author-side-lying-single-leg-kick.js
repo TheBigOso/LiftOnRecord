@@ -1,5 +1,5 @@
-// Side Lying Single Leg Kick (GymVisual #20134; page not readable here, movement from the name and standard Pilates
-// coaching): lying on the left side on a mat, head resting on the outstretched left arm, right hand on the mat in front
+// Side Lying Single Leg Kick:
+// lying on the left side on a mat, head resting on the outstretched left arm, right hand on the mat in front
 // of the chest (planted contact), hips stacked, the bottom leg long on the mat and angled slightly forward. The top
 // (right) leg lifts to about hip height and kicks forward to about 70 degrees of hip flexion with a small double pulse
 // (foot flexed), then sweeps back behind the body to about 15 degrees of extension (toes pointed); the pelvis stays
@@ -11,7 +11,7 @@ const HP = require('./families/hips');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'side-lying-single-leg-kick', name: 'Side Lying Single Leg Kick', url: 'https://gymvisual.com/videos/20134-side-lying-single-leg-kick-male.html',
+  id: 'side-lying-single-leg-kick', name: 'Side Lying Single Leg Kick', url: '',
   aliases: ['Pilates side kick', 'Side-lying leg swing', 'Side kick front and back'],
   bodyPart: 'Thighs (hip flexors, hamstrings)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (hip)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

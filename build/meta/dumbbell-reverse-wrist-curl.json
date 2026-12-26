@@ -7,14 +7,6 @@
    "Palms-down wrist curl",
    "Dumbbell wrist extension"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "038512",
-   "title": "Dumbbell Reverse Wrist Curl",
-   "url": "https://gymvisual.com/videos/13765-dumbbell-reverse-wrist-curl.html",
-   "listing": "Video; data sheet: body part Forearms, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #038512, Dumbbell Reverse Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13765-dumbbell-reverse-wrist-curl.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

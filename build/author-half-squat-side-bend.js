@@ -1,5 +1,5 @@
-// Half Squat Side Bend (GymVisual 16215, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Stand with the feet a little wider than the hips (planted leg contacts), sit back into a half
+// Half Squat Side Bend.
+// Stand with the feet a little wider than the hips (planted leg contacts), sit back into a half
 // squat with the chest up, then bend the trunk straight to the right so the right hand slides down the outside of the right
 // leg, back up through the middle and to the left; stand up. Standing base from b6-18 standing; the squat lowers and tips
 // the pelvis back (root solved for the knee angle, legs follow their planted ankles); the side bend is spread over the

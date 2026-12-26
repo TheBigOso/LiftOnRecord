@@ -11,14 +11,6 @@
       "Kettlebell high-low windmill",
       "Two-kettlebell windmill"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2028",
-      "title": "Kettlebell Double Windmill",
-      "url": "https://gymvisual.com/animated-gifs/2028-kettlebell-double-windmill.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2028, Kettlebell Double Windmill, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2028-kettlebell-double-windmill.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

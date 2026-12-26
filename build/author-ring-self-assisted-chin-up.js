@@ -1,4 +1,4 @@
-// Ring Self Assisted Chin-up (GymVisual #16296; page not readable here, movement from the name and standard coaching):
+// Ring Self Assisted Chin-up:
 // gymnastic rings set at about chest height when standing. The athlete squats under them, feet flat a little in front of
 // the rings, arms straight overhead holding the rings with an underhand grip (palms facing the athlete). Pull up with the
 // arms while the legs push just enough to help, until the chin is above the rings, then lower under control back to the
@@ -14,7 +14,7 @@ const X14 = require('./families/b6-14');
 const ID = 'ring-self-assisted-chin-up', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Self Assisted Chin-up', url: 'https://gymvisual.com/videos/16296-ring-self-assisted-chin-up-male.html', refTitle: 'Ring Self Assisted Chin-up',
+  id: ID, name: 'Ring Self Assisted Chin-up', url: '', refTitle: 'Ring Self Assisted Chin-up',
   aliases: ['Foot-assisted ring chin-up', 'Low ring chin-up with leg assist', 'Underhand ring squat pull-up'], bodyPart: 'Back (lats)', secondary: ['Biceps', 'Thighs'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (underhand pull-up with leg assistance)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'pec*', 'quads*', 'glute_max*'], stabilizer: ['core', 'infraspinatus*', 'serratus*', 'calves*'] },

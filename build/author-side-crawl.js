@@ -1,4 +1,4 @@
-// Side Crawl (GymVisual #20454; page not readable here, movement from the name and standard coaching): the lateral bear
+// Side Crawl: the lateral bear
 // crawl. Bear position (hands under the shoulders, on the balls of the feet, knees bent under the hips hovering just off
 // the floor, back nearly level). The right hand and right foot step out to the right together, then the left hand and
 // left foot follow, so the body travels sideways one step; then the crawl goes back to the left (left pair leads) to
@@ -11,7 +11,7 @@ const C = require('./families/core-a');
 const F = require('./families/b7-39');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('crawl-switch', {
-  id: 'side-crawl', name: 'Side Crawl', url: 'https://gymvisual.com/videos/20454-side-crawl-male.html',
+  id: 'side-crawl', name: 'Side Crawl', url: '',
   breathing: { pattern: 'Breathe steadily; out as each pair steps.', cadence: 'About 0.8 s per half step' },
   rx: { reps: '4-8 steps each way', progression: 'More steps each way, then a slower pace with the knees lower.' },
   aliases: ['Lateral bear crawl', 'Sideways bear crawl', 'Bear crawl side step'],

@@ -1,4 +1,4 @@
-// Cable Standing Rear Delt Horizontal Row (with rope) (GymVisual 8779; movement reference only, page not readable):
+// Cable Standing Rear Delt Horizontal Row (with rope):
 // standing facing a cable tower with the pulley at shoulder height, feet hip width and knees soft (planted leg
 // contacts), trunk tall. Holding the rope ends with the thumbs up, the arms reach toward the pulley; the elbows then pull
 // straight back and wide at shoulder height (horizontal abduction with elbow flexion) until the upper arms are in line
@@ -9,7 +9,7 @@ const { L, V, r1, clone, K } = X;
 
 const ID = 'cable-standing-rear-delt-horizontal-row-with-rope';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Rear Delt Horizontal Row (with rope)', url: 'https://gymvisual.com/animated-gifs/8779-cable-standing-rear-delt-horizontal-row-with-rope.html',
+  id: ID, name: 'Cable Standing Rear Delt Horizontal Row (with rope)', url: '',
   aliases: ['Standing rope rear delt row', 'Standing cable high row to the neck (rope)', 'Wide-elbow standing rope row'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Biceps'], equipment: ['Cable machine (pulley at shoulder height)', 'Rope attachment'],
   difficulty: 'Beginner', mechanics: 'Compound (horizontal abduction, elbow flexion)', plane: 'Transverse',

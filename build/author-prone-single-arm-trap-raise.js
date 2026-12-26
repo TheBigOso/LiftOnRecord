@@ -1,4 +1,4 @@
-// Prone Single Arm Trap Raise (GymVisual #6753, page not readable here: movement from the name and standard coaching).
+// Prone Single Arm Trap Raise.
 // Adjustable bench with the back pad at 45 degrees; straddle the seat and lie chest-down on the pad, chin just over the
 // top, balls of the feet planted behind. The right arm hangs straight down beside the pad, thumb forward; the straight arm
 // rises forward and out in a Y (about 30 degrees out from the line of the trunk) to about level with the back, thumb
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const B = require('./families/b7-14');
 const B8 = require('./families/b8-44');
 const meta = B8.meta({
-  id: 'prone-single-arm-trap-raise', name: 'Prone Single Arm Trap Raise', url: 'https://gymvisual.com/animated-gifs/6753-prone-single-arm-trap-raise.html',
+  id: 'prone-single-arm-trap-raise', name: 'Prone Single Arm Trap Raise', url: '',
   aliases: ['Prone one-arm Y raise', 'Incline prone lower-trap raise (one arm)', 'Single-arm prone Y'],
   bodyPart: 'Back (lower and middle trapezius)', secondary: ['Shoulders (rear and middle deltoid)', 'Rotator cuff'], equipment: ['Adjustable bench (45 degrees)', 'Body weight (light dumbbell optional)'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder elevation with scapular upward rotation)', plane: 'Frontal',

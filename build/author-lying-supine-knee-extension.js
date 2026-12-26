@@ -1,4 +1,4 @@
-// Lying Supine Knee Extension (GymVisual #22028; page not readable here, movement from the name and standard coaching):
+// Lying Supine Knee Extension:
 // active knee extension in supine (a quadriceps rehab drill). Lying on the back on a mat, arms resting beside the body,
 // left leg long on the mat. The right hip is held at about 90 degrees with the thigh vertical and the knee bent 90
 // degrees; keeping the thigh still, straighten the knee until the leg points up (toes pulled back), hold briefly, bend it
@@ -8,7 +8,7 @@ const L = require('./lib');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'lying-supine-knee-extension', name: 'Lying Supine Knee Extension', url: 'https://gymvisual.com/videos/22028-lying-supine-knee-extension-male.html',
+  id: 'lying-supine-knee-extension', name: 'Lying Supine Knee Extension', url: '',
   aliases: ['Supine active knee extension', 'Supine 90/90 knee extension', 'Lying knee straightening (thigh vertical)'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors', 'Thighs (hamstrings, lengthened)'], equipment: ['Mat'], difficulty: 'Beginner',
   mechanics: 'Isolation (knee extension)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

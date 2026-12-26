@@ -1,4 +1,4 @@
-// Cable Lateral Pulldown with Mag Grip (GymVisual 16000; movement reference only, page not readable): seated on a box under
+// Cable Lateral Pulldown with Mag Grip: seated on a box under
 // a high pulley, feet flat on the floor (planted leg contacts). A medium-width neutral-grip (MAG-type) lat attachment,
 // drawn as a 50 cm cable 'bar' with the grip points 44 cm apart (about shoulder width, palms facing), is pulled from the
 // arms long overhead to the upper chest, the elbows travelling down a little in front of the trunk while the trunk leans

@@ -7,14 +7,6 @@
       "Alternating side press",
       "Dumbbell side-bend press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "1352",
-      "title": "Dumbbell Alternate Side Press",
-      "url": "https://gymvisual.com/videos/1352-dumbbell-alternate-side-press.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #1352, Dumbbell Alternate Side Press, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/1352-dumbbell-alternate-side-press.html"
-      },
       {
         "id": "seesaw",
         "title": "Bodybuilding.com, see-saw press (alternating side press): press one dumbbell overhead, rotating the palm forward, while bending at the hip toward the opposite side",

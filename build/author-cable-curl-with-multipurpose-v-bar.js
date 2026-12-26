@@ -1,4 +1,4 @@
-// Cable Curl with Multipurpose V bar (GymVisual 13805; movement reference only, the page could not be read): standing
+// Cable Curl with Multipurpose V bar: standing
 // tall facing a low pulley holding a V-handle (drawn with the cable 'bar' attachment, 20 cm, grip points 16 cm apart as
 // in build/families/b6-08.js VBAR) with the palms turned up and in (about 50 degrees from fully supinated, the angle of
 // the V's grips), feet hip width, knees soft. Upper arms held still at the sides; the elbows bend from the handle in
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
   id: 'cable-curl-with-multipurpose-v-bar', name: 'Cable Curl with Multipurpose V bar', base: 'cable-biceps-curl-with-arm-blaster',
-  url: 'https://gymvisual.com/videos/13805-cable-curl-with-multipurpose-v-bar.html',
+  url: '',
   aliases: ['V-bar cable curl', 'Cable V-handle curl', 'Standing cable curl with a V-bar'],
   cues: ['Stand tall facing a low pulley, feet hip width, knees soft. Hold the V-bar with the palms angled up and in; arms long, elbows at the sides.',
     'Breathe out and curl the handle up toward the upper chest by bending only the elbows.',

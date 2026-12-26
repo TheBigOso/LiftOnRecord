@@ -1,4 +1,4 @@
-// Barbell Snatch from Blocks (GymVisual #11626; page not readable here, movement from the name and standard coaching): the
+// Barbell Snatch from Blocks: the
 // full (squat) snatch with the plates resting on pulling blocks so the bar starts at about knee height. Wide snatch grip (90
 // cm between the handle centres), feet hip width, toes out 8 degrees, planted throughout (heels rise in the jump). A short
 // pull off the blocks to above the knees; jump with a shrug; high pull and turnover past the face; the lifter pulls under

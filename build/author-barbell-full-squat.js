@@ -1,4 +1,4 @@
-// Barbell Full Squat (GymVisual "Barbell Full Squat (with rack)"): high-bar back squat. The bar rests on the upper traps
+// Barbell Full Squat: high-bar back squat. The bar rests on the upper traps
 // just below C7 (fixed in the spine_t6 frame, so it rides with the trunk), hands about 80 cm apart (handle centres, just
 // outside the shoulders), overhand, elbows pointing down and a little back; shoulder blades squeezed back to make the
 // shelf. Feet a little wider than the hips, toes out 28 degrees, both feet planted (constant IK targets). 2 s down to a

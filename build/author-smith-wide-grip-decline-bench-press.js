@@ -1,4 +1,4 @@
-// Smith Wide Grip Decline Bench Press (GymVisual #22803; movement reference only, the page could not be read): the Smith
+// Smith Wide Grip Decline Bench Press: the Smith
 // decline press set-up (20-degree decline board, head at the low end, feet hooked under the ankle roller) with a wide
 // overhand grip (82 cm between the bar grips, about twice the shoulder-joint width), elbows out about 60 degrees from the
 // trunk at the bottom, the vertical rails through the lower chest 12 cm toward the feet from the shoulder joints. Pegs under
@@ -6,7 +6,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-wide-grip-decline-bench-press', name: 'Smith Wide Grip Decline Bench Press', base: 'smith-decline-bench-press',
-  url: 'https://gymvisual.com/videos/22803-smith-wide-grip-decline-bench-press.html',
+  url: '',
   aliases: ['Smith machine wide-grip decline bench press', 'Smith decline wide-grip press'],
   set: {
     'exercise.bodyPart': 'Chest', 'exercise.secondaryBodyParts': ['Lower chest', 'Front of the shoulders'],

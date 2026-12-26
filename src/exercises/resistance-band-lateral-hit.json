@@ -11,14 +11,6 @@
       "Resistance band lateral strike",
       "Band horizontal hook"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23107",
-      "title": "Resistance Band Lateral Hit",
-      "url": "https://gymvisual.com/videos/23107-resistance-band-lateral-hit-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Lateral Hit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23107-resistance-band-lateral-hit-male.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjornlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

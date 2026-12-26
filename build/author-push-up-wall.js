@@ -1,4 +1,4 @@
-// Push-up (wall) (GymVisual 10390, movement reference only; page not readable at authoring time): stand facing a wall,
+// Push-up (wall): stand facing a wall,
 // feet hip width and well back, hands on the wall at about shoulder height a little wider than the shoulders, arms
 // straight, body in one line leaning about 15 degrees from vertical. Lean in as one piece (pivoting at the ankles, heels
 // down) with the elbows about 30-45 degrees from the body until the face is a few cm from the wall, pause, push back to

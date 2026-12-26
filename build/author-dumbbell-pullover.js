@@ -1,4 +1,4 @@
-// Dumbbell Pullover (GymVisual #037512): lying ALONG a flat bench (head near the end so the dumbbell clears the pad behind
+// Dumbbell Pullover: lying ALONG a flat bench (head near the end so the dumbbell clears the pad behind
 // the head), glutes on the seat, feet planted (leg contacts). One dumbbell held over the chest with both palms cupping the
 // top plate ('end' grip on the right hand with a custom offset so the plate sits in the palms and the dumbbell hangs along
 // the forearms; the left hand mirrors the right beside it). Arms nearly straight (elbows fixed at a soft bend); the dumbbell

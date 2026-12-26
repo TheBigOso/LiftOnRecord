@@ -11,14 +11,6 @@
       "Standing alternating cable crossover",
       "One-arm-at-a-time cable fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20624",
-      "title": "Cable Alternative Fly",
-      "url": "https://gymvisual.com/videos/20624-cable-alternative-fly-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20624, Cable Alternative Fly, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20624-cable-alternative-fly-male.html"
-      },
       {
         "id": "welsch2005",
         "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

@@ -14,8 +14,8 @@ const EQ = require('./equip');
 const K = require('./b6-12');
 const BP = require('./b5-bandpush');
 
-const LISTING = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)`;
-const refOf = (url, title) => ({ source: 'GymVisual', productRef: (url.match(/\/(\d+)-/) || [])[1] || '', title, url, listing: LISTING(url), note: '' });
+const LISTING = (url) => `${/animated-gifs/.test(url) ? 'Animated GIF' : 'Video'} (movement reference only; the page could not be fetched from the authoring environment, so the movement follows the name and standard coaching)`;
+const refOf = (url, title) => ({ source: '', productRef: (url.match(/\/(\d+)-/) || [])[1] || '', title, url, listing: LISTING(url), note: '' });
 
 // Run fn (an author require or a family builder call) with L.write intercepted; return the captured module(s)
 function capture(fn) {
@@ -46,9 +46,9 @@ function mkMeta(srcId, ov) {
   if (e.safety && e.safety.cautions && !e.safety.cautions.some((c) => /illustrative/.test(c))) e.safety.cautions.push('Muscle glow colours and activation curves are illustrative, not measured EMG.');
   if (ov.muscleNotes) e.muscleNotes = ov.muscleNotes;
   if (ov.kinematics) e.kinematics = ov.kinematics;
-  // the GymVisual source entry points at this exercise's own reference
-  e.sources = (e.sources || []).filter((s) => s.id !== 'gymvisual' && !/gymvisual\.com/.test(s.url || ''));
-  e.sources.unshift({ id: 'gymvisual', title: `GymVisual #${e.reference.productRef}, ${ov.name}, ${/animated-gifs/.test(ov.url) ? 'animated GIF' : 'video'} (movement reference)`, url: ov.url });
+  // the movement reference source entry points at this exercise's own reference
+  e.sources = (e.sources || []).filter((s) => s.id !== 'movement-reference');
+  e.sources.unshift({ id: 'movement-reference', title: `${ov.name}, ${/animated-gifs/.test(ov.url) ? 'animated GIF' : 'video'} (movement reference)`, url: ov.url });
   for (const k of ['timeline', 'checks', 'activation', 'camera', 'guides', 'props']) if (ov[k]) m[k] = ov[k];
   if (ov.labels) m.timeline = Object.assign({}, m.timeline, { phases: m.timeline.phases.map((p, i) => Object.assign({}, p, ov.labels[i] ? { label: ov.labels[i] } : {})) });
   if (ov.guideLabels) m.guides = (m.guides || []).map((g, i) => Object.assign({}, g, ov.guideLabels[i] ? { label: ov.guideLabels[i] } : {}));
@@ -62,7 +62,7 @@ function mkMeta(srcId, ov) {
   if (ov.addMuscles) for (const [k, ids] of Object.entries(ov.addMuscles)) for (const id of ids) { for (const kk of Object.keys(e.muscles)) e.muscles[kk] = e.muscles[kk].filter((x) => x !== id); (e.muscles[k] = e.muscles[k] || []).push(id); }
   if (ov.actScale) for (const [id, f] of Object.entries(ov.actScale)) if (m.activation[id]) m.activation[id] = m.activation[id].map(([t, v]) => [t, +Math.min(1, v * f).toFixed(2)]);
   if (ov.actAdd) Object.assign(m.activation, ov.actAdd);
-  fs.writeFileSync(path.join(__dirname, `../meta/${ov.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${ov.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // Put the new meta on a captured module (keeps the captured poses / keyframes / contacts; the measured kinematics rows are
@@ -70,7 +70,7 @@ function mkMeta(srcId, ov) {
 function rebase(ex, meta, { keepTimeline = false } = {}) {
   const kin = ex.exercise.kinematics || [];
   ex.exercise = clone(meta.exercise);
-  ex.exercise.reference.note = H.NOTE;
+
   for (const k of ex.exercise.kinematics || []) { const o = kin.find((x) => x.measure === k.measure); if (o && !k.setup && !k.peak) { k.setup = o.setup; k.peak = o.peak; } }
   if (!keepTimeline) ex.timeline = meta.timeline;
   ex.activation = meta.activation; ex.guides = meta.guides; ex.checks = clone(meta.checks); ex.camera = meta.camera;

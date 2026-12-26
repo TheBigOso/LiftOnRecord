@@ -1,4 +1,4 @@
-// Suspender Single Leg Plank (GymVisual #16249; page not readable here, movement from the name and standard coaching):
+// Suspender Single Leg Plank:
 // the right foot in a suspension foot cradle (one strap from a pull-up bar; src/gear/g3-bars.js 'cradle'), the left leg
 // held straight beside it, hands planted under the shoulders: a high plank with the feet about 45 cm off the floor. Lift
 // the left leg a little above the line of the body, hold with the pelvis square, lower it. Each key solves root x / y /

@@ -1,4 +1,4 @@
-// Single-Leg Dumbbell Romanian Deadlift (GymVisual #975212): stand on the right leg (knee soft), a dumbbell in the left
+// Single-Leg Dumbbell Romanian Deadlift: stand on the right leg (knee soft), a dumbbell in the left
 // hand (contralateral load, Mo 2023), the left foot just off the floor. Hinge at the right hip with a flat back while the
 // left leg reaches back in line with the trunk, toes pointing down and the pelvis square, until the trunk is close to level;
 // the dumbbell hangs straight down by the standing shin. Drive the hip forward to stand tall, the free leg swinging back

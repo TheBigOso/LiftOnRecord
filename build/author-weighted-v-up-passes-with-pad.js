@@ -1,5 +1,5 @@
-// Weighted V-up Passes with Pad (GymVisual #13835, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying long on a mat holding a small weighted pad overhead in both hands (just off the mat), legs
+// Weighted V-up Passes with Pad:
+// lying long on a mat holding a small weighted pad overhead in both hands (just off the mat), legs
 // straight and together. V-up: lift the arms, trunk and legs together, folding at the hips to balance on the buttocks,
 // and bring the pad to the feet at the top (the pass), then lower both ends under control back to lying with the pad
 // overhead. Note: a prop cannot change attachment inside one loop, so the pad stays in the hands and the pass is drawn
@@ -11,7 +11,7 @@ const { L, R, V, r1, clone, H33, B7 } = F8;
 const C = require('./families/core-a');
 const ID = 'weighted-v-up-passes-with-pad';
 const m = F8.meta({
-  id: ID, name: 'Weighted V-up Passes with Pad', url: 'https://gymvisual.com/videos/13835-weighted-v-up-passes-with-pad.html',
+  id: ID, name: 'Weighted V-up Passes with Pad', url: '',
   aliases: ['V-up pass with a weighted pad', 'Weighted V-up hand-to-feet pass', 'Pad pass V-up'],
   bodyPart: 'Waist (abdominals, hip flexors)', secondary: ['Hips (hip flexors)', 'Shoulders'], equipment: ['Weighted pad', 'Exercise mat'], difficulty: 'Advanced',
   mechanics: 'Compound (trunk and hip flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

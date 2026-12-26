@@ -1,4 +1,4 @@
-// Dumbbell Reverse Bench Press (GymVisual #14590; page not readable here, movement from the name): lying on a flat bench, feet
+// Dumbbell Reverse Bench Press: lying on a flat bench, feet
 // planted (leg contacts), a dumbbell in each hand with an underhand (supinated) grip: palms toward the head, handles across
 // the body. Elbows tight to the sides (about 20 degrees from the trunk), forearms vertical; the dumbbells lower beside the
 // lower chest and press back up over the shoulders. Bilateral; the left arm mirrors the right. Family b6-04.js (benchPress).

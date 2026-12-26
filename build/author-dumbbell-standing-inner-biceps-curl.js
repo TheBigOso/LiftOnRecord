@@ -1,4 +1,4 @@
-// Dumbbell Standing Inner Biceps Curl (GymVisual #13786, page not readable here): standing tall, feet about hip width
+// Dumbbell Standing Inner Biceps Curl: standing tall, feet about hip width
 // (planted leg contacts). The arms hang straight a little out from the sides, turned out with the palms facing forward
 // and out; both forearms curl up and out toward the outside of the shoulders while the elbows stay where they hang (pure
 // elbow hinge with the humerus turned out); short squeeze, slow lower, short pause. Same arm solve as the incline inner

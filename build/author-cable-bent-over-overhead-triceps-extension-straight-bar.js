@@ -1,4 +1,4 @@
-// Cable Bent Over Overhead Triceps Extension Straight Bar (GymVisual 23517; movement reference only, page not readable):
+// Cable Bent Over Overhead Triceps Extension Straight Bar:
 // facing away from a high pulley in a hip hinge with a flat back (trunk about 25 degrees above horizontal), knees bent
 // about 20 degrees, feet hip width (planted leg contacts). A short straight bar (cable attachment 'bar', 60 cm, hands
 // 30 cm apart, overhand) is held behind the head; the upper arms point forward beside the head, roughly in line with the
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-bent-over-overhead-triceps-extension-straight-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Bent Over Overhead Triceps Extension Straight Bar', url: 'https://gymvisual.com/videos/23517-cable-bent-over-overhead-triceps-extension-straight-bar-male.html',
+  id: ID, name: 'Cable Bent Over Overhead Triceps Extension Straight Bar', url: '',
   aliases: ['Bent-over cable overhead extension with a straight bar', 'Hinged high-pulley triceps extension (bar)', 'Bent-over cable French press'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine', 'Straight bar attachment'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

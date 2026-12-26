@@ -1,4 +1,4 @@
-// Dumbbell Halo (GymVisual #1167112, dumbbell standing around head rotation): standing tall, feet hip width (planted leg
+// Dumbbell Halo: standing tall, feet hip width (planted leg
 // contacts). One dumbbell is held upright by the handle in both hands, the right fist on the lower half of the handle
 // (handle grip with an offset along the thumb axis) and the left fist stacked above it (the mirror image of the right
 // hand about the plane through the handle). It circles the head at about forehead height, close to but clear of it: past

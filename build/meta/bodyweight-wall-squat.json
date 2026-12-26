@@ -7,14 +7,6 @@
    "Wall squat",
    "Isometric wall squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "154612",
-   "title": "Bodyweight Wall Squat",
-   "url": "https://gymvisual.com/videos/11206-bodyweight-wall-squat.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -150,11 +142,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #154612, Bodyweight Wall Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11206-bodyweight-wall-squat.html"
-   },
    {
     "id": "goldring2014",
     "title": "Goldring, Wiles and Coleman 2014, isometric wall squat: intensity set by knee angle, heart rate and blood pressure responses (J Sports Sci 32:129-136)",

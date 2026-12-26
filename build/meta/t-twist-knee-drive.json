@@ -7,14 +7,6 @@
    "T-arm rotational knee drive",
    "Twisting high knee drive"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13317",
-   "title": "T-Twist Knee Drive",
-   "url": "https://gymvisual.com/videos/13317-t-twist-knee-drive-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Plyometrics (hip flexors and obliques)",
   "secondaryBodyParts": [
@@ -139,13 +131,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13317, T-Twist Knee Drive, video (movement reference)",
-    "url": "https://gymvisual.com/videos/13317-t-twist-knee-drive-male.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

@@ -1,4 +1,4 @@
-// Dumbbell Bent-Over Row (GymVisual #029312): feet hip width, soft knees (about 20 degrees), hip hinge with a neutral spine
+// Dumbbell Bent-Over Row: feet hip width, soft knees (about 20 degrees), hip hinge with a neutral spine
 // so the trunk is about 40 degrees above the floor, a dumbbell in each hand (neutral grip). Row both dumbbells to the
 // lower ribs, elbows driving up and back close to the body with the shoulder blades squeezing together, pause, lower
 // slowly to straight arms. The hinge is held still the whole loop (balanced over the mid-foot); both feet planted. Bilateral.
@@ -33,7 +33,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const W0 = F.fk(poses.r0), W1 = F.fk(poses[`r${N}`]);

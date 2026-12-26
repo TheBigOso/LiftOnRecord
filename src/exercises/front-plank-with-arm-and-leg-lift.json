@@ -11,14 +11,6 @@
       "Forearm plank with opposite arm and leg raise",
       "Two-point plank"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13322",
-      "title": "Front Plank with Arm and Leg Lift (male)",
-      "url": "https://gymvisual.com/videos/13322-front-plank-with-arm-and-leg-lift-male.html",
-      "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13322, Front Plank with Arm and Leg Lift (male), video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/13322-front-plank-with-arm-and-leg-lift-male.html"
-      },
       {
         "id": "ekstrom2007",
         "title": "Ekstrom, Donatelli and Carp 2007, electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 37(12):754-762; PubMed 18560185)",

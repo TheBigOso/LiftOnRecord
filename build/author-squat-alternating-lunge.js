@@ -1,4 +1,4 @@
-// Squat Alternating Lunge (GymVisual #20839; page not readable here, movement from the name and standard coaching):
+// Squat Alternating Lunge:
 // stand, squat and stand, step forward into a lunge with the right leg and push back, squat again, then lunge with the
 // left leg. Body weight, arms by the sides. Squat and forward-lunge solve copied from author-dumbbell-narrow-squat-lunge.js
 // (dumbbells removed; same narrow stance and timing); the left lunge is its mirror.

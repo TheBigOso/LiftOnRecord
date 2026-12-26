@@ -1,5 +1,5 @@
-// Bosu Ball Single Leg Good Morning (GymVisual #16138, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): standing on the left foot in the middle of a bosu ball (dome up,
+// Bosu Ball Single Leg Good Morning:
+// standing on the left foot in the middle of a bosu ball (dome up,
 // planted), knee soft, fingertips behind the head with the elbows wide, the right foot lifted just off the dome beside
 // the stance foot. Keeping the back flat, hinge forward from the hip until the trunk is about 60-70 degrees forward (the
 // hips travel back, the free leg hangs), then drive the hip forward to stand tall. Authored on the right free leg (left leg squats); the player mirrors.
@@ -10,7 +10,7 @@ const { L, H, G } = B7;
 const { r1 } = L;
 const ID = 'bosu-ball-single-leg-good-morning';
 const meta = G.meta({
-  id: ID, name: 'Bosu Ball Single Leg Good Morning', url: 'https://gymvisual.com/videos/16138-bosu-ball-single-leg-good-morning-male.html', refTitle: 'Bosu Ball Single Leg Good Morning',
+  id: ID, name: 'Bosu Ball Single Leg Good Morning', url: '', refTitle: 'Bosu Ball Single Leg Good Morning',
   aliases: ['Bosu single-leg hip hinge', 'One-leg good morning on a bosu', 'Unstable single-leg good morning'], bodyPart: 'Hips', secondary: ['Thighs', 'Back'], equipment: ['Bosu ball'],
   mechanics: 'Compound (hip hinge)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['hamstrings_l', 'glute_max_l'], synergist: ['spinal_extensors_r', 'spinal_extensors_l', 'adductors_l'], stabilizer: ['glute_med_l', 'core', 'calves_l', 'tibialis_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], lengthened: ['hamstrings_l'] },

@@ -1,4 +1,4 @@
-// Seated Leg Raise (GymVisual #4158; page not readable here, movement from the name and standard coaching). Sitting on the
+// Seated Leg Raise. Sitting on the
 // end of a flat bench (box prop), hands gripping the bench edges just behind the hips (planted contacts), trunk leaned
 // back; both legs straight and together, angled down past the bench end with the feet off the floor. Raise both straight
 // legs together to about level with the hips and a little above, pause, and lower them slowly back down without touching
@@ -11,7 +11,7 @@ const F = require('./families/b7-40');
 const P = require('./families/b8-64');
 const ID = 'seated-leg-raise';
 const meta = P.derive('elevanted-knee-tuck-v-tuck', ID, {
-  url: 'https://gymvisual.com/videos/4158-seated-leg-raise.html', name: 'Seated Leg Raise',
+  url: '', name: 'Seated Leg Raise',
   aliases: ['Bench seated leg raise', 'Seated straight-leg raise on a bench', 'Bench-end leg raise'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip flexion with the legs straight, trunk held leaning back)',
   cueText: { c1: 'Sit on the end of a bench, hands gripping the edges behind the hips, lean back; legs straight and together, feet off the floor.', c2: 'Brace and raise both straight legs together to hip height or a little above.', c3: 'Pause at the top, knees straight, toes pointed.', c4: 'Lower the legs slowly; stop before the feet touch the floor.', c5: 'Hold briefly with the feet off the floor, then repeat.' },

@@ -1,5 +1,5 @@
-// Band Split Squat with Horizontal Pallof Hold (GymVisual #8953; movement reference only, the page could not be read here,
-// so the movement follows the name and standard coaching): long split stance, right foot forward and flat, left heel up,
+// Band Split Squat with Horizontal Pallof Hold:
+// long split stance, right foot forward and flat, left heel up,
 // side-on to a rack upright with a band tied round it at about chest height on the athlete's right (the front-leg side).
 // Both hands hold the band handle together pressed straight out in front of the breastbone (Pallof hold, arms long). The
 // pelvis drops straight down until the front knee is about 90 degrees and the back knee is just above the floor, then

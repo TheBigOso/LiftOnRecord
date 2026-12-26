@@ -1,4 +1,4 @@
-// Dumbbell Powell Raise (GymVisual #22537; page not read, movement from the name). Authored on the right: lying on the
+// Dumbbell Powell Raise. Authored on the right: lying on the
 // left side along a flat bench (b6-06 sideLie raised onto the bench top, hips and knees slightly bent and stacked, the
 // bottom (left) arm under the head). The right arm, long with a soft fixed elbow and a neutral grip (thumb toward the
 // head), starts hanging in front of the chest below the bench top and sweeps up and back in the trunk's transverse plane

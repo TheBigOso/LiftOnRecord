@@ -1,4 +1,4 @@
-// Barbell Behind The Back Shrug (GymVisual #16040; page not readable here, movement from the name and standard coaching):
+// Barbell Behind The Back Shrug:
 // standing tall, feet hip width and planted (gear-g3-bars stance). A barbell held behind the body with an overhand grip
 // (palms facing back, 52 cm between the bar grips), arms straight and a little behind the trunk, the bar just behind the
 // buttocks and the top of the hamstrings. Lift the shoulders straight up toward the ears (the shoulder blades also draw

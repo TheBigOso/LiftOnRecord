@@ -1,5 +1,5 @@
-// Dumbbell Incline Single Arm Y Raise (GymVisual #17582; page not readable here, movement from the name and standard
-// coaching): adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down on the pad, chin just
+// Dumbbell Incline Single Arm Y Raise:
+// adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down on the pad, chin just
 // over the top, balls of the feet planted behind (the chest-supported row set-up). One light dumbbell in the right hand,
 // arm hanging straight down beside the pad, thumb forward; the left arm hangs still beside the pad. The straight right arm
 // (soft elbow) rises forward and up into a Y, about 45 degrees out from the line of the trunk, until it is in line with the

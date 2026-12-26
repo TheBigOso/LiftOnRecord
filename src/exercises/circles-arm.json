@@ -11,14 +11,6 @@
       "Standing arm circles",
       "Shoulder circles with straight arms"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "9277",
-      "title": "Circles Arm",
-      "url": "https://gymvisual.com/videos/9277-circles-arm-male.html",
-      "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (middle deltoids)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #9277, Circles Arm, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9277-circles-arm-male.html"
-      },
       {
         "id": "reinold2007",
         "title": "Reinold et al. 2007, electromyographic analysis of the supraspinatus and deltoid muscles during 3 common rehabilitation exercises (J Athl Train 42(4):464-469)",

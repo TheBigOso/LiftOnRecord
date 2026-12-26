@@ -1,4 +1,4 @@
-// Kneeling to Standing Squat (GymVisual #19487; page not readable here, movement from the name and standard coaching):
+// Kneeling to Standing Squat:
 // from tall kneeling on a mat (knees hip width, toes tucked: 'tuck' contacts, foot pitched 88 degrees about the toes) with
 // the arms reaching forward at shoulder height, the right foot steps forward to half-kneeling, the athlete drives up through
 // the front foot out of the split squat (the rear foot rolls from tucked toes onto its ball), steps the left foot up beside
@@ -67,7 +67,7 @@ const seq = [[0, 'kneel'], [0.8, 'kneel'], [1.02, 'r1lift'], [1.2, 'r15'], [1.38
 const keyframes = seq.map(([t, pose]) => ({ t, pose }));
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [{ id: 'mat', kind: 'mat', center: [-10, 0, 0], size: [180, 0.6, 62] }], contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // whole loop: floor, planted-contact slides (lunge report uses the family contacts; the tuck contacts are checked here)
 const rep = F.report(ex);
 let tuckSlide = 0, dorsiMax = -99, kneeFloorMin = 99;

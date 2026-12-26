@@ -1,5 +1,5 @@
-// Cross Mountain Climber Kick against Wall (GymVisual 20012, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching). Same standing incline plank and cross-body knee drive as the b7-39
+// Cross Mountain Climber Kick against Wall.
+// Same standing incline plank and cross-body knee drive as the b7-39
 // cross mountain climber against the wall, plus a kick: after the knee comes across toward the opposite elbow, the knee
 // straightens and the foot kicks out low across the body, then bends back and steps home. Standing incline plank: hands on a wall at about chest height, arms straight,
 // feet back so the body leans in one line (about 24 degrees from vertical). Drive the right knee up and across toward the

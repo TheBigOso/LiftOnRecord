@@ -1,4 +1,4 @@
-// Side Plank Hip Adduction (bent knee) (GymVisual #12541; page not readable here, movement from the name and standard coaching): the Copenhagen
+// Side Plank Hip Adduction (bent knee): the Copenhagen
 // adductor plank (short lever). Forearm side plank, right side down (the player mirrors), the top (left) leg up on a flat
 // bench: the inner knee and shin rest on the pad with the knee bent about 90 degrees. The top leg's adductors
 // hold the body up; the bottom (right) leg hangs toward the floor, then lifts up under the bench until it touches the

@@ -1,4 +1,4 @@
-// Cable Lateral Raise (GymVisual, Cable Lateral Raise; movement reference only): one-arm lateral raise from a low pulley
+// Cable Lateral Raise: one-arm lateral raise from a low pulley
 // on the opposite (left) side. Standing tall side-on to the stack, feet about hip width (planted leg contacts), knees
 // soft, left hand on the hip. The right hand holds a D-handle (cable attachment 'handle') in front of the hips, so the
 // cable crosses in front of the body; the arm rises out to the side to about shoulder height, finishing in the scapular

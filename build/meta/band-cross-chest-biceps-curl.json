@@ -7,14 +7,6 @@
    "Band cross-body hammer curl",
    "Band pinwheel curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9459",
-   "title": "Band Cross Chest Biceps Curl",
-   "url": "https://gymvisual.com/videos/9459-band-cross-chest-biceps-curl-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms (biceps, brachialis)",
   "secondaryBodyParts": [
@@ -134,11 +126,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9459, Band Cross Chest Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9459-band-cross-chest-biceps-curl-male.html"
-   },
    {
     "id": "marcolin2018",
     "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

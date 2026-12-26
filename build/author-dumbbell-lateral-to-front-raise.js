@@ -1,5 +1,5 @@
-// Dumbbell Lateral to Front Raise (GymVisual #11587; page not readable here, movement from the name and
-// standard coaching): standing tall, knees soft, dumbbells at the sides with palms in. The arms rise out to the sides (scapular
+// Dumbbell Lateral to Front Raise:
+// standing tall, knees soft, dumbbells at the sides with palms in. The arms rise out to the sides (scapular
 // plane) to shoulder height, sweep forward at that height until they are in front of the shoulders (palms down), lower in
 // front, then return to the sides. Bilateral. Family b8-21-arms.js raise (b3-shoulders armKeys).
 const { r1 } = require('./lib');

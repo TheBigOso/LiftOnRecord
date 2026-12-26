@@ -1,4 +1,4 @@
-// Cable Pendlay Row (GymVisual 23089; movement reference only, page not readable): a Pendlay-style row on a low pulley.
+// Cable Pendlay Row: a Pendlay-style row on a low pulley.
 // Feet hip width and planted, knees bent about 25 degrees, hip hinge with a flat back until the trunk is nearly level
 // (about 10-15 degrees above the floor), facing a low pulley well in front of the feet; a straight cable bar (cable
 // attachment 'bar'), overhand grip a little wider than the shoulders (58 cm between the grip points). From the arms long

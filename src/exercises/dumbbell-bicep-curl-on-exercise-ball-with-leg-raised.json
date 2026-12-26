@@ -20,14 +20,6 @@
       "Single-leg stability ball curl",
       "Swiss ball seated curl with leg extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3589",
-      "title": "Dumbbell Bicep Curl on Exercise Ball with Leg Raised (male)",
-      "url": "https://gymvisual.com/animated-gifs/3589-dumbbell-bicep-curl-on-exercise-ball-with-leg-raised.html",
-      "listing": "Animated GIF (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "equipment": [
       "Dumbbell",
       "Stability ball (55 cm)"
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3589, Dumbbell Bicep Curl on Exercise Ball with Leg Raised, animated gif (movement reference only)",
-        "url": "https://gymvisual.com/animated-gifs/3589-dumbbell-bicep-curl-on-exercise-ball-with-leg-raised.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

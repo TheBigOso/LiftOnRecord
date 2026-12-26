@@ -1,5 +1,5 @@
-// Resistance Band Bent Over Reverse Fly (GymVisual, Resistance Band Bent Over Reverse Fly; movement reference only, page
-// not readable): standing on the bands, feet about hip width (planted leg contacts), knees soft, hip hinge with a flat back
+// Resistance Band Bent Over Reverse Fly:
+// standing on the bands, feet about hip width (planted leg contacts), knees soft, hip hinge with a flat back
 // until the trunk is about 25 degrees above horizontal. One band per hand, each anchored under the ball of its own foot
 // (anchorJoint toe_r / toe_l); the hands hang under the shoulders, palms facing each other, elbows soft. The arms sweep out
 // to the sides with a fixed slight elbow bend until about level with the back, the shoulder blades squeezing, then lower

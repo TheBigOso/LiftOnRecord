@@ -12,14 +12,6 @@
       "Band squat rotation",
       "Squat to band twist"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12870",
-      "title": "Band Squat Twist",
-      "url": "https://gymvisual.com/videos/12870-band-squat-twist.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12870, Band Squat Twist, video (movement reference)",
-        "url": "https://gymvisual.com/videos/12870-band-squat-twist.html"
-      },
       {
         "id": "zawadka2020",
         "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

@@ -1,4 +1,4 @@
-// Lever Stack Seated Incline Single Arm Chest Press (GymVisual; movement reference only, the page could not be read): the
+// Machine Stack Seated Incline Single Arm Chest Press: the
 // selectorized incline press of author-lever-stack-seated-incline-chest-press.js (back pad reclined 35 degrees, horizontal
 // handles, weight stack) worked one arm at a time: the right hand presses its handle along the lever arc from beside the
 // upper chest up and forward to the arm extended; the left hand rests on the left thigh and the left lever stays on its
@@ -10,8 +10,8 @@ const C = require('./families/eq-cable');
 const G3 = require('./families/gear-g3m');
 const B7 = require('./families/b7-01');
 const meta = B7.metaFrom({
-  id: 'lever-stack-seated-incline-single-arm-chest-press', name: 'Lever Stack Seated Incline Single Arm Chest Press', base: 'lever-incline-hammer-chest-press',
-  url: 'https://gymvisual.com/videos/23276-lever-stack-seated-incline-single-arm-chest-press-male.html',
+  id: 'lever-stack-seated-incline-single-arm-chest-press', name: 'Machine Stack Seated Incline Single Arm Chest Press', base: 'lever-incline-hammer-chest-press',
+  url: '',
   aliases: ['Single-arm selectorized incline chest press', 'One-arm incline press machine', 'Unilateral incline chest press (weight stack)'],
   uni: true, addStab: ['obliques_r', 'obliques_l'], keepLeft: ['obliques_l'],
   set: {
@@ -47,4 +47,4 @@ const R = G3.arcPress(meta, {
   uni: (p) => { const q = clone(p); for (const j of ['shoulder', 'elbow', 'wrist']) q.ch[`${j}_l`] = clone(rest.ch[`${j}_l`]); return q; },
 });
 G3.kinPress(R, { grip: 'Right palm down on the handle; left hand on the left thigh', bottom: 'with the hand beside the upper chest', rows: { Incline: [`Back pad reclined ${R.M.P.back.angle}°`, 'Hand finishes above the shoulder'], 'Anti-rotation': ['Both shoulder blades on the pad', 'Trunk square, hips level'] } });
-console.log(G3.summary('Lever Stack Seated Incline Single Arm Chest Press', R));
+console.log(G3.summary('Machine Stack Seated Incline Single Arm Chest Press', R));

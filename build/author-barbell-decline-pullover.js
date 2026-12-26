@@ -1,4 +1,4 @@
-// Barbell Decline Pullover (GymVisual #005287; page not readable here, movement from the name and standard coaching):
+// Barbell Decline Pullover:
 // lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a light barbell held with
 // straight arms over the chest (overhand, grip points 42 cm apart). The bar travels in an arc over and past the head,
 // arms nearly straight (small fixed elbow bend), until the arms are about level with the floor, then back over the chest.

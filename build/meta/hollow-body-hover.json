@@ -7,14 +7,6 @@
    "Arms-forward hollow hold",
    "Hollow body hold, short lever"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18352",
-   "title": "Hollow Body Hover",
-   "url": "https://gymvisual.com/videos/18352-hollow-body-hover-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Hollow Body Hover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18352-hollow-body-hover-male.html"
-   },
    {
     "id": "drysdale2004",
     "title": "Drysdale, Earl and Hertel 2004, surface EMG of the abdominal muscles during pelvic-tilt and abdominal-hollowing exercises (J Athl Train 39(1):32-36)",

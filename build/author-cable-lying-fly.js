@@ -1,4 +1,4 @@
-// Cable Lying Fly (GymVisual 5017, Cable Lying Fly; movement reference only, page not readable): lying face up on a flat
+// Cable Lying Fly: lying face up on a flat
 // bench set midway between two low pulleys (tower_r on the right, tower_l on the left, each pulley near the floor beside
 // the bench at about chest level), buttocks on the seat end and the upper back and head on the pad, feet planted on the
 // floor (leg contacts). One D-handle in each hand, each on the cable from its own pulley; neutral grip (palms facing each

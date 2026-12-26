@@ -11,14 +11,6 @@
       "Front squat from the pins",
       "Dead-stop front squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8341",
-      "title": "Barbell Front Squat (from blocks)",
-      "url": "https://gymvisual.com/animated-gifs/8341-barbell-front-squat-from-blocks.html",
-      "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -190,11 +182,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #8341, Barbell Front Squat (from blocks), animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/8341-barbell-front-squat-from-blocks.html"
-      },
       {
         "id": "frontsquat2009",
         "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

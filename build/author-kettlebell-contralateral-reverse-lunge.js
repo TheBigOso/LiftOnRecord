@@ -1,5 +1,5 @@
-// Kettlebell Contralateral Reverse Lunge (GymVisual #18162; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): standing tall, one kettlebell held by the handle in the left
+// Kettlebell Contralateral Reverse Lunge:
+// standing tall, one kettlebell held by the handle in the left
 // hand at the side (contralateral: opposite the working front leg), the right arm hanging free. Step the left foot
 // straight back onto the ball of the foot and drop the back knee toward the floor, front (right) knee over the foot, then
 // drive through the front heel and step back in. The offset load makes the front hip's glute medius and the trunk work
@@ -9,7 +9,7 @@ const L = require('./lib');
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('bodyweight-rear-lunge', {
-  id: 'kettlebell-contralateral-reverse-lunge', name: 'Kettlebell Contralateral Reverse Lunge', url: 'https://gymvisual.com/videos/18162-kettlebell-contralateral-reverse-lunge-male.html',
+  id: 'kettlebell-contralateral-reverse-lunge', name: 'Kettlebell Contralateral Reverse Lunge', url: '',
   aliases: ['Kettlebell offset reverse lunge', 'Single kettlebell reverse lunge, opposite hand', 'Contralateral-loaded rear lunge'],
   exercise: { equipment: ['Kettlebell'], laterality: 'Unilateral (right front leg authored, bell in the left hand; switch sides)', authoredSide: 'right',
     muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'quads_l', 'glute_max_l'], stabilizer: ['glute_med_r', 'obliques_r', 'obliques_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_l', 'upper_traps_l'] } },

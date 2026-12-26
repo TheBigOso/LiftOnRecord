@@ -11,14 +11,6 @@
       "Dumbbell wide-stance squat (dumbbells at the shoulders)",
       "Wide squat with dumbbells"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16530",
-      "title": "Dumbbell Wide Squat",
-      "url": "https://gymvisual.com/videos/16530-dumbbell-wide-squat-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with a wide stance and toes turned out, a dumbbell held at each shoulder (the shoulder hold keeps the dumbbells clear of the thighs in the wide stance))",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, adductors)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16530, Dumbbell Wide Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16530-dumbbell-wide-squat-male.html"
-      },
       {
         "id": "paoli2009",
         "title": "Paoli, Marcolin and Petrone 2009, effect of stance width on EMG of eight thigh muscles during the back squat (J Strength Cond Res)",

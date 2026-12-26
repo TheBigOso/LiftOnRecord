@@ -1,4 +1,4 @@
-// Stick Standing Rear Delt Raise (GymVisual #20465; page not readable here, movement from the name and standard coaching):
+// Stick Standing Rear Delt Raise:
 // standing tall, feet hip width (planted), knees soft, a light stick (dowel) held behind the body in both hands, hands
 // about shoulder width, overhand (knuckles back, palms facing the body), arms long. Keeping the chest up and the elbows
 // soft and fixed, lift the stick back and up away from the buttocks (shoulder extension: rear deltoids, with the lats
@@ -10,7 +10,7 @@ const { V, r1, clone } = L;
 const B = require('./families/b7-31');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('stick-standing-front-raise', {
-  id: 'stick-standing-rear-delt-raise', name: 'Stick Standing Rear Delt Raise', url: 'https://gymvisual.com/videos/20465-stick-standing-rear-delt-raise-male.html',
+  id: 'stick-standing-rear-delt-raise', name: 'Stick Standing Rear Delt Raise', url: '',
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.6, to: 2.2, label: 'Stick lifts back' }],
   mechanics: 'Isolation (shoulder extension)', breathing: { pattern: 'Breathe out as the stick lifts back, breathe in as it lowers.', cadence: 'About 1.6 s up, short squeeze, about 2 s down' },
   rx: { reps: '12-15', progression: 'Add reps, then a pause at the top, then a light band', load: 'A light stick (warm-up, posture or technique work)' },

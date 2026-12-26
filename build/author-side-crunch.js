@@ -1,4 +1,4 @@
-// Side Crunch (GymVisual #070812). Authored on the right: lying on the left side on a mat, hips stacked, knees slightly
+// Side Crunch. Authored on the right: lying on the left side on a mat, hips stacked, knees slightly
 // bent, the top (right) leg resting on the bottom leg; fingertips of both hands behind the head, elbows wide. Side-bend the
 // trunk to lift both shoulders off the mat, bringing the top ribs toward the top hip (right obliques and quadratus
 // lumborum), squeeze, lower under control. The pelvis and legs stay still. The root is written with yaw -90 / roll +90 so

@@ -7,14 +7,6 @@
    "Standing band curl, upper arms at 45 degrees",
    "Band standing preacher-angle curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9458",
-   "title": "Band 45 degrees Biceps Curl",
-   "url": "https://gymvisual.com/videos/9458-band-45-degrees-biceps-curl-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms (biceps)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9458, Band 45 degrees Biceps Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9458-band-45-degrees-biceps-curl-male.html"
-   },
    {
     "id": "coratella2023",
     "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

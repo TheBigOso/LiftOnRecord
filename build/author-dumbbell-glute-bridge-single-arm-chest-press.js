@@ -1,5 +1,5 @@
-// Dumbbell Glute Bridge Single Arm Chest Press (GymVisual #18312, page not readable here: movement from the name and
-// standard coaching). Supine on a mat, knees bent, feet flat and hip width (planted leg contacts); one dumbbell in the right
+// Dumbbell Glute Bridge Single Arm Chest Press.
+// Supine on a mat, knees bent, feet flat and hip width (planted leg contacts); one dumbbell in the right
 // hand at the chest with the back of the upper arm on the floor (elbow about 45 degrees from the trunk, forearm vertical,
 // palm toward the feet); the free left arm rests on the floor about 40 degrees out from the side (planted hand contact).
 // Drive the hips up into a glute bridge until knees, hips and shoulders form one line; hold the bridge and press the
@@ -91,7 +91,7 @@ function spec(contra) {
   return {
     id: contra ? 'dumbbell-contralateral-glute-bridge-single-arm-chest-press' : 'dumbbell-glute-bridge-single-arm-chest-press',
     name: contra ? 'Dumbbell Contralateral Glute Bridge Single Arm Chest Press' : 'Dumbbell Glute Bridge Single Arm Chest Press',
-    url: contra ? 'https://gymvisual.com/videos/18313-dumbbell-contralateral-glute-bridge-single-arm-chest-press-male.html' : 'https://gymvisual.com/videos/18312-dumbbell-glute-bridge-single-arm-chest-press-male.html',
+    url: contra ? '' : '',
     aliases: contra ? ['Single-leg glute bridge with opposite-arm dumbbell press', 'Contralateral bridge floor press'] : ['Glute bridge one-arm dumbbell floor press', 'Bridge single-arm chest press'],
     bodyPart: 'Chest (pectoralis major)', secondary: ['Hips (glutes)', 'Upper arms (triceps)', 'Core (obliques)'], equipment: ['Dumbbell', 'Mat'],
     difficulty: contra ? 'Advanced' : 'Intermediate', mechanics: 'Compound (shoulder and elbow, with a hip extension hold)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

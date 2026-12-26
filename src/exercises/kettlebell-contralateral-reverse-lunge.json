@@ -11,14 +11,6 @@
       "Single kettlebell reverse lunge, opposite hand",
       "Contralateral-loaded rear lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18162",
-      "title": "Kettlebell Contralateral Reverse Lunge",
-      "url": "https://gymvisual.com/videos/18162-kettlebell-contralateral-reverse-lunge-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18162, Kettlebell Contralateral Reverse Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18162-kettlebell-contralateral-reverse-lunge-male.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

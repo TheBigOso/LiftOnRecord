@@ -1,4 +1,4 @@
-// Dumbbell Side Lying Lateral Raise (GymVisual #19485; page not read, movement from the name). Authored on the right:
+// Dumbbell Side Lying Lateral Raise. Authored on the right:
 // lying on the left side on a mat, hips and knees bent and stacked, the bottom (left) hand under the side of the head
 // (b6-06 sideLie, as the side-lying rear lateral raise). The right arm lies along the side, the dumbbell just above the
 // right hip with the palm toward the thigh (thumb forward). The straight arm (soft, fixed elbow) rises out and up in line

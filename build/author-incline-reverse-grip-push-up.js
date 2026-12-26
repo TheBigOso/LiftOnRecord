@@ -1,4 +1,4 @@
-// Incline Reverse Grip Push Up (GymVisual #22775; page not readable here, movement from the name and standard coaching):
+// Incline Reverse Grip Push Up:
 // hands on the edge of a 45 cm bench about shoulder width apart, turned around so the fingers point back toward the feet;
 // feet on the balls on the floor, body in one straight line. Lower the chest toward the bench with the elbows kept close
 // to the ribs and travelling straight back, then press up. Bilateral. Palms planted on the bench top (arm contacts,
@@ -12,7 +12,7 @@ const ID = 'incline-reverse-grip-push-up';
 const BENCH_H = 45, BENCH_W = 30, BENCH_L = 110, HAND_X = 28, EDGE_IN = 19;
 const bench = { id: 'bench', kind: 'bench', center: [HAND_X - EDGE_IN + BENCH_W / 2, 0, 0], size: [BENCH_W, BENCH_H, BENCH_L] };
 C.pushRun(ID, {
-  id: ID, name: 'Incline Reverse Grip Push Up', url: 'https://gymvisual.com/videos/22775-incline-reverse-grip-push-up.html',
+  id: ID, name: 'Incline Reverse Grip Push Up', url: '',
   aliases: ['Incline reverse-hand push-up', 'Bench reverse grip push-up', 'Incline fingers-back push-up'], bodyPart: 'Chest', secondary: ['Arms (triceps, biceps)', 'Shoulders (front deltoid)', 'Core'],
   equipment: ['Bench'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder flexion with the elbows tucked, elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', props: [bench],
   muscles: { target: F.both('pec', 'triceps'), synergist: F.both('ant_deltoid', 'biceps'), stabilizer: ['core', ...F.both('serratus', 'obliques', 'forearm_flexors', 'quads', 'glute_max')], lengthened: F.both('forearm_flexors') },

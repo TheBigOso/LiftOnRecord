@@ -1,4 +1,4 @@
-// Dumbbell Contralateral Forward Lunge (GymVisual #7916; page not read, movement from the name): stand tall with one
+// Dumbbell Contralateral Forward Lunge: stand tall with one
 // dumbbell hanging in the LEFT hand at the side (contralateral: opposite the working front leg), the right arm hanging
 // free; take a long step forward with the right foot, land heel first while the left heel rolls up onto the ball of the
 // foot, lower until the front knee is about 90 degrees and the back knee is just above the floor, push off the front foot
@@ -60,7 +60,7 @@ set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kn
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Dumbbell', 'setup', 'Hanging in the left hand at the side, palm in'); set('Dumbbell', 'peak', `Straight down; ${db.dbFloor} cm above the floor at the lowest, ≥${db.dbClear} cm from the legs (rig shapes)`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Dumbbell Contralateral Forward Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5) { console.error('FAIL: dumbbell passes through the legs or the floor'); process.exitCode = 1; }
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

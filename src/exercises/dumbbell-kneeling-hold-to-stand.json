@@ -11,14 +11,6 @@
       "Dumbbell kneeling to standing",
       "Goblet get-up from kneeling"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11217",
-      "title": "Dumbbell Kneeling Hold to Stand",
-      "url": "https://gymvisual.com/videos/11217-dumbbell-kneeling-hold-to-stand.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -162,13 +154,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11217, Dumbbell Kneeling Hold to Stand, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/11217-dumbbell-kneeling-hold-to-stand.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Kneel on a mat or folded towel to protect the knees.",

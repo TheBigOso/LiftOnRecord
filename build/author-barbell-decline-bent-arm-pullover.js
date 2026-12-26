@@ -1,5 +1,5 @@
-// Barbell Decline Bent Arm Pullover (GymVisual #22757; page not readable here, movement from the name and standard
-// coaching): lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a barbell held
+// Barbell Decline Bent Arm Pullover:
+// lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a barbell held
 // with an overhand grip (grip points 42 cm apart) above the lower face with the elbows bent about 90 degrees, upper arms
 // angled toward the feet. Keeping the elbows bent (opening only to about 75 degrees), the upper arms swing back over the
 // head until they are angled well past the head and the bar is behind and below the top of the head, then pull back over

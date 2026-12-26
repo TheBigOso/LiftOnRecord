@@ -1,4 +1,4 @@
-// Dumbbell Bent-Arm Pullover (GymVisual #432613): lying along a flat bench with the head at its end, glutes on the seat, feet
+// Dumbbell Bent-Arm Pullover: lying along a flat bench with the head at its end, glutes on the seat, feet
 // planted (leg contacts). One dumbbell held across the body above the face with both fists side by side on the handle
 // (overhand; the dumbbell is centred between the hands), elbows bent about 90 degrees, opening only to about 80. The upper
 // arms swing back past the head until they are about in line with the body, so the dumbbell drops behind the bench end

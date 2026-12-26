@@ -1,4 +1,4 @@
-// Dumbbell Front Plank Arm Raise (GymVisual #17595; page not readable here, movement from the name and standard coaching):
+// Dumbbell Front Plank Arm Raise:
 // high plank with each hand gripping a hex dumbbell resting on the floor under the shoulder, feet wider than the hips. Lift
 // the right dumbbell and raise it straight forward to about shoulder height (arm long, neutral grip, thumb up) while the left
 // hand presses its dumbbell into the floor, lower it back down, re-brace, then the left. The plank is held still; each hand

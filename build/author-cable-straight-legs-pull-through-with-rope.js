@@ -1,4 +1,4 @@
-// Cable Straight Legs Pull Through (with rope) (GymVisual 6330; movement reference only, page not readable): standing
+// Cable Straight Legs Pull Through (with rope): standing
 // facing away from a cable tower, feet wider than the hips with the toes turned out (planted leg contacts), the rope
 // attachment clipped to a low pulley behind and running back between the legs. Holding the rope ends with straight arms,
 // the athlete hinges at the hips with the knees almost straight (a stiff-legged pull-through), the hands drawn back
@@ -13,7 +13,7 @@ const B5 = require('./families/b5-bandcore');
 const K = require('./families/b7-06');
 const ID = 'cable-straight-legs-pull-through-with-rope';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Straight Legs Pull Through (with rope)', url: 'https://gymvisual.com/videos/6330-cable-straight-legs-pull-through-with-rope-female.html',
+  id: ID, name: 'Cable Straight Legs Pull Through (with rope)', url: '',
   aliases: ['Stiff-legged cable pull-through', 'Straight-leg rope pull-through', 'Cable pull-through, knees almost straight'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back (isometric)'], equipment: ['Cable machine (low pulley)', 'Rope attachment'],
   difficulty: 'Beginner', mechanics: 'Compound (hip hinge)', plane: 'Sagittal',
@@ -71,7 +71,7 @@ const ANCHOR_X = -95, ANCHOR_Y = env('AY', 22);
 const ANCHOR = [ANCHOR_X, ANCHOR_Y, 0];
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.props = [K.tower(ANCHOR, [-10, 0]), K.rope(ANCHOR)];
-{ const pk = require('./families/b6-08').measurePeak(ex), m = ex.checks.measure; m.min = Math.floor(pk - 6); m.max = Math.ceil(pk + 6); const fs = require('fs'), f = require('path').join(__dirname, `meta/${ID}.json`), mj = JSON.parse(fs.readFileSync(f, 'utf8')); mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(mj, null, 1)); }
+{ const pk = require('./families/b6-08').measurePeak(ex), m = ex.checks.measure; m.min = Math.floor(pk - 6); m.max = Math.ceil(pk + 6); const fs = require('fs'), f = require('path').join(__dirname, `meta/${ID}.json`), mj = JSON.parse(fs.readFileSync(f, 'utf8')); mj.checks.measure = { ...m }; fs.writeFileSync(f, JSON.stringify(require('./clean-meta')(mj), null, 1)); }
 const rep = K.check(ID, ex, { minLine: 0.5, width: true, skip: { rope: /^(hand|thumb|forearm)_|^(thigh|quad|adductor)_/ } });
 
 const W = (n) => L.fk(poses[n], F.contacts), Wb = W('bottom'), Wt = W('stand'), set = H.setKin(ex), g = (Wx) => EQ.barAt(Wx).c;

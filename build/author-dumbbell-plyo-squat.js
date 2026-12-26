@@ -1,4 +1,4 @@
-// Dumbbell Plyo Squat (GymVisual "Dumbbell Plyo Squat", movement reference only): a squat jump holding a light dumbbell in
+// Dumbbell Plyo Squat: a squat jump holding a light dumbbell in
 // each hand at the sides (neutral grip, arms long). Feet hip width; squat down to about 90-100 degrees of knee flexion,
 // short pause, then drive up hard: hips and knees extend, the feet roll up onto the balls and leave the floor; in the air
 // the legs are long with the toes pointing down; land on the balls of the feet, roll down to the heels and absorb into a
@@ -54,7 +54,7 @@ const keys = [
 const { poses, keyframes, err } = P.chain(F, keys);
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.props = [P.B.heldProp('r', 'handle', SIZE), P.B.heldProp('l', 'handle', SIZE)];
-ex.exercise.reference.note = G.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = P.B.sweep(ex, { held });
 const lr = F.report(ex), jump = P.jumps(ex), lim = G.limits(ex);

@@ -1,4 +1,4 @@
-// Cable 45 degrees Reverse Grip Reverse Fly (GymVisual #21716, movement reference only; the page could not be read): bent over to about 45
+// Cable 45 degrees Reverse Grip Reverse Fly: bent over to about 45
 // degrees (trunk above horizontal) with a flat back between two cable towers with low pulleys, knees soft (planted leg
 // contacts). Bilateral, reverse grip (palms facing forward, toward the head, through the whole arc). The cables come from the opposite low pulleys and cross in front of the shins.
 // From the arms hanging under the shoulders, sweep out to the sides with a soft fixed elbow until about level with
@@ -7,7 +7,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-45-degrees-reverse-grip-reverse-fly';
 const meta = M.meta({
-  id: ID, name: 'Cable 45 degrees Reverse Grip Reverse Fly', url: 'https://gymvisual.com/videos/21716-cable-45-degrees-reverse-grip-reverse-fly-male.html',
+  id: ID, name: 'Cable 45 degrees Reverse Grip Reverse Fly', url: '',
   aliases: ["Bent-over cable reverse fly, underhand grip", "Supinated cable rear delt fly (45 degrees)", "Reverse-grip low-pulley rear delt fly"], bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)', 'Rotator cuff', 'Lower back (isometric)'], equipment: ['Cable machine (two low pulleys)', 'D-handle x2'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder horizontal abduction)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: ['post_deltoid_r', 'post_deltoid_l'], synergist: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'infraspinatus_r', 'infraspinatus_l', 'lat_deltoid_r', 'lat_deltoid_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'hamstrings_r', 'hamstrings_l', 'glute_max_r', 'glute_max_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['pec_r', 'pec_l'] },

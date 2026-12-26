@@ -1,8 +1,8 @@
-// Dumbbell One Arm Prone Hammer Curl (GymVisual #3603, page not readable here: movement from the name and standard coaching).
+// Dumbbell One Arm Prone Hammer Curl.
 // Authored chest-down on a 45-degree incline bench, the right arm hangs straight down with a neutral grip (thumb forward); the forearm curls about the elbow, thumb leading, while the upper arm stays vertical. The free arm hangs still. Authored on the right; the player mirrors. Built with the b8-44 one-arm chest-on-pad curl builder.
 const B = require('./families/b8-44');
 const meta = B.meta({
-  id: 'dumbbell-one-arm-prone-hammer-curl', name: 'Dumbbell One Arm Prone Hammer Curl', url: 'https://gymvisual.com/animated-gifs/3603-dumbbell-one-arm-prone-hammer-curl.html',
+  id: 'dumbbell-one-arm-prone-hammer-curl', name: 'Dumbbell One Arm Prone Hammer Curl', url: '',
   aliases: ["One-arm prone incline hammer curl","Single-arm chest-supported hammer curl","One-arm prone neutral-grip curl"],
   bodyPart: 'Upper arms (brachialis, biceps)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell', 'Adjustable bench (45 degrees)'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

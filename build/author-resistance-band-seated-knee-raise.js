@@ -1,5 +1,5 @@
-// Resistance Band Seated Knee Raise (GymVisual #23460; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): seated tall on the end of a flat bench, hands on the bench behind the
+// Resistance Band Seated Knee Raise:
+// seated tall on the end of a flat bench, hands on the bench behind the
 // hips (planted), a mini band looped around both ankles, left foot flat on the floor (planted). The right knee lifts toward
 // the chest (hip flexion, knee kept bent) against the band, the foot leaving the floor, pauses, and lowers slowly until the
 // foot nearly touches the floor. The trunk stays tall. Authored on the right (the player mirrors).
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-seated-knee-raise', name: 'Resistance Band Seated Knee Raise', url: 'https://gymvisual.com/videos/23460-resistance-band-seated-knee-raise-female.html',
+  id: 'resistance-band-seated-knee-raise', name: 'Resistance Band Seated Knee Raise', url: '',
   aliases: ['Banded seated knee lift', 'Seated hip flexion with mini band', 'Mini band seated march'], bodyPart: 'Hips (hip flexors)', secondary: ['Core'], equipment: ['Resistance band (mini loop around the ankles)', 'Flat bench'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['glute_max_r'] },

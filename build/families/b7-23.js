@@ -1,5 +1,5 @@
 // Batch 7 package b7-23 (mostly body-weight back and shoulder-blade work). Shared helpers for the b7-23 authors:
-//   meta(spec)          full build/meta/<id>.json from a compact spec (g3-meta.js build), GymVisual reference filled in
+//   meta(spec)          full build/meta/<id>.json from a compact spec (g3-meta.js build), movement reference reference filled in
 //   dirB(e, pl)         unit direction in the trunk frame: e = degrees from straight down the trunk (toward the feet),
 //                       pl = 0 out to the side, 90 forward out of the chest, -90 back; the trunk frame is the spine_t6
 //                       frame (x out of the chest, y up the spine, z to the right), so the same numbers work standing,
@@ -18,7 +18,7 @@ const CA = require('./core-a');
 const P = require('./prone');
 
 const D2R = Math.PI / 180;
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 const REF = {
   'bent-over-shoulder-pendulum': [24723, 'Bent Over Shoulder Pendulum'], 'inverted-row-under-table': [19373, 'Inverted Row under Table'],
   'lying-prone-y-to-t-to-w': [19506, 'Lying Prone Y to T to W'], 'standing-archer-alternate-arm-row': [21225, 'Standing Archer Alternate Arm Row'],
@@ -35,11 +35,11 @@ const REF = {
 // spec as g3-meta.js build() without `ref`; writes build/meta/<id>.json and returns the meta object
 function meta(spec) {
   const [num, title] = REF[spec.id];
-  const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [String(num), `https://gymvisual.com/videos/${num}-${spec.id}-male.html`, title, false] });
+  const s = Object.assign({ difficulty: 'Beginner', equipment: ['Body weight'], camera: 'threeQuarter' }, spec, { ref: [String(num), '', title, false] });
   const m = G3M.write(s);
-  m.exercise.reference.listing = 'Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)';
+
   if (spec.props) m.props = spec.props;
-  fs.writeFileSync(require('path').join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(require('path').join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 
@@ -115,7 +115,7 @@ function drill(m, spec) {
   CA.guard(id, rep, bad.concat(spec.extra ? spec.extra(ex, rep) : []));
   return { ex, poses, rep };
 }
-const write = (ex, label) => { ex.exercise.reference.note = NOTE; const f = L.write(ex); console.log(`${label || ex.exercise.name}: wrote ${f}`); return f; };
+const write = (ex, label) => { const f = L.write(ex); console.log(`${label || ex.exercise.name}: wrote ${f}`); return f; };
 const setKin = (ex) => H.setKin(ex);
 
 /* ---------------- bodies ---------------- */

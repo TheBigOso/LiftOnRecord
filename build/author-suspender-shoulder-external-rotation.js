@@ -1,5 +1,5 @@
-// Suspender Shoulder External Rotation (GymVisual #2556; page not readable here, movement from the name and standard
-// coaching): two suspension straps hang from close anchors on a pull-up bar; the athlete leans back with the body straight
+// Suspender Shoulder External Rotation:
+// two suspension straps hang from close anchors on a pull-up bar; the athlete leans back with the body straight
 // from heels to head, heels planted, a handle in each hand (overhand). The upper arms are held out to the sides at shoulder
 // height with the elbows bent about 90 degrees and the forearms pointing at the anchors. Keeping the elbows high and bent,
 // rotate the upper arms back so the hands swing up beside the head (a "goal post"); the body rises about the heels;
@@ -13,7 +13,7 @@ const ID = 'suspender-shoulder-external-rotation', ENV = (k, d) => +(process.env
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Shoulder External Rotation', url: 'https://gymvisual.com/animated-gifs/2556-suspender-shoulder-external-rotation.html', refTitle: 'Suspender Shoulder External Rotation',
+  id: ID, name: 'Suspender Shoulder External Rotation', url: '', refTitle: 'Suspender Shoulder External Rotation',
   aliases: ['Suspension external rotation', 'TRX goal post rotation', 'Suspension 90/90 external rotation'], bodyPart: 'Back (rotator cuff)', secondary: ['Rear shoulders', 'Upper back', 'Core'],
   equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'], mechanics: 'Isolation (shoulder external rotation at 90 degrees of abduction)', plane: 'Transverse',
   labels: ['Elbows out, forearms forward', 'Rotate back', 'Goal post', 'Rotate forward', 'Elbows out'], phaseIds: ['setup', 'rotate', 'top', 'return', 'reset'],

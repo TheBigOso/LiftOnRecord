@@ -10,14 +10,6 @@
       "Side step-up",
       "Lateral box step-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "515412",
-      "title": "Lateral Step-up",
-      "url": "https://gymvisual.com/videos/11876-lateral-step-up.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #515412, Lateral Step-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11876-lateral-step-up.html"
-      },
       {
         "id": "worrell1998",
         "title": "Worrell, Crisp & LaRosa 1998, electromyographic reliability and analysis of selected lower extremity muscles during lateral step-up conditions (J Athl Train 33(2):156-162; PMC1320404)",

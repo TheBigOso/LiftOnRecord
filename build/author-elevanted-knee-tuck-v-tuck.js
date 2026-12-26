@@ -1,5 +1,5 @@
-// Elevanted Knee Tuck V Tuck (GymVisual 17788; title spelled as in the catalog, "elevated"; movement reference only, the
-// page could not be read, so the movement is read from the name as a knee tuck to V extension seated on a raised surface).
+// Elevanted Knee Tuck V Tuck.
+// 
 // Sitting on the end of a flat bench (box prop), hands on the bench edges just behind the hips (planted contacts), trunk
 // leaned back; the legs start long and raised in a V. Draw the knees in to the chest while the chest comes up a little to
 // meet them, then push the legs back out long into the V. The feet never touch the floor. Seated lean-back body from the

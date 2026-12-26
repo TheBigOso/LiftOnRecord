@@ -1,5 +1,5 @@
-// Dumbbell Seated Shoulder Press, parallel grip (GymVisual #13767; page not readable here, movement from the name and
-// standard coaching): seated on the adjustable bench with the back pad at 85 degrees, back and buttocks on the pad, feet
+// Dumbbell Seated Shoulder Press, parallel grip:
+// seated on the adjustable bench with the back pad at 85 degrees, back and buttocks on the pad, feet
 // flat. Dumbbells at the front of the shoulders with the palms facing each other and the elbows forward (about 60
 // degrees in front of the frontal plane); press straight up to nearly straight arms and lower in about 2 s. Bilateral.
 // Family b8-21-arms.js press (b4-shoulders2 pressKeys on the b3-shoulders seated base).

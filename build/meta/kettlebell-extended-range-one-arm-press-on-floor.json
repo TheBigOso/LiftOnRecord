@@ -7,14 +7,6 @@
    "One-arm KB floor press plus",
    "Single-arm kettlebell floor press, extended range"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2029",
-   "title": "Kettlebell Extended Range One Arm Press on Floor",
-   "url": "https://gymvisual.com/animated-gifs/2029-kettlebell-extended-range-one-arm-press-on-floor.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -172,11 +164,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2029, Kettlebell Extended Range One Arm Press on Floor, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2029-kettlebell-extended-range-one-arm-press-on-floor.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken and Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

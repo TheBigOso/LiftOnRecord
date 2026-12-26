@@ -1,5 +1,5 @@
-// Kettlebell One Legged Deadlift (GymVisual #7254; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing on the right leg with a soft knee, one kettlebell in the left
+// Kettlebell One Legged Deadlift:
+// standing on the right leg with a soft knee, one kettlebell in the left
 // hand (contralateral load). Hinge at the right hip: the chest goes down as the free left leg reaches back in line with the
 // trunk, the bell hanging under the shoulder toward the floor, until the trunk is about level; hips square. Drive the right
 // hip forward to stand tall and bring the free leg back under the body. Right foot planted, left foot off the floor the

@@ -1,6 +1,6 @@
 // Batch 8, package b8-43 (dumbbell shoulder / chest / arm work, dumbbell clean and jerk family, stability-ball work).
 // Shared helpers for the package's authors:
-//  - meta(spec): b7-13 meta generator (GymVisual page not readable here; dumbbell safety lines).
+//  - meta(spec): b7-13 meta generator.
 //  - armSeq(base, list, guess): right-arm keys solved in order (one continuous branch), each from a wish
 //    (W, Sh) -> { wrist, elbow?, hint?, palm?, thumb?, wPalm?, wElbow?, wristFlex? } in world cm.
 //  - bi / alt / one: compose bilateral (mirrored), alternating (right key + left key) and one-arm (free left arm) poses.

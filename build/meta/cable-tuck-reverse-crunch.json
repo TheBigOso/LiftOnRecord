@@ -7,14 +7,6 @@
    "Lying cable knee tuck with hip curl",
    "Ankle-strap cable reverse crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2890",
-   "title": "Cable Tuck Reverse Crunch",
-   "url": "https://gymvisual.com/videos/2890-cable-tuck-reverse-crunch.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2890, Cable Tuck Reverse Crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/2890-cable-tuck-reverse-crunch.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

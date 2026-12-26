@@ -6,7 +6,7 @@ const ILLU = 'Muscle glow colours and activation curves are illustrative, not me
 
 const SPECS = {
   'dumbbell-single-arm-shrug': ['dumbbell-shrug', {
-    url: 'https://gymvisual.com/videos/23868-dumbbell-single-arm-shrug-male.html', name: 'Dumbbell Single Arm Shrug',
+    url: '', name: 'Dumbbell Single Arm Shrug',
     aliases: ['One-arm dumbbell shrug', 'Unilateral dumbbell shrug', 'Single-arm DB shrug'],
     laterality: 'Unilateral', authoredSide: 'right',
     muscles: { target: ['upper_traps_r'], synergist: ['rhomboids_midtrap_r'], stabilizer: ['forearm_flexors_r', 'core', 'upper_traps_l'] },
@@ -24,7 +24,7 @@ const SPECS = {
     ],
   }],
   'dumbbell-kroc-row': ['one-arm-dumbbell-row', {
-    url: 'https://gymvisual.com/videos/22536-dumbbell-kroc-row-male.html', name: 'Dumbbell Kroc Row',
+    url: '', name: 'Dumbbell Kroc Row',
     aliases: ['Kroc row', 'Heavy one-arm dumbbell row', 'Staggered-stance dumbbell row'],
     equipment: ['Dumbbell', 'Box or low bench (hand support)'], difficulty: 'Advanced',
     muscles: { target: ['lats_r', 'rhomboids_midtrap_r'], synergist: ['post_deltoid_r', 'biceps_r', 'forearm_flexors_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l', 'triceps_l'] },
@@ -44,7 +44,7 @@ const SPECS = {
     top: { checks: { stillJoints: ['ankle_r', 'ankle_l', 'pelvis', 'wrist_l'], plantedContacts: ['leg_r', 'leg_l'], floorTolerance: 0.5, measure: { name: 'trunkFlexion', min: 50, max: 75 } } },
   }],
   'dumbbell-bent-over-scapula-row': ['dumbbell-bent-over-row', {
-    url: 'https://gymvisual.com/videos/15375-dumbbell-bent-over-scapula-row-male.html', name: 'Dumbbell Bent Over Scapula Row',
+    url: '', name: 'Dumbbell Bent Over Scapula Row',
     aliases: ['Bent-over scapular retraction', 'Dumbbell scap row', 'Straight-arm scapula row'],
     mechanics: 'Isolation (scapular retraction)', difficulty: 'Beginner',
     muscles: { target: ['rhomboids_midtrap*'], synergist: ['upper_traps*', 'post_deltoid*'], stabilizer: ['spinal_extensors*', 'hamstrings*', 'glute_max*', 'forearm_flexors*', 'core'] },
@@ -64,7 +64,7 @@ const SPECS = {
     prescription: { sets: '2-3', reps: '12-15', tempo: '1-0.5-2 (squeeze, hold, release)', load: 'Light to moderate dumbbells; the range is small, so choose a load you can control', frequency: '2-3 times a week', progression: 'Longer holds, then more load' },
   }],
   'dumbbell-unilateral-scapula-raise': ['dumbbell-lying-rear-delt-row', {
-    url: 'https://gymvisual.com/videos/15354-dumbbell-unilateral-scapula-raise-male.html', name: 'Dumbbell Unilateral Scapula Raise',
+    url: '', name: 'Dumbbell Unilateral Scapula Raise',
     aliases: ['Prone one-arm scapular retraction', 'Dumbbell single-arm scap raise', 'Prone scapula raise'],
     mechanics: 'Isolation (scapular retraction)', difficulty: 'Beginner', laterality: 'Unilateral', authoredSide: 'right',
     muscles: { target: ['rhomboids_midtrap_r'], synergist: ['upper_traps_r', 'post_deltoid_r'], stabilizer: ['forearm_flexors_r', 'core'] },
@@ -92,7 +92,7 @@ const SPECS = {
     prescription: { sets: '2-3', reps: '12-15 each side', tempo: '1-0.5-2 (raise, hold, lower)', load: 'Light to moderate dumbbell; control the small range', frequency: '2-3 times a week', progression: 'Longer holds, then more load' },
   }],
   'dumbbell-bent-over-external-rotation': ['dumbbell-standing-external-rotation', {
-    url: 'https://gymvisual.com/videos/21520-dumbbell-bent-over-external-rotation-male.html', name: 'Dumbbell Bent Over External Rotation',
+    url: '', name: 'Dumbbell Bent Over External Rotation',
     aliases: ['Bent-over dumbbell external rotation', 'Bent-over 90/90 external rotation', 'Hinged dumbbell rotator cuff rotation'],
     laterality: 'Unilateral', authoredSide: 'right', equipment: ['Dumbbell'],
     muscles: { target: ['infraspinatus_r'], synergist: ['post_deltoid_r', 'rhomboids_midtrap_r'], stabilizer: ['lat_deltoid_r', 'upper_traps_r', 'spinal_extensors*', 'hamstrings*', 'core', 'forearm_extensors_r'] },
@@ -113,7 +113,7 @@ const SPECS = {
     top: { checks: { stillJoints: ['ankle_r', 'ankle_l', 'pelvis', 'wrist_l'], plantedContacts: ['leg_r', 'leg_l'], floorTolerance: 0.5, measure: { name: 'trunkFlexion', min: 60, max: 80 } } },
   }],
   'dumbbell-incline-pullover': ['dumbbell-pullover', {
-    url: 'https://gymvisual.com/videos/19225-dumbbell-incline-pullover-male.html', name: 'Dumbbell Incline Pullover',
+    url: '', name: 'Dumbbell Incline Pullover',
     aliases: ['Incline bench dumbbell pullover', 'Incline DB pullover', 'Low-incline pullover'],
     equipment: ['Dumbbell', 'Adjustable bench (low incline)'],
     cues: [
@@ -130,14 +130,14 @@ const SPECS = {
     ],
   }],
   'barbell-incline-shoulders-press-inside-squat-cage': ['barbell-incline-shoulders-press', {
-    url: 'https://gymvisual.com/videos/16999-barbell-incline-shoulders-press-inside-squat-cage-male.html', name: 'Barbell Incline Shoulders Press (inside squat cage)',
+    url: '', name: 'Barbell Incline Shoulders Press (inside squat cage)',
     aliases: ['High-incline barbell press in a power rack', 'Cage incline shoulder press', 'Rack high-incline barbell press'],
     equipment: ['Barbell', 'Adjustable bench', 'Squat cage (power rack) with safeties'],
     cueText: { c1: 'Set the bench at about 60 degrees inside the cage, J-hooks on the rear uprights at about straight-arm height and the safeties just below the bottom position. Buttocks back in the seat, head and upper back on the pad, feet planted; overhand grip a little wider than the shoulders, unrack to straight arms over the shoulders.' },
     addMistake: [{ id: 'm5', mistake: 'Safeties set too low (or not at all)', fix: 'Set them a few cm below the bar at the top of the chest so a failed rep rests on them.' }],
   }],
   'barbell-dimel-deadlift': ['barbell-stiff-legged-deadlift', {
-    url: 'https://gymvisual.com/videos/17140-barbell-dimel-deadlift-male.html', name: 'Barbell Dimel Deadlift',
+    url: '', name: 'Barbell Dimel Deadlift',
     aliases: ['Dimel deadlift', 'Barbell Dimel', 'Speed partial Romanian deadlift'],
     retime: { setup: [0, 0.5], lower: [0.5, 1.3], bottom: [1.3, 1.4], rise: [1.4, 1.9], reset: [1.9, 2.6] },
     kinNorm: {
@@ -162,7 +162,7 @@ const SPECS = {
     prescription: { frequency: '1-2 times a week', rest: '1.5-2 minutes between sets', sets: '2-4', reps: '15-20, fast', tempo: 'About 0.8 s down, no pause, 0.5 s up', load: 'Light to moderate barbell (well under your Romanian deadlift load); keep every rep fast and flat-backed.', progression: 'Add reps, then 2.5 kg.' },
   }],
   'barbell-hang-clean-high-pull': ['barbell-hang-power-clean', {
-    url: 'https://gymvisual.com/videos/22148-barbell-hang-clean-high-pull-male.html', name: 'Barbell Hang Clean High Pull',
+    url: '', name: 'Barbell Hang Clean High Pull',
     aliases: ['Hang clean high pull', 'Barbell hang high pull', 'Clean-grip hang high pull'],
     retime: { setup: [0, 0.6], dip: [0.6, 1.3], clean: [1.3, 1.75], stand: [1.75, 2.35], lower: [2.35, 3.9] },
     kinematics: [
@@ -186,7 +186,7 @@ const SPECS = {
     ],
   }],
   'barbell-shoulder-grip-upright-row': ['dumbbell-upright-row', {
-    url: 'https://gymvisual.com/animated-gifs/14124-barbell-shoulder-grip-upright-row-male.html', name: 'Barbell Shoulder Grip Upright Row',
+    url: '', name: 'Barbell Shoulder Grip Upright Row',
     aliases: ['Shoulder-width barbell upright row', 'Barbell upright row (shoulder-width grip)', 'Medium-grip upright row'],
     equipment: ['Barbell'],
     cueText: {
@@ -198,7 +198,7 @@ const SPECS = {
     },
   }],
   'landmine-kneeling-180s': ['landmine-180', {
-    url: 'https://gymvisual.com/videos/24228-landmine-kneeling-180s-male.html', name: 'Landmine Kneeling 180s',
+    url: '', name: 'Landmine Kneeling 180s',
     aliases: ['Kneeling landmine 180', 'Tall-kneeling landmine rainbow', 'Kneeling landmine rotation'],
     equipment: ['Landmine (barbell in a floor pivot)', 'Weight plate', 'Mat or pad (knees)'],
     cueText: {
@@ -216,7 +216,7 @@ const SPECS = {
     top: { checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'trunkFlexion', min: 0, max: 35 }, floorTolerance: 0.5 } },
   }],
   'landmine-shoulder-to-shoulder-press': ['landmine-180', {
-    url: 'https://gymvisual.com/videos/16519-landmine-shoulder-to-shoulder-press-male.html', name: 'Landmine Shoulder To Shoulder Press',
+    url: '', name: 'Landmine Shoulder To Shoulder Press',
     aliases: ['Landmine rainbow press', 'Landmine shoulder-to-shoulder', 'Two-hand landmine arc press'],
     bodyPart: 'Shoulders', secondaryBodyParts: ['Arms (triceps)', 'Core (obliques)', 'Chest (upper)'],
     mechanics: 'Compound (shoulder and elbow, with trunk rotation)',
@@ -244,7 +244,7 @@ const SPECS = {
     prescription: { sets: '2-4', reps: '6-10 each side (alternating)', tempo: '1-0-1-0', frequency: '1-2 times a week', load: 'User-chosen plate on the sleeve; leave 2-3 reps in reserve.', progression: 'Add reps, then a heavier plate.' },
   }],
   'ez-bar-california-skullcrusher': ['barbell-jm-bench-press', {
-    url: 'https://gymvisual.com/animated-gifs/10182-ez-bar-california-skullcrusher-male.html', name: 'EZ Bar California Skullcrusher',
+    url: '', name: 'EZ Bar California Skullcrusher',
     aliases: ['California skull crusher', 'EZ bar California press', 'EZ bar JM-style skull crusher'],
     equipment: ['EZ curl bar', 'Flat bench'],
     cueText: {
@@ -255,7 +255,7 @@ const SPECS = {
     kinNorm: { 'Grip width': 'Close grip on the inner cambers of an EZ bar; the camber puts the wrists in a semi-pronated position, and narrow grips raised triceps activity (Saeterbakken 2021)' },
   }],
   'barbell-zercher-bulgarian-split-squat': ['dumbbell-bulgarian-split-squat', {
-    url: 'https://gymvisual.com/videos/18135-barbell-zercher-bulgarian-split-squat-male.html', name: 'Barbell Zercher Bulgarian Split Squat',
+    url: '', name: 'Barbell Zercher Bulgarian Split Squat',
     aliases: ['Zercher Bulgarian split squat', 'Zercher rear-foot-elevated split squat', 'Barbell Zercher RFESS'],
     equipment: ['Barbell', 'Flat bench'], difficulty: 'Advanced',
     muscles: { target: ['quads*', 'glute_max*'], synergist: ['hamstrings*', 'adductors*', 'calves*', 'biceps*'], stabilizer: ['glute_med*', 'core', 'spinal_extensors*', 'hip_flexors*', 'upper_traps*', 'rhomboids_midtrap*'] },
@@ -267,7 +267,7 @@ const SPECS = {
     addKin: { measure: 'Zercher hold', setup: '', peak: '', norm: 'Bar in the elbow crooks, elbows bent, hands clasped in front of the chest (common coaching; clinical opinion)', sources: [] },
   }],
   'trap-bar-overhead-press': ['standing-dumbbell-overhead-press', {
-    url: 'https://gymvisual.com/videos/17674-trap-bar-overhead-press-male.html', name: 'Trap Bar Overhead Press',
+    url: '', name: 'Trap Bar Overhead Press',
     aliases: ['Hex bar overhead press', 'Trap bar shoulder press', 'Neutral-grip trap bar press'],
     equipment: ['Trap (hex) bar'],
     labels: { setup: 'Handles at the shoulders', reset: 'Brace at the shoulders' },
@@ -281,7 +281,7 @@ const SPECS = {
     addMistake: [{ id: 'm5', mistake: 'Letting one end of the frame tip', fix: 'Press evenly with both hands and keep the bar level; go lighter until it is steady.' }],
   }],
   'barbell-lying-biceps-curl': ['dumbbell-lying-biceps-curl', {
-    url: 'https://gymvisual.com/videos/22098-barbell-lying-biceps-curl-male.html', name: 'Barbell Lying Biceps Curl',
+    url: '', name: 'Barbell Lying Biceps Curl',
     aliases: ['Floor barbell curl', 'Supine barbell curl', 'Lying floor curl'],
     equipment: ['Barbell', 'Mat'],
     labels: { setup: 'On the back, bar over the hips' },

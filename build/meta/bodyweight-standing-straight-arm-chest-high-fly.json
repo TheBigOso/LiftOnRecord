@@ -7,14 +7,6 @@
    "Incline air fly",
    "Upper chest air fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19368",
-   "title": "Bodyweight Standing Straight Arm Chest High Fly",
-   "url": "https://gymvisual.com/videos/19368-bodyweight-standing-straight-arm-chest-high-fly-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19368, Bodyweight Standing Straight Arm Chest High Fly, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19368-bodyweight-standing-straight-arm-chest-high-fly-male.html"
-   },
    {
     "id": "rodriguez2020",
     "title": "Rodríguez-Ridao, Antequera-Vique, Martín-Fuentes and Muyor 2020, effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid and triceps brachii during the bench press exercise (Int J Environ Res Public Health 17(19):7339; PMC7579505)",

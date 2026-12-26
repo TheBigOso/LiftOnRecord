@@ -1,4 +1,4 @@
-// High Plank Shoulder Tap (GymVisual #18781; page not readable here, movement from the name and standard coaching): high
+// High Plank Shoulder Tap: high
 // plank on the balls of the feet (feet a little wider than hip width), hands under the shoulders, body in one line. The
 // body shifts slightly onto the left hand, the right hand lifts and touches the top of the left shoulder, then plants
 // again; then the left hand taps the right shoulder (exact mirror). Hips stay level. Built on b8-27 plankTaps

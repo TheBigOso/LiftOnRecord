@@ -1,5 +1,5 @@
-// Single Leg Glute Bridge with Knee to Chest (GymVisual #10882; page not readable here, movement from the name and
-// standard coaching): supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), the left
+// Single Leg Glute Bridge with Knee to Chest:
+// supine on a mat, right knee bent about 90 degrees with the foot flat (planted leg contact), the left
 // knee pulled to the chest and hugged with both hands on the front of the shin. Holding the knee in (which keeps the
 // pelvis from tilting forward and the low back from arching), press through the right heel and lift the hips, squeeze,
 // lower. Authored on the right (working) leg. Bridge solve: b6-14 makeBridge; the hugged leg is FK, fixed to the pelvis;
@@ -9,7 +9,7 @@ const { L, H, X, r1, deg } = B;
 const G = require('./families/gear-g3attach');
 
 const meta = B.bm({
-  id: 'single-leg-glute-bridge-with-knee-to-chest', name: 'Single Leg Glute Bridge with Knee to Chest', url: 'https://gymvisual.com/videos/10882-single-leg-glute-bridge-with-knee-to-chest.html',
+  id: 'single-leg-glute-bridge-with-knee-to-chest', name: 'Single Leg Glute Bridge with Knee to Chest', url: '',
   aliases: ['Single-leg bridge, knee hugged', 'Knee-hug single-leg glute bridge', 'One-leg hip bridge with knee to chest'],
   difficulty: 'Intermediate', mechanics: 'Isolation (hip extension), single leg', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r'], stabilizer: ['core', 'obliques*', 'hip_flexors_l', 'biceps*'], lengthened: ['hip_flexors_r'] },

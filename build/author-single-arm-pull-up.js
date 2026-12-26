@@ -1,4 +1,4 @@
-// Single Arm Pull-up (GymVisual #17161; page not readable here, movement from the name and standard coaching): one-arm
+// Single Arm Pull-up: one-arm
 // pull-up on a free-standing pull-up bar. The right hand grips the bar overhand near the middle; the left arm is free,
 // held a little out to the side for balance. From a still one-arm hang (body under the working hand), set the shoulder
 // blade, pull until the chin clears the bar beside the hand, the body turning slightly toward the working arm, then lower
@@ -12,7 +12,7 @@ const { B, PULL } = F;
 
 const ID = 'single-arm-pull-up';
 const meta = F.meta({
-  id: ID, name: 'Single Arm Pull-up', url: 'https://gymvisual.com/videos/17161-single-arm-pull-up-male.html',
+  id: ID, name: 'Single Arm Pull-up', url: '',
   aliases: ['One-arm pull-up', 'One-arm chin', 'Single-arm chin-up'], bodyPart: 'Back (lats) and arms (biceps)', secondary: ['Arms (biceps, forearms)', 'Mid-back', 'Core and obliques'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (unilateral shoulder extension and adduction, scapular depression, elbow flexion)', plane: 'Sagittal', side: 'right', cam: 'front',
   muscles: { target: ['lats_r', 'biceps_r'], synergist: ['rhomboids_midtrap_r', 'post_deltoid_r', 'pec_r', 'forearm_flexors_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'triceps_r', 'infraspinatus_r', 'serratus_r', 'lat_deltoid_l'], lengthened: [] },

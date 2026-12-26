@@ -11,14 +11,6 @@
       "Seated rope crunch",
       "Bench cable crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5023",
-      "title": "Cable Seated Crunch",
-      "url": "https://gymvisual.com/videos/5023-cable-seated-crunch.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement follows the exercise name and standard coaching; drawn facing the high pulley with the rope at the head)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Seated Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5023-cable-seated-crunch.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

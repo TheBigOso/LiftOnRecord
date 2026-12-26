@@ -1,4 +1,4 @@
-// EZ-Bar Drag Bicep Curl (GymVisual #12197; page not readable here, movement from the name and standard coaching):
+// EZ-Bar Drag Bicep Curl:
 // standing tall, feet hip width and planted (gear-g3-bars stance). Both hands hold an EZ curl bar underhand on the outer
 // cambers (44 cm between the grip points), arms nearly long, the bar against the front of the upper thighs. The bar is dragged
 // straight up the front of the body, staying about 2 cm off it, to the lower chest while the elbows travel back behind

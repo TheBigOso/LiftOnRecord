@@ -7,14 +7,6 @@
    "Standing band shoulder flexion",
    "One-arm band forward raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16113",
-   "title": "Resistance Band Standing Single Arm Shoulder Flexion",
-   "url": "https://gymvisual.com/videos/16113-resistance-band-standing-single-arm-shoulder-flexion-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (front deltoid)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Standing Single Arm Shoulder Flexion, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16113-resistance-band-standing-single-arm-shoulder-flexion-female.html"
-   },
    {
     "id": "campos2020",
     "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

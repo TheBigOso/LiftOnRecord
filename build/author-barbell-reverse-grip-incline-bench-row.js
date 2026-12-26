@@ -1,5 +1,5 @@
-// Barbell Reverse Grip Incline Bench Row (GymVisual #9707; page not readable here, movement from the name and standard
-// coaching): adjustable bench at 40 degrees, straddling the seat with the chest on the pad, chin just over the top, the
+// Barbell Reverse Grip Incline Bench Row:
+// adjustable bench at 40 degrees, straddling the seat with the chest on the pad, chin just over the top, the
 // balls of the feet planted behind (the body solve of author-chest-supported-dumbbell-row.js). Underhand grip (palms
 // forward, right thumb out) about shoulder width (46 cm between the handle centres); the bar hangs from straight arms in
 // front of the pad, then is rowed straight up with the elbows close to the sides until it nears the underside of

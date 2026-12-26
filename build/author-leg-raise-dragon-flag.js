@@ -1,4 +1,4 @@
-// Leg Raise Dragon Flag (GymVisual 14480, movement reference only; the page could not be read at authoring time). Lying
+// Leg Raise Dragon Flag. Lying
 // face up on a flat bench, head at one end, hands gripping the long edges of the bench either side of the head (planted
 // fists, thumbs over the top, fingers wrapped under). The straight legs rise to vertical, then the hips and low back roll up off the
 // bench onto the upper back until the body is one steep line from the shoulders to the toes; the body then lowers as a

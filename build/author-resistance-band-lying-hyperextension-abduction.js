@@ -1,4 +1,4 @@
-// Resistance Band Lying Hyperextension Abduction (GymVisual 17531; movement reference only, page not readable): lying
+// Resistance Band Lying Hyperextension Abduction: lying
 // face down on a mat, legs straight, arms resting on the floor by the sides, a mini band looped round both shins just
 // above the ankles. Squeezing the glutes, both straight legs lift a little off the mat (hip extension) and open apart
 // against the band (hip abduction) in one movement, pause, then close and lower slowly. Bilateral, symmetric. Prone body
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 
 const ID = 'resistance-band-lying-hyperextension-abduction';
 const meta = K.writeMeta({
-  id: ID, name: 'Resistance Band Lying Hyperextension Abduction', url: 'https://gymvisual.com/videos/17531-resistance-band-lying-hyperextension-abduction-female.html',
+  id: ID, name: 'Resistance Band Lying Hyperextension Abduction', url: '',
   aliases: ['Prone banded leg lift and abduction', 'Lying reverse hyper with band abduction', 'Prone mini-band hip extension and abduction'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Lower back (isometric)'], equipment: ['Mini band (loop)', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension with abduction)', plane: 'Frontal', noCable: true,

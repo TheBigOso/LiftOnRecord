@@ -1,4 +1,4 @@
-// Heel Walk (GymVisual #22395; page not readable here, movement from the name and standard coaching): standing tall, hands
+// Heel Walk: standing tall, hands
 // on the hips, the toes and the balls of the feet pulled up off the floor (ankles dorsiflexed) so only the heels touch.
 // Walk forward on the heels with short steps (a half step, three full steps and a closing step, 60 cm), toes up the
 // whole time, trunk upright; then stand with the feet together and lower the toes. The loop restarts at the start mark.

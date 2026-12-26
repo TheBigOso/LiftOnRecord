@@ -1,10 +1,10 @@
-// Dumbbell Single Arm Curl with Isometric Hold (GymVisual #25580, page not readable here: movement from the name and
-// standard coaching). Standing, one dumbbell in the right hand, palm forward; curl to about 90 degrees and hold still there
+// Dumbbell Single Arm Curl with Isometric Hold.
+// Standing, one dumbbell in the right hand, palm forward; curl to about 90 degrees and hold still there
 // for about 2 s, finish the curl to the top, then lower slowly to a straight arm. Authored on the right.
 const B = require('./families/b8-44');
 const { C, M } = B;
 const meta = B.meta({
-  id: 'dumbbell-single-arm-curl-with-isometric-hold', name: 'Dumbbell Single Arm Curl with Isometric Hold', url: 'https://gymvisual.com/videos/25580-dumbbell-single-arm-curl-with-isometric-hold.html',
+  id: 'dumbbell-single-arm-curl-with-isometric-hold', name: 'Dumbbell Single Arm Curl with Isometric Hold', url: '',
   aliases: ['One-arm curl with a midway pause', 'Single-arm iso-hold curl', 'Paused one-arm dumbbell curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion with an isometric hold)', plane: 'Sagittal',

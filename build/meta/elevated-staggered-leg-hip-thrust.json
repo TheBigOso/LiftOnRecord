@@ -7,14 +7,6 @@
    "Bench staggered-stance hip lift",
    "Elevated B-stance bridge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18346",
-   "title": "Elevated Staggered Leg Hip Thrust",
-   "url": "https://gymvisual.com/videos/18346-elevated-staggered-leg-hip-thrust-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18346, Elevated Staggered Leg Hip Thrust, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18346-elevated-staggered-leg-hip-thrust-female.html"
-   },
    {
     "id": "lehecka2017",
     "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

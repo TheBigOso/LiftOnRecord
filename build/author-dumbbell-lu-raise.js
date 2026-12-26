@@ -1,4 +1,4 @@
-// Dumbbell Lu Raise (GymVisual #23695; page not read, movement from the name): standing tall, feet hip width (planted),
+// Dumbbell Lu Raise: standing tall, feet hip width (planted),
 // knees soft. The straight arms (soft, fixed elbows) rise out to the sides in the scapular plane (20 degrees in front of
 // the frontal plane) from the sides all the way to overhead (about 165 degrees). Palms face in at the sides; the thumbs
 // turn up as the arms pass shoulder height and lead the dumbbells overhead, so the palms face forward at the top. The

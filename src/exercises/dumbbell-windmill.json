@@ -11,14 +11,6 @@
       "Overhead windmill",
       "High windmill"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "490113",
-      "title": "Dumbbell Standing Windmill",
-      "url": "https://gymvisual.com/animated-gifs/11303-dumbbell-standing-windmill.html",
-      "listing": "Animated GIF; data sheet: body part Waist, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #490113, Dumbbell Standing Windmill, animated gif (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/11303-dumbbell-standing-windmill.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

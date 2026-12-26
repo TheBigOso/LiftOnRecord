@@ -1,4 +1,4 @@
-// Resistance Band One Leg Kickback, Bent Position (GymVisual #9141, movement reference only): a mini band around both
+// Resistance Band One Leg Kickback, Bent Position: a mini band around both
 // ankles; standing on the left leg with the knee soft, the trunk hinged forward about 45 degrees from the hips (flat back),
 // hands on the hips. The right leg hangs under the hip with the knee a little bent, then kicks back and up against the band
 // until it is roughly in line with the trunk (hip about 15 degrees past neutral, knee almost straight); short squeeze, slow
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'resistance-band-one-leg-kickback-bent-position', name: 'Resistance Band One Leg Kickback (Bent Position)', url: 'https://gymvisual.com/videos/9141-resistance-band-one-leg-kickback-bent-position-male.html',
+  id: 'resistance-band-one-leg-kickback-bent-position', name: 'Resistance Band One Leg Kickback (Bent Position)', url: '',
   aliases: ['Bent-over band kickback', 'Hinged mini band glute kickback'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Lower back'], equipment: ['Resistance band (mini loop around the ankles)'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['hamstrings_l', 'glute_med_l', 'spinal_extensors_r', 'spinal_extensors_l', 'core'], lengthened: ['hip_flexors_r'] },

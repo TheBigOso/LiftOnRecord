@@ -1,4 +1,4 @@
-// Dumbbell Romanian Deadlift to Squat (GymVisual #20907, movement reference only): feet hip width, a dumbbell in each hand
+// Dumbbell Romanian Deadlift to Squat: feet hip width, a dumbbell in each hand
 // hanging at the sides (neutral grip). One Romanian deadlift (soft knees, hips back, neutral spine, dumbbells to about
 // mid-shin beside the legs), stand tall, then one squat to about parallel with the dumbbells hanging beside the legs,
 // stand. Both feet planted. Bilateral. Hinge and balance from build/families/b3-back.js hinge() (as in
@@ -11,7 +11,7 @@ const DBH = require('./families/dumbbell');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-romanian-deadlift-to-squat', name: 'Dumbbell Romanian Deadlift to Squat', url: 'https://gymvisual.com/videos/20907-dumbbell-romanian-deadlift-to-squat-male.html',
+  id: 'dumbbell-romanian-deadlift-to-squat', name: 'Dumbbell Romanian Deadlift to Squat', url: '',
   aliases: ['RDL to squat', 'Dumbbell hinge and squat combo', 'Romanian deadlift squat complex'],
   bodyPart: 'Thighs (hamstrings, quadriceps)', secondary: ['Hips (glutes)', 'Lower back', 'Forearms (grip)'], equipment: ['Dumbbell (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip hinge plus squat)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

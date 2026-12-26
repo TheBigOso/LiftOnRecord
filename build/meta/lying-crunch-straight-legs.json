@@ -7,14 +7,6 @@
    "Flat-leg crunch",
    "Legs-extended curl-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15139",
-   "title": "Lying Crunch (straight legs) (male)",
-   "url": "https://gymvisual.com/videos/15139-lying-crunch-straight-legs-male.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15139, Lying Crunch (straight legs) (male), video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/15139-lying-crunch-straight-legs-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

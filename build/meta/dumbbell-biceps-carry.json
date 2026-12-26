@@ -7,14 +7,6 @@
    "Dumbbell 90-degree curl carry",
    "Bottoms-up curl walk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25940",
-   "title": "Dumbbell Biceps Carry (male)",
-   "url": "https://gymvisual.com/videos/25940-dumbbell-biceps-carry.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength and conditioning (loaded carry)",
   "bodyPart": "Upper arms (biceps) and trunk",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25940, Dumbbell Biceps Carry, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/25940-dumbbell-biceps-carry.html"
-   },
    {
     "id": "winwood2014",
     "title": "Winwood, Cronin, Brown & Keogh 2014, a biomechanical analysis of the farmers walk, and comparison with the deadlift and unloaded walk (Int J Sports Sci Coach 9(5):1127-1143)",

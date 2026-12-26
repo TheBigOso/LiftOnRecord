@@ -1,5 +1,5 @@
-// Ring Back Lever (GymVisual 17994; movement reference only, the page could not be read, so the movement follows the name
-// and standard coaching): on gymnastic rings (wooden rings on vertical straps from an overhead bar, overhand grip), from
+// Ring Back Lever:
+// on gymnastic rings (wooden rings on vertical straps from an overhead bar, overhand grip), from
 // an inverted hang (body straight, head down, arms straight) the athlete keeps the arms straight and lowers the body
 // on past vertical, the arms travelling behind the body, until it is horizontal and face down; holds about 2.5 s with
 // the body in one line, then raises back to the inverted hang. Hands planted in the rings; each key solves the root so

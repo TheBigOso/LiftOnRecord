@@ -1,4 +1,4 @@
-// Dumbbell Hip Thrust (GymVisual #474212): upper back across the edge of a flat 45 cm bench, both feet flat about hip width
+// Dumbbell Hip Thrust: upper back across the edge of a flat 45 cm bench, both feet flat about hip width
 // (planted leg contacts), one dumbbell across the hip crease held at both ends (the right hand carries it on the right
 // plate, the left hand presses the left plate). The trunk pivots on the bench edge: hips drop toward the floor, then drive
 // up until the trunk is level and the shins vertical; 0.8 s squeeze, 2 s down. Bilateral. Built on the single-leg hip thrust.

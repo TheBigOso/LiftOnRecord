@@ -1,4 +1,4 @@
-// Hip Clam Shell (GymVisual #11019; page not readable here, movement from the name and standard coaching): the bodyweight
+// Hip Clam Shell: the bodyweight
 // clamshell. Lying on the left side on a mat, head on the outstretched left arm, right hand on the floor in front of the
 // chest (planted contact), hips flexed about 45 degrees and knees about 90 degrees with the knees and feet stacked.
 // Keeping the feet together and the pelvis stacked, the top (right) knee opens about 40 degrees around the hip-ankle axis
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const M = require('./families/b8-58');
 const REG = ['Smaller opening.', 'Hips less bent.'], PROG = ['Band clamshell.', 'Side-plank clamshell.', 'Side-lying hip abduction.'];
 const meta = M.fromMeta('band-clamshell', {
-  id: 'hip-clam-shell', name: 'Hip Clam Shell', url: 'https://gymvisual.com/videos/11019-hip-clam-shell.html',
+  id: 'hip-clam-shell', name: 'Hip Clam Shell', url: '',
   aliases: ['Clamshell', 'Bodyweight clamshell', 'Side-lying clam'],
   ex: { equipment: ['Body weight', 'Exercise mat (optional)'],
     safety: { cautions: ['Stop if sharp pain, numbness or cramping occurs.', 'Muscle glow colours and activation curves are illustrative, not measured EMG.'], modify: ['Hip pressure on the floor: lie on a mat or a folded towel.', 'Neck strain: put a small pillow under the head.'], regressions: REG, progressions: PROG } },

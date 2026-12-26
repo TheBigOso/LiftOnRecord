@@ -1,4 +1,4 @@
-// Kettlebell Pullover Dead Bug (GymVisual #20953; page not readable here, movement from the name and standard coaching).
+// Kettlebell Pullover Dead Bug.
 // Copied from author-dead-bug.js: supine, low back flat, hips and knees at 90 degrees (tabletop), both hands on one
 // kettlebell handle straight up over the chest (two-hand kettlebell, build/families/b7-10.js twoHands, the bell above the
 // hands). Both arms take the bell overhead in an arc with straight arms while the left leg straightens toward the floor;

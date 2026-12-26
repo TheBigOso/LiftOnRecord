@@ -7,14 +7,6 @@
    "Kettlebell goblet front squat",
    "Two-hand kettlebell front squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18439",
-   "title": "Kettlebell Swing Clean Grip Front Squat",
-   "url": "https://gymvisual.com/videos/18439-kettlebell-swing-clean-grip-front-squat-female.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18439, Kettlebell Swing Clean Grip Front Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18439-kettlebell-swing-clean-grip-front-squat-female.html"
-   },
    {
     "id": "frontsquat2009",
     "title": "Gullett, Tillman, Gutierrez & Chow 2009, a biomechanical comparison of back and front squats in healthy trained individuals (J Strength Cond Res 23(1):284-292; PubMed 19002072)",

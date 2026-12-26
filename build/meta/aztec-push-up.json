@@ -7,14 +7,6 @@
    "Explosive push-up to air pike",
    "Jumping jackknife push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17962",
-   "title": "Aztec Push-up",
-   "url": "https://gymvisual.com/videos/17962-aztec-push-up-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (rectus abdominis, hip flexors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17962, Aztec Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17962-aztec-push-up-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

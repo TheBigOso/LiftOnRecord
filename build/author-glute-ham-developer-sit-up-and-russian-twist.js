@@ -1,5 +1,5 @@
-// Glute Ham Developer Sit-up and Russian Twist (GymVisual #23154; page not readable here, movement from the name and
-// standard coaching): sitting on the GHD facing up, soles on the foot plate between the ankle rollers (planted, toes up),
+// Glute Ham Developer Sit-up and Russian Twist:
+// sitting on the GHD facing up, soles on the foot plate between the ankle rollers (planted, toes up),
 // thighs on the round pad with the hips just behind it, knees slightly bent, arms crossed on the chest. Lean back with a
 // braced trunk until the body is about level, sit back up, turn the chest right, through the middle to the left, and back
 // to the middle. GHD and foot plate from gear-benches (hyperBench variant 'ghd', turned 180 degrees so the athlete faces

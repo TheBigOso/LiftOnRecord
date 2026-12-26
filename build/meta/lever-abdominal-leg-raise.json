@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-abdominal-leg-raise",
-  "name": "Lever Abdominal Leg Raise",
+  "name": "Machine Abdominal Leg Raise",
   "aliases": [
    "Machine lying leg raise",
    "Lever lying leg raise",
    "Selectorized leg raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16306",
-   "title": "Lever Abdominal Leg Raise",
-   "url": "https://gymvisual.com/videos/16306-lever-abdominal-leg-raise-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16306, Lever Abdominal Leg Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16306-lever-abdominal-leg-raise-male.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

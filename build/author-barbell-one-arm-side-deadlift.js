@@ -1,4 +1,4 @@
-// Barbell One Arm Side Deadlift (GymVisual #11392; page not readable here, movement from the name and standard coaching):
+// Barbell One Arm Side Deadlift:
 // a barbell suitcase deadlift. Standing tall, feet hip width (planted), a barbell lying along the right side held at its
 // middle (balance point) in the right hand, neutral grip, the bar fore-aft and level; the left arm hangs free. The hips push
 // back and the knees bend with a flat back, shoulders level, until the 45 cm plates touch the floor (the bottom is solved

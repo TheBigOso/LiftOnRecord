@@ -1,4 +1,4 @@
-// Dumbbell Push Jerk (GymVisual #17437; page not readable here, movement from the name and standard coaching): dumbbells
+// Dumbbell Push Jerk: dumbbells
 // racked on the shoulders (neutral grip), feet hip width. Dip (a short knee bend with an upright trunk), drive up hard
 // onto the balls of the feet, then re-bend the knees into a quarter squat with the feet flat as the arms punch the
 // dumbbells to straight arms overhead (the catch), stand up with them locked out, hold, and lower them to the shoulders.

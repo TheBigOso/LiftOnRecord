@@ -1,4 +1,4 @@
-// Push-up to Side Plank (GymVisual #066412): high plank, hands under the shoulders, feet hip width on the balls of the feet;
+// Push-up to Side Plank: high plank, hands under the shoulders, feet hip width on the balls of the feet;
 // a strict push-up, then the body turns as one piece onto the right hand into a side plank with the left arm reaching to the
 // ceiling (1 s hold), turns back, does another push-up and turns onto the left hand. Alternating sides, authored in full
 // (bilateral). Push-up keys: batch 2 push-up solver (b4-floorpush makePushG; all four contacts planted). The turn: the whole

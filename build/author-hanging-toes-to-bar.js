@@ -1,4 +1,4 @@
-// Hanging Toes to Bar (GymVisual #11267; page not readable here, movement from the name and standard coaching): dead hang
+// Hanging Toes to Bar: dead hang
 // from a free-standing pull-up bar, overhand grip a little wider than the shoulders. Set the shoulder blades, then lift
 // the nearly straight legs while the pelvis curls (the whole spine rounding) and the straight arms press the bar toward
 // the hips (shoulder extension), so the trunk tips back and the feet travel up until the toes touch the bar between the

@@ -1,5 +1,5 @@
-// Elevated Single Leg Glute Bridge on a Stability Ball (GymVisual #25887, movement reference only; the page could not be
-// read, so the movement follows the name and standard coaching): lying on the back on a mat, arms on the floor by the
+// Elevated Single Leg Glute Bridge on a Stability Ball:
+// lying on the back on a mat, arms on the floor by the
 // sides (planted), the right heel on top of a 55 cm stability ball with the knee bent about 60 degrees, the left leg held
 // straight up toward the ceiling. Drive through the right heel and lift the hips until the shoulders, hips and right knee
 // form one line, squeeze, then lower until the seat is just off the mat. The ball rolls a few cm under the heel; the
@@ -14,7 +14,7 @@ const G = require('./families/gear-g3attach');
 require('./families/b7-16');
 const ID = 'elevated-single-leg-glute-bridge-on-a-stability-ball';
 const meta = G.meta({
-  id: ID, name: 'Elevated Single Leg Glute Bridge on a Stability Ball', url: 'https://gymvisual.com/videos/25887-elevated-single-leg-glute-bridge-on-a-stability-ball.html', refTitle: 'Elevated Single Leg Glute Bridge on a Stability Ball',
+  id: ID, name: 'Elevated Single Leg Glute Bridge on a Stability Ball', url: '', refTitle: 'Elevated Single Leg Glute Bridge on a Stability Ball',
   aliases: ['Single-leg Swiss ball bridge', 'One-leg stability ball hip lift', 'Foot-on-ball single-leg glute bridge'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (hip extension on one leg)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Advanced',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'glute_med_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'spinal_extensors_r', 'spinal_extensors_l', 'hip_flexors_l'], lengthened: ['hamstrings_l', 'hip_flexors_r'] },

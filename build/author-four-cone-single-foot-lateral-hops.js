@@ -1,4 +1,4 @@
-// 4 Cone Single Foot Lateral Hops (GymVisual #906712): balance on the right leg beside a line of four small cones,
+// 4 Cone Single Foot Lateral Hops: balance on the right leg beside a line of four small cones,
 // hop sideways over each cone, land softly on the same foot, stick, then hop back down the line.
 // Right leg authored (the left side is the mirror). The free (left) leg stays bent with the foot lifted behind.
 const L = require('./lib');

@@ -1,11 +1,11 @@
-// Box Assisted Pull-up (GymVisual #20946, movement reference only; page not readable, movement from the name and standard
-// coaching): a pull-up bar with a high box underneath. Overhand grip a little wider than the shoulders, both feet on the
+// Box Assisted Pull-up:
+// a pull-up bar with a high box underneath. Overhand grip a little wider than the shoulders, both feet on the
 // box; at the bottom the arms are straight and the knees bent. Pull up with the arms while the legs push only as much as
 // needed, until the chin is over the bar, then lower slowly back to straight arms. Built by b8-54 boxPull (hands planted
 // on the bar, feet planted on the box, root solved per key). Bilateral.
 const M = require('./families/b8-54');
 const meta = M.meta({
-  id: 'box-assisted-pull-up', name: 'Box Assisted Pull-up', url: 'https://gymvisual.com/videos/20946-box-assisted-pull-up-female.html',
+  id: 'box-assisted-pull-up', name: 'Box Assisted Pull-up', url: '',
   aliases: ['Foot-assisted pull-up on a box', 'Box pull-up', 'Leg-assisted pull-up'], bodyPart: 'Back', secondary: ['Upper Arms (biceps)', 'Thighs'], equipment: ['Pull-up bar', 'Plyo box'],
   difficulty: 'Beginner', mechanics: 'Compound (vertical pull with leg assistance)', camera: 'threeQuarter',
   muscles: { target: ['lats*', 'biceps*'], synergist: ['rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'quads*', 'glute_max*'], stabilizer: ['core', 'infraspinatus*', 'calves*'] },

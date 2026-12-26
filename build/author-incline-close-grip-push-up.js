@@ -1,4 +1,4 @@
-// Incline Close Grip Push-up (GymVisual #11882, page not readable; movement from the name): hands close together on the
+// Incline Close Grip Push-up: hands close together on the
 // near edge of a 45 cm bench, inside shoulder width, feet on the balls on the floor, body in one line; lower the chest to
 // the edge with the elbows tucked back along the ribs, then press away. Bilateral. Palms planted on the bench top (arm
 // contacts, constant targets at bench height + palm), feet planted (leg contacts). Family b4-floorpush makePushG via b6-14.

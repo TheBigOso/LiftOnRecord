@@ -1,5 +1,5 @@
-// Landmine Single Arm Side Low Fly (GymVisual #16683; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width and planted, side-on to a landmine whose pivot sits on the floor out to
+// Landmine Single Arm Side Low Fly:
+// standing tall, feet about hip width and planted, side-on to a landmine whose pivot sits on the floor out to
 // the LEFT (across the body), a little forward of the shoulders; left hand on the hip. The right hand holds the end of the
 // sleeve (one plate) low in front of the right thigh, palm facing back, thumb toward the pivot, elbow soft. Keeping the
 // soft elbow, the arm sweeps up and across the body in a low-to-high fly arc until the hand is in front of the chest just

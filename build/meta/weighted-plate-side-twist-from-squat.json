@@ -7,14 +7,6 @@
    "Squat to plate twist",
    "Plate squat with alternating rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "19239",
-   "title": "Weighted Plate Side Twist from Squat",
-   "url": "https://gymvisual.com/videos/19239-weighted-plate-side-twist-from-squat-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored holding a weight plate by the rim in front of the chest: squat down, then drive up while turning the trunk and hips to the right and pushing the plate out to the right at shoulder height with long arms; back down to the squat, then up turning to the left; the feet stay planted (the catalogue lists it under plyometrics: done briskly, the drive can finish on the toes))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs and waist",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #19239, Weighted Plate Side Twist from Squat, video (movement reference)",
-    "url": "https://gymvisual.com/videos/19239-weighted-plate-side-twist-from-squat-male.html"
-   },
    {
     "id": "escamilla1998",
     "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

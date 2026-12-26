@@ -1,4 +1,4 @@
-// Dumbbell Around the World, standing (GymVisual #656312, bodyweight standing version; dumbbells added here): standing tall,
+// Dumbbell Around the World, standing: standing tall,
 // feet hip width (planted leg contacts), light dumbbells in front of the thighs with the palms facing forward. Nearly
 // straight arms sweep out to the sides (palms turning up at shoulder height) and on overhead until the dumbbells meet above
 // the head (palms facing each other), then the arc reverses back down: 2 s up, 0.4 s overhead, 2 s down. Bilateral.

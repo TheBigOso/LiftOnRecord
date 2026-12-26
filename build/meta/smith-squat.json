@@ -7,14 +7,6 @@
    "Smith machine back squat",
    "Smith back squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Smith Squat",
-   "url": "https://gymvisual.com/animated-gifs/2253-smith-squat.html",
-   "productRef": "2253",
-   "listing": "Animated GIF (title from the catalog listing; the page itself was not read from this environment)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -181,11 +173,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Smith Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2253-smith-squat.html"
-   },
    {
     "id": "straub2024",
     "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

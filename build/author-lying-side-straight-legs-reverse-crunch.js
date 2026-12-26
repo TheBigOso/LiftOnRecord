@@ -1,5 +1,5 @@
-// Lying Side Straight Legs Reverse Crunch (GymVisual #22902; page not readable here, movement from the name and standard
-// coaching): the side-lying reverse crunch with straight legs. Lying on the left side on a mat, hips and legs stacked and
+// Lying Side Straight Legs Reverse Crunch:
+// the side-lying reverse crunch with straight legs. Lying on the left side on a mat, hips and legs stacked and
 // long, the right (top) hand behind the head, the left hand palm down on the mat in front of the chest for balance
 // (planted). Keeping the knees straight, swing both legs forward and up (hip flexion, a little pelvic curl) to about 75
 // degrees, squeeze, and lower them back in line with the trunk. Authored on the right (lying on the left side; the player
@@ -13,7 +13,7 @@ const K = require('./families/b7-37');
 const F = require('./families/b6-20');
 const MM = require('./families/b8-26');
 const meta = MM.metaFrom('lying-side-reverse-crunch', {
-  id: 'lying-side-straight-legs-reverse-crunch', name: 'Lying Side Straight Legs Reverse Crunch', url: 'https://gymvisual.com/videos/22902-lying-side-straight-legs-reverse-crunch-male.html',
+  id: 'lying-side-straight-legs-reverse-crunch', name: 'Lying Side Straight Legs Reverse Crunch', url: '',
   breathing: { pattern: 'Breathe out as the legs swing forward, in as they return.', cadence: 'About 1.2 s forward, 1.4 s back' },
   rx: { tempo: 'Legs forward 1.2 s, back 1.4 s', progression: 'Pause with the legs forward, then ankle weights' },
   mechanics: 'Isolation (hip flexion with a pelvic curl, side lying)',

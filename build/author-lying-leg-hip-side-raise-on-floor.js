@@ -1,5 +1,5 @@
-// Lying Leg Hip Side Raise on Floor (GymVisual #10189; page not readable here, movement from the name: the side version
-// of the floor lying leg-hip raise, author-lying-leg-hip-raise-on-floor.js). Supine on a mat, arms by the sides palms
+// Lying Leg Hip Side Raise on Floor.
+// Supine on a mat, arms by the sides palms
 // down (planted hands), legs straight and together. Raise the straight legs to vertical, then curl the pelvis up off the
 // mat while the legs angle out toward the right, so the feet drive up and over to that side (obliques with the lower
 // abdominals); roll down to vertical, repeat toward the left, then lower the legs to the hover. The upper back, shoulders

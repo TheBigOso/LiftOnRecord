@@ -1,5 +1,5 @@
-// Cable Half Kneeling Single Arm Row (GymVisual 18211; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): half kneeling on a mat facing a cable column, the right knee down under the
+// Cable Half Kneeling Single Arm Row:
+// half kneeling on a mat facing a cable column, the right knee down under the
 // hip with the toes tucked and the left foot flat in front, knee about 90 degrees (planted leg contacts, b4-shoulders3
 // halfKneel), trunk tall. The right hand holds a D-handle on a cable from a pulley at about lower-chest height, in line
 // with the right shoulder; the left hand rests on the hip. Row the elbow back close to the side until the hand reaches

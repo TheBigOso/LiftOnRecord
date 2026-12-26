@@ -1,4 +1,4 @@
-// Dumbbell Lateral Raise Plank (GymVisual #19071, movement reference only): high plank with each hand gripping a hex
+// Dumbbell Lateral Raise Plank: high plank with each hand gripping a hex
 // dumbbell resting on the floor under the shoulder, feet wider than the hips. Lift the right dumbbell and raise it straight
 // out to the side to shoulder height (arm long, palm turning down) while the left hand presses its dumbbell into the floor,
 // lower it back down, re-brace, then the left. The plank is held still; each hand is planted while its dumbbell is on the
@@ -14,7 +14,7 @@ const H = require('./families/b7-15');
 const ENV = {};
 
 const m = H.meta({
-  id: 'dumbbell-lateral-raise-plank', name: 'Dumbbell Lateral Raise Plank', url: 'https://gymvisual.com/videos/19071-dumbbell-lateral-raise-plank-male.html',
+  id: 'dumbbell-lateral-raise-plank', name: 'Dumbbell Lateral Raise Plank', url: '',
   aliases: ['Plank lateral raise', 'Plank dumbbell T-raise', 'High plank with lateral raise'],
   bodyPart: 'Waist (core, anti-rotation)', secondary: ['Shoulders (side and rear deltoid)', 'Chest and triceps (support arm)'], equipment: ['Dumbbell (two, hex)'], difficulty: 'Advanced',
   mechanics: 'Compound (isometric plank with a lateral raise)', plane: 'Frontal', laterality: 'Alternating', side: 'bilateral',

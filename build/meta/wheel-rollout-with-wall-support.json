@@ -7,14 +7,6 @@
    "Wall-stop ab wheel rollout",
    "Kneeling ab roller with wall stop"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "15546",
-   "title": "Wheel Rollout with Wall Support",
-   "url": "https://gymvisual.com/videos/15546-wheel-rollout-with-wall-support-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, anti-extension)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #15546, Wheel Rollout with Wall Support, video (movement reference)",
-    "url": "https://gymvisual.com/videos/15546-wheel-rollout-with-wall-support-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

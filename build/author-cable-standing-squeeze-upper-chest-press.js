@@ -1,4 +1,4 @@
-// Cable Standing Squeeze Upper Chest Press (GymVisual 16541; movement reference only, the page could not be read):
+// Cable Standing Squeeze Upper Chest Press:
 // standing facing away from two cable towers with the pulleys low behind, feet hip width (planted leg contacts), knees
 // soft, slight forward lean. A D-handle in each hand, palms facing, the two handles squeezed together in front of the
 // lower chest. Keeping the handles pressed together, the hands drive up and forward on an incline path to about eye level
@@ -10,7 +10,7 @@ const K = require('./families/b7-06');
 const ID = 'cable-standing-squeeze-upper-chest-press';
 const E = (k, d) => +(process.env[k] ?? d);
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Squeeze Upper Chest Press', url: 'https://gymvisual.com/videos/16541-cable-standing-squeeze-upper-chest-press-male.html',
+  id: ID, name: 'Cable Standing Squeeze Upper Chest Press', url: '',
   aliases: ['Standing cable squeeze press (incline)', 'Low-to-high cable squeeze press', 'Cable incline squeeze press, standing'],
   bodyPart: 'Chest (upper)', secondary: ['Shoulders (anterior deltoid)', 'Upper arms (triceps)'], equipment: ['Cable machine (two towers, low pulleys)', 'Two D-handles'],
   difficulty: 'Intermediate', mechanics: 'Compound (push)', plane: 'Sagittal',

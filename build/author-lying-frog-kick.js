@@ -1,4 +1,4 @@
-// Lying Frog Kick (GymVisual 15159, movement reference only; page not readable at authoring time). Supine on a mat, arms
+// Lying Frog Kick. Supine on a mat, arms
 // by the sides palms down (planted hands). Both straight legs lift to hover a little off the mat; the knees then draw in
 // toward the chest with the knees wide and the heels together (hips flexed, abducted and turned out, like a frog), and
 // the legs kick back out long and together to the hover. Two kicks per loop, then the legs lower. Pelvis, upper back

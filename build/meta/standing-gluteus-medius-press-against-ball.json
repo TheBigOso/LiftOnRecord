@@ -7,14 +7,6 @@
    "Single-leg glute med wall press with ball",
    "Ball wall press, knee up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24293",
-   "title": "Standing Gluteus Medius Press against Ball",
-   "url": "https://gymvisual.com/videos/24293-standing-gluteus-medius-press-against-ball-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24293, Standing Gluteus Medius Press against Ball, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24293-standing-gluteus-medius-press-against-ball-male.html"
-   },
    {
     "id": "boren2011",
     "title": "Boren et al. 2011, EMG analysis of gluteus medius and gluteus maximus during rehabilitation exercises (Int J Sports Phys Ther 6(3):206-223; PMC3201064)",

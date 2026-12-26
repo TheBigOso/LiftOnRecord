@@ -1,4 +1,4 @@
-// Plank Knee Tap (GymVisual #22513; page not readable here, movement from the name and standard coaching). High plank on
+// Plank Knee Tap. High plank on
 // a mat: hands under the shoulders (planted), arms straight, on the balls of the feet (planted), body in one line. Bend
 // both knees and touch them lightly to the mat, then straighten back to the plank; four taps. The hips stay in line with
 // the shoulders and knees (they drop with the knees instead of piking), the arms stay straight. Each tap pose is solved

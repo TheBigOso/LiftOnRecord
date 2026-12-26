@@ -1,4 +1,4 @@
-// Side Plank (GymVisual #071512): forearm side plank on a mat, authored on the right side (the player mirrors).
+// Side Plank: forearm side plank on a mat, authored on the right side (the player mirrors).
 // Lying on the right side (head toward -X, chest facing +Z), right forearm on the mat pointing forward, feet stacked.
 // Start propped on the forearm with the hips on the mat, lift the hips into one straight line, hold 9 s with a slight
 // breathing settle, lower. Right forearm: wrist IK target, elbow point on the mat kept one upper-arm length from the
@@ -132,7 +132,7 @@ set('Elbow flexion', 'setup', deg(ms.elbow)); set('Elbow flexion', 'peak', deg(m
 set('Pelvis lift', 'setup', 'Pelvis resting on the mat'); set('Pelvis lift', 'peak', `Pelvis ${Math.round(mh.pelvisY)} cm off the mat`);
 set('Trunk lateral bend', 'setup', `${deg(-ms.latFlex)} toward the ceiling`); set('Trunk lateral bend', 'peak', deg(Math.abs(mh.latFlex)));
 set('Tempo', 'setup', '1 s propped on the forearm'); set('Tempo', 'peak', '1.2 s lift, 9 s hold with breathing settles, 1 s lower, 0.8 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 console.log(`Side Plank: wrote ${L.write(ex)}  E=${E} W=${WT} BACK=${BACK.toFixed(1)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(7)} elbErr=${V.len(V.sub(L.fk(poses[n], contacts).elbow_r.p, E)).toFixed(3)} line=${m.line.toFixed(1)} incline=${m.incline.toFixed(1)} latFlex=${m.latFlex.toFixed(1)} elbow=${m.elbow.toFixed(1)} pelvisY=${m.pelvisY.toFixed(1)} knee=${m.knee.toFixed(1)} hipR=${JSON.stringify(m.hipR)} hipL=${JSON.stringify(poses[n].ch.hip_l)} min=${m.min.y.toFixed(2)}(${m.min.id})`); }
 const sw = P.sweep(ex, [{ joint: 'elbow_r', p: E }]);

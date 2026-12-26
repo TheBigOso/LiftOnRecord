@@ -1,5 +1,5 @@
-// Crunch (legs on stability ball) (GymVisual #979, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching): lying on the back on a mat with the hips and knees bent about 90 degrees and
+// Crunch (legs on stability ball):
+// lying on the back on a mat with the hips and knees bent about 90 degrees and
 // the calves resting on top of a 45 cm stability ball, fingertips behind the head with the elbows wide. Curl the head,
 // shoulders and shoulder blades off the mat while the low back stays down, squeeze, and lower under control. The legs
 // stay still on the ball. Bilateral.
@@ -9,7 +9,7 @@ const { L, G, B7, H, GA } = F;
 const { r1, clone } = L;
 const ID = 'crunch-legs-on-stability-ball';
 const meta = F.meta({
-  id: ID, name: 'Crunch (legs on stability ball)', url: 'https://gymvisual.com/videos/979-crunch-legs-on-stability-ball.html',
+  id: ID, name: 'Crunch (legs on stability ball)', url: '',
   aliases: ['Ball-supported crunch', 'Crunch with calves on a Swiss ball', 'Legs-up ball crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Obliques'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Isolation (trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['core'], synergist: G.both('obliques'), stabilizer: G.both('hip_flexors'), lengthened: [] },

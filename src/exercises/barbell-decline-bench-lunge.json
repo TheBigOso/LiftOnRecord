@@ -11,14 +11,6 @@
       "Barbell Bulgarian split squat",
       "Back-loaded bench split squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "3381",
-      "title": "Barbell Decline Bench Lunge",
-      "url": "https://gymvisual.com/animated-gifs/3381-barbell-decline-bench-lunge.html",
-      "listing": "Animated GIF (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -175,11 +167,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #3381, Barbell Decline Bench Lunge, animated gif (movement reference only)",
-        "url": "https://gymvisual.com/animated-gifs/3381-barbell-decline-bench-lunge.html"
-      },
       {
         "id": "helme2022",
         "title": "Helme, Emmonds & Low 2022, is the rear foot elevated split squat unilateral? An investigation into the kinetic and kinematic demands (J Strength Cond Res 36(7):1781-1787)",

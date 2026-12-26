@@ -1,4 +1,4 @@
-// Wrist Full Push-up (GymVisual 20774, movement reference only; page not readable at authoring time). A full push-up
+// Wrist Full Push-up. A full push-up
 // (on the balls of the feet, body in one straight line) with the hands turned around: palms flat under the shoulders,
 // fingers pointing back toward the feet, which loads the wrists and forearms. Lower as one piece with the elbows
 // tracking back along the ribs until the chest is a few cm above the floor, then press up. Bilateral. The hands sit under the lower chest

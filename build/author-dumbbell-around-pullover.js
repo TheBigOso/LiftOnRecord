@@ -1,5 +1,5 @@
-// Dumbbell Around Pullover (GymVisual #1354; page not readable here, movement from the name and standard coaching: the
-// lying "around the world" with dumbbells): lying along a flat bench, head near its end, glutes on the seat, feet planted
+// Dumbbell Around Pullover:
+// lying along a flat bench, head near its end, glutes on the seat, feet planted
 // (leg contacts). A light dumbbell in each hand, palms up, arms long (soft fixed elbows) out beside the thighs just below the
 // level of the bench. The arms sweep out to the sides in a wide half circle, about level with the back, and on past the
 // head until the dumbbells nearly meet behind it (the pullover position), then sweep back the same way to the thighs.

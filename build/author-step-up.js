@@ -1,4 +1,4 @@
-// Step-up (GymVisual #080112): stand facing a 40 cm box, hands on hips. Lift the right foot onto the box, drive through
+// Step-up: stand facing a 40 cm box, hands on hips. Lift the right foot onto the box, drive through
 // it to stand up (the left heel peels up and the left foot follows onto the box), stand tall, then step the left foot
 // down behind (the right leg lowers the body, the left lands on the ball of the foot and rolls the heel down) and bring
 // the right foot down beside it. The right leg leads the whole loop (authored right; the player mirrors).
@@ -85,7 +85,7 @@ set('Lead hip flexion', 'setup', `≈${Math.round(poses.stand.ch.hip_r.flex)}°`
 set('Lead knee while', 'setup', '–'); set('Lead knee while', 'peak', `≈${Math.round(F.kneeOf(Wr, 'r'))}° when the left toes touch down`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wp))}° at the start of the drive, ≈${Math.round(F.trunkLean(Wr))}° at the left touch-down`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step up 0.65 s, drive 1.0 s, stand 0.75 s, step down 1.55 s, right foot down 0.75 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const info = Object.fromEntries(['plant', 'pushA', 'drive', 'reach', 'touch', 'back'].map((k) => [k, { kR: Math.round(F.kneeOf(W(k), 'r')), dR: r1(dorsiOf(W(k), 'r')), com: com(W(k)).map(Math.round) }]));
 console.log(`Step-up: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(info)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

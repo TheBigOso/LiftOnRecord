@@ -10,14 +10,6 @@
       "One-arm dumbbell lateral raise",
       "One-arm side raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "035512",
-      "title": "Dumbbell One Arm Lateral Raise",
-      "url": "https://gymvisual.com/videos/9224-dumbbell-one-arm-lateral-raise.html",
-      "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (lateral deltoid)",
     "secondaryBodyParts": [
@@ -155,11 +147,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #035512, Dumbbell One Arm Lateral Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/9224-dumbbell-one-arm-lateral-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

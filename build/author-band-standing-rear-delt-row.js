@@ -1,4 +1,4 @@
-// Band Standing Rear Delt Row (GymVisual, Band standing rear delt row; movement reference only): standing tall facing a
+// Band Standing Rear Delt Row: standing tall facing a
 // power rack, feet about hip width (planted leg contacts), knees soft. A band is looped round the rack's upright at
 // shoulder height; the hands hold the two strands with an overhand grip (palms down), arms reaching toward the upright.
 // The elbows pull back wide, a little below shoulder height (upper arms about 80 degrees from the trunk), the forearms

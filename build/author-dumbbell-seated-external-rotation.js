@@ -1,4 +1,4 @@
-// Dumbbell Seated External Rotation (GymVisual #15725; page not read, movement from the name): elbow-on-knee external
+// Dumbbell Seated External Rotation: elbow-on-knee external
 // rotation. Authored on the right: sitting astride a flat bench (along its length), the left foot flat on the floor
 // beside it, the right foot planted on the bench in front so the right knee is raised; trunk leaning a little forward.
 // The right elbow rests on top of the raised knee, bent 90 degrees, upper arm forward and out. The forearm starts

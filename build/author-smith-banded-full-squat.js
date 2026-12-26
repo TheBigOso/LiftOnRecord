@@ -1,5 +1,5 @@
-// Smith Banded Full Squat (GymVisual #10211; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): a full-depth back squat in a Smith machine with a resistance band on each end of the
+// Smith Banded Full Squat:
+// a full-depth back squat in a Smith machine with a resistance band on each end of the
 // bar, anchored low on the machine's base, so the band tension rises as the bar goes up. High-bar position (bar on the
 // upper traps just below C7, hands 80 cm apart, elbows down), feet a little wider than the hips, toes out, both feet
 // planted; 2 s down to a full squat (hip joints below the knees), short pause, drive up the rails. Built from the free-bar
@@ -12,7 +12,7 @@ const { V, Q, R, rig, r1 } = L;
 const F = require('./families/b8-29');
 const EQ = require('./families/equip');
 const meta = F.meta('smith-squat', {
-  id: 'smith-banded-full-squat', name: 'Smith Banded Full Squat', url: 'https://gymvisual.com/animated-gifs/10211-smith-banded-full-squat.html',
+  id: 'smith-banded-full-squat', name: 'Smith Banded Full Squat', url: '',
   aliases: ['Banded Smith machine squat', 'Smith squat with bands', 'Smith full squat with resistance bands'],
   exercise: { equipment: ['Smith machine', 'Resistance bands (one on each end of the bar, anchored low)'] },
   cues: [
@@ -27,7 +27,7 @@ const meta = F.meta('smith-squat', {
 });
 meta.exercise.safety.cautions.splice(3, 0, 'Check that the bands are anchored securely and free of nicks before loading; never let a band slip off the bar.');
 meta.exercise.kinematics.splice(4, 0, { measure: 'Band', setup: '', peak: '', norm: 'Band tension rises as the bar goes up (accommodating resistance, common coaching)', sources: [] });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-banded-full-squat.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-banded-full-squat.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const GW = 80, BAND_Z = 57, OUT = BAND_Z - GW / 2, BAR_OFF = [4.2, 2.6, OUT];
 const base = F.read('barbell-full-squat'), INC = +(process.env.INC ?? -8);
 const c0 = EQ.barAt(L.fk(R.buildTimeline(base).pose(0), base.contacts), 'bar').c;

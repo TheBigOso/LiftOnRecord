@@ -8,14 +8,6 @@
    "Supinated-grip pull-up",
    "Reverse-grip pull-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2896",
-   "title": "Chin-Up",
-   "url": "https://gymvisual.com/videos/2896-chin-up.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, title from the link)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats) and arms (biceps)",
   "secondaryBodyParts": [
@@ -174,11 +166,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 2896, Chin-Up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/2896-chin-up.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

@@ -1,4 +1,4 @@
-// Sled One Leg Calf Press on Leg Press (GymVisual; movement reference only, the page could not be read): single-leg calf
+// Sled One Leg Calf Press on Leg Press: single-leg calf
 // press on the 45-degree leg press sled (prop kind 'sled', type leg_press). Seated with the back on the pad (55 degrees back
 // from vertical), hands on the side handles; only the ball of the right foot on the bottom edge of the footplate, knee held
 // at about 12 degrees, the left foot resting on the floor beside the seat. The knee stays still: the ankle alone moves the

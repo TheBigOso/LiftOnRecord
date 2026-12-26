@@ -7,13 +7,6 @@
    "Deadlift",
    "Barbell conventional deadlift"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "title": "Barbell Deadlift",
-   "url": "https://gymvisual.com/videos/1382-barbell-deadlift.html",
-   "listing": "Video (title from the listing URL; the page text could not be fetched from this environment)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and back of the thighs",
   "secondaryBodyParts": [
@@ -173,11 +166,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Deadlift, video (movement reference)",
-    "url": "https://gymvisual.com/videos/1382-barbell-deadlift.html"
-   },
    {
     "id": "escamilla2002",
     "title": "Escamilla et al. 2002, an electromyographic analysis of sumo and conventional style deadlifts (Med Sci Sports Exerc 34(4):682-688; PubMed 11932579)",

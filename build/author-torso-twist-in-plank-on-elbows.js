@@ -1,4 +1,4 @@
-// Torso Twist in Plank on Elbows (GymVisual #22731; page not readable here, movement from the name and standard coaching):
+// Torso Twist in Plank on Elbows:
 // the forearm plank hip twist (plank hip dips). Forearm plank on a mat, elbows under the shoulders, forearms parallel, on
 // the balls of the feet. Keeping the shoulders over the elbows, rotate the pelvis and lower trunk so the right hip turns
 // down toward the mat, back through the centre, then the left hip; the feet roll with the hips. Forearms and feet planted.
@@ -13,7 +13,7 @@ const H = require('./families/hips');
 const X = require('./families/b6-14');
 const M = require('./families/b8-26');
 const meta = M.metaFrom('front-plank', {
-  id: 'torso-twist-in-plank-on-elbows', name: 'Torso Twist in Plank on Elbows', url: 'https://gymvisual.com/videos/22731-torso-twist-in-plank-on-elbows-position-male.html',
+  id: 'torso-twist-in-plank-on-elbows', name: 'Torso Twist in Plank on Elbows', url: '',
   guides: [{ id: 'hipPath', kind: 'path', joint: 'hip_r', from: 0.8, to: 1.6, label: 'Right hip turns toward the mat' }],
   breathing: { pattern: 'Breathe out as the hips turn down, breathe in as they come back to the centre.', cadence: 'About 1 s each way' },
   rx: { sets: '2-3', reps: '8-12 per side', tempo: '1 s down, short pause, 1 s back', holds: 'Hold the plank line throughout', progression: 'Slower twists with a pause near the mat' },
@@ -93,7 +93,7 @@ set('Pelvis rotation', 'setup', 'Square to the mat'); set('Pelvis rotation', 'pe
 set('Knee flexion', 'setup', deg(P.kneeAngle(W0, 'r'))); set('Knee flexion', 'peak', deg(P.kneeAngle(Wr, 'r')));
 set('Chest rotation', 'setup', 'Square'); set('Chest rotation', 'peak', `≈${chestRot(Wr)}° (shoulder line tilt)`);
 set('Tempo', 'setup', '0.8 s plank'); set('Tempo', 'peak', '1.1 s to each side with a short pause, 0.8 s back');
-ex.exercise.reference.note = P.NOTE;
+
 X.fitMeasure(ex, 'trunkFlexion', 3);
 const sw = P.sweep(ex, ['r', 'l'].map((s) => ({ joint: `elbow_${s}`, p: E[s] })));
 console.log(`Torso Twist in Plank on Elbows: wrote ${L.write(ex)}\n  sweep ${JSON.stringify(sw)} cost ${cost.toFixed(4)} pelvis ${pelvisRot(Wr)} chest ${chestRot(Wr)} spine ${JSON.stringify([poses[`r${NK - 1}`].ch.spine_l5, poses[`r${NK - 1}`].ch.spine_t12, poses[`r${NK - 1}`].ch.spine_t6])} hipR ${r1(Wr.hip_r.p[1])}`);

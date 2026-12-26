@@ -1,5 +1,5 @@
-// Sagittal Plane Lunge With Overhead Medicine Ball Press (GymVisual #3661, movement reference only; the page could not be
-// read, so the movement follows the name and standard coaching): standing tall with a medicine ball held at the chest.
+// Sagittal Plane Lunge With Overhead Medicine Ball Press:
+// standing tall with a medicine ball held at the chest.
 // Take a long step straight forward with the right foot (heel first, the left heel rolling up onto its ball) and lower
 // until the front knee is about 90 degrees and the back knee is just above the floor; at the bottom press the ball
 // straight up overhead to locked elbows, bring it back to the chest, then push back off the front foot to standing.
@@ -11,7 +11,7 @@ const { L, V, r1, clone, H33, B7, G } = F8;
 const { makeFamily } = require('./families/lunge');
 const ID = 'sagittal-plane-lunge-with-overhead-medicine-ball-press';
 const m = F8.meta({
-  id: ID, name: 'Sagittal Plane Lunge With Overhead Medicine Ball Press', url: 'https://gymvisual.com/animated-gifs/3661-sagittal-plane-lunge-with-overhead-medicine-ball-press.html',
+  id: ID, name: 'Sagittal Plane Lunge With Overhead Medicine Ball Press', url: '',
   aliases: ['Forward lunge with medicine ball overhead press', 'Lunge and press with a med ball', 'Med ball lunge press'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Shoulders', 'Core'], equipment: ['Medicine ball'], difficulty: 'Intermediate',
   mechanics: 'Compound (lunge plus overhead press)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

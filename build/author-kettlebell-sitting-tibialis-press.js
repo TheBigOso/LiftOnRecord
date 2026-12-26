@@ -1,5 +1,5 @@
-// Kettlebell Sitting Tibialis Press (GymVisual #22621; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): seated tall on a high box, the left foot flat on the floor, the right
+// Kettlebell Sitting Tibialis Press:
+// seated tall on a high box, the left foot flat on the floor, the right
 // heel resting on the edge of a low step in front with the forefoot hanging past the edge. A kettlebell hangs from the right
 // forefoot, its handle hooked over the top of the foot. Pull the toes up toward the shin (ankle dorsiflexion) lifting the
 // bell, pause, then lower slowly into a little plantarflexion. The foot turns about the heel on the step; the pelvis and the
@@ -15,7 +15,7 @@ const B = require('./families/b8-39');
 const { D } = B;
 
 const meta = D.mkMeta('standing-tibialis-raise-wall-supported', {
-  id: 'kettlebell-sitting-tibialis-press', name: 'Kettlebell Sitting Tibialis Press', url: 'https://gymvisual.com/videos/22621-kettlebell-sitting-tibialis-press.html',
+  id: 'kettlebell-sitting-tibialis-press', name: 'Kettlebell Sitting Tibialis Press', url: '',
   aliases: ['Seated kettlebell tibialis raise', 'Kettlebell seated toe raise (bell on the foot)', 'Seated kettlebell dorsiflexion'],
   oneSide: true,
   exercise: { equipment: ['Kettlebell', 'Box or high bench', 'Low step'], laterality: 'Unilateral (right leg authored; switch sides)', authoredSide: 'right', bodyPart: 'Calves (front of the shin: tibialis anterior)' },

@@ -1,4 +1,4 @@
-// Wall sit (narrow stance) (GymVisual #18140; movement reference only, the page could not be read): back flat on a wall,
+// Wall sit (narrow stance): back flat on a wall,
 // feet close together (ankle centres 14 cm apart, toes forward) about one thigh length out, slide down to about 90
 // degrees of knee flexion with vertical shins, hold, slide up. Bilateral. Family b7-34.js wallSit (the bodyweight wall
 // squat as a function).

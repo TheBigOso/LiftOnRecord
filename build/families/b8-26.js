@@ -9,14 +9,14 @@ const fs = require('fs');
 const path = require('path');
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const LISTING = 'Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.';
+const LISTING = 'Catalog entry only (the page not read; blocked by the proxy). Movement from the exercise name and standard coaching.';
 
 function metaFrom(model, s) {
   const m = clone(require(`../meta/${model}.json`));
   const e = m.exercise;
   const num = (s.url.match(/\/(\d+)-/) || [])[1] || '';
   e.id = s.id; e.name = s.name; e.aliases = s.aliases || [];
-  e.reference = { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' };
+  e.reference = { source: '', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' };
   for (const [k, v] of Object.entries({ bodyPart: s.bodyPart, secondaryBodyParts: s.secondary, equipment: s.equipment, difficulty: s.difficulty, mechanics: s.mechanics, plane: s.plane, laterality: s.laterality, authoredSide: s.side, muscles: s.muscles, breathing: s.breathing }))
     if (v !== undefined) e[k] = v;
   if (s.notes) e.muscleNotes = s.notes;
@@ -26,9 +26,9 @@ function metaFrom(model, s) {
   if (s.mistakes) e.mistakes = s.mistakes.map(([a, b], i) => ({ id: `m${i + 1}`, mistake: a, fix: b }));
   if (s.kin) for (const k of e.kinematics) { k.setup = ''; k.peak = ''; for (const [pre, norm] of Object.entries(s.kin)) if (k.measure.startsWith(pre)) { if (typeof norm === 'string') k.norm = norm; else { k.measure = norm[0]; k.norm = norm[1]; } } }
   if (s.safety) e.safety = Object.assign(e.safety, s.safety);
-  // GymVisual source row points at the new reference
-  e.sources = e.sources.map((x) => (x.id === 'gymvisual' ? { id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url } : x));
-  if (!e.sources.some((x) => x.id === 'gymvisual')) e.sources.unshift({ id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url });
+  // movement reference source row points at the new reference
+  e.sources = e.sources.map((x) => (x.id === 'movement-reference' ? { id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url } : x));
+  if (!e.sources.some((x) => x.id === 'movement-reference')) e.sources.unshift({ id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url });
   if (s.phases) {
     // phases: [{ id, label, end, breath, cue, w }]; act: { muscle: [lo, hi] } (activation = lo + (hi - lo) * w)
     let t0 = 0;
@@ -41,7 +41,7 @@ function metaFrom(model, s) {
     for (const [k, [lo, hi]] of Object.entries(act)) m.activation[k] = work.map(([t, w]) => [+t.toFixed(2), +(lo + (hi - lo) * w).toFixed(2)]);
   }
   for (const k of ['camera', 'props', 'checks', 'guides', 'timeline', 'activation']) if (s[k] !== undefined) m[k] = s[k];
-  const txt = JSON.stringify(m, null, 1);
+  const txt = JSON.stringify(require('../clean-meta')(m), null, 1);
   if (txt.includes('§')) throw new Error('section sign in meta');
   fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), txt);
   return m;

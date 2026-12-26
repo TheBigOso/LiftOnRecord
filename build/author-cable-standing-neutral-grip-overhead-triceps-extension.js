@@ -1,4 +1,4 @@
-// Cable Standing Neutral Grip Overhead Triceps Extension (GymVisual 24781; movement reference only, page not readable):
+// Cable Standing Neutral Grip Overhead Triceps Extension:
 // standing tall between two cable towers with low pulleys set behind and to the sides, feet hip width (planted leg
 // contacts), knees soft. One D-handle in each hand with a neutral grip (palms facing each other), each on its own cable,
 // so the cables run up behind the shoulders, clear of the head. The upper arms point up beside the head (about 15
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-neutral-grip-overhead-triceps-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Neutral Grip Overhead Triceps Extension', url: 'https://gymvisual.com/videos/24781-cable-standing-neutral-grip-overhead-triceps-extension-male.html',
+  id: ID, name: 'Cable Standing Neutral Grip Overhead Triceps Extension', url: '',
   aliases: ['Dual-cable overhead triceps extension, neutral grip', 'Standing two-handle cable overhead extension', 'Low-pulley overhead triceps extension (D-handles)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine (two towers)', 'D-handles'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

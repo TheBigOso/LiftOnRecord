@@ -1,5 +1,5 @@
-// Bridge Mountain Climber, cross body (GymVisual #22561; page not readable here, movement from the name and the common
-// description: alternating cross-body knee drives from a held glute bridge). Supine on a mat, knees bent, feet flat hip
+// Bridge Mountain Climber, cross body.
+// Supine on a mat, knees bent, feet flat hip
 // width, arms on the floor by the sides. Roll the hips up into a bridge, then, holding the hips high and level, drive the
 // right knee toward the chest and across the body while the left arm lifts and the left elbow reaches toward the right
 // knee (the upper trunk turns a little, the left shoulder blade peels off the mat); return, then the same with the left

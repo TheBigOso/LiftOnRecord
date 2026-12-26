@@ -1,5 +1,5 @@
-// Barbell Incline Triceps Extension Skull Crusher (GymVisual #11705; page not readable here, movement from the name and
-// standard coaching): lying back on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad crease,
+// Barbell Incline Triceps Extension Skull Crusher:
+// lying back on an adjustable bench with the back pad at 30 degrees (buttocks in the seat-pad crease,
 // upper back and head on the pad, feet planted; b3-chest.js benchBase). Overhand grip a little inside shoulder width (34 cm
 // between the handle centres). The upper arms are held still, tilted about 8 degrees back toward the head from
 // perpendicular to the trunk, and only the elbows bend: the bar arcs down until it is about 3 cm above the forehead (the

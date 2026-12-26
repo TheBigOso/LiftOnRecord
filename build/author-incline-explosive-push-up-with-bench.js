@@ -1,4 +1,4 @@
-// Incline Explosive Push-up with Bench (GymVisual #25652, page not readable; movement from the name and standard coaching):
+// Incline Explosive Push-up with Bench:
 // incline plank with the hands on the edge of a 45 cm bench a little wider than the shoulders, feet on the balls on the
 // floor. Lower the chest toward the bench edge under control, then push explosively so the hands leave the bench for a
 // moment, land softly on the same spot with the elbows giving, and reset. Built as author-plyo-push-up.js with the hands
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const B = require('./families/b4-floorpush');
 const H = require('./families/hips');
 const meta = require('./families/b8-25').spec({
-  id: 'incline-explosive-push-up-with-bench', name: 'Incline Explosive Push-up with Bench', url: 'https://gymvisual.com/videos/25652-incline-explosive-push-up-with-bench-male.html', bodyPart: 'Chest',
+  id: 'incline-explosive-push-up-with-bench', name: 'Incline Explosive Push-up with Bench', url: '', bodyPart: 'Chest',
   aliases: ['Incline plyo push-up', 'Bench plyometric push-up', 'Hands-elevated explosive push-up'], secondary: ['Upper arms', 'Shoulders'], equipment: ['Body weight', 'Bench'], difficulty: 'Intermediate',
   mechanics: 'Compound (explosive horizontal push, hands elevated)',
   muscles: { target: ['pec*', 'triceps*'], synergist: ['ant_deltoid*', 'serratus*'], stabilizer: ['core', 'glute_max*', 'quads*'] },

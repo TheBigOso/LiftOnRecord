@@ -11,14 +11,6 @@
       "Dumbbell sit-up with overhead press",
       "Sit-up to overhead press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20654",
-      "title": "Dumbbell Sit-up to Press",
-      "url": "https://gymvisual.com/videos/20654-dumbbell-sit-up-to-press-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20654, Dumbbell Sit-up to Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20654-dumbbell-sit-up-to-press-male.html"
-      },
       {
         "id": "andersson1997",
         "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

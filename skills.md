@@ -4,7 +4,7 @@ The how-to for adding exercises to the RepRig library (2,871 exercises as of tag
 
 ## Ground rules
 
-- **GymVisual is a movement reference only.** Never download, copy, save or trace its GIFs, videos or images. Links only. The site is usually blocked from the sandbox, so the movement comes from the name and standard coaching.
+- **GymVisual is never a source.** Never download, copy, save or trace its GIFs, videos or images, and don't put its name or links in an exercise, its meta or its author (Ryan, 2026-12-25). The movement comes from the name and standard coaching.
 - **Never write the section-sign symbol (U+00A7)** in files, docs or replies. Write "section".
 - **Never push to main.** Work on a branch. Before any merge, show Ryan the file list, the diff of shared files and the review media (stills, clips), then ask with a clickable Approve button.
 - Every exercise is an original animation of the Studio clay athlete (rig `reprig-studio-clay-v2`).
@@ -67,20 +67,9 @@ Helpers re-check during building, and QA catches more. After integration, grep n
 
 ## Citation format
 
-Each meta has a `reference` block and a `sources` list:
+Each meta has a `sources` list. It holds literature only and may be empty. A `reference` block is optional: use it only for a page a person can open and that Ryan is happy to credit. `build/lib.js` drops a reference or source that has no link.
 
-```json
-"reference": {
-  "source": "GymVisual",
-  "title": "Barbell Pin Front Squat",
-  "url": "https://gymvisual.com/videos/16197-barbell-pin-front-squat.html",
-  "productRef": "16197",
-  "listing": "Video (title and number from the listing URL; the page could not be read ...)",
-  "note": "Reference used only to identify the movement. No GymVisual media was downloaded, copied, saved or traced."
-}
-```
-
-The first source is `{"id": "gymvisual", "title": "GymVisual #<ref>, <name>, video (movement reference)", "url": ...}`. Literature sources use the full style already in the repo: authors, year, a lower-case title, journal with volume, issue and pages, and a PubMed or PMC link. Cite only sources already used in `build/meta/*.json` or ones you can name accurately. When no study fits, the kinematics note says "clinical opinion".
+Literature sources use the full style already in the repo: authors, year, a lower-case title, journal with volume, issue and pages, and a PubMed or PMC link. Cite only sources already used in `build/meta/*.json` or ones you can name accurately. When no study fits, the kinematics note says "clinical opinion".
 
 ## build/authors.txt and run-authors.mjs
 

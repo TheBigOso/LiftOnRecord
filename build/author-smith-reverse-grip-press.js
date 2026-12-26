@@ -1,4 +1,4 @@
-// Smith Reverse Grip Press (GymVisual #22781; movement reference only, the page could not be read): flat bench under the
+// Smith Reverse Grip Press: flat bench under the
 // Smith bar, underhand (supinated) grip a little wider than the shoulders (54 cm between the bar grips), palms toward the
 // face and thumbs out; the bar lowers straight down the rails to the lower chest (20 cm toward the feet from the shoulder
 // joints) with the elbows tucked close to the trunk (about 20 degrees of flare) and is pressed back up. Pegs 5 cm under the
@@ -6,7 +6,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-reverse-grip-press', name: 'Smith Reverse Grip Press', base: 'smith-bench-press',
-  url: 'https://gymvisual.com/videos/22781-smith-reverse-grip-press.html',
+  url: '',
   aliases: ['Smith machine reverse-grip bench press', 'Smith underhand bench press', 'Smith supinated bench press'],
   addSources: ['lehman2005'],
   set: {

@@ -11,14 +11,6 @@
       "Band standing ab crunch",
       "Banded standing crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8757",
-      "title": "Band standing crunch",
-      "url": "https://gymvisual.com/videos/8757-band-standing-crunch.html",
-      "listing": "Video (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; the movement follows the exercise name and standard coaching: facing a high band anchor, hands by the forehead)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band standing crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8757-band-standing-crunch.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

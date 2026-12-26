@@ -1,4 +1,4 @@
-// Commando Pull-up (GymVisual 11353, movement reference only; page not readable at authoring time): the pull-up bar is
+// Commando Pull-up: the pull-up bar is
 // turned to run front to back over the head (prop rotY 90). Neutral grip with the hands close and staggered (right hand
 // in front, left behind, grip points 14 cm apart along the bar, palms facing each other across it). From a dead hang set
 // the shoulder blades, then pull up and bring the head past the right side of the bar, the chest turning a little toward

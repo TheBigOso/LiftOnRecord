@@ -1,4 +1,4 @@
-// Lying Floor Svend Press (GymVisual #23062, page not readable; movement from the name and standard coaching): lying on the
+// Lying Floor Svend Press: lying on the
 // back on the floor, knees bent and feet flat (planted leg contacts), palms pressed hard together over the lower chest with
 // the fingers pointing up and the elbows out. Squeezing the palms together, the hands press straight up until the arms are
 // almost straight over the shoulders, pause with the squeeze, then lower back to just above the chest. Bodyweight (no load
@@ -13,7 +13,7 @@ const S = require('./families/b7-25');
 
 const ID = 'lying-floor-svend-press';
 const meta = S.spec({
-  id: ID, name: 'Lying Floor Svend Press', url: 'https://gymvisual.com/videos/23062-lying-floor-svend-press-male.html', camera: 'side',
+  id: ID, name: 'Lying Floor Svend Press', url: '', camera: 'side',
   aliases: ['Lying palm squeeze press', 'Floor prayer press', 'Supine Svend press'], secondary: ['Shoulders', 'Upper Arms'], equipment: ['Body weight', 'Mat'],
   mechanics: 'Compound (isometric palm squeeze with a vertical press)', planted: ['leg_r', 'leg_l'],
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },

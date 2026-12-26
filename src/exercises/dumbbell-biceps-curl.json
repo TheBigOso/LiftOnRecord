@@ -19,14 +19,6 @@
       "Supinated dumbbell curl",
       "Two-arm dumbbell curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "248312",
-      "title": "Dumbbell Biceps Curl (female)",
-      "url": "https://gymvisual.com/videos/7906-dumbbell-biceps-curl-female.html",
-      "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "equipment": [
       "Dumbbell"
     ],
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #248312, Dumbbell Biceps Curl (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/7906-dumbbell-biceps-curl-female.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

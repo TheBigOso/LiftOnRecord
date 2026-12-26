@@ -1,4 +1,4 @@
-// Cable One Arm Pulldown (GymVisual; movement reference only, the page could not be read): seated upright on a bench
+// Cable One Arm Pulldown: seated upright on a bench
 // under a high pulley (lat pulldown set-up: feet flat, knees about 90 degrees, planted leg contacts; b5-cablepull
 // seatedBox). The pulley is above and a little in front of the right shoulder; the right hand holds a D-handle (cable
 // attachment 'handle'), arm reaching up toward it, palm facing in, shoulder blade raised; the left hand rests on the left
@@ -21,7 +21,7 @@ const B = require('./families/b5-cablepull');
 const G3 = require('./families/gear-g3m');
 const meta = B7.metaFrom({
   id: ID, name: 'Cable One Arm Pulldown', base: 'band-kneeling-one-arm-pulldown',
-  url: 'https://gymvisual.com/videos/16481-cable-one-arm-pulldown.html',
+  url: '',
   aliases: ['Seated single-arm cable pulldown', 'One-arm lat pulldown with a D-handle', 'Single-arm high-pulley pulldown'],
   set: {
     'exercise.equipment': ['Cable machine (high pulley)', 'D-handle', 'Bench or lat pulldown seat'],

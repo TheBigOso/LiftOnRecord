@@ -1,4 +1,4 @@
-// Smith Seated Wrist Curl (GymVisual; movement reference only, the page could not be read): the authored seated dumbbell
+// Smith Seated Wrist Curl: the authored seated dumbbell
 // wrist curl (sitting on the bench end, forearms along the thighs, palms up, wrists just past the knees, curling only at the
 // wrists) done with the Smith bar in both hands (gear-g3lower.js smithify, mode 'arms'). The rail line is fitted to the
 // hands' path (clamped to 8 degrees from vertical) and every dense key re-solves the arms so the hands' midpoint sits on the

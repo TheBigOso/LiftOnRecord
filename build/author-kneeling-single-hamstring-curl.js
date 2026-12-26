@@ -1,5 +1,5 @@
-// Kneeling Single Hamstring Curl (GymVisual #20121; page not readable here, movement from the name and standard
-// coaching): on hands and knees on a mat (hands under the shoulders, knees under the hips; the bird dog's base). Lift
+// Kneeling Single Hamstring Curl:
+// on hands and knees on a mat (hands under the shoulders, knees under the hips; the bird dog's base). Lift
 // the right leg back until the thigh is level with the trunk and the knee nearly straight, then, keeping the thigh level,
 // curl the heel toward the buttock (about 120 degrees), squeeze, straighten slowly, and finally lower the knee back to
 // the mat. Hands and the left shin stay planted (prone.js allFours); the right leg's contact weight goes to 0 while it is

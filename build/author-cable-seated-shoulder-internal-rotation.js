@@ -1,4 +1,4 @@
-// Cable Seated Shoulder Internal Rotation (GymVisual 22768; movement reference only, the page could not be read): sitting
+// Cable Seated Shoulder Internal Rotation: sitting
 // tall on the end of a flat bench, feet flat (planted leg contacts), side-on to a cable tower on the right with the pulley
 // at elbow height. The right hand holds a D-handle, the elbow bent 90 degrees and tucked at the side; the left hand rests
 // on the left hip. With the upper arm still (the elbow does not move), the forearm swings in from about 50 degrees out to
@@ -14,7 +14,7 @@ const M = K.M;
 const ID = 'cable-seated-shoulder-internal-rotation';
 const meta = M.meta({
   id: ID, name: 'Cable Seated Shoulder Internal Rotation', aliases: ['Seated cable internal rotation', 'Cable internal rotation sitting, elbow at the side', 'Seated cable IR'],
-  ref: K.ref('https://gymvisual.com/videos/22768-cable-seated-shoulder-internal-rotation.html', 'Cable Seated Shoulder Internal Rotation'),
+  ref: K.ref('', 'Cable Seated Shoulder Internal Rotation'),
   bodyPart: 'Chest (pectoral) and rotator cuff', secondary: ['Back (lats)', 'Shoulders (front deltoid)'], difficulty: 'Beginner',
   mechanics: 'Isolation (shoulder internal rotation, arm at the side)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',
   equipment: ['Cable machine (pulley at elbow height)', 'D-handle', 'Flat bench'],

@@ -1,5 +1,5 @@
-// Bodyweight Heel Elevated Bulgarian Split Squat (GymVisual #18134; page not readable here, movement from the name and
-// standard coaching): the top of the left foot (laces) rests on a 45 cm flat bench behind, the right foot is planted
+// Bodyweight Heel Elevated Bulgarian Split Squat:
+// the top of the left foot (laces) rests on a 45 cm flat bench behind, the right foot is planted
 // about a leg length ahead with its heel up on a low block (foot pitched 15 degrees heel-up, the ball of the foot on the
 // floor), hands on the hips. The pelvis drops until the front thigh is about parallel, the front knee travelling well
 // forward over the toes, then rises. Both feet planted. Copied from author-dumbbell-bulgarian-split-squat.js with the
@@ -13,7 +13,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'bodyweight-heel-elevated-bulgarian-split-squat', name: 'Bodyweight Heel Elevated Bulgarian Split Squat', url: 'https://gymvisual.com/videos/18134-bodyweight-heel-elevated-bulgarian-split-squat-male.html',
+  id: 'bodyweight-heel-elevated-bulgarian-split-squat', name: 'Bodyweight Heel Elevated Bulgarian Split Squat', url: '',
   aliases: ['Heel-elevated rear-foot-elevated split squat', 'Heels-up Bulgarian split squat', 'Quad-focused Bulgarian split squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight', 'Flat bench', 'Heel block or plate'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

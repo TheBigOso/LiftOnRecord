@@ -1,4 +1,4 @@
-// Cable Zercher Split Squat (GymVisual 25789, male; movement reference only, the page could not be read): facing a low
+// Cable Zercher Split Squat: facing a low
 // pulley, a straight cable bar cradled in the crooks of the elbows (Zercher hold: elbows bent and forward-low, hands
 // clasped in front of the chest, trunk tall). Long split stance, right foot forward and flat, left heel up on the ball of
 // the foot. The pelvis drops straight down until the front knee is about 90 degrees and the back knee is just above the
@@ -52,6 +52,6 @@ if (line.d < 0.5) { console.error(`FAIL: cable into the body ${JSON.stringify(li
 if (gap[1] - gap[0] > 1.5) { console.error(`FAIL: clasped hands drift ${gap.map(r1)}`); process.exitCode = 1; }
 set('Zercher hold', 'setup', `Bar in the elbow crooks, elbows bent ≈${Math.round(G.elbowAng(Wt))}°, hands clasped in front of the chest`); set('Zercher hold', 'peak', `Unchanged; bar ≥${barClr.d} cm off the trunk and thighs, cable ≥${line.d} cm off the legs`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 1.0 s reset');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Cable Zercher Split Squat: bar ${JSON.stringify(barClr)} line ${JSON.stringify(line)} hands ${gap.map(r1)} top ${JSON.stringify(top.root)} bottom ${JSON.stringify(bot.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

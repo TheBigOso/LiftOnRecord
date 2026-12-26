@@ -7,14 +7,6 @@
    "Floor-seated pull-up",
    "Heels-down low bar pull-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10970",
-   "title": "Seated Pull up (low bar position)",
-   "url": "https://gymvisual.com/animated-gifs/10970-seated-pull-up-low-bar-position.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10970, Seated Pull up (low bar position), animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10970-seated-pull-up-low-bar-position.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

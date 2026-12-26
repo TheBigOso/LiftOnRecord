@@ -1,5 +1,5 @@
-// Barbell Decline Wide Grip Press (GymVisual #22758; page not readable here, movement from the name and standard
-// coaching): bench press on a 20-degree decline bench (gear pack decline_bench) with a free barbell. Lying with the head at
+// Barbell Decline Wide Grip Press:
+// bench press on a 20-degree decline bench (gear pack decline_bench) with a free barbell. Lying with the head at
 // the low end, knees bent about 90 degrees with the feet hooked under the ankle roller near the high end (planted
 // contacts), shoulder blades drawn back (b8-14.js declineBase: the set-up of author-smith-decline-bench-press.js without the
 // Smith machine). Wide overhand grip, 90 cm between the handle centres (about twice the shoulder-joint width). From straight

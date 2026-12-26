@@ -1,4 +1,4 @@
-// Suspended Reverse Crunch (GymVisual #2289; page not readable here, movement from the name and standard coaching): feet
+// Suspended Reverse Crunch: feet
 // in suspension foot cradles (one strap per foot from a pull-up bar; src/gear/g3-bars.js 'cradle'), hands planted under
 // the shoulders in a high plank with the feet about 50 cm off the floor. Curl the pelvis under and draw both knees in
 // toward the chest, the feet riding forward in the straps and the hips rising a little; pause, then push the legs back
@@ -13,7 +13,7 @@ const F = require('./families/b7-17');
 const ID = 'suspended-reverse-crunch', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Suspended Reverse Crunch', url: 'https://gymvisual.com/animated-gifs/2289-suspended-reverse-crunch.html', refTitle: 'Suspended Reverse Crunch',
+  id: ID, name: 'Suspended Reverse Crunch', url: '', refTitle: 'Suspended Reverse Crunch',
   aliases: ['Suspension knee tuck', 'TRX reverse crunch', 'Suspended knee tuck from plank'], bodyPart: 'Waist (abs)', secondary: ['Hip flexors', 'Shoulders', 'Chest'],
   equipment: ['Suspension trainer (foot cradles)', 'Pull-up bar (anchor)'], mechanics: 'Compound (hip and trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['rectus_abdominis'], synergist: ['hip_flexors*', 'obliques*'], stabilizer: ['serratus*', 'ant_deltoid*', 'pec*', 'triceps*', 'quads*'] },

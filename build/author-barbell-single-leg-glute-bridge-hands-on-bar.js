@@ -1,5 +1,5 @@
-// Barbell Single Leg Glute Bridge (hands on bar) (GymVisual #25645; page not readable here, movement from the name and
-// standard coaching). Same set-up as author-barbell-glute-bridge-hands-on-bar.js (copied, with one change): only the right
+// Barbell Single Leg Glute Bridge (hands on bar).
+// Same set-up as author-barbell-glute-bridge-hands-on-bar.js (copied, with one change): only the right
 // foot is planted; the left leg is held straight, the thigh kept parallel to the right thigh through the whole rep (in line
 // with it at the top). Original description: supine on a mat, knees bent, feet flat and hip width (planted leg contacts), a barbell with 45 cm plates rolled
 // over the hip crease and held there with both hands overhand just outside the hips (68 cm between the hands). The pelvis

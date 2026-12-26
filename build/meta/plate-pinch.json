@@ -7,14 +7,6 @@
    "Pinch grip plate hold",
    "Standing plate pinch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "12469",
-   "title": "Plate Pinch",
-   "url": "https://gymvisual.com/videos/12469-plate-pinch.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored standing tall with a smooth weight plate pinched by its rim between the fingers and the thumb in each hand, arms long at the sides, held for time (two thin plates pinched together are a common alternative))",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms (grip)",
   "secondaryBodyParts": [
@@ -125,11 +117,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #12469, Plate Pinch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/12469-plate-pinch.html"
-   },
    {
     "id": "szymanski2004",
     "title": "Szymanski, Szymanski, Molloy and Pascoe 2004, effect of 12 weeks of wrist and forearm training on high school baseball players (J Strength Cond Res 18(3):432-440; PubMed 15320673; 43 players)",

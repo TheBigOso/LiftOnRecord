@@ -7,14 +7,6 @@
    "Plank with opposite arm and leg reach",
    "Two-point high plank"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20192",
-   "title": "Bird Dog Plank",
-   "url": "https://gymvisual.com/videos/20192-bird-dog-plank-male.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Bird Dog Plank, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20192-bird-dog-plank-male.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Ekstrom, Donatelli and Carp 2007, electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 37(12):754-762; PubMed 18560185)",

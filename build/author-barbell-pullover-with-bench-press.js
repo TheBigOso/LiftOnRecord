@@ -1,5 +1,5 @@
-// Barbell Pullover with Bench Press (GymVisual #18698 "Barbell Pullover with Bench Press (male)"; page not readable here,
-// movement from the name and standard coaching): one rep = a pullover and a bench press. Lying on a flat bench, feet
+// Barbell Pullover with Bench Press:
+// one rep = a pullover and a bench press. Lying on a flat bench, feet
 // planted, glutes on the seat, shoulder blades set (b3-chest benchBase); overhand grip about shoulder width (56 cm between
 // the handle centres). From straight arms over the chest the bar travels in an arc over the face and behind the head with
 // a small fixed elbow bend (about 20 degrees) until the arms are about in line with the trunk, pauses in the stretch and is

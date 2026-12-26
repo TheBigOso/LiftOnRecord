@@ -1,4 +1,4 @@
-// Dumbbell Decline Twist Fly (GymVisual #011191; page not readable here, movement from the name and standard coaching):
+// Dumbbell Decline Twist Fly:
 // decline fly (gear pack decline_bench, 25 degrees, feet hooked) in which the hands turn through the arc: palms toward
 // the feet with the handles in line at the top, palms facing each other on the way out, palms up in the stretch; the
 // reverse on the way back. Built by g3-benches.declineArms (grip targets on the fly arc, palm and thumb wishes). Bilateral.

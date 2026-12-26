@@ -1,4 +1,4 @@
-// Dumbbell Half Kneeling Filly Press (GymVisual #25623; page not read, movement from the name): half kneeling on a pad
+// Dumbbell Half Kneeling Filly Press: half kneeling on a pad
 // (b4-shoulders3 halfKneel: right knee down under the hip, toes tucked, left foot flat in front, both knees about 90
 // degrees, trunk tall). Both dumbbells racked at the shoulders, palms forward, elbows under the wrists and a little in
 // front (scapular plane). The right arm presses to nearly straight while the left holds at the shoulder, lowers, then the

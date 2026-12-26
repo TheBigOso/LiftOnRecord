@@ -1,4 +1,4 @@
-// Power Sled Backward Push (GymVisual 14453; movement reference only, the page could not be read): facing a plate-loaded
+// Power Sled Backward Push: facing a plate-loaded
 // power sled (prop kind 'sled', type power_sled, style push: the sled's upright poles) with both hands on the poles at about
 // chest height, arms nearly straight, hips sitting back and knees bent, and driving it backward with short backward steps
 // that land on the balls of the feet (the push-style sled, not the strap drag of power-sled-rear-drag). The steps are a
@@ -7,7 +7,7 @@
 const B7 = require('./families/b7-01');
 B7.metaFrom({
   id: 'power-sled-backward-push', name: 'Power Sled Backward Push', base: 'power-sled-rear-drag',
-  url: 'https://gymvisual.com/videos/14453-power-sled-backward-push.html',
+  url: '',
   aliases: ['Backward sled push', 'Reverse sled push (hands on the poles)', 'Backpedal sled push'],
   cues: ['Face the sled with both hands on its upright poles at about chest height, arms nearly straight, hips sitting back and knees bent.',
     'Drive the sled backward with short, quick backward steps, landing on the balls of the feet and pushing through the front of the foot; knees stay bent, arms stay long.',

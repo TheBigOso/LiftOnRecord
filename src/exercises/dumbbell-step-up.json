@@ -11,14 +11,6 @@
       "Bench step-up with dumbbells",
       "Weighted step-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "043112",
-      "title": "Dumbbell Step-up",
-      "url": "https://gymvisual.com/videos/11195-dumbbell-step-up.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -184,11 +176,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #043112, Dumbbell Step-up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/11195-dumbbell-step-up.html"
-      },
       {
         "id": "simenz2012",
         "title": "Simenz, Garceau, Lutsch, Suchomel & Ebben 2012, electromyographical analysis of lower extremity muscle activation during variations of the loaded step-up exercise (J Strength Cond Res 26(12):3398-3405)",

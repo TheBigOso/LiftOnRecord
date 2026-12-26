@@ -1,5 +1,5 @@
-// Smith Calf Raise (with block) (GymVisual #2519; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): standing calf raise in a Smith machine with the balls of both feet on the edge
+// Smith Calf Raise (with block):
+// standing calf raise in a Smith machine with the balls of both feet on the edge
 // of a 20 cm block, the bar across the upper traps (hands 80 cm apart, elbows down). The heels sink below the block into a
 // calf stretch, then rise as high as possible onto the balls of the feet, knees straight but soft; the bar rides up and
 // down the rails with the body. Body motion from the step-box calf raise (author-bodyweight-calf-raise-on-a-stepbox.js:
@@ -12,7 +12,7 @@ const { R, V, r1, clone } = L;
 const F = require('./families/b8-29');
 const BB = require('./families/barbell');
 const meta = F.meta('bodyweight-calf-raise-on-a-stepbox', {
-  id: 'smith-calf-raise-with-block', name: 'Smith Calf Raise (with block)', url: 'https://gymvisual.com/animated-gifs/2519-smith-calf-raise-with-block.html',
+  id: 'smith-calf-raise-with-block', name: 'Smith Calf Raise (with block)', url: '',
   aliases: ['Smith machine standing calf raise', 'Smith calf raise on a block', 'Smith machine deficit calf raise'],
   exercise: { equipment: ['Smith machine', 'Block or step (about 20 cm)'], bodyPart: 'Calves', secondaryBodyParts: ['Core'] },
   cues: [
@@ -31,7 +31,7 @@ const meta = F.meta('bodyweight-calf-raise-on-a-stepbox', {
 meta.exercise.muscles.stabilizer = ['core', 'quads_r', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_r', 'glute_med_l'];
 if (!meta.activation.spinal_extensors_r) { meta.activation.spinal_extensors_r = clone(meta.activation.core); meta.activation.spinal_extensors_l = clone(meta.activation.core); }
 const sup = meta.exercise.kinematics.find((k) => k.measure === 'Support'); sup.measure = 'Bar path'; sup.norm = 'Fixed by the guide rails; the bar travels with the body as the heels rise and fall (machine design)'; sup.sources = [];
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-calf-raise-with-block.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/smith-calf-raise-with-block.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 // base: the step-box calf raise with the barbell arms
 const base = F.read('bodyweight-calf-raise-on-a-stepbox'), bb = F.read('barbell-standing-leg-calf-raise'), arms = bb.poses[bb.keyframes[0].pose].ch;
 for (const p of Object.values(base.poses)) for (const j of ['sc_r', 'sc_l', 'shoulder_r', 'shoulder_l', 'elbow_r', 'elbow_l', 'wrist_r', 'wrist_l']) p.ch[j] = clone(arms[j]);

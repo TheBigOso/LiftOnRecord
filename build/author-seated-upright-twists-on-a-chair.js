@@ -1,5 +1,5 @@
-// Seated Upright Twists on a Chair (GymVisual #19195; page not readable here, movement from the name and standard
-// coaching): sitting tall on the front half of a chair, feet flat, arms crossed on the chest. Keeping the spine tall and
+// Seated Upright Twists on a Chair:
+// sitting tall on the front half of a chair, feet flat, arms crossed on the chest. Keeping the spine tall and
 // the hips square on the seat, turn the trunk to the right as far as is comfortable, pause, return through the centre and
 // turn to the left. Both sides in one loop. The legs and pelvis stay still (stored channels); the arms are folded on the
 // chest (g3-benches crossArms) and turn with the ribcage (families/b7-22-chair seated, loop).
@@ -12,7 +12,7 @@ const GB = require('./families/g3-benches');
 
 const ID = 'seated-upright-twists-on-a-chair';
 const meta = F.meta({
-  id: ID, name: 'Seated Upright Twists on a Chair', url: 'https://gymvisual.com/videos/19195-seated-upright-twists-on-a-chair-male.html',
+  id: ID, name: 'Seated Upright Twists on a Chair', url: '',
   aliases: ['Seated trunk rotation', 'Chair seated twist', 'Seated torso twist'], bodyPart: 'Waist (obliques)', secondary: ['Spinal rotators and erectors', 'Abdominals'],
   equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'front',
   camPresets: { front: { yaw: 70, pitch: 16, label: 'Front' } },

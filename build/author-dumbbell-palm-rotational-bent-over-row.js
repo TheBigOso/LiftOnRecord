@@ -1,4 +1,4 @@
-// Dumbbell Palm Rotational Bent Over Row (GymVisual #8759, page not readable here): feet hip width, soft knees (about 20
+// Dumbbell Palm Rotational Bent Over Row: feet hip width, soft knees (about 20
 // degrees), hip hinge with a neutral spine so the trunk is about 40 degrees above the floor, a dumbbell in each hand. The
 // dumbbells hang with the palms facing back (pronated) and the palms turn in as they rise: row to the lower ribs, elbows
 // driving up and back, palms facing each other (neutral) at the top with the shoulder blades squeezed; the palms turn back
@@ -40,7 +40,7 @@ keyframes.push({ t: D, pose: 'r0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const W0 = F.fk(poses.r0), W1 = F.fk(poses[`r${N}`]);

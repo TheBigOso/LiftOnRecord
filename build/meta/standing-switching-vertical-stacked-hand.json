@@ -7,14 +7,6 @@
    "Standing hand stack chest press",
    "Alternating stacked hand squeeze"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21375",
-   "title": "Standing Switching Vertical Stacked Hand",
-   "url": "https://gymvisual.com/videos/21375-standing-switching-vertical-stacked-hand-male.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -134,11 +126,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21375, Standing Switching Vertical Stacked Hand, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21375-standing-switching-vertical-stacked-hand-male.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

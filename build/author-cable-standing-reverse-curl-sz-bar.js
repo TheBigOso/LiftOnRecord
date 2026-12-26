@@ -1,4 +1,4 @@
-// Cable Standing Reverse Curl (SZ bar) (GymVisual 15703; movement reference only, page not readable): standing tall facing
+// Cable Standing Reverse Curl (SZ bar): standing tall facing
 // a low pulley, feet hip width (planted leg contacts), knees soft. Both hands hold an SZ (EZ) cable bar on its outer
 // angled grips with an overhand (pronated) grip, palms facing back at the start; the bar is drawn with the straight cable
 // bar attachment at the same grip width. The upper arms stay pinned at the sides while the elbows bend, bringing the bar
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-standing-reverse-curl-sz-bar';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing Reverse Curl (SZ bar)', url: 'https://gymvisual.com/videos/15703-cable-standing-reverse-curl-sz-bar.html',
+  id: ID, name: 'Cable Standing Reverse Curl (SZ bar)', url: '',
   aliases: ['Cable EZ-bar reverse curl', 'Overhand cable curl (SZ bar)', 'Standing pronated-grip cable curl'],
   bodyPart: 'Upper arms (brachioradialis, biceps)', secondary: ['Forearms (wrist extensors)'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal',

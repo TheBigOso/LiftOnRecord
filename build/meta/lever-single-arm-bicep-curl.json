@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-single-arm-bicep-curl",
-  "name": "Lever Single Arm Bicep Curl",
+  "name": "Machine Single Arm Bicep Curl",
   "aliases": [
    "Machine one-arm biceps curl",
    "Single-arm machine curl",
    "Iso-lateral arm-curl machine, one arm"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24354",
-   "title": "Lever Single Arm Bicep Curl",
-   "url": "https://gymvisual.com/videos/24354-lever-single-arm-bicep-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Biceps",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24354, Lever Single Arm Bicep Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24354-lever-single-arm-bicep-curl.html"
-   },
    {
     "id": "ace2014",
     "title": "Young, Porcari, Camic, Kovacs and Foster 2014, ACE-sponsored EMG study of eight biceps exercises, University of Wisconsin-La Crosse (ACE ProSource, August 2014)",

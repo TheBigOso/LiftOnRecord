@@ -1,5 +1,5 @@
-// Band standing twisting crunch (GymVisual; movement reference only, the page could not be read, so the movement follows the name and
-// standard coaching). Standing facing a pull-up bar, feet hip width, knees soft (planted leg contacts). A band is
+// Band standing twisting crunch.
+// Standing facing a pull-up bar, feet hip width, knees soft (planted leg contacts). A band is
 // looped over the bar; both hands hold it by the forehead, elbows forward and down. The spine curls down while the trunk
 // turns to the right, bringing the left elbow toward the right hip; the hands stay fixed to the head; then the trunk uncurls and turns back.
 // authoredSide 'right' (the player mirrors for the other side). Built with b8-36 twistCrunch.
@@ -7,7 +7,7 @@ const B8 = require('./families/b8-36');
 const { r1 } = require('./lib');
 const ID = 'band-standing-twisting-crunch';
 const meta = B8.meta({
-  id: ID, name: 'Band standing twisting crunch', url: 'https://gymvisual.com/videos/22556-band-standing-twisting-crunch.html',
+  id: ID, name: 'Band standing twisting crunch', url: '',
   aliases: ['Standing band oblique crunch', 'Band standing cross crunch', 'Standing band crunch with twist'],
   bodyPart: 'Waist', secondary: ['Obliques'], equipment: ['Resistance band', 'Pull-up bar (anchor)'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk flexion with rotation)', plane: 'Multiplanar', laterality: 'Unilateral (turn to the right; mirrored for the left)', side: 'right',

@@ -1,5 +1,5 @@
-// Cable Twisting Standing One Arm Chest Press (GymVisual #21336; movement reference only, the page could not be read, so
-// the movement follows the name and standard coaching): standing facing away from a cable tower, feet about hip width and
+// Cable Twisting Standing One Arm Chest Press:
+// standing facing away from a cable tower, feet about hip width and
 // planted, knees soft, slight forward lean; one D-handle in the right hand (pronated grip) on a cable from a pulley at about
 // shoulder height behind on the right. At the start the handle is beside the chest with the upper trunk turned toward the
 // cable (right shoulder back); the press drives the handle forward while the ribs and shoulders rotate the other way
@@ -12,7 +12,7 @@ const L = require('./lib');
 const { R, rig, r1 } = L;
 const F = require('./families/b8-29');
 const meta = F.meta('cable-standing-chest-press', {
-  id: 'cable-twisting-standing-one-arm-chest-press', name: 'Cable Twisting Standing One Arm Chest Press', url: 'https://gymvisual.com/videos/21336-cable-twisting-standing-one-arm-chest-press.html',
+  id: 'cable-twisting-standing-one-arm-chest-press', name: 'Cable Twisting Standing One Arm Chest Press', url: '',
   aliases: ['Cable rotational one-arm press', 'Standing cable press with a twist', 'One-arm cable punch with rotation'],
   oneSide: true, exercise: { laterality: 'Unilateral', authoredSide: 'right', plane: 'Multiplanar', equipment: ['Cable machine (one tower)', 'D-handle'] },
   cues: [
@@ -32,7 +32,7 @@ act.obliques_r = pecC.map(([t, v]) => [t, +(v * 0.85).toFixed(2)]); act.obliques
 for (const k of Object.keys(act)) if (![...ms.target, ...ms.synergist, ...ms.stabilizer, ...ms.lengthened].includes(k)) delete act[k];
 meta.exercise.muscleNotes = { pec_r: 'Presses the arm forward.', obliques_l: 'Turns the ribs toward the left as the right shoulder drives forward.', obliques_r: 'Works with the opposite external oblique in the turn and controls the return.', ant_deltoid_r: 'Raises the arm forward.', triceps_r: 'Straightens the elbow.', serratus_r: 'Reaches the shoulder blade forward at the end of the press.', core: 'Braces the trunk.', forearm_flexors_r: 'Grip the handle.', glute_med_r: 'Keeps the pelvis level and still.', glute_med_l: 'Keeps the pelvis level and still.' };
 meta.exercise.kinematics.splice(4, 0, { measure: 'Trunk rotation', setup: '', peak: '', norm: 'The ribs and shoulders turn over still hips (thoracic spine rotation, clinical opinion)', sources: [] });
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-twisting-standing-one-arm-chest-press.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/cable-twisting-standing-one-arm-chest-press.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = F.rebaseFrom('cable-standing-chest-press', meta);
 ex.props = ex.props.filter((p) => !/_l$/.test(p.id));
 const curl = F.read('cable-one-arm-biceps-curl').poses.bottom.ch;

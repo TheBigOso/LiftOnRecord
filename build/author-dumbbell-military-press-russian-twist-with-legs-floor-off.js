@@ -1,5 +1,5 @@
-// Dumbbell Military Press Russian Twist with Legs Floor Off (GymVisual #16922; page not readable here, movement from the
-// name): seated on the mat in a V-sit, trunk leaned back about 45 degrees with a long spine, knees bent and both feet held off
+// Dumbbell Military Press Russian Twist with Legs Floor Off:
+// seated on the mat in a V-sit, trunk leaned back about 45 degrees with a long spine, knees bent and both feet held off
 // the floor (no foot contacts; the pelvis stays put). A dumbbell in each hand at the shoulders, palms forward. Press both
 // dumbbells up to straight arms over the shoulders and lower them back (military press), then, holding them at the
 // shoulders, turn the trunk to the right and back (Russian twist); press again, then turn to the left. Bilateral loop. The

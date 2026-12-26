@@ -1,5 +1,5 @@
-// Standing Glute Kickback Chair Supported (GymVisual #25749; page not readable here, movement from the name and standard
-// coaching): standing behind a chair with both hands on top of the backrest (planted hand contacts), trunk leaning
+// Standing Glute Kickback Chair Supported:
+// standing behind a chair with both hands on top of the backrest (planted hand contacts), trunk leaning
 // forward a little (about 15 degrees), weight on the left leg with a soft knee (planted). Kick the right leg straight
 // back (hip extension, knee nearly straight, foot just off the floor) until the thigh is behind the body, squeeze the
 // glute, return slowly. The low back stays neutral. Authored on the right (the player mirrors).
@@ -8,7 +8,7 @@ const G = require('./families/gear-g3attach');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'standing-glute-kickback-chair-supported', name: 'Standing Glute Kickback Chair Supported', url: 'https://gymvisual.com/videos/25749-standing-glute-kickback-chair-supported-male.html',
+  id: 'standing-glute-kickback-chair-supported', name: 'Standing Glute Kickback Chair Supported', url: '',
   aliases: ['Chair-supported hip extension', 'Standing kickback holding a chair', 'Standing glute kickback'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs (hamstrings)', 'Core'], equipment: ['Chair'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['glute_med_l', 'quads_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['hip_flexors_r'] },

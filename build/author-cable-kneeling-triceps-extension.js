@@ -1,5 +1,5 @@
-// Cable Kneeling Triceps Extension (GymVisual, Cable Kneeling Triceps Extension; movement reference only, the page could
-// not be read): tall kneeling facing away from a high pulley, both knees on the floor about hip width with the toes tucked
+// Cable Kneeling Triceps Extension:
+// tall kneeling facing away from a high pulley, both knees on the floor about hip width with the toes tucked
 // (planted leg contacts), leaning forward about 25 degrees from the knees (hips flexed, trunk straight). A rope (cable
 // attachment 'rope') in both hands, palms facing; the upper arms point forward and up beside the head (about 45 degrees
 // forward of vertical, elbows about shoulder width) and stay still while only the elbows bend, letting the rope draw the

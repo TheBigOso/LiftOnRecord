@@ -1,5 +1,5 @@
-// Standing Floor Tibialis Raise Wall Supported (GymVisual #23696; page not readable here, movement from the name and standard
-// coaching): stand tall on the floor facing a wall, feet hip width, fingertips resting on the wall at chest height for
+// Standing Floor Tibialis Raise Wall Supported:
+// stand tall on the floor facing a wall, feet hip width, fingertips resting on the wall at chest height for
 // balance (planted hand contacts, elbows soft). The weight shifts a touch back onto the heels and the toes and balls of both
 // feet pull up toward the shins (ankle dorsiflexion), hold, and lower slowly. Each foot turns about a point under the
 // heel with the lowest point of the foot shape kept on the floor (b7-24 heelPivot). Built like author-standing-calf-raise.js

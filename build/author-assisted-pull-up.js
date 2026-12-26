@@ -1,4 +1,4 @@
-// Assisted Pull-up (GymVisual; movement reference only, the page could not be read): kneeling on the counterweighted pad
+// Assisted Pull-up: kneeling on the counterweighted pad
 // of an assisted pull-up machine, overhand grip a little wider than the shoulders. The machine is one frame (prop kind
 // 'lever_machine', style 'assist_tower', drawn by src/gear/g242-assist-tower.js): uprights in front of the athlete with
 // the weight stack between them, the pull-up handles on rails from the upright tops, a short knee pad lever on an axle

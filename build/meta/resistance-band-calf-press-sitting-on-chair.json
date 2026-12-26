@@ -7,14 +7,6 @@
    "Band calf press (seated)",
    "Seated band toe press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23808",
-   "title": "Resistance Band Calf Press Sitting on Chair",
-   "url": "https://gymvisual.com/videos/23808-resistance-band-calf-press-sitting-on-chair-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves",
   "secondaryBodyParts": [
@@ -145,11 +137,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Calf Press Sitting on Chair, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23808-resistance-band-calf-press-sitting-on-chair-male.html"
-   },
    {
     "id": "andersen2010",
     "title": "Andersen, Andersen, Mortensen, Poulsen, Bjornlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

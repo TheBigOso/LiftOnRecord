@@ -1,4 +1,4 @@
-// Swimmer (GymVisual #25463, page not readable; movement from the name and standard coaching): the prone "swimming"
+// Swimmer: the prone "swimming"
 // drill. Lie face down with the arms reaching overhead and the legs long; lift the chest, arms and legs a little off the
 // mat, then flutter: the right arm and left leg rise while the left arm and right leg lower (without touching), then
 // switch, in a quick alternating rhythm; lower to rest after the set. The pelvis stays on the mat. Bilateral, alternating.
@@ -13,7 +13,7 @@ const X = require('./families/b6-14');
 
 const ID = 'swimmer';
 const m = M.meta({
-  id: ID, name: 'Swimmer', url: 'https://gymvisual.com/videos/25463-swimmer-female.html',
+  id: ID, name: 'Swimmer', url: '',
   aliases: ['Prone swimmer', 'Pilates swimming', 'Superman flutter', 'Alternating superman'], bodyPart: 'Hips', secondary: ['Back', 'Shoulders'],
   equipment: ['Body weight', 'Exercise mat (optional)'], difficulty: 'Intermediate', mechanics: 'Compound (prone back extension hold with alternating arm and leg lifts)', plane: 'Sagittal', laterality: 'Bilateral, alternating (opposite arm and leg)', camera: 'threeQuarter', planted: [],
   muscles: { target: ['glute_max*', 'spinal_extensors*', 'hamstrings*'], synergist: ['post_deltoid*', 'lower_traps*', 'rhomboids_midtrap*', 'lats*'], stabilizer: ['core', 'obliques*', 'glute_med*'] },

@@ -1,4 +1,4 @@
-// Superman (GymVisual #343612): prone on a mat, arms straight overhead, legs straight. Lift the arms, chest and legs a
+// Superman: prone on a mat, arms straight overhead, legs straight. Lift the arms, chest and legs a
 // few centimetres off the mat (spine and hip extension, neck in line), hold about 2 s, lower. Symmetric (bilateral).
 // No planted contacts: the pelvis and lower abdomen stay on the mat (root kept on the floor in every key).
 const L = require('./lib');
@@ -84,7 +84,7 @@ set('Spine extension', 'setup', '0°'); set('Spine extension', 'peak', `${deg(-m
 set('Hip extension', 'setup', `${deg(m0.hip)}`); set('Hip extension', 'peak', `${deg(m1.hip)}`);
 set('Shoulder flexion', 'setup', `${deg(m0.elev)} (arms overhead, hands on the mat)`); set('Shoulder flexion', 'peak', `${deg(m1.elev)}`);
 set('Tempo', 'setup', '1 s relaxed'); set('Tempo', 'peak', '1 s up, 2 s hold, 1 s down, 1 s rest');
-ex.exercise.reference.note = P.NOTE;
+
 console.log(`Superman: wrote ${L.write(ex)}`);
 for (const n of Object.keys(poses)) { const m = meas(n); console.log(`  ${n.padEnd(6)} chest=${m.chest.toFixed(1)} hands=${m.hands.toFixed(1)} feet=${m.feet.toFixed(1)} knee=${m.knee.toFixed(1)} head=${m.head.toFixed(1)} spine=${m.spine.toFixed(1)} hip=${m.hip} elev=${m.elev} pron=${poses[n].ch.wrist_r.pron} min=${m.min.y.toFixed(2)}(${m.min.id}) rootY=${poses[n].root.pos[1]}`); }
 const sw = P.sweep(ex, [{ joint: 'pelvis', p: L.fk(rest).pelvis.p }]);

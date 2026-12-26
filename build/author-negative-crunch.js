@@ -1,4 +1,4 @@
-// Negative Crunch (GymVisual #16972; page not readable here, movement from the name and standard coaching): an
+// Negative Crunch: an
 // eccentric partial sit-up. Start partly up, knees bent, feet flat (planted), arms reaching forward over the thighs,
 // trunk about 45 degrees from the mat. Roll down slowly for about 3 s, low back first, until the shoulder blades nearly
 // touch the mat; pause; curl back up to the top in about a second. Built on the b7-37 sit-up frame (spine curl plus a

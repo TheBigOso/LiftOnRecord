@@ -1,4 +1,4 @@
-// Dumbbell Step-up Biceps Curl (GymVisual #17825; page not readable here, movement from the name and standard coaching):
+// Dumbbell Step-up Biceps Curl:
 // stand facing the end of a flat 45 cm bench, a dumbbell in each hand at the sides (palms in). Step the right foot onto
 // the bench and drive up to stand tall on it with both feet, curl both dumbbells (palms turning up) and lower them, then
 // step down left foot first and bring the right foot down. Right leg leads (authored right; the player mirrors). Step-up
@@ -11,7 +11,7 @@ const C = require('./families/b3-curls');
 const K = require('./families/b4-squats2');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-step-up-biceps-curl', name: 'Dumbbell Step-up Biceps Curl', url: 'https://gymvisual.com/videos/17825-dumbbell-step-up-biceps-curl-male.html',
+  id: 'dumbbell-step-up-biceps-curl', name: 'Dumbbell Step-up Biceps Curl', url: '',
   aliases: ['Step-up to biceps curl', 'Dumbbell step-up and curl', 'Bench step-up curl combo'],
   bodyPart: 'Thighs (quadriceps), hips (glutes)', secondary: ['Upper arms (biceps)', 'Calves', 'Forearms (grip)'], equipment: ['Dumbbell (two)', 'Flat bench (45 cm)'], difficulty: 'Intermediate',
   mechanics: 'Compound (step-up) plus isolation (curl)', plane: 'Sagittal', laterality: 'Unilateral legs (alternate sides), bilateral curl', side: 'right',

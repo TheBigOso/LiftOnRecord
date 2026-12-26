@@ -11,14 +11,6 @@
       "Seated good morning",
       "Bench good morning"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "951512",
-      "title": "Dumbbell Sitting Good Morning (male)",
-      "url": "https://gymvisual.com/videos/20950-dumbbell-sitting-good-morning-male.html",
-      "listing": "Video; data sheet: body part Hips, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Lower back and hips",
     "secondaryBodyParts": [
@@ -143,11 +135,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #951512, Dumbbell Sitting Good Morning (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/20950-dumbbell-sitting-good-morning-male.html"
-      },
       {
         "id": "vigotsky2015",
         "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

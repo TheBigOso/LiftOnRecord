@@ -1,4 +1,4 @@
-// Barbell Single Leg Deadlift (GymVisual "Barbell Single Leg Deadlift", movement reference only): stand on the right leg
+// Barbell Single Leg Deadlift: stand on the right leg
 // (knee soft), the bar held in both hands in front of the thighs with an overhand grip just outside the hips (50 cm between
 // the handle centres), the left foot just off the floor. Hinge at the right hip with a flat back while the left leg reaches
 // back in line with the trunk (toes down, pelvis square) until the trunk is close to level; the bar hangs from straight

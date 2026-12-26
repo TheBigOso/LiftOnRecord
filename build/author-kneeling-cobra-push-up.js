@@ -1,4 +1,4 @@
-// Kneeling Cobra Push-up (GymVisual #7640; page not readable here, movement from the name and standard coaching): knee
+// Kneeling Cobra Push-up: knee
 // push-up into a cobra. Knees and shins on a mat (insteps down, planted), hands planted a little wider than the shoulders.
 // From a knee plank (body straight from the knees to the head) bend the elbows and lower the chest close to the mat, then
 // let the hips sink toward the mat and press the arms straight as the chest lifts and the back arches into a cobra (head
@@ -13,7 +13,7 @@ const K = require('./families/b7-37');
 const M = require('./families/b8-58');
 const ID = 'kneeling-cobra-push-up';
 const meta = M.fromMeta('kneeling-modified-hindu-push-up', {
-  id: ID, name: 'Kneeling Cobra Push-up', url: 'https://gymvisual.com/videos/7640-kneeling-cobra-push-up.html',
+  id: ID, name: 'Kneeling Cobra Push-up', url: '',
   aliases: ['Knee push-up to cobra', 'Kneeling push-up with cobra', 'Modified cobra push-up'],
   ex: { bodyPart: 'Chest', secondaryBodyParts: ['Hips', 'Triceps', 'Shoulders', 'Lower back'], mechanics: 'Compound (knee push-up plus spinal extension)', difficulty: 'Beginner',
     breathing: { pattern: 'Breathe in as you lower, breathe out as you press up into the cobra; breathe in at the top and out as you press the hips back up.', cadence: 'About 1.2 s down, 1.2 s into the cobra, 1.1 s back' } },

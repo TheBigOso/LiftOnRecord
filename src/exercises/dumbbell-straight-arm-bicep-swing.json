@@ -11,14 +11,6 @@
       "Dumbbell straight-arm curl swing",
       "Palms-up front raise swing"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23872",
-      "title": "Dumbbell Straight Arm Bicep Swing",
-      "url": "https://gymvisual.com/videos/23872-dumbbell-straight-arm-bicep-swing-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a brisk straight-arm raise with the palms facing forward (supinated) from the thighs to just above shoulder height)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23872, Dumbbell Straight Arm Bicep Swing, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23872-dumbbell-straight-arm-bicep-swing-male.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

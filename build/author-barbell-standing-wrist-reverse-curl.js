@@ -1,5 +1,5 @@
-// Barbell Standing Wrist Reverse Curl (GymVisual #15742; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width (planted leg contacts), the bar in front of the thighs with an overhand
+// Barbell Standing Wrist Reverse Curl:
+// standing tall, feet about hip width (planted leg contacts), the bar in front of the thighs with an overhand
 // grip (palms facing the thighs, right thumb toward the midline) about shoulder width, arms straight and hanging just
 // forward of the thighs. Only the wrists move: from a little flexion (bar low) into extension, the knuckles lifting the bar
 // forward and up, short squeeze, slow lower. Arm depth: the least that keeps the bar clear of the thighs over the wrist

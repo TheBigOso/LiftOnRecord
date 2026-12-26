@@ -1,5 +1,5 @@
-// Peterson Forward Side Step (GymVisual #19498; page not readable here, movement from the name and standard coaching: a
-// Peterson step-up onto a low step placed forward and to the side). A 20 cm step stands forward-right of the athlete; the
+// Peterson Forward Side Step.
+// A 20 cm step stands forward-right of the athlete; the
 // right foot is on it on the ball of the foot (heel raised about 28 degrees), the left foot on the floor behind-left,
 // hands on the hips. Drive up through the right leg: the knee straightens fully while the right heel lowers onto the step;
 // the left foot lifts and hovers beside the step; then lower the same way until the left heel taps the floor. Single-leg
@@ -61,7 +61,7 @@ const keyframes = K.kf(meta, [['start', 'setup', 0], ['start', 'setup', 1], ['ro
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
 ex.props = [{ id: 'step', kind: 'box', center: [RX + 4, 0, RZ + 2], size: [40, BH, 34] }];
-ex.exercise.reference.note = H.NOTE;
+
 const rep = F.report(ex);
 // step foot and body vs the step box; step heel down at the top; free foot clear of the floor while lifted
 const B6 = require('./families/b6-13');

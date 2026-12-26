@@ -1,4 +1,4 @@
-// Lever Wrist Curl (GymVisual; movement reference only, the page could not be read): the authored seated wrist curl
+// Machine Wrist Curl: the authored seated wrist curl
 // (sitting on the end of a bench, forearms along the thighs, palms up, wrists just past the knees, curling only at the
 // wrists) done on a plate-loaded wrist curl lever (prop kind 'lever_machine', calf_raise preset re-fitted): the handle bar
 // sits on the end of a short lever whose pivot is fitted to the wrist axis, so the bar turns with the hands; the load is a

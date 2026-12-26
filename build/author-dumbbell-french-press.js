@@ -1,4 +1,4 @@
-// Dumbbell French Press (GymVisual #622112, Dumbbell Standing French Press): standing tall, feet about hip width
+// Dumbbell French Press: standing tall, feet about hip width
 // (planted leg contacts), a dumbbell in each hand overhead, palms facing each other (neutral grip, 'handle'), hands
 // about head width apart. Interpreted as the two-dumbbell standing overhead extension (the one-dumbbell two-hand version
 // is standing-dumbbell-overhead-triceps-extension). The upper arms stay still beside the head, elbows pointing up

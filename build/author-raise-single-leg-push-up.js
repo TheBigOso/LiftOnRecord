@@ -1,4 +1,4 @@
-// Raise Single Leg Push-up (GymVisual #8661; page not readable here, movement from the name and standard coaching): a
+// Raise Single Leg Push-up: a
 // push-up with one leg held raised. High plank, hands a little wider than the shoulders, lift the straight left leg off
 // the floor (hip extended, glute squeezed, toes pointed) and keep it up while lowering the body as one piece until the
 // chest is a few centimetres above the floor, then press up. Authored with the left leg raised (the player mirrors it;
@@ -10,7 +10,7 @@ const { makePush } = require('./families/push');
 const P = require('./families/b8-64');
 const ID = 'raise-single-leg-push-up';
 const meta = P.derive('push-up', ID, {
-  url: 'https://gymvisual.com/videos/8661-raise-single-leg-push-up-female.html', name: 'Raise Single Leg Push-up',
+  url: '', name: 'Raise Single Leg Push-up',
   aliases: ['Single-leg push-up', 'One-leg push-up', 'Push-up with leg raised'], difficulty: 'Intermediate', laterality: 'Unilateral leg (left leg raised; the player mirrors)', authoredSide: 'right',
   mechanics: 'Compound (elbow extension and horizontal shoulder flexion with a hip-extension hold)',
   muscles: { target: ['pec*', 'triceps*', 'ant_deltoid*'], synergist: ['serratus*', 'glute_max_l'], stabilizer: ['core', 'obliques*', 'rhomboids_midtrap*', 'glute_max_r', 'glute_med_r', 'quads*', 'spinal_extensors*'] },

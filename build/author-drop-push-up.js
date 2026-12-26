@@ -1,4 +1,4 @@
-// Drop Push Up (GymVisual #3047; page not readable here, movement from the name and standard coaching): a plyometric
+// Drop Push Up: a plyometric
 // push-up off two low boxes. High plank with the hands on two 10 cm boxes set wide; lift the hands off and drop them to
 // the floor between the boxes (about shoulder width), absorb the landing into a push-up, then press explosively so the
 // hands leave the floor and land back on the boxes; settle. The feet stay planted. Built from author-plyo-push-up.js
@@ -11,7 +11,7 @@ const H = require('./families/hips');
 const { derive } = require('./families/b8-60');
 const BOXH = 10, BOXW = 14, ZB = 36, ZF = 22, HAND_X = 46, BOT_CHEST = 12;
 const meta = derive('plyo-push-up', {
-  id: 'drop-push-up', name: 'Drop Push Up', url: 'https://gymvisual.com/animated-gifs/3047-drop-push-up.html',
+  id: 'drop-push-up', name: 'Drop Push Up', url: '',
   aliases: ['Box drop push-up', 'Depth push-up', 'Plyometric drop push-up', 'Shock push-up'],
   equipment: ['Two low boxes or plates (about 10 cm)', 'Body weight'], difficulty: 'Advanced',
   cues: [['setup', 'High plank with the hands on two low boxes set wide, body straight.'], ['drop', 'Lift the hands and drop them to the floor between the boxes.'], ['absorb', 'Land softly with bent elbows and sink into a push-up.'], ['explode', 'Press explosively so the hands leave the floor.'], ['flight', 'Bring the hands out and up onto the boxes.'], ['land', 'Land softly on the boxes, elbows giving a little.'], ['reset', 'Reset the plank before the next rep.']],

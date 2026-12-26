@@ -7,14 +7,6 @@
    "Prone incline shrug",
    "Incline bench dumbbell shrug"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1369",
-   "title": "Dumbbell Incline Shrug",
-   "url": "https://gymvisual.com/videos/1369-dumbbell-incline-shrug.html",
-   "listing": "Page not read (gymvisual.com is blocked by the proxy); movement taken from the exercise name and standard coaching practice.",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper back (trapezius)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1369, Dumbbell Incline Shrug, video (movement reference only; page not read)",
-    "url": "https://gymvisual.com/videos/1369-dumbbell-incline-shrug.html"
-   },
    {
     "id": "pizzari2014",
     "title": "Pizzari et al. 2014, modifying a shrug exercise can facilitate the upward rotator muscles of the scapula (Clin Biomech 29(2):201-205)",

@@ -1,4 +1,4 @@
-// Cable Side Lying Single Arm Lateral Raise (GymVisual #20914, movement reference only; the page could not be read):
+// Cable Side Lying Single Arm Lateral Raise:
 // lying on the left side on a mat, hips and knees bent and stacked, the bottom (left) hand under the side of the head.
 // The right hand holds a D-handle on the cable from a low pulley beyond the feet, set at about hip height so the cable
 // runs over the hips and legs. From the hand resting just above the right hip, the long arm (soft fixed elbow) raises out
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-side-lying-single-arm-lateral-raise';
 const meta = M.meta({
-  id: ID, name: 'Cable Side Lying Single Arm Lateral Raise', url: 'https://gymvisual.com/videos/20914-cable-side-lying-single-arm-lateral-raise-male.html',
+  id: ID, name: 'Cable Side Lying Single Arm Lateral Raise', url: '',
   aliases: ['Side-lying cable lateral raise', 'Lying one-arm cable side raise', 'Cable side-lying shoulder abduction'], bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Supraspinatus', 'Upper trapezius'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Mat'],
   mechanics: 'Isolation (shoulder abduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['lat_deltoid_r'], synergist: ['ant_deltoid_r', 'post_deltoid_r', 'upper_traps_r', 'serratus_r'], stabilizer: ['infraspinatus_r', 'obliques_l', 'core', 'forearm_flexors_r'], lengthened: [] },

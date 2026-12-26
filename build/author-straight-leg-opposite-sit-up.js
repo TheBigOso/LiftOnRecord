@@ -1,4 +1,4 @@
-// Straight Leg Opposite Sit-up (GymVisual #19463; page not readable here, movement from the name and standard coaching):
+// Straight Leg Opposite Sit-up:
 // lying on the back on a mat, legs straight and a little apart, resting on the mat, arms by the sides. Curl up into a sit-up
 // while turning the trunk to the left, reaching the right hand toward the left foot (the left hand stays low beside the
 // left hip), touch, untwist and roll back down; then the left hand reaches to the right foot (exact mirror). Body shapes

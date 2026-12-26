@@ -1,4 +1,4 @@
-// Dumbbell One Arm Upright Row (GymVisual #19617; page not readable here, movement from the name and standard coaching):
+// Dumbbell One Arm Upright Row:
 // standing tall, feet about hip width (planted leg contacts), knees soft, left hand on the hip. One dumbbell hangs in front
 // of the right thigh, palm facing the body. Leading with the elbow, the dumbbell travels straight up close to the body until
 // the elbow reaches about shoulder height (about 90 degrees of elevation), hand at the lower chest and below the elbow;

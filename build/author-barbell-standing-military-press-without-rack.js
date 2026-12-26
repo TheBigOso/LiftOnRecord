@@ -1,5 +1,5 @@
-// Barbell Standing Military Press (without rack) (GymVisual #1405, movement reference only; page not readable here,
-// movement from the name and standard coaching): the bar is cleaned to the shoulders (no rack), then the strict press:
+// Barbell Standing Military Press (without rack):
+// the bar is cleaned to the shoulders (no rack), then the strict press:
 // feet hip width and planted, knees straight but not locked, glutes and trunk braced, overhand grip just outside the
 // shoulders (58 cm between the handle centres). The bar starts at the front of the shoulders, is pressed past the face
 // (chin back a little) to straight arms overhead with the bar over the shoulders and mid-foot, held 0.4 s, and lowered

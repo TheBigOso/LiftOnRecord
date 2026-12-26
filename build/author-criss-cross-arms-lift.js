@@ -1,4 +1,4 @@
-// Criss Cross Arms Lift (GymVisual #16578, page not readable; movement from the name and standard coaching): standing tall,
+// Criss Cross Arms Lift: standing tall,
 // feet hip width (planted leg contacts), straight arms reaching forward and down, palms down. The arms scissor across each
 // other in front of the body (right over left, open, left over right, open...) while they rise steadily to above head
 // height, then keep crossing on the way back down. Bilateral, alternating: each arm is solved on its own from the same
@@ -9,7 +9,7 @@ const S = require('./families/b7-25');
 
 const ID = 'criss-cross-arms-lift';
 const meta = S.spec({
-  id: ID, name: 'Criss Cross Arms Lift', url: 'https://gymvisual.com/videos/16578-criss-cross-arms-lift-male.html',
+  id: ID, name: 'Criss Cross Arms Lift', url: '',
   aliases: ['Scissor arms raise', 'Criss-cross arm raise', 'Arm scissors up and down'], secondary: ['Shoulders'], plane: 'Multiplanar', laterality: 'Bilateral, alternating',
   mechanics: 'Compound (horizontal shoulder adduction and abduction while the arms flex up and down)',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*'], stabilizer: ['lat_deltoid*', 'serratus*', 'core'] },

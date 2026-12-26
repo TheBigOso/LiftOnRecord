@@ -1,5 +1,5 @@
-// Seated Side Bend with a Towel on a Padded Stool (GymVisual #19382; page not readable here, movement from the name and
-// standard coaching): seated tall on a padded stool (a box prop), thighs level, feet flat a little wider than the hips
+// Seated Side Bend with a Towel on a Padded Stool:
+// seated tall on a padded stool (a box prop), thighs level, feet flat a little wider than the hips
 // (planted). A towel is held taut overhead between the hands (straight arms, hands wider than the shoulders); the trunk
 // bends straight sideways to the right, back up, to the left and back, and the towel comes down. The pelvis stays still on
 // the seat; the bend is lumbar and thoracic lateral flexion, and the arms keep their channels so they stay in line with the

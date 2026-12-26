@@ -7,14 +7,6 @@
    "Standing plate curl",
    "Two-hand plate biceps curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "5090",
-   "title": "Weighted Standing Curl",
-   "url": "https://gymvisual.com/videos/5090-weighted-standing-curl.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored holding one weight plate by its rim at 3 and 9 o'clock in front of the thighs (palms facing each other) and curling it up toward the chest with the elbows kept at the sides)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms (biceps)",
   "secondaryBodyParts": [
@@ -137,11 +129,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #5090, Weighted Standing Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5090-weighted-standing-curl.html"
-   },
    {
     "id": "marcolin2018",
     "title": "Marcolin et al. 2018, differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (PeerJ 6:e5165; PMC6047503)",

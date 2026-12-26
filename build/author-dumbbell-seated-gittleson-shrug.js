@@ -1,5 +1,5 @@
-// Dumbbell Seated Gittleson Shrug (GymVisual #10120; page not readable here, movement from the name and standard
-// coaching): seated tall on the end of a flat bench, feet flat, trunk leaning very slightly forward, dumbbells hanging
+// Dumbbell Seated Gittleson Shrug:
+// seated tall on the end of a flat bench, feet flat, trunk leaning very slightly forward, dumbbells hanging
 // straight down beside the bench with the palms facing in. The shoulder girdles elevate straight up toward the ears,
 // hold 1 s, lower slowly; the arms stay long. Bilateral. Family b8-21-back.js shrug on the b4-shoulders2 benchEnd seat.
 const S = require('./families/b8-21-back');

@@ -1,5 +1,5 @@
-// Bodyweight Calf Raise on a Stepbox (GymVisual #23124; page not readable here, movement from the name and standard
-// coaching): standing tall with the balls of both feet on the edge of a 20 cm step box, heels hanging off, arms relaxed at
+// Bodyweight Calf Raise on a Stepbox:
+// standing tall with the balls of both feet on the edge of a 20 cm step box, heels hanging off, arms relaxed at
 // the sides. From level, both heels lower below the step into a calf stretch, pause, then rise onto the balls of the feet
 // as high as possible, pause and return to level. Each foot pivots about a fixed point on the step edge under the ball of
 // the foot (b7-19-calf.js, after author-single-leg-calf-raise-off-step.js). Bilateral, no hand support.
@@ -12,7 +12,7 @@ const C = require('./families/b7-19-calf');
 const ID = 'bodyweight-calf-raise-on-a-stepbox';
 const meta = Y.meta({
   id: ID, name: 'Bodyweight Calf Raise on a Stepbox', aliases: ['Step calf raise', 'Deficit calf raise on a step', 'Standing heel raise off a box'],
-  ref: ['23124', 'https://gymvisual.com/videos/23124-bodyweight-calf-raise-on-a-stepbox-male.html', 'Bodyweight Calf Raise on a Stepbox', false],
+  ref: ['', '', 'Bodyweight Calf Raise on a Stepbox', false],
   bodyPart: 'Calves', secondary: [], equipment: ['Step box'], difficulty: 'Beginner', mechanics: 'Isolation (ankle plantarflexion)', plane: 'Sagittal',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['core', 'glute_med*', 'quads*'], lengthened: ['calves*'] },
   notes: { calves: 'Gastrocnemius and soleus lift the heels; with straight knees the gastrocnemius works hard, and the deficit adds a stretch at the bottom.', core: 'Keeps the body tall and balanced.', glute_med: 'Steadies the hips.', quads: 'Keep the knees straight.' },

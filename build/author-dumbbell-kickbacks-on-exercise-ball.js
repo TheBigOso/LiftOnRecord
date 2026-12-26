@@ -1,5 +1,5 @@
-// Dumbbell Kickbacks on Exercise Ball (GymVisual #18597; page not readable here, movement from the name and standard
-// coaching): lying face down over a 45 cm stability ball with the ball under the lower abdomen and hips, legs straight back
+// Dumbbell Kickbacks on Exercise Ball:
+// lying face down over a 45 cm stability ball with the ball under the lower abdomen and hips, legs straight back
 // to the balls of the feet about hip width (planted leg contacts), trunk about level and still. A dumbbell in each hand,
 // neutral grip; the upper arms are held along the sides of the trunk (elbows a little out so the dumbbells clear the ball)
 // while only the elbows move: from about 90 degrees (forearms hanging) to straight back, squeeze, and slowly back.

@@ -7,14 +7,6 @@
    "Standing band wrist cock-up",
    "Resistance band radial wrist raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25809",
-   "title": "Band Wrist Deviation",
-   "url": "https://gymvisual.com/videos/25809-band-wrist-deviation.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -134,11 +126,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25809, Band Wrist Deviation, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25809-band-wrist-deviation.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

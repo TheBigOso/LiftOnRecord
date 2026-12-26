@@ -1,5 +1,5 @@
-// Band Standing Straight Leg Raise (GymVisual #25917; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a mini band looped around both ankles. Standing tall on the left leg
+// Band Standing Straight Leg Raise:
+// a mini band looped around both ankles. Standing tall on the left leg
 // (planted contact), hands on the hips, the right foot just off the floor a little in front. The straight right leg (knee
 // soft, toes up) rises forward against the band to about 45 degrees of hip flexion, pauses, and lowers slowly until the
 // foot is just off the floor again. The trunk stays tall (no leaning back). Authored on the right.
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'band-standing-straight-leg-raise', name: 'Band Standing Straight Leg Raise', url: 'https://gymvisual.com/videos/25917-band-standing-straight-leg-raise-female.html',
+  id: 'band-standing-straight-leg-raise', name: 'Band Standing Straight Leg Raise', url: '',
   aliases: ['Mini band standing leg raise', 'Banded standing hip flexion', 'Standing straight leg raise with band'], bodyPart: 'Hips (hip flexors)', secondary: ['Thighs', 'Core'], equipment: ['Resistance band (mini loop around the ankles)'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hip_flexors_r'], synergist: ['quads_r'], stabilizer: ['glute_med_l', 'glute_max_l', 'core', 'calves_l'], lengthened: ['hamstrings_r'] },

@@ -1,4 +1,4 @@
-// Cable Lying Hip Flexion (Reverse Squat) (GymVisual #19957, movement reference only; the page could not be read): lying
+// Cable Lying Hip Flexion (Reverse Squat): lying
 // face up on a mat with the feet toward a cable tower, hands flat beside the hips (planted), an ankle strap on each ankle,
 // both clipped to one low pulley past the feet. From both legs long with the heels hovering just off the mat, both knees
 // are drawn toward the chest together (a squat pattern turned on its back) against the cable, held briefly, then pushed
@@ -12,7 +12,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-hip-flexion-reverse-squat';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Hip Flexion (Reverse Squat)', url: 'https://gymvisual.com/videos/19957-cable-lying-hip-flexion-reverse-squat-male.html',
+  id: ID, name: 'Cable Lying Hip Flexion (Reverse Squat)', url: '',
   aliases: ['Cable reverse squat', 'Supine cable double knee drive', 'Lying ankle-strap knees to chest'], bodyPart: 'Hips (hip flexors)', secondary: ['Abdominals', 'Thighs'], equipment: ['Cable machine (low pulley)', 'Ankle strap', 'Mat'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['hip_flexors_r', 'hip_flexors_l'], synergist: ['quads_r', 'quads_l', 'core'], stabilizer: ['obliques_r', 'obliques_l', 'triceps_r', 'triceps_l'], lengthened: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'] },

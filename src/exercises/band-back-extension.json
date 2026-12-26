@@ -11,14 +11,6 @@
       "Band good morning extension",
       "Banded standing hip hinge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2366",
-      "title": "Band back extension",
-      "url": "https://gymvisual.com/animated-gifs/2366-band-back-extension.html",
-      "listing": "Animated GIF (movement reference; the page could not be fetched from the authoring environment, so the data sheet was not read; authored as a standing back extension: band under the feet, held at the front of the shoulders, hinge and stand tall)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lower back, erector spinae)",
     "secondaryBodyParts": [
@@ -165,11 +157,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Band back extension, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2366-band-back-extension.html"
-      },
       {
         "id": "vigotsky2015",
         "title": "Vigotsky et al. 2015, effects of load on good morning kinematics and EMG activity (PeerJ 3:e708)",

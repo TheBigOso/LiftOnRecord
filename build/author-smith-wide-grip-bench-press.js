@@ -1,4 +1,4 @@
-// Smith Wide Grip Bench Press (GymVisual #22802; movement reference only, the page could not be read): flat bench under
+// Smith Wide Grip Bench Press: flat bench under
 // the Smith bar, wide overhand grip (84 cm between the bar grips, about twice the shoulder-joint width), elbows out about
 // 65 degrees from the trunk at the bottom, bar touching the mid chest 12 cm toward the feet from the shoulder joints on a
 // vertical rail line through the touch point. Pegs 5 cm under the top, safety stops 4 cm under the chest touch. Bilateral.
@@ -6,7 +6,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-wide-grip-bench-press', name: 'Smith Wide Grip Bench Press', base: 'smith-bench-press',
-  url: 'https://gymvisual.com/videos/22802-smith-wide-grip-bench-press.html',
+  url: '',
   aliases: ['Smith machine wide-grip bench press', 'Smith wide-grip flat press'],
   set: {
     'exercise.bodyPart': 'Chest', 'exercise.secondaryBodyParts': ['Front of the shoulders', 'Triceps'],

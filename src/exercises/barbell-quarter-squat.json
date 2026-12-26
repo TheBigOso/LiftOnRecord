@@ -12,14 +12,6 @@
       "Partial squat",
       "High-bar quarter squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11615",
-      "title": "Barbell Quarter Squat",
-      "url": "https://gymvisual.com/videos/11615-barbell-quarter-squat.html",
-      "listing": "Video (title and product number from the listing URL; the page itself could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Barbell Quarter Squat, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/11615-barbell-quarter-squat.html"
-      },
       {
         "id": "lorenzetti2018",
         "title": "Lorenzetti et al. 2018, how to squat: stance widths, foot angles and experience (BMC Sports Sci Med Rehabil)",

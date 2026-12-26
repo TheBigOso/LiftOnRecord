@@ -1,4 +1,4 @@
-// Sitting Windshield Wipers (GymVisual #13044; page not readable here, movement from the name and standard coaching):
+// Sitting Windshield Wipers:
 // seated on the mat leaning back about 30 degrees, hands planted on the floor beside the hips, legs
 // together and long (knees soft), lifted about 40 degrees off the floor. Sweep both legs together to the right like a
 // windshield wiper, back through the middle and to the left, the trunk and pelvis staying still. Bilateral. Seated base

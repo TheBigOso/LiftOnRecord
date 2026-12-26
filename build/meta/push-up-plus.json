@@ -7,14 +7,6 @@
    "Push-up plus (serratus)",
    "Scapular push-up after a push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7535",
-   "title": "Push-Up Plus",
-   "url": "https://gymvisual.com/videos/7535-push-up-plus.html",
-   "listing": "Video (movement reference only; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest and shoulders (serratus anterior)",
   "secondaryBodyParts": [
@@ -177,11 +169,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 7535, Push-Up Plus, video (movement reference)",
-    "url": "https://gymvisual.com/videos/7535-push-up-plus.html"
-   },
    {
     "id": "ludewig2004",
     "title": "Ludewig, Hoff, Osowski, Meschke and Rundquist 2004, relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises (Am J Sports Med 32(2):484-493)",

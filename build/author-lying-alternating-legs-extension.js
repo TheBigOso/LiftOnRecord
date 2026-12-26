@@ -1,5 +1,5 @@
-// Lying Alternating Legs Extension (GymVisual #21231; page not readable here, movement from the name and standard
-// coaching): lying on the back on a mat, low back flat, arms resting on the mat beside the body, both legs in tabletop
+// Lying Alternating Legs Extension:
+// lying on the back on a mat, low back flat, arms resting on the mat beside the body, both legs in tabletop
 // (thighs vertical, shins level). The right leg straightens out to about 45 degrees above the mat and bends back, then
 // the left leg does the same; the other leg holds tabletop. No planted contacts: the pelvis and trunk stay still on the
 // mat. Bilateral (alternating). Supine base from core-b.js lie through build/families/b7-33.js.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'lying-alternating-legs-extension', name: 'Lying Alternating Legs Extension', url: 'https://gymvisual.com/videos/21231-lying-alternating-legs-extension-male.html',
+  id: 'lying-alternating-legs-extension', name: 'Lying Alternating Legs Extension', url: '',
   aliases: ['Supine alternating leg extension', 'Tabletop alternating leg press-out', 'Dead bug legs only'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors', 'Core'], equipment: ['Mat'], difficulty: 'Beginner',
   mechanics: 'Compound (hip and knee)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'bilateral',

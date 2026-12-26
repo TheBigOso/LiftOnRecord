@@ -1,4 +1,4 @@
-// Kettlebell Swing (GymVisual 7252, movement reference only): two-hand Russian swing. One kettlebell held by the handle
+// Kettlebell Swing: two-hand Russian swing. One kettlebell held by the handle
 // in both hands (overhand, palms toward the body, hands side by side; attach wrist_r with wrist_l), feet a little wider
 // than the hips, toes slightly out. Hike the bell back between the thighs with a hip hinge (flat back, soft knees), snap
 // the hips forward to stand tall so the straight arms float the bell to about chest / shoulder height, let it fall back

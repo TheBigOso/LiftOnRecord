@@ -12,14 +12,6 @@
       "Supinated grip pulldown",
       "Close underhand pulldown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14647",
-      "title": "Cable Reverse Grip Pulldown",
-      "url": "https://gymvisual.com/videos/14647-cable-reverse-grip-pulldown.html",
-      "listing": "Page not read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14647, Cable Reverse Grip Pulldown, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14647-cable-reverse-grip-pulldown.html"
-      },
       {
         "id": "lusk2010",
         "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

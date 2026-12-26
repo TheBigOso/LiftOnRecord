@@ -1,4 +1,4 @@
-// Dumbbell Lying Wide Curl (GymVisual #3599; page not read, movement from the name): the supine flat-bench curl of
+// Dumbbell Lying Wide Curl: the supine flat-bench curl of
 // author-dumbbell-lying-biceps-curl.js with the upper arms hanging well out to the sides (wide), so the hands sit higher off
 // the floor and further out; palms up. Both forearms curl about the elbow hinge while the upper arms stay where they hang;
 // short squeeze, slow lower, pause in the stretch. Bilateral.

@@ -1,4 +1,4 @@
-// Assisted Bulgarian Split Squat (GymVisual; movement reference only, the page could not be read): the authored dumbbell
+// Assisted Bulgarian Split Squat: the authored dumbbell
 // Bulgarian split squat (laces of the left foot on a bench behind, right foot a leg length ahead, the back knee dropping
 // straight down until the front thigh is about parallel) done holding suspension straps for assistance instead of the
 // dumbbells. Both straps hang from one anchor on a pull-up bar 70 cm in front of the shoulders (rings held items, style

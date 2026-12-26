@@ -11,14 +11,6 @@
       "Bent-over 90/90 external rotation",
       "Hinged dumbbell rotator cuff rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21520",
-      "title": "Dumbbell Bent Over External Rotation (male)",
-      "url": "https://gymvisual.com/videos/21520-dumbbell-bent-over-external-rotation-male.html",
-      "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength / rehabilitation",
     "bodyPart": "Shoulders (rotator cuff)",
     "secondaryBodyParts": [
@@ -141,11 +133,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21520, Dumbbell Bent Over External Rotation, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/21520-dumbbell-bent-over-external-rotation-male.html"
-      },
       {
         "id": "sung2023",
         "title": "Sung, Jung, Wang and Kim 2023, the effects of body positions and abduction angles on shoulder muscle activity patterns during external rotation exercises (Healthcare 11(14):1977)",

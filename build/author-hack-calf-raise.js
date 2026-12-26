@@ -1,4 +1,4 @@
-// Hack Calf Raise (GymVisual; movement reference only, the page could not be read): standing calf raise on a hack squat sled, back pad reclined 30 degrees, both feet (prop kind
+// Hack Calf Raise: standing calf raise on a hack squat sled, back pad reclined 30 degrees, both feet (prop kind
 // 'sled', type hack_squat, src/gear/g3lower-sled.js). Back on the carriage pad, shoulders under the shoulder pads, hands on
 // the carriage handles; the ball of each working foot on the rear edge of a short flat foot block, heel hanging free. The
 // knees stay nearly straight and the trunk keeps its recline: each foot pivots about a fixed point under its ball, from

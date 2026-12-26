@@ -11,14 +11,6 @@
       "Lateral deep squat",
       "Kossack squat"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "463212",
-      "title": "Cossack Squat",
-      "url": "https://gymvisual.com/videos/10745-cossack-squat.html",
-      "listing": "Video; data sheet: body part Hips, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength and mobility",
     "bodyPart": "Hips (adductors, glutes)",
     "secondaryBodyParts": [
@@ -177,11 +169,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #463212, Cossack Squat, video (movement reference)",
-        "url": "https://gymvisual.com/videos/10745-cossack-squat.html"
-      },
       {
         "id": "riemann2013",
         "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

@@ -11,14 +11,6 @@
       "Banded dead bug leg extension",
       "Lower-body dead bug with band"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "12355",
-      "title": "Banded Lower Body Dead Bug",
-      "url": "https://gymvisual.com/animated-gifs/12355-banded-lower-body-dead-bug.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals)",
     "secondaryBodyParts": [
@@ -132,9 +124,7 @@
         "setup": "Hip ≈86° (thigh ≈90° from the floor), knee ≈90°",
         "peak": "The other leg stays in tabletop",
         "norm": "Hips and knees about 90 degrees at the start (clinical opinion; standard description)",
-        "sources": [
-          "gymvisual"
-        ]
+        "sources": []
       },
       {
         "measure": "Lowered leg",
@@ -170,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #12355, Banded Lower Body Dead Bug, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/12355-banded-lower-body-dead-bug.html"
-      },
       {
         "id": "souza2001",
         "title": "Electromyographic activity of selected trunk muscles during dynamic spine stabilization exercises (dying bug and quadruped progressions, 12 healthy adults; Arch Phys Med Rehabil 2001; 82(11):1551-1557; PubMed 11689975)",

@@ -1,4 +1,4 @@
-// Bent-knee Lying Twist (GymVisual #363912, Bent knee Lying Twist (male)). Bilateral, alternating: supine on a mat, arms out
+// Bent-knee Lying Twist. Bilateral, alternating: supine on a mat, arms out
 // to the sides in a T with the palms down (planted hands), hips and knees bent about 90 degrees with the knees together
 // (tabletop). Lower both knees to one side under control by rolling the pelvis while the shoulders and upper back stay
 // on the mat, return through the middle and lower to the other side. The pelvis turns about the spine's long axis; the

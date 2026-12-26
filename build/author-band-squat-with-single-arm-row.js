@@ -1,4 +1,4 @@
-// Band Squat with Single Arm Row (GymVisual #8948, movement reference only; the page could not be read): facing a rack,
+// Band Squat with Single Arm Row: facing a rack,
 // feet shoulder width (planted leg contacts), the band looped round the upright at chest height in line with the right
 // shoulder; the right hand holds it with the arm long toward the anchor, the left hand on the hip. Squat down and stand up
 // with the right arm staying long toward the band, then row the right elbow back past the ribs (forearm in line with the

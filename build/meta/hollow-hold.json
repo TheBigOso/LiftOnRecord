@@ -8,14 +8,6 @@
    "Dish hold",
    "Banana hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "124612",
-   "title": "Hollow Hold",
-   "url": "https://gymvisual.com/videos/11199-hollow-hold.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #124612, Hollow Hold, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11199-hollow-hold.html"
-   },
    {
     "id": "drysdale2004",
     "title": "Drysdale, Earl and Hertel 2004, surface EMG of the abdominal muscles during pelvic-tilt and abdominal-hollowing exercises (J Athl Train 39(1):32-36)",

@@ -1,5 +1,5 @@
-// Standing Gluteus Medius Press against Ball (GymVisual #24293, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): standing side-on to a wall on the left (outside) leg, knee soft
+// Standing Gluteus Medius Press against Ball:
+// standing side-on to a wall on the left (outside) leg, knee soft
 // (planted), hands on the hips. The right (wall-side) hip and knee are bent to about 90 degrees and the outside of the
 // right knee pins a 55 cm stability ball against the wall. Keeping the pelvis level and the trunk tall, press the knee
 // out into the ball (a small hip abduction) and hold, then ease off. The stance-side gluteus medius works to keep the
@@ -12,7 +12,7 @@ const { V, r1 } = L;
 const GA = require('./families/gear-attach');
 const ID = 'standing-gluteus-medius-press-against-ball';
 const meta = G.meta({
-  id: ID, name: 'Standing Gluteus Medius Press against Ball', url: 'https://gymvisual.com/videos/24293-standing-gluteus-medius-press-against-ball-male.html', refTitle: 'Standing Gluteus Medius Press against Ball',
+  id: ID, name: 'Standing Gluteus Medius Press against Ball', url: '', refTitle: 'Standing Gluteus Medius Press against Ball',
   aliases: ['Standing wall ball hip abduction press', 'Single-leg glute med wall press with ball', 'Ball wall press, knee up'], bodyPart: 'Hips', secondary: ['Waist'], equipment: ['Stability ball', 'Wall'],
   mechanics: 'Isolation (isometric hip abduction)', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Beginner', camPresets: { front: { yaw: 130, pitch: 16, label: 'Front' }, back: { yaw: -60, pitch: 16, label: 'Back' } },
   muscles: { target: ['glute_med_l', 'glute_med_r'], synergist: ['tfl_r', 'tfl_l', 'glute_max_r', 'glute_max_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'quads_l', 'calves_l', 'hip_flexors_r'], lengthened: [] },

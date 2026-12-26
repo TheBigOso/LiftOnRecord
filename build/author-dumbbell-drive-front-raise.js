@@ -1,4 +1,4 @@
-// Dumbbell Drive Front Raise (GymVisual #19621; page not read, movement from the name): standing tall, feet hip width
+// Dumbbell Drive Front Raise: standing tall, feet hip width
 // (planted), knees soft. One dumbbell is held by its ends in both hands (attach.with) in front of the thighs. Long arms
 // raise it forward to shoulder height (knuckles turning from forward to up), then the "drive": a steering-wheel turn to the
 // right, through level to the left and back to level, with the arms held at shoulder height; then a slow lowering to the

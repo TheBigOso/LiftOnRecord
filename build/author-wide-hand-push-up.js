@@ -1,4 +1,4 @@
-// Wide Hand Push-up (GymVisual #9293; page not readable here, movement from the name and standard coaching): high plank
+// Wide Hand Push-up: high plank
 // on the balls of the feet with the hands placed well wider than the shoulders (wrists 72 cm apart), fingers forward;
 // lower as one piece with the elbows travelling out to the sides until the chest is a few cm above the floor, then press
 // back up. Bilateral. Palms planted (arm contacts, constant targets), feet planted (leg contacts) (families/b8-62
@@ -9,7 +9,7 @@ const { PUSH } = C;
 
 const ID = 'wide-hand-push-up';
 C.pushRun(ID, {
-  id: ID, name: 'Wide Hand Push-up', url: 'https://gymvisual.com/videos/9293-wide-hand-push-up.html',
+  id: ID, name: 'Wide Hand Push-up', url: '',
   aliases: ['Wide push-up', 'Wide-grip push-up', 'Wide-hand press-up'], bodyPart: 'Chest', secondary: ['Shoulders (front deltoid)', 'Arms (triceps)', 'Core'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Compound (horizontal shoulder adduction, elbow extension)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter', props: [C.MAT],
   muscles: PUSH.muscles, notes: Object.assign({}, PUSH.notes, F.notes2({ pec: 'Prime mover; the wide hands shift more of the work to the chest (Kim 2016).' })),

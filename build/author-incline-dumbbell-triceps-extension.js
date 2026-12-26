@@ -1,4 +1,4 @@
-// Incline Dumbbell Triceps Extension (GymVisual #033012): back pad at 30 degrees, seat flat, glutes in the crease, upper
+// Incline Dumbbell Triceps Extension: back pad at 30 degrees, seat flat, glutes in the crease, upper
 // back and head on the pad, feet planted (leg contacts). A dumbbell in each hand, palms facing each other (neutral handle
 // grip). The upper arms stay still, pointing straight up (about 120 degrees of shoulder flexion relative to the trunk on the
 // incline) while only the elbows bend, lowering the dumbbells back beside the head, then straighten. Bilateral. Families

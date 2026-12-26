@@ -1,10 +1,10 @@
-// Underhand Grip Inverted Back Row (GymVisual #11612; movement reference only, the page could not be read): lying under a
+// Underhand Grip Inverted Back Row: lying under a
 // fixed bar set at about hip height (Smith machine, rack or low bar; drawn as a low bar station), hands underhand
 // (palms toward the head, thumbs out) about shoulder width, legs straight with the heels on the floor and the body straight
 // from the heels to the head. Pull the chest up to the bar with the elbows close to the sides, squeeze the shoulder blades,
 // and lower to long arms. The hands stay fixed on the bar while the body turns about the heels (gear-g3-bars.js leanRow,
-// style 'fixed'). Bilateral, body weight. (Supinated Grip Inverted Row, GymVisual #24920, is the same movement and was not
-// built separately.) Family b8-01.js barRow.
+// style 'fixed'). Bilateral, body weight.
+// Family b8-01.js barRow.
 const X = require('./families/b8-01');
 const m = X.gmeta({
   id: 'underhand-grip-inverted-back-row', name: 'Underhand Grip Inverted Back Row', aliases: ['Underhand inverted row', 'Supinated grip inverted row', 'Reverse-grip body row', 'Chin-up grip inverted row'],
@@ -24,5 +24,5 @@ const m = X.gmeta({
   sources: ['fenwick2009', 'oyama2010'],
   safety: { cautions: ['Stop if you feel sharp, radiating or nerve-type pain.', 'Make sure the bar is locked and cannot move.', 'Elbow or wrist discomfort with the underhand grip: use an overhand grip.'], modify: ['Bend the knees (easier).', 'Higher bar (more upright body).'], regressions: ['Inverted row bent knees.', 'Band seated row.'], progressions: ['Feet raised on a bench.', 'Pause at the top, then a weight vest.'] },
   guides: [{ id: 'chestPath', kind: 'path', joint: 'spine_t6', from: 0.5, to: 1.7, label: 'Chest rises to the bar' }], camera: 'threeQuarter', planted: ['leg_r', 'leg_l'], still: ['ankle_r', 'ankle_l'], measure: 'trunkFlexion',
-}, 'https://gymvisual.com/videos/11612-underhand-grip-inverted-back-row.html');
+}, '');
 X.barRow(m, { grip: 'under', HZ: 20, alphaT: 42, elbowZ: 3 });

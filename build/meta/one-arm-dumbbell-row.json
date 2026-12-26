@@ -7,14 +7,6 @@
    "Dumbbell single-arm bent-over row",
    "Bench-supported dumbbell row"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "483712",
-   "title": "Dumbbell Single Arm Bent Over Row",
-   "url": "https://gymvisual.com/videos/17487-dumbbell-single-arm-bent-over-row.html",
-   "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats and mid-back)",
   "secondaryBodyParts": [
@@ -141,11 +133,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #483712, Dumbbell Single Arm Bent Over Row, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17487-dumbbell-single-arm-bent-over-row.html"
-   },
    {
     "id": "fenwick2009",
     "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

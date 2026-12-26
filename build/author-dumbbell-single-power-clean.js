@@ -1,4 +1,4 @@
-// Dumbbell Single Power Clean (GymVisual #11830; page not read, movement from the name): one dumbbell in the right hand on
+// Dumbbell Single Power Clean: one dumbbell in the right hand on
 // the floor beside the right foot (neutral grip), feet hip width, the left arm relaxed beside the body. From a flat-back
 // squat-hinge start, push the floor away so the dumbbell passes the knee with the trunk angle held, extend hips, knees and
 // ankles explosively (heels rise, shrug), pull the right elbow high and out, turn it under and catch the dumbbell on the

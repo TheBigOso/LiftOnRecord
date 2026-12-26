@@ -1,4 +1,4 @@
-// Snatch High Pull (GymVisual #11909; page not readable here, movement from the name and standard coaching): from the
+// Snatch High Pull: from the
 // floor with a wide snatch grip (90 cm between the handle centres), feet hip width, toes out 8 degrees, planted (heels rise
 // in the jump). First pull with the back angle held to above the knees; jump: hips, knees and ankles extend onto the balls
 // of the feet with a shrug as the bar reaches the hips; then the elbows pull high and out so the bar rises close to the

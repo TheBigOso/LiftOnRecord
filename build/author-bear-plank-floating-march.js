@@ -1,4 +1,4 @@
-// Bear Plank Floating March (GymVisual #22512; page not readable here, movement from the name and standard coaching): bear
+// Bear Plank Floating March: bear
 // plank on a mat (hands flat under the shoulders, balls of the feet planted hip width, hips over the knees, knees hovering
 // a few centimetres off the floor, back flat). Keeping the hips level and the knees floating, lift the right foot a few
 // centimetres (knee drawing slightly forward), set it down, then the left; two marches per side per loop. Bilateral,
@@ -6,7 +6,7 @@
 const F = require('./families/b7-29');
 const { L, V, r1, clone, H } = F;
 const meta = F.meta({
-  id: 'bear-plank-floating-march', name: 'Bear Plank Floating March', url: 'https://gymvisual.com/videos/22512-bear-plank-floating-march-male.html',
+  id: 'bear-plank-floating-march', name: 'Bear Plank Floating March', url: '',
   aliases: ['Bear hover march', 'Bear plank foot taps', 'Hovering quadruped march'],
   bodyPart: 'Hips (hip flexors and glutes)', secondary: ['Core', 'Shoulders', 'Thighs (quadriceps)'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Intermediate', mechanics: 'Compound (anti-rotation hold with hip flexion)', plane: 'Sagittal', laterality: 'Bilateral, alternating', side: 'bilateral',

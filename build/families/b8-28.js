@@ -164,7 +164,7 @@ function muAuthor(meta, segments, { label }) {
   set('Press', 'setup', `From the dip (shoulders ${r1(Wd.shoulder_r.p[1] - M.barH)} cm above the bar)`); set('Press', 'peak', `Straight-arm support, elbows ${F.deg(elbowOf(Ws))}, shoulders ${r1(Ws.shoulder_r.p[1] - M.barH)} cm above the bar, hips at the bar`);
   set('Grip', 'setup', `Overhand, grip points ${2 * M.grip.r[2]} cm apart`); set('Grip', 'peak', `Unchanged on the bar (grip points within ${rep.gripErr} cm of the bar line)`);
   X14.fitMeasure(ex, 'rootTravel');
-  ex.exercise.reference.note = H.NOTE;
+
   const bad = [rep.gripErr > 0.6 && `grip leaves the bar ${rep.gripErr}`, rep.bar.d < 0.3 && `body through the bar ${JSON.stringify(rep.bar)}`, rep.floor < 0 && 'feet touch the floor', reach > 0.4 && `arm cannot reach the bar ${reach.toFixed(2)}`, viol.length && `joint limits ${viol.slice(0, 4).join(', ')}`].filter(Boolean);
   if (JSON.stringify(ex).includes('§')) bad.push('section symbol');
   console.log(`${label}: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} reach ${reach.toFixed(2)} measure ${JSON.stringify(ex.checks.measure)} keys ${kf.length}`);

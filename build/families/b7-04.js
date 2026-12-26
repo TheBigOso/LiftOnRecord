@@ -18,7 +18,7 @@ const EQ = require('./equip');
 const C = require('./eq-cable');
 const X = require('./b6-08');
 
-const gv = (n, slug, title) => [String(n), `https://gymvisual.com/videos/${n}-${slug}.html`, title, false];
+const gv = (n, slug, title) => [String(n), '', title, false];
 
 // Standard pull loop: setup (start hold), pull, squeeze, return, reset. texts: [setup, pull, squeeze, return, reset]
 const PULL = (texts, { t = [0.5, 1.3, 0.4, 2.0, 0.5], labels = ['Start position', 'Pull', 'Squeeze', 'Return under control', 'Stretch'], ids = ['setup', 'pull', 'squeeze', 'return', 'reset'], breath = ['natural', 'exhale', 'hold', 'inhale', 'natural'], effort = [0.3, 0.9, 1, 0.6, 0.3] } = {}) => {
@@ -27,7 +27,7 @@ const PULL = (texts, { t = [0.5, 1.3, 0.4, 2.0, 0.5], labels = ['Start position'
 
 function meta(spec) {
   const m = G.build(spec);
-  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

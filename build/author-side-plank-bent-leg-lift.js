@@ -1,4 +1,4 @@
-// Side Plank Bent Leg Lift (GymVisual #16207; page not readable here, movement from the name and standard coaching):
+// Side Plank Bent Leg Lift:
 // kneeling side plank on the right forearm (the player mirrors) with a straight top-leg lift. Built from
 // author-side-plank-clamshell.js (same kneeling side plank, unchanged solver): lying on the right side, elbow under the
 // shoulder, hips flexed about 30 degrees and knees about 90 degrees, legs stacked. The hips lift into a straight

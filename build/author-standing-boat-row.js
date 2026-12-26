@@ -1,4 +1,4 @@
-// Standing Boat Row (GymVisual #16614; page not readable here, movement from the name and standard coaching): the standing
+// Standing Boat Row: the standing
 // version of the seated "rowing boat" crunch. Standing tall, feet hip width, arms reaching straight forward at chest height
 // with the hands close together, palms down. The elbows pull back so the hands come to the lower ribs (a bodyweight row)
 // while the right knee drives up to hip height; the foot goes down as the arms reach forward again, then the left knee.

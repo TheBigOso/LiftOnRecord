@@ -1,4 +1,4 @@
-// Leg Drop Pulse (GymVisual #15863; page not readable here, movement from the name and standard coaching). Supine on a
+// Leg Drop Pulse. Supine on a
 // mat, arms by the sides palms down (planted hands), straight legs vertical over the hips. Lower both legs together to
 // about 30 degrees from the floor, make three small up-down pulses there, raise the legs back to vertical. The pelvis
 // and upper back stay on the mat. Built on core-a (supine base, straight-leg setter).

@@ -1,4 +1,4 @@
-// Trap Bar Banded Deadlift (GymVisual 21707; movement reference only, page not readable): the trap bar deadlift
+// Trap Bar Banded Deadlift: the trap bar deadlift
 // (author-trap-bar-deadlift.js: standing inside a hex bar, neutral grip on the side handles, plates on the floor at the
 // start, drive to a tall lockout, lower and set the plates down) with a band on each side running under the ball of the
 // foot and up over the handle beside the hand (anchorJoint toe_r / toe_l), so the band stretches as the bar rises and

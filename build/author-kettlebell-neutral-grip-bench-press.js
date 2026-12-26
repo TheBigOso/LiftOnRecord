@@ -1,4 +1,4 @@
-// Kettlebell Neutral Grip Bench Press (GymVisual #16563; page not readable here, movement from the name and standard coaching):
+// Kettlebell Neutral Grip Bench Press:
 // lying on a flat bench, glutes on the seat, upper back and head on the pad, feet planted. A kettlebell in each hand with a
 // neutral grip (palms facing), the bells resting on the outside of the forearms (grip 'rack': the bell behind the back of the
 // hand), elbows tucked about 30 degrees; lower beside the lower chest and press straight up over the shoulders. Bilateral.

@@ -1,5 +1,5 @@
-// Resistance Band Lying Single Leg Press (GymVisual 25802; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): lying on the back on a mat, a band looped round the ball of the right
+// Resistance Band Lying Single Leg Press:
+// lying on the back on a mat, a band looped round the ball of the right
 // foot, one end in each hand at the chest (elbows down beside the ribs, hands a little to the right). The left leg lies
 // long on the mat. From the right knee drawn in toward the chest the right leg presses up and forward against the band
 // until it is nearly straight at about 45 degrees to the floor, then bends back in under control. Both strands run from
@@ -18,7 +18,7 @@ const B7 = require('./families/b7-03');
 const ID = 'resistance-band-lying-single-leg-press';
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = B7.meta({
-  id: ID, name: 'Resistance Band Lying Single Leg Press', url: 'https://gymvisual.com/videos/25802-resistance-band-lying-single-leg-press-male.html', aliases: ['Supine single-leg band press', 'One-leg band leg press lying', 'Lying banded single-leg press'],
+  id: ID, name: 'Resistance Band Lying Single Leg Press', url: '', aliases: ['Supine single-leg band press', 'One-leg band leg press lying', 'Lying banded single-leg press'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Resistance band', 'Mat'], difficulty: 'Beginner',
   mechanics: 'Compound (hip and knee extension, open chain)', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['quads_r'], synergist: ['glute_max_r', 'hamstrings_r'], stabilizer: ['core', 'hip_flexors_r', 'biceps*', 'forearm_flexors*'] },

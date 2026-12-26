@@ -1,26 +1,26 @@
-// b8-04 family: a meta deriver (a new exercise's meta from the closest authored model's meta, with the GymVisual
-// reference, names and text replaced) plus small shared helpers for the b8-04 authors.
+// b8-04 family: a meta deriver
+// plus small shared helpers for the b8-04 authors.
 // derive(o): o = { id, name, url, model, aliases, bodyPart, equipment, laterality, authoredSide, plane, mechanics,
 //   difficulty, muscles, notes, cues, mistakes, breathing, safety, kin: { measure: norm }, extra (deep-merged into the
 //   meta), camera }. Writes build/meta/<id>.json and returns it. Every derived text field must be given or is kept from
 //   the model only where it still fits (the caller decides).
 const fs = require('fs'), path = require('path');
 const META = path.join(__dirname, '../meta');
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
-const LISTING = 'Page could not be read (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
+const LISTING = 'Page could not be read; the movement is taken from the exercise name and standard coaching.';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const both = (...m) => m.flatMap((x) => (x === 'core' || x === 'neck' ? [x] : [`${x}_r`, `${x}_l`]));
-function titleOf(url) { const m = url.match(/\/(?:videos|animated-gifs)\/(\d+)-(.*)\.html/); return { num: m[1], slug: m[2] }; }
+function titleOf(url) { const m = url.match(/\/(?:videos|animated-gifs)\/(\d+)-(.*)\.html/); return m ? { num: m[1], slug: m[2] } : { num: '', slug: '' }; }
 function derive(o) {
   const m = clone(require(path.join(META, `${o.model}.json`))), e = m.exercise, { num } = titleOf(o.url);
   const kindWord = /animated-gifs/.test(o.url) ? 'animated GIF' : 'video';
   e.id = o.id; e.name = o.name; e.aliases = o.aliases || [];
-  e.reference = { source: 'GymVisual', productRef: num, title: o.name, url: o.url, listing: LISTING, note: NOTE };
+  e.reference = { source: '', productRef: num, title: o.name, url: o.url, listing: LISTING, note: NOTE };
   for (const k of ['bodyPart', 'equipment', 'laterality', 'authoredSide', 'plane', 'mechanics', 'difficulty', 'muscles', 'breathing', 'cues', 'mistakes', 'secondaryBodyParts']) if (o[k] !== undefined) e[k] = o[k];
   if (o.notes) e.muscleNotes = o.notes;
   if (o.safety) e.safety = Object.assign(e.safety, o.safety);
   if (o.prescription) Object.assign(e.prescription, o.prescription);
-  e.sources = [{ id: 'gymvisual', title: `GymVisual #${num}, ${o.name}, ${kindWord} (movement reference only; page not readable here)`, url: o.url }, ...e.sources.filter((s) => s.id !== 'gymvisual')];
+  e.sources = [{ id: 'movement-reference', title: `${o.name}, ${kindWord} (movement reference only; page not readable here)`, url: o.url }, ...e.sources.filter((s) => s.id !== 'movement-reference')];
   for (const k of e.kinematics) { k.setup = ''; k.peak = ''; if (o.kin && o.kin[k.measure] !== undefined) k.norm = o.kin[k.measure]; }
   if (o.kins) e.kinematics = o.kins.map(([measure, norm, sources = []]) => ({ measure, setup: '', peak: '', norm, sources }));
   if (o.phases) m.timeline = { duration: o.phases[o.phases.length - 1][3], fps: 60, loop: true, interpolation: 'monotoneCubic', phases: o.phases.map(([id, label, start, end, breath, cue]) => ({ id, label, start, end, breath, cue })) };
@@ -34,7 +34,7 @@ function derive(o) {
   const listed = new Set(Object.values(e.muscles).flat());
   if (e.muscleNotes) for (const k of Object.keys(e.muscleNotes)) if (!listed.has(k)) delete e.muscleNotes[k];
   if (m.activation) for (const k of Object.keys(m.activation)) if (!listed.has(k)) delete m.activation[k];
-  fs.writeFileSync(path.join(META, `${o.id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(META, `${o.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 module.exports = { derive, both, clone, titleOf };

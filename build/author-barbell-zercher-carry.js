@@ -1,4 +1,4 @@
-// Barbell Zercher Carry (GymVisual #21353; page not readable here, movement from the name and standard coaching): a loaded
+// Barbell Zercher Carry: a loaded
 // carry with the barbell cradled in the crooks of the elbows (Zercher hold): elbows bent hard and held forward-low against
 // the ribs, hands clasped in front of the chest, upper back tight, trunk tall. Walk forward with short, controlled steps (a
 // half step, three full steps and a closing step, about 1 m), then stand with the feet together; the loop restarts at the
@@ -34,7 +34,7 @@ const D = keyframes[keyframes.length - 1].t;
 const ex = H.module_(meta, F.contacts, poses, keyframes);
 ex.timeline = Object.assign({}, ex.timeline, { duration: D });
 ex.props = [{ id: 'barbell', kind: 'barbell', size: [BAR_L, 45, 45], plates: 1, attach: { joint: 'elbow_r', with: 'elbow_l', offset: OFF } }];
-ex.exercise.reference.note = G.NOTE;
+
 const barC = (Wx) => V.add(V.scale(V.add(Wx.elbow_r.p, Wx.elbow_l.p), 0.5), OFF);
 const db = { barClear: 1e9, barAt: null, plateFloor: 1e9, tilt: 0 };
 const lr = F.report(ex);

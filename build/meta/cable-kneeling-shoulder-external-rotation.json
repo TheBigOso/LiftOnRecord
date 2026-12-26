@@ -7,14 +7,6 @@
    "Tall-kneeling cable external rotation",
    "Cable rotator cuff external rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16811",
-   "title": "Cable Kneeling Shoulder External Rotation",
-   "url": "https://gymvisual.com/videos/16811-cable-kneeling-shoulder-external-rotation-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching: tall kneeling side-on to the pulley, elbow at the side)",
-   "note": ""
-  },
   "type": "Strength / rehabilitation",
   "bodyPart": "Shoulders (rotator cuff)",
   "secondaryBodyParts": [
@@ -151,11 +143,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Cable Kneeling Shoulder External Rotation, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16811-cable-kneeling-shoulder-external-rotation-male.html"
-   },
    {
     "id": "sung2023",
     "title": "Sung, Jung, Wang and Kim 2023, the effects of body positions and abduction angles on shoulder muscle activity patterns during external rotation exercises (Healthcare 11(14):1977)",

@@ -1,4 +1,4 @@
-// Barbell Military Press (with hanging band technique) (GymVisual 22564; movement reference only, page not readable):
+// Barbell Military Press (with hanging band technique):
 // the standing strict barbell press with kettlebells hung from the bar ends in band loops (the "hanging band technique"):
 // the bells sway and the lifter must keep the bar steady. Standing tall, feet about hip width, knees soft, glutes and trunk
 // braced (planted leg contacts). Overhand grip just outside the shoulders (58 cm between the handle centres). The bar

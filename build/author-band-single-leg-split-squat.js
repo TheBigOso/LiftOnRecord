@@ -1,5 +1,5 @@
-// Band Single Leg Split Squat (GymVisual 14270, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Long split stance, right foot forward and flat standing on the middle of the
+// Band Single Leg Split Squat.
+// Long split stance, right foot forward and flat standing on the middle of the
 // band, left heel up on the ball of the foot (both feet planted). The band ends are held in the hands at the sides on long
 // arms, palms in (two-hand band anchored under the front foot: two strands up to the hands; with the hands at the
 // shoulders the strands would cut through the front knee at the bottom). The pelvis drops straight down

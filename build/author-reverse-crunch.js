@@ -1,4 +1,4 @@
-// Reverse Crunch (GymVisual #087212). Bilateral: supine on a mat, arms by the sides palms down (planted hands), hips
+// Reverse Crunch. Bilateral: supine on a mat, arms by the sides palms down (planted hands), hips
 // and knees bent about 90 degrees (shins level). Curl the pelvis up off the mat, bringing the knees toward the chest, pause,
 // then roll the pelvis down slowly back to 90/90. The upper back, shoulders and head stay on the mat throughout.
 const L = require('./lib');

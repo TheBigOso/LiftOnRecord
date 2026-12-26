@@ -1,4 +1,4 @@
-// Band Standing Single Arm Row (GymVisual, Band Standing Single Arm Row; movement reference only, page not readable):
+// Band Standing Single Arm Row:
 // staggered stance facing a rack, left foot forward, right foot back, knees soft (planted leg contacts, b5-bandpush
 // staggered with the feet swapped). The band is looped round the rack upright in line with the right shoulder, at about
 // lower-chest height; the right hand holds it, arm reaching straight toward the upright, palm facing in; the left hand

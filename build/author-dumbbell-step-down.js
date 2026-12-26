@@ -1,4 +1,4 @@
-// Dumbbell Step-down (GymVisual #1173712): stand on a 16 cm box near its front edge with a dumbbell hanging in each hand
+// Dumbbell Step-down: stand on a 16 cm box near its front edge with a dumbbell hanging in each hand
 // (neutral grip, arms hanging straight down). Shift onto the right foot, then bend the right knee slowly (about 2 s) while the
 // left foot reaches forward over the edge and down until its heel lightly taps the floor in front of the box; straighten the
 // right leg to stand tall and bring the left foot back onto the box. The right foot stays planted on the box all loop; the
@@ -73,7 +73,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.2,
   { t: 3.3, pose: 'tapHold' }, { t: 3.4, pose: 'tap' }, { t: 3.75, pose: 'r60' }, { t: 4.05, pose: 'clearR' }, { t: 4.3, pose: 'back' }, { t: 4.5, pose: 'preLand' }, { t: 4.6, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [box, B.heldProp('r'), B.heldProp('l')], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = K.NOTE;
+
 // the free foot must stay out of the box: lowest point of the left foot shape over the box footprint vs the box top
 let footBox = 1e9, footBoxAt = null;
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r'], box: { center: box.center, size: box.size }, probe: (W, pz, t) => {

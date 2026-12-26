@@ -1,4 +1,4 @@
-// Single Leg Extension Crunch (GymVisual #17639; page not readable here, movement from the name and standard coaching):
+// Single Leg Extension Crunch:
 // the seated in-and-out one leg at a time. Sitting on a mat leaning back on the hands (planted behind the hips), both
 // knees drawn in toward the chest with the feet hovering. Extend the right leg out long just off the floor as the trunk
 // leans back a little, then pull it back in and curl up to meet it; then the left leg. The other leg holds the tuck. Built
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const G = require('./families/gear-g3attach');
 const M = require('./families/b8-26');
 const meta = G.meta({
-  id: 'single-leg-extension-crunch', name: 'Single Leg Extension Crunch', url: 'https://gymvisual.com/videos/17639-single-leg-extension-crunch-male.html',
+  id: 'single-leg-extension-crunch', name: 'Single Leg Extension Crunch', url: '',
   aliases: ['Seated single-leg in-and-out', 'Alternating seated leg extension crunch', 'Seated one-leg tuck and extend'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hip flexors', 'Obliques'], equipment: ['Mat'],
   mechanics: 'Compound (hip and trunk flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: ['core', ...G.both('hip_flexors')], synergist: [...G.both('obliques'), ...G.both('quads')], stabilizer: [...G.both('triceps'), ...G.both('post_deltoid')], lengthened: G.both('spinal_extensors') },
@@ -63,7 +63,7 @@ set('Knee flexion', 'setup', `≈${Math.round(H.kneeOf(W0, 'r'))}°`); set('Knee
 set('Trunk', 'setup', `Leaned back ≈${Math.round(G.trunkLean(W0))}° from vertical`); set('Trunk', 'peak', `≈${Math.round(G.trunkLean(Wo))}° with the leg out`);
 set('Tempo', 'setup', 'Tuck 0.6 s'); set('Tempo', 'peak', '1 s out, 1 s in per leg');
 require('./families/b6-14').fitMeasure(ex, 'hipFlexion', 4);
-ex.exercise.reference.note = H.NOTE;
+
 console.log(`Single Leg Extension Crunch: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} footLow ${footLow.toFixed(1)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted hands slide'); process.exitCode = 1; }
 if (rep.floor < -0.5 || footLow < 1) { console.error('FAIL: legs touch the floor'); process.exitCode = 1; }

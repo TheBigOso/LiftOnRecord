@@ -1,4 +1,4 @@
-// Resistance Band Kneeling Shoulder Press (GymVisual #19560, movement reference only; page not readable): tall kneeling,
+// Resistance Band Kneeling Shoulder Press: tall kneeling,
 // both knees on the floor about hip width, toes tucked, hips over the knees (planted leg contacts, b5-cablepush
 // tallKneel), facing a rack about half a metre in front. One band per hand is looped round the foot of each rack upright
 // (just off the floor), so the strands run up in front of the arms to a handle in each hand at the shoulders, palms
@@ -16,7 +16,7 @@ const K = require('./families/b7-08');
 const { both } = require('./families/gear-g3attach');
 
 const m = K.meta({
-  id: 'resistance-band-kneeling-shoulder-press', name: 'Resistance Band Kneeling Shoulder Press', url: 'https://gymvisual.com/videos/19560-resistance-band-kneeling-shoulder-press-male.html',
+  id: 'resistance-band-kneeling-shoulder-press', name: 'Resistance Band Kneeling Shoulder Press', url: '',
   aliases: ['Tall-kneeling band shoulder press', 'Kneeling banded overhead press', 'Band half-kneeling press (both knees)'], bodyPart: 'Shoulders (deltoids)', secondary: ['Triceps', 'Upper chest', 'Core'],
   equipment: ['Resistance band (two)', 'Rack (low band anchors)', 'Mat'], mechanics: 'Compound (shoulder and elbow)', plane: 'Frontal', side: 'bilateral', cam: 'front',
   muscles: { target: both('ant_deltoid', 'lat_deltoid'), synergist: both('triceps', 'upper_traps', 'serratus'), stabilizer: [...both('pec', 'glute_max', 'obliques'), 'core'] },

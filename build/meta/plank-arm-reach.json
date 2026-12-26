@@ -7,14 +7,6 @@
    "Plank alternating arm raise",
    "Plank reach-out"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22406",
-   "title": "Plank Arm Reach",
-   "url": "https://gymvisual.com/videos/22406-plank-arm-reach-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, anti-rotation)",
   "secondaryBodyParts": [
@@ -170,11 +162,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22406, Plank Arm Reach, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22406-plank-arm-reach-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

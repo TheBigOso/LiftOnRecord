@@ -1,4 +1,4 @@
-// Exercise Ball One Legged Diagonal Kick Hamstring Curl (GymVisual #13796, movement reference only): lying on the back,
+// Exercise Ball One Legged Diagonal Kick Hamstring Curl: lying on the back,
 // arms on the floor by the sides (planted), hips lifted, the left heel on top of a 55 cm exercise ball and the right leg
 // held up in line with the body. The left heel curls the ball in toward the glutes (knee to about 90 degrees) while the
 // hips rise a little further, and at the same time the straight right leg kicks up and across the body (about 75 degrees
@@ -13,7 +13,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'exercise-ball-one-legged-diagonal-kick-hamstring-curl', name: 'Exercise Ball One Legged Diagonal Kick Hamstring Curl', url: 'https://gymvisual.com/videos/13796-exercise-ball-one-legged-diagonal-kick-hamstring-curl.html',
+  id: 'exercise-ball-one-legged-diagonal-kick-hamstring-curl', name: 'Exercise Ball One Legged Diagonal Kick Hamstring Curl', url: '',
   aliases: ['Single-leg stability ball curl with diagonal kick', 'Swiss ball one-leg hamstring curl and kick'], bodyPart: 'Thighs (hamstrings)', secondary: ['Hips', 'Core'], equipment: ['Stability ball', 'Mat'],
   mechanics: 'Compound (knee flexion with hip extension)', plane: 'Multiplanar', side: 'right', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['hamstrings_l'], synergist: ['glute_max_l', 'calves_l', 'hip_flexors_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'adductors_r'], lengthened: ['hamstrings_r'] },

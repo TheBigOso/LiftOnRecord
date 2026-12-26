@@ -1,5 +1,5 @@
-// Front Plank with Arm Lift (GymVisual #16176, movement reference only; page not readable, movement from the name and
-// standard coaching): forearm plank on a mat (elbows under the shoulders, feet hip width, body in one line). The right arm
+// Front Plank with Arm Lift:
+// forearm plank on a mat (elbows under the shoulders, feet hip width, body in one line). The right arm
 // peels off the mat and reaches straight forward to about shoulder level (thumb up), holds, and returns; then the left
 // arm. Pelvis, trunk and legs stay still and square (root fixed); both feet and the supporting forearm stay planted. Both
 // sides in one loop. Forearm plank from b6-18 forearmPlank; the reaching arm as in author-front-plank-with-arm-and-leg-lift
@@ -13,7 +13,7 @@ const M = require('./families/b8-54');
 const ID = 'front-plank-with-arm-lift';
 
 const meta = M.meta({
-  id: ID, name: 'Front Plank with Arm Lift', url: 'https://gymvisual.com/videos/16176-front-plank-with-arm-lift-female.html',
+  id: ID, name: 'Front Plank with Arm Lift', url: '',
   aliases: ['Forearm plank with arm reach', 'Plank alternating arm raise', 'Three-point forearm plank'], bodyPart: 'Waist', secondary: ['Shoulders', 'Back'],
   difficulty: 'Intermediate', mechanics: 'Isometric trunk (anti-extension, anti-rotation) with shoulder flexion', plane: 'Multiplanar', laterality: 'Alternating (both sides in one loop)',
   muscles: { target: ['core', 'obliques*'], synergist: ['ant_deltoid*', 'serratus*', 'spinal_extensors*', 'glute_max*'], stabilizer: ['lats*', 'quads*', 'lat_deltoid*', 'pec*', 'upper_traps*'] },

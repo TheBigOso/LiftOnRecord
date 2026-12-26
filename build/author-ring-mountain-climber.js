@@ -1,4 +1,4 @@
-// Ring Mountain Climber (GymVisual #15623; page not readable here, movement from the name and standard coaching): feet in
+// Ring Mountain Climber: feet in
 // suspension foot cradles (one strap per foot; src/gear/g3-bars.js 'cradle'), hands planted under the shoulders in a
 // high plank with the feet about 50 cm off the floor. Drive the right knee in toward the chest, the right foot riding
 // forward in its strap, return it, then drive the left knee in. The trunk stays level; the resting leg stays straight.

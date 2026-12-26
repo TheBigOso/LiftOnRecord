@@ -1,4 +1,4 @@
-// Wheel Rollout (GymVisual #4159; page not readable here, movement from the name and standard coaching). Kneeling on a thin
+// Wheel Rollout. Kneeling on a thin
 // mat, knees about hip width, toes tucked; an ab wheel on the floor in front, hands on its handles under the shoulders,
 // arms straight. Brace and roll the wheel forward: the thighs tilt forward about the planted knees, the hips open and the
 // trunk lowers while the straight arms reach overhead, to a long, nearly level body; pull the wheel back to the start
@@ -13,7 +13,7 @@ const H = require('./families/hips');
 const K = require('./families/b4-shoulders3');
 const X = require('./families/b5-bbhinge');
 const meta = require('./families/b8-28-meta').derive('wheel-rollout-with-wall-support', {
-  id: 'wheel-rollout', name: 'Wheel Rollout', url: 'https://gymvisual.com/videos/4159-wheel-rollout.html',
+  id: 'wheel-rollout', name: 'Wheel Rollout', url: '',
   aliases: ['Ab wheel rollout', 'Kneeling ab wheel rollout', 'Ab roller rollout'],
   ex: { bodyPart: 'Waist (abdominals, anti-extension)', equipment: ['Ab wheel', 'Exercise mat'], difficulty: 'Intermediate', secondaryBodyParts: ['Hips (hip flexors)', 'Back (latissimus dorsi)', 'Shoulders'] },
   phases: [['Kneel with the wheel', 0.6, 'inhale', 'Kneel on the mat, the wheel on the floor in front, hands on the handles under the shoulders, arms straight.'],

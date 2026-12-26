@@ -1,4 +1,4 @@
-// Band Squat to Overhead Press (GymVisual, Band Squat to Overhead Press; movement reference only): standing on the middle
+// Band Squat to Overhead Press: standing on the middle
 // of a band, feet about shoulder width, toes slightly out (planted leg contacts); one band end in each hand at the front of
 // the shoulders, palms in, elbows forward (one band per hand, each strand anchored under the ball of its own foot:
 // anchorJoint toe_r / toe_l). Front squat to just below parallel, stand all the way up, then press both hands straight
@@ -38,7 +38,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: ph.lower.start, pose: 'stand' }, {
   { t: 2.12, pose: 'bottomSettle' }, { t: ph.bottom.end, pose: 'bottom' }, { t: 2.5, pose: 'rise50' }, { t: 2.75, pose: 'rise20' }, { t: ph.rise.end, pose: 'stand' },
   { t: 3.3, pose: 'p1' }, { t: 3.55, pose: 'p2' }, { t: ph.press.end, pose: 'lock' }, { t: ph.lockout.end, pose: 'lockHold' }, { t: 4.55, pose: 'p2' }, { t: 4.9, pose: 'p1' }, { t: ph.return.end, pose: 'stand' }, { t: D, pose: 'stand' }];
 ex.props = B.feetBands();
-ex.exercise.reference.note = K.NOTE;
+
 // strands clear of the body; skipped: the feet (on the band), the hands, and the arms, along which the strand runs in the
 // press as a real band does (the viewer draws straight strands, so they would cut a few cm into the inside of the upper arm
 // as the hands pass the head; legs, trunk and head are checked)

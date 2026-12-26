@@ -1,4 +1,4 @@
-// March Sit (wall) (GymVisual #21331; page not readable here, movement from the name and standard coaching): wall sit with
+// March Sit (wall): wall sit with
 // the back flat on the wall, feet hip width about a thigh length out, knees at about 90 degrees. Holding the sit, march:
 // lift the right foot a few centimetres off the floor by raising the knee (thigh rising above level, shin kept vertical),
 // hold briefly, set it down, then the left. The pelvis stays put on the wall; the standing foot stays planted. Both sides in
@@ -10,7 +10,7 @@ const { makeSingle } = require('./families/single');
 const P = require('./families/b8-64');
 const ID = 'march-sit-wall';
 const meta = P.derive('alternate-leg-kick-sit-against-wall', ID, {
-  url: 'https://gymvisual.com/videos/21331-march-sit-wall.html', name: 'March Sit (wall)',
+  url: '', name: 'March Sit (wall)',
   aliases: ['Wall sit march', 'Marching wall sit', 'Wall sit with alternating knee lifts'],
   muscles: { target: ['quads*'], synergist: ['glute_max*', 'hip_flexors*'], stabilizer: ['core', 'adductors*', 'calves*', 'glute_med*'] },
   cueText: { c1: 'Back flat on the wall, knees about 90 degrees, feet hip width.', c2: 'Raise the right knee to lift the foot a few centimetres off the floor, hold, set it down softly.', c3: 'Both feet down; keep the back on the wall.', c4: 'Same with the left knee.', c5: 'Both feet down; keep marching, alternating.' },

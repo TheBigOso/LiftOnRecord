@@ -1,5 +1,5 @@
-// Cable Bent Over Single Arm Row (GymVisual 24413, Cable Bent Over Single Arm Row (version 3); movement reference only,
-// page not readable): standing facing a low pulley, feet about hip width (planted leg contacts), knees bent about 25
+// Cable Bent Over Single Arm Row:
+// standing facing a low pulley, feet about hip width (planted leg contacts), knees bent about 25
 // degrees, hip hinge with a flat back until the trunk is about 35 degrees above level; the left hand is braced on the
 // front of the left thigh just above the knee. The right hand holds a D-handle (cable attachment 'handle', neutral,
 // thumb forward) on the cable from a pulley low in front. From the arm long, reaching forward and down toward the

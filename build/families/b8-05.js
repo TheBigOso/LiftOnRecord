@@ -16,7 +16,7 @@ const B7 = require('./b7-01');
 const LEVER_CAM = clone(require('../meta/lever-seated-single-arm-row.json').camera);
 const SAFE = 'Stop if sharp pain, numbness or tingling occurs.';
 const EMG = 'Muscle glow colours and activation curves are illustrative, not measured EMG.';
-const gv = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}.html`;
+const gv = (n, slug) => '';
 
 // spec: B7.metaFrom spec plus { equipment, measure, camera (false = keep the base's), bodyPart, cautions, modify,
 // regressions, progressions, guides }
@@ -137,7 +137,7 @@ module.exports.phaseKeys = phaseKeys;
 function dropAct(m, ids) {
   const fs = require('fs'), path = require('path');
   for (const k of ids) { delete m.activation[k]; if (m.exercise.muscleNotes) delete m.exercise.muscleNotes[k]; }
-  fs.writeFileSync(path.join(__dirname, '../meta', `${m.exercise.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, '../meta', `${m.exercise.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 module.exports.dropAct = dropAct;

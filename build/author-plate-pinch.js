@@ -1,4 +1,4 @@
-// Plate Pinch (GymVisual #12469; page not read, movement from the name): standing tall, feet hip width (planted), a smooth
+// Plate Pinch: standing tall, feet hip width (planted), a smooth
 // weight plate pinched by its rim between the fingers and the thumb in each hand (thumb on one face, fingers on the other),
 // arms long at the sides, held for time. Static grip hold; the loop shows the pick-up squeeze, a long hold with a slight
 // settling of the shoulders and relaxed breathing, and keeps the pinch. Bilateral. Arm poses from b3-shoulders armKeys

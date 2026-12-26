@@ -10,14 +10,6 @@
       "Half sissy squat",
       "Partial sissy squat with wall support"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19497",
-      "title": "Bodyweight Half Sissy Squat Wall Supported",
-      "url": "https://gymvisual.com/videos/19497-bodyweight-half-sissy-squat-wall-supported-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19497, Bodyweight Half Sissy Squat Wall Supported, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19497-bodyweight-half-sissy-squat-wall-supported-male.html"
-      },
       {
         "id": "lee2022",
         "title": "Lee, Kim, Heo, Park & Chang 2022, differences in the muscle activities of the quadriceps femoris and hamstrings while performing various squat exercises (BMC Sports Sci Med Rehabil 14:12)",

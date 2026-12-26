@@ -1,4 +1,4 @@
-// Flexion Leg Sit-up (straight arm) (GymVisual #9415, movement reference only; page not readable here). Bilateral:
+// Flexion Leg Sit-up (straight arm). Bilateral:
 // supine on a mat, knees bent ("flexion leg") about 90 degrees with the feet flat and anchored (planted contacts), arms
 // straight and reaching toward the knees. Curl the head and shoulder blades off the mat, keep curling and sit all the way
 // up with the straight arms reaching forward past the knees (outside the thighs), pause, then roll back down: low back

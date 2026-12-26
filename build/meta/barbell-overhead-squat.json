@@ -7,14 +7,6 @@
    "OHS",
    "Snatch-grip overhead squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11180",
-   "title": "Barbell Overhead Squat",
-   "url": "https://gymvisual.com/videos/11180-barbell-overhead-squat.html",
-   "listing": "Video (title and product number from the listing URL; the page itself could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -198,11 +190,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Overhead Squat, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/11180-barbell-overhead-squat.html"
-   },
    {
     "id": "aspe2014",
     "title": "Aspe & Swinton 2014, electromyographic and kinetic comparison of the back squat and overhead squat (J Strength Cond Res 28(10):2827-2836)",

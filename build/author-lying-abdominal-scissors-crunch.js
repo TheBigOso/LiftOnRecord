@@ -1,5 +1,5 @@
-// Lying Abdominal Scissors Crunch (GymVisual #20237; page not readable here, movement from the name and standard
-// coaching). Supine on a mat, legs long, fingertips behind the head with the elbows wide. Curl the head and shoulders up
+// Lying Abdominal Scissors Crunch.
+// Supine on a mat, legs long, fingertips behind the head with the elbows wide. Curl the head and shoulders up
 // and lift both straight legs, then, holding the curl, scissor the legs vertically: one leg rises toward vertical as the
 // other lowers toward the mat, eight switches; bring the legs together and lower everything. The pelvis stays down.
 // Crunch keys as author-twisting-crunch.js (b7-37 crunchKey); legs by core-a setLeg.

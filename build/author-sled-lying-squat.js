@@ -1,4 +1,4 @@
-// Sled Lying Squat (GymVisual #957; movement reference only, the page could not be read): the vertical sled "lying squat"
+// Sled Lying Squat: the vertical sled "lying squat"
 // (a vertical leg press): lying on the back on a nearly flat back pad (78 degrees back from vertical) under a plate-loaded
 // sled whose footplate runs on straight, nearly vertical rails (prop kind 'sled', type leg_press, sled mode, rails 85
 // degrees to the floor). Hands on the side handles. Both feet hip width on the plate: the sled comes down until the knees

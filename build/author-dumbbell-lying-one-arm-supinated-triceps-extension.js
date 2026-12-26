@@ -1,4 +1,4 @@
-// Dumbbell Lying One Arm Supinated Triceps Extension (GymVisual #7447, page not readable here): lying on a flat bench, feet
+// Dumbbell Lying One Arm Supinated Triceps Extension: lying on a flat bench, feet
 // planted (leg contacts), one dumbbell in the right hand with an underhand grip (palm toward the head with the arm straight,
 // handle across the body). The upper arm stays vertical over the shoulder (constant shoulder channels) while the elbow
 // bends, swinging the forearm back so the dumbbell ends just above the head on the working side, palm toward the face,

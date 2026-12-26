@@ -11,14 +11,6 @@
       "Front lunge",
       "Step-forward lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "347012",
-      "title": "Forward Lunge (male)",
-      "url": "https://gymvisual.com/videos/9006-forward-lunge-male.html",
-      "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #347012, Forward Lunge (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/9006-forward-lunge-male.html"
-      },
       {
         "id": "lunge2015",
         "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

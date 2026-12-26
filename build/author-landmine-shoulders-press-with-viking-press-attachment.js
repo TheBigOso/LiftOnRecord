@@ -1,5 +1,5 @@
-// Landmine Shoulders Press with Viking Press Attachment (GymVisual #19704; page not readable here, movement from the name
-// and standard coaching): standing tall, feet about hip width and planted, facing a landmine pivot on the floor. A Viking
+// Landmine Shoulders Press with Viking Press Attachment:
+// standing tall, feet about hip width and planted, facing a landmine pivot on the floor. A Viking
 // press yoke sits on the end of the bar (two neutral handles 50 cm apart, square to the bar; gear plug-in
 // src/gear/b8-12-handles.js). Both hands hold the handles in front of the shoulders, palms facing in, elbows down. Press
 // the yoke up and forward along the bar's arc until the arms are long, then lower it back to the shoulders. The yoke centre

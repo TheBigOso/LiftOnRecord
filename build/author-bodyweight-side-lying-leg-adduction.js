@@ -1,5 +1,5 @@
-// Bodyweight Side Lying Leg Adduction (GymVisual #15204; page not readable here, movement from the name and standard
-// coaching): lying on the right side on a mat, head on the outstretched right arm, left hand planted in front of the chest.
+// Bodyweight Side Lying Leg Adduction:
+// lying on the right side on a mat, head on the outstretched right arm, left hand planted in front of the chest.
 // The top (left) leg crosses over with the knee bent and the foot flat on the mat in front of the bottom knee. The bottom
 // (right) leg, straight with the toes forward, lifts toward the ceiling by hip adduction, pauses, and lowers slowly.
 // Authored on the right (bottom, working) leg: built on the left side with b7-29 sideBase and mirrored (core-b mirror).
@@ -8,7 +8,7 @@ const { L, V, Q, r1, clone, H } = F;
 const CB = require('./families/core-b');
 
 const meta = F.meta({
-  id: 'bodyweight-side-lying-leg-adduction', name: 'Bodyweight Side Lying Leg Adduction', url: 'https://gymvisual.com/videos/15204-bodyweight-side-lying-leg-adduction-male.html',
+  id: 'bodyweight-side-lying-leg-adduction', name: 'Bodyweight Side Lying Leg Adduction', url: '',
   aliases: ['Side-lying hip adduction', 'Inner thigh lift', 'Side-lying bottom leg raise'],
   bodyPart: 'Hips (adductors, inner thigh)', secondary: ['Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip adduction)', plane: 'Frontal', laterality: 'Unilateral', side: 'right',

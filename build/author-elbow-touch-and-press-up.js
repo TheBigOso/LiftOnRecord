@@ -1,4 +1,4 @@
-// Elbow Touch and Press-up (GymVisual #18294; page not read, movement from the name): a standing shoulder drill. Feet hip
+// Elbow Touch and Press-up: a standing shoulder drill. Feet hip
 // width (planted), knees soft. From the goal post (upper arms out at shoulder height, elbows bent 90 degrees, fists up
 // beside the head) the elbows and forearms squeeze together in front of the face, open back to the goal post, then both
 // arms press straight up overhead and lower back to the goal post. Bilateral (right arm solved per key with B.chain from

@@ -7,14 +7,6 @@
    "L-sit hold",
    "L-seat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "4244",
-   "title": "L-sit",
-   "url": "https://gymvisual.com/videos/4244-l-sit.html",
-   "listing": "GymVisual page could not be read (gymvisual.com blocked by the proxy); movement taken from the exercise name and standard coaching knowledge",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #4244, L-sit, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/4244-l-sit.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

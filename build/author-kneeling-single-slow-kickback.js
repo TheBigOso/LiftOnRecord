@@ -1,4 +1,4 @@
-// Kneeling Single Slow Kickback (GymVisual #17800, page not readable; movement from the name and standard coaching): on all
+// Kneeling Single Slow Kickback: on all
 // fours on a mat (prone.js allFours: hands under the shoulders, knees under the hips). Keeping the right knee bent about 90
 // degrees, press the sole of the foot slowly up toward the ceiling until the thigh is level with the trunk (hip extension,
 // the bent-knee "donkey" kickback), squeeze, then lower slowly until the knee hovers just above the mat. The pelvis stays
@@ -13,7 +13,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'kneeling-single-slow-kickback';
 const meta = F8.spec({
-  id: ID, name: 'Kneeling Single Slow Kickback', url: 'https://gymvisual.com/videos/17800-kneeling-single-slow-kickback-female.html', camera: 'side',
+  id: ID, name: 'Kneeling Single Slow Kickback', url: '', camera: 'side',
   aliases: ['Slow donkey kick', 'Bent-knee quadruped kickback', 'Slow glute kickback on all fours'], bodyPart: 'Hips (glutes)', secondary: ['Thighs (hamstrings)', 'Waist (core)'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Beginner', mechanics: 'Isolation (hip extension with the knee bent)', laterality: 'Unilateral (authored on the right leg)', side: 'right',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r', 'spinal_extensors_r', 'spinal_extensors_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'serratus_r', 'serratus_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

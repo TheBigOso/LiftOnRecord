@@ -11,14 +11,6 @@
       "Three-point hops",
       "Two-foot hops to three points"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "768012",
-      "title": "3 Point Standing Hops (male)",
-      "url": "https://gymvisual.com/videos/18345-3-point-standing-hops-male.html",
-      "listing": "Batch 1, exercise 8 of 10; product page viewed 2026-11-26",
-      "note": "Used only to identify the movement. The reference camera orbits and hides the hop directions; the left, forward, right pattern with a return to center follows the video research (JustGains page and related drills). This rig, artwork and animation are original."
-    },
     "type": "Plyometric / agility hopping (low intensity)",
     "bodyPart": "Lower body (calves, quadriceps)",
     "secondaryBodyParts": [
@@ -240,11 +232,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, 3 Point Standing Hops (male), ref. 768012",
-        "url": "https://gymvisual.com/videos/18345-3-point-standing-hops-male.html"
-      },
       {
         "id": "justgains",
         "title": "JustGains, Standing 3-Point Hop (left, forward and right in a triangle pattern)",

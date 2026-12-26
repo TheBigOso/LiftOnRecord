@@ -1,4 +1,4 @@
-// Ring Handstand to L Sit (GymVisual #18002; page not readable here, movement from the name and standard coaching):
+// Ring Handstand to L Sit:
 // gymnastic rings on a high frame (wrists 85 cm, straps from a 310 cm beam). From a handstand on straight arms, lower
 // with the arms straight: the hips pike, the shoulders lean forward over the hands while the trunk turns down through
 // horizontal (a piked lean with the legs hanging behind the hands) to upright, and the legs come forward to an L-sit

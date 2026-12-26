@@ -1,5 +1,5 @@
-// Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift (GymVisual #18306, page not readable here: movement from the name and
-// standard coaching). Stand on the right leg with the knee nearly straight (stiff leg, about 5-10 degrees), a dumbbell in
+// Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift.
+// Stand on the right leg with the knee nearly straight (stiff leg, about 5-10 degrees), a dumbbell in
 // the RIGHT hand (ipsilateral: same side as the standing leg), the left foot just off the floor. Hinge at the right hip with
 // a flat back while the left leg reaches back in line with the trunk, pelvis square, until the trunk is close to level;
 // the dumbbell hangs straight down in front of the standing shin. Drive the hip forward to stand tall. The whole body (with
@@ -14,7 +14,7 @@ const H = require('./families/b4-hinges');
 const DBH = require('./families/dumbbell');
 const M = require('./families/b7-13');
 const meta = M.meta({
-  id: 'dumbbell-ipsilateral-single-leg-stiff-leg-deadlift', name: 'Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift', url: 'https://gymvisual.com/videos/18306-dumbbell-ipsilateral-single-leg-stiff-leg-deadlift-male.html',
+  id: 'dumbbell-ipsilateral-single-leg-stiff-leg-deadlift', name: 'Dumbbell Ipsilateral Single Leg Stiff Leg Deadlift', url: '',
   aliases: ['Same-side single-leg stiff-leg deadlift', 'Ipsilateral single-leg dumbbell deadlift'],
   bodyPart: 'Hips (hamstrings, glutes)', secondary: ['Lower back (erector spinae)', 'Core'], equipment: ['Dumbbell'],
   difficulty: 'Advanced', mechanics: 'Compound (hip hinge, single leg)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

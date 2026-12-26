@@ -1,4 +1,4 @@
-// Cable Side Bend Crunch (bosu ball) (GymVisual 1714; movement reference only, page not readable): standing with both feet
+// Cable Side Bend Crunch (bosu ball): standing with both feet
 // on the dome of a bosu ball (dome up; planted leg contacts, soles resting on the rubber), side-on to a low pulley on the
 // right. The right hand holds a D-handle at the side with the arm long; the left fingertips rest behind the head, elbow
 // out. From a side bend toward the pulley (the handle low, the left side of the waist stretched), the trunk crunches
@@ -12,7 +12,7 @@ const CB = require('./families/core-b');
 
 const ID = 'cable-side-bend-crunch-bosu-ball';
 const meta = P.meta({
-  id: ID, name: 'Cable Side Bend Crunch (bosu ball)', url: 'https://gymvisual.com/animated-gifs/1714-cable-side-bend-crunch-bosu-ball.html',
+  id: ID, name: 'Cable Side Bend Crunch (bosu ball)', url: '',
   aliases: ['Bosu cable side bend', 'Standing cable oblique crunch on a bosu', 'Low-pulley side bend on a balance dome'],
   bodyPart: 'Waist (obliques)', secondary: ['Shoulders (stabilising the loaded arm)', 'Hips and ankles (balance)'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Bosu ball (dome up)'],
   mechanics: 'Isolation (trunk side bend)', plane: 'Frontal', uni: true,

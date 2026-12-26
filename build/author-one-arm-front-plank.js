@@ -1,5 +1,5 @@
-// One Arm Front Plank (GymVisual #17593, movement reference only; page not readable, movement from the name and standard
-// coaching): a high plank held on one hand. From a high plank on the hands (arms straight, hands under the shoulders) the
+// One Arm Front Plank:
+// a high plank held on one hand. From a high plank on the hands (arms straight, hands under the shoulders) the
 // right hand comes off the floor and the arm is laid along the side of the body, hand beside the hip, and the plank is held
 // on the left hand and both feet for about 4.5 s, then the hand is planted again. Pelvis and trunk stay still and square
 // (root fixed). High-plank frame from author-plank-arm-lifts.js; the free arm keyed along a path to the side of the hip with
@@ -14,7 +14,7 @@ const M = require('./families/b8-54');
 const ID = 'one-arm-front-plank';
 
 const meta = M.meta({
-  id: ID, name: 'One Arm Front Plank', url: 'https://gymvisual.com/videos/17593-one-arm-front-plank.html',
+  id: ID, name: 'One Arm Front Plank', url: '',
   aliases: ['One-arm plank', 'Single-arm high plank hold', 'Three-point plank, arm by the side'], bodyPart: 'Waist', secondary: ['Shoulders', 'Back'], side: 'right',
   difficulty: 'Advanced', mechanics: 'Isometric trunk (anti-extension, anti-rotation, anti-lateral flexion)', plane: 'Multiplanar', laterality: 'Unilateral (one supporting arm; switch sides)',
   muscles: { target: ['core', 'obliques*'], synergist: ['serratus_l', 'triceps_l', 'ant_deltoid_l', 'spinal_extensors*'], stabilizer: ['glute_max*', 'glute_med*', 'quads*', 'pec_l', 'lats_l', 'lat_deltoid_l', 'rhomboids_midtrap_r'] },

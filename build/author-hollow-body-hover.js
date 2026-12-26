@@ -1,4 +1,4 @@
-// Hollow Body Hover (GymVisual #18352; page not readable here, movement from the name and standard coaching). Built from
+// Hollow Body Hover. Built from
 // the hollow hold author. Bilateral isometric: supine, legs straight and together, arms long by the sides. The low back is
 // pressed into the mat (posterior pelvic tilt); the shoulder blades, the straight arms (reaching toward the feet, hands
 // hovering beside the thighs) and the straight legs lift a few centimetres and hover there with small breathing settles,

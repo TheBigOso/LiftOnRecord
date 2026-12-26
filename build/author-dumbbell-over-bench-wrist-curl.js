@@ -1,4 +1,4 @@
-// Dumbbell Over Bench Wrist Curl (GymVisual #8645, page not readable here): kneeling on both knees (toes tucked, planted
+// Dumbbell Over Bench Wrist Curl: kneeling on both knees (toes tucked, planted
 // leg contacts) facing the side of a flat bench set crosswise, trunk leaning forward from the hips, upper arms hanging
 // about vertical, both forearms lying straight across the pad with the palms up and the wrists just past the far edge, a
 // light dumbbell in each hand. The forearms stay still (one constant arm pose); only the wrists move: from extension

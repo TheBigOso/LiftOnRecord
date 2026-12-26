@@ -1,5 +1,5 @@
-// EZ Barbell Deadlift with Biceps Curl (GymVisual #11400; page not readable here, movement from the name and standard
-// coaching): a deadlift from the floor straight into a biceps curl with an EZ curl bar (gear pack ez_bar, 45 cm plates).
+// EZ Barbell Deadlift with Biceps Curl:
+// a deadlift from the floor straight into a biceps curl with an EZ curl bar (gear pack ez_bar, 45 cm plates).
 // Feet hip width (ankle centres 26 cm apart), toes out 8 degrees, planted. Underhand grip on the outer cambers (44 cm
 // between the grip points, hands turned 22 degrees toward neutral by the camber). Start with the plates on the floor,
 // knees bent about 80 degrees, back flat, arms long; stand up with the bar close to the legs to a tall lockout; curl the

@@ -1,4 +1,4 @@
-// Bench Dip, knees bent (GymVisual #012912): palms planted on the edge of a flat 42 cm bench behind the hips, fingers
+// Bench Dip, knees bent: palms planted on the edge of a flat 42 cm bench behind the hips, fingers
 // forward (arm contacts: constant targets, palm-down world orientation), knees bent and feet flat on the floor (planted
 // leg contacts). The trunk stays upright with the buttocks just clear of the bench face; the body lowers until the upper
 // arms are about parallel to the floor, then presses back up. Each key is solved for the root (x, height, lean); the

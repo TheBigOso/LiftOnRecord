@@ -1,4 +1,4 @@
-// Lying Rear Lateral Raise (GymVisual #14677, movement reference only; page not readable here). Chest-supported rear
+// Lying Rear Lateral Raise. Chest-supported rear
 // delt raise: adjustable bench with the back pad at 40 degrees, straddle the seat and lie chest-down on the pad, chin just
 // over the top, balls of the feet planted behind (the chest-supported row / prone incline curl setup, b4-curls2
 // chestOnPad). A dumbbell in each hand hangs straight down under the shoulders, palms facing each other, elbows soft.

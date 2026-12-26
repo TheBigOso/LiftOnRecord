@@ -7,14 +7,6 @@
    "Ball serratus slide",
    "Forearm wall slide on a ball"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20212",
-   "title": "Exercise Ball Serratus Wall Slide",
-   "url": "https://gymvisual.com/videos/20212-exercise-ball-serratus-wall-slide.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (serratus anterior)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20212, Exercise Ball Serratus Wall Slide, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20212-exercise-ball-serratus-wall-slide.html"
-   },
    {
     "id": "ekstrom2003",
     "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

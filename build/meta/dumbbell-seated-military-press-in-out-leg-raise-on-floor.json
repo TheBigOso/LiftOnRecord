@@ -7,14 +7,6 @@
    "Seated press and tuck",
    "Dumbbell press in-and-out (feet off the floor)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16923",
-   "title": "Dumbbell Seated Military Press In Out Leg Raise on Floor",
-   "url": "https://gymvisual.com/videos/16923-dumbbell-seated-military-press-in-out-leg-raise-on-floor.html",
-   "listing": "Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Core",
   "secondaryBodyParts": [
@@ -159,11 +151,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16923, Dumbbell Seated Military Press In Out Leg Raise on Floor, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16923-dumbbell-seated-military-press-in-out-leg-raise-on-floor.html"
-   },
    {
     "id": "saeterbakken2013",
     "title": "Saeterbakken & Fimland 2013, effects of body position and loading modality on muscle activity and strength in shoulder presses (J Strength Cond Res 27(7):1824-1831)",

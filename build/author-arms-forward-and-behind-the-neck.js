@@ -1,4 +1,4 @@
-// Arms Forward and Behind the Neck (GymVisual #18300; page not read, movement from the name): a standing shoulder drill.
+// Arms Forward and Behind the Neck: a standing shoulder drill.
 // Feet hip width (planted), knees soft, hands in front of the chest with the elbows out at shoulder height, palms down.
 // Both arms reach straight forward at shoulder height, come back to the chest, then the hands go up over the head and the
 // fingertips rest behind the neck with the elbows pulled wide and back, and come back to the chest the same way.

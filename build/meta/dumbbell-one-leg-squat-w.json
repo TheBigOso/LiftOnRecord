@@ -8,14 +8,6 @@
    "Dumbbell one leg squat w",
    "Single-leg squat holding dumbbells"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2360",
-   "title": "Dumbbell One Leg Squat",
-   "url": "https://gymvisual.com/animated-gifs/2360-dumbbell-one-leg-squat-w.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -184,11 +176,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2360, Dumbbell One Leg Squat, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2360-dumbbell-one-leg-squat-w.html"
-   },
    {
     "id": "muyor2020",
     "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

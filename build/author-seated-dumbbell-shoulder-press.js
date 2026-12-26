@@ -1,4 +1,4 @@
-// Seated Dumbbell Shoulder Press (GymVisual #040512): seated on the adjustable bench with the back pad at 85 degrees, back
+// Seated Dumbbell Shoulder Press: seated on the adjustable bench with the back pad at 85 degrees, back
 // and buttocks on the pad, feet flat (planted leg contacts). Dumbbells at shoulder height with the elbows under the wrists
 // and a little in front of the body (scapular plane), palms forward; press up and slightly in to nearly straight arms
 // (about 1.5 s), short pause, lower in about 2 s. Bilateral, a dumbbell in each hand (handle grip).

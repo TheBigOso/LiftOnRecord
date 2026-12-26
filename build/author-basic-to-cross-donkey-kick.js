@@ -1,4 +1,4 @@
-// Basic to Cross Donkey Kick (GymVisual #15836; page not readable here, movement from the name and standard coaching): on
+// Basic to Cross Donkey Kick: on
 // all fours on a mat (hands under the shoulders, knees under the hips). The right knee stays bent about 90 degrees: first a
 // basic donkey kick, sole pressing straight up until the thigh is level; back down to just over the mat; then a cross
 // kick, the bent leg pressing up and across behind the body toward the left side (hip extension with adduction). Pelvis
@@ -11,7 +11,7 @@ const F4 = require('./families/b4-calvesglutes');
 const E = (k, v) => +(process.env[k] ?? v);
 
 const meta = F.meta({
-  id: 'basic-to-cross-donkey-kick', name: 'Basic to Cross Donkey Kick', url: 'https://gymvisual.com/videos/15836-basic-to-cross-donkey-kick-female.html',
+  id: 'basic-to-cross-donkey-kick', name: 'Basic to Cross Donkey Kick', url: '',
   aliases: ['Donkey kick with cross-body kick', 'Quadruped kickback to cross kick', 'Basic and crossover donkey kicks'],
   bodyPart: 'Hips (gluteus maximus)', secondary: ['Hips (gluteus medius)', 'Core'], equipment: ['Body weight', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip extension, then extension with adduction)', plane: 'Multiplanar', laterality: 'Unilateral', side: 'right',

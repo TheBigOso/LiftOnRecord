@@ -1,4 +1,4 @@
-// Reverse Air Cycling (GymVisual #18579; page not readable here, movement from the name and standard coaching). Supine
+// Reverse Air Cycling. Supine
 // on a mat, arms by the sides palms down (planted hands), hips and knees bent with the feet in the air. The legs pedal
 // in circles BACKWARD (reverse of riding a bicycle on the back): each foot reaches away from the hips along the low
 // side of its circle and is pulled back in along the high side; the legs stay half a turn apart. Four turns per loop;

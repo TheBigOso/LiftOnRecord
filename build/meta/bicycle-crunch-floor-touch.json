@@ -7,14 +7,6 @@
    "Air bike floor tap",
    "Bicycle crunch touch-down"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23095",
-   "title": "Bicycle Crunch Floor Touch",
-   "url": "https://gymvisual.com/videos/23095-bicycle-crunch-floor-touch-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23095, Bicycle Crunch Floor Touch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23095-bicycle-crunch-floor-touch-male.html"
-   },
    {
     "id": "escamilla2006",
     "title": "Escamilla et al. 2006, electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training (Phys Ther 86(5):656-671; PubMed 16649890)",

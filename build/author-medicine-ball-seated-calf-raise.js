@@ -1,4 +1,4 @@
-// Medicine Ball Seated Calf Raise (GymVisual; movement reference only, the page could not be read): the authored seated
+// Medicine Ball Seated Calf Raise: the authored seated
 // dumbbell calf raise (sitting on the bench end, feet flat a little wider than the hips, shins vertical; heels rise onto the
 // balls of the feet and lower slowly) with a 30 cm medicine ball resting across the lower thighs just behind the knees
 // instead of the dumbbells. The ball is the 'plate' held item with params.shape 'ball' (src/gear/g3lower-sled.js wraps the

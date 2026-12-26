@@ -11,14 +11,6 @@
       "One-hand dumbbell swing",
       "Unilateral dumbbell swing"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "15884",
-      "title": "Dumbbell One Arm Swing",
-      "url": "https://gymvisual.com/videos/15884-dumbbell-one-arm-swing.html",
-      "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (one-hand swing to chest height).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power (ballistic hip hinge)",
     "bodyPart": "Hips (glutes and hamstrings)",
     "secondaryBodyParts": [
@@ -182,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #15884, Dumbbell One Arm Swing, video (movement reference)",
-        "url": "https://gymvisual.com/videos/15884-dumbbell-one-arm-swing.html"
-      },
       {
         "id": "mcgill2012",
         "title": "McGill & Marshall 2012, kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads (J Strength Cond Res 26(1):16-27)",

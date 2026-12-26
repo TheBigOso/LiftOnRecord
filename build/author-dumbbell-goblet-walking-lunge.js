@@ -1,4 +1,4 @@
-// Dumbbell Goblet Walking Lunge (GymVisual #18384; page not readable here, movement from the name and standard coaching):
+// Dumbbell Goblet Walking Lunge:
 // one dumbbell held upright against the chest, both hands cupping the top plate, elbows down (b3-legs gobletArms, as in
 // the goblet split squat); step forward with the right foot into a lunge (back heel rolls up
 // onto the ball), rise and bring the back foot through to stand beside the front foot, then lunge with the left leg and
@@ -12,7 +12,7 @@ const G = require('./families/b6-03');
 const X = require('./families/b8-47');
 const both = (...a) => a.flatMap((m) => [`${m}_r`, `${m}_l`]);
 const meta = X.derive({
-  base: 'kettlebell-front-rack-walking-lunge', id: 'dumbbell-goblet-walking-lunge', name: 'Dumbbell Goblet Walking Lunge', url: 'https://gymvisual.com/videos/18384-dumbbell-goblet-walking-lunge.html',
+  base: 'kettlebell-front-rack-walking-lunge', id: 'dumbbell-goblet-walking-lunge', name: 'Dumbbell Goblet Walking Lunge', url: '',
   aliases: ['Goblet walking lunge', 'Front-loaded dumbbell walking lunge', 'Dumbbell goblet travelling lunge', 'Goblet lunge walk'], equipment: ['Dumbbell (one)'],
   muscles: { stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', ...both('biceps', 'forearm_flexors', 'rhomboids_midtrap')] },
   act: { forearm_flexors_r: [0.15, 0.3], forearm_flexors_l: [0.15, 0.3] },
@@ -75,7 +75,7 @@ set('Front knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'r'))}°`); set('Back kn
 set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`); set('Tempo', 'peak', 'Each step: 0.8 s step, 0.7 s down, 0.2 s pause, 0.5 s up, about 1 s step through');
 set('Travel', 'peak', `${2 * STEP} cm forward per loop`);
 set('Dumbbell', 'setup', 'Upright at the sternum, hands cupping the top plate'); set('Dumbbell', 'peak', `Stays at the chest, ≥${db.dbClear} cm from the body and thighs (rig shapes)`);
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Dumbbell Goblet Walking Lunge: ${keyframes.length} keys, wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)}`);
 if (db.dbFloor < 0 || db.dbClear < -0.5) { console.error('FAIL: dumbbell passes through the body or the floor'); process.exitCode = 1; }
 const lim = G.limits(ex); if (Object.keys(lim).length) { console.error('FAIL: joint limits ' + JSON.stringify(lim)); process.exitCode = 1; }

@@ -1,4 +1,4 @@
-// Cable Full Front Raise (GymVisual 21886; movement reference only, page not readable): standing tall facing away from
+// Cable Full Front Raise: standing tall facing away from
 // a low pulley set behind and well out to the right, feet hip width (planted leg contacts), knees soft, left hand on the hip.
 // The right hand holds a D-handle in front of the right thigh, palm facing back. With the elbow soft and fixed the arm
 // rises straight forward, past shoulder height, all the way overhead (a full-range front raise; the palm faces down at
@@ -11,7 +11,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-full-front-raise';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Full Front Raise', url: 'https://gymvisual.com/videos/21886-cable-full-front-raise-male.html',
+  id: ID, name: 'Cable Full Front Raise', url: '',
   aliases: ['Cable front raise to overhead', 'Full-range single-arm cable front raise', 'Cable front raise, full range of motion'],
   bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest', 'Serratus anterior', 'Trapezius'], equipment: ['Cable machine', 'D-handle'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Sagittal', uni: true,

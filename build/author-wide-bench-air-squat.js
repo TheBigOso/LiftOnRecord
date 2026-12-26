@@ -1,4 +1,4 @@
-// Wide Bench Air Squat (GymVisual #20640; page not readable here, movement from the name and standard coaching):
+// Wide Bench Air Squat:
 // bodyweight squat straddling a flat bench that runs front to back under the body: feet wide (well outside the shoulders),
 // toes turned out about 25 degrees, arms reaching forward. Sit the hips back and down until the buttocks touch the bench
 // top lightly, then stand. Both feet planted. Bilateral. Squat solver: build/families/squat.js (F.author); the bench top is
@@ -11,7 +11,7 @@ const D = require('./families/dumbbell');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'wide-bench-air-squat', name: 'Wide Bench Air Squat', url: 'https://gymvisual.com/videos/20640-wide-bench-air-squat-male.html',
+  id: 'wide-bench-air-squat', name: 'Wide Bench Air Squat', url: '',
   aliases: ['Wide-stance bench straddle squat', 'Bench straddle air squat', 'Wide squat to bench'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Thighs (quadriceps, adductors)'], equipment: ['Flat bench'],
   mechanics: 'Compound (hip and knee extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r', 'glute_max_l', 'quads_r', 'quads_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'core', 'glute_med_r', 'glute_med_l', 'calves_r', 'calves_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

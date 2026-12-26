@@ -10,14 +10,6 @@
       "Bent-over reverse fly to row",
       "Rear delt fly row combo"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24110",
-      "title": "Dumbbell Rear Delt Fly and Row",
-      "url": "https://gymvisual.com/videos/24110-dumbbell-rear-delt-fly-and-row-male.html",
-      "listing": "Video (title and number from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (posterior deltoid) and upper back",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #24110, Dumbbell Rear Delt Fly and Row (movement reference only)",
-        "url": "https://gymvisual.com/videos/24110-dumbbell-rear-delt-fly-and-row-male.html"
-      },
       {
         "id": "schoenfeld2013",
         "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

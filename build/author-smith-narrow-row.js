@@ -1,4 +1,4 @@
-// Smith Narrow Row (GymVisual #974; movement reference only, the page could not be read): a bent-over row in the Smith
+// Smith Narrow Row: a bent-over row in the Smith
 // machine with a narrow overhand grip (40 cm between the bar grips, hands about shoulder-joint width): feet hip width and
 // planted, soft knees, hip hinge with a flat back until the trunk is about 30 degrees above level. The bar hangs from
 // straight arms in front of the knees and is rowed to the lower belly with the elbows close to the sides (brushing the
@@ -9,7 +9,7 @@
 const X8 = require('./families/b8-01');
 X8.meta({
   id: 'smith-narrow-row', name: 'Smith Narrow Row', base: 'barbell-bent-over-wide-grip-row',
-  url: 'https://gymvisual.com/videos/974-smith-narrow-row.html',
+  url: '',
   aliases: ['Smith machine close-grip bent-over row', 'Smith narrow-grip row', 'Smith bent-over row (narrow grip)'],
   set: {
     'exercise.equipment': ['Smith machine'],

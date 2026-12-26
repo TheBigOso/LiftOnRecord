@@ -1,5 +1,5 @@
-// Barbell Sitting Alternate Leg Raise (GymVisual #21696; page not readable here, movement from the name and standard
-// coaching; the bar placement is our reading of the name): long sitting on the mat, legs straight and together, trunk tall
+// Barbell Sitting Alternate Leg Raise:
+// long sitting on the mat, legs straight and together, trunk tall
 // (leaning back about 8 degrees), a barbell resting across the upper back with the hands just outside the shoulders (the
 // back-rack arms of author-barbell-full-squat.js, fixed in the spine_t6 frame). The straight right leg lifts by hip
 // flexion (knee straight, toes up), lowers to a heel touch, then the left leg does the same. Legs FK (core-a.js setLeg by

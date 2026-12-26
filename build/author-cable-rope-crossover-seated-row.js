@@ -1,4 +1,4 @@
-// Cable Rope Crossover Seated Row (GymVisual 14280; movement reference only, page not readable): seated on a box in the
+// Cable Rope Crossover Seated Row: seated on a box in the
 // middle of a cable crossover station, feet flat on the floor (planted leg contacts), facing the two towers. Each hand
 // holds a single-grip rope (src/gear/g3-bars.js 'rope1' on a D-handle cable) from its own pulley set at about chest
 // height, forward and out to the side. From the arms long toward the pulleys (shoulder blades forward, trunk leaning

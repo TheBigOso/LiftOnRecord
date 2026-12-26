@@ -7,14 +7,6 @@
    "Bench push-up",
    "Box push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "049312",
-   "title": "Incline Push-up",
-   "url": "https://gymvisual.com/videos/10762-incline-push-up.html",
-   "listing": "Video; data sheet: body part Chest, equipment Body weight, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -187,11 +179,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #049312, Incline Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/10762-incline-push-up.html"
-   },
    {
     "id": "wurm2010",
     "title": "Wurm, VanderZanden, Spadavecchia, Durocher, Bickham, Petushek and Ebben, kinetic analysis of several variations of push-ups (ISBS 2010 conference proceedings)",

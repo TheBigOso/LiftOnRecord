@@ -1,4 +1,4 @@
-// Handstand Hold on Wall (GymVisual #16370; page not readable here, movement from the name and standard coaching): a static
+// Handstand Hold on Wall: a static
 // wall-supported handstand with the back to the wall. Hands just wider than the shoulders about a hand length from the wall,
 // arms locked, shoulders pushed tall toward the ears, legs straight and together with the heels resting on the wall, body
 // close to vertical with a slight lean into the wall. Hold, breathing steadily; the loop shows a small shoulder push-tall
@@ -84,7 +84,7 @@ set('Elbow', 'setup', `≈${Math.round(mt.elbowR)}° (locked)`); set('Elbow', 'p
 set('Shoulder flexion', 'setup', `Arm ${Math.round(V.angle(V.sub(Wt.elbow_r.p, Wt.shoulder_r.p), V.sub(Wt.pelvis.p, Wt.neck_c7.p)))}° from the trunk line`); set('Shoulder flexion', 'peak', 'Shoulder blades elevated 19-26° (push tall)');
 set('Body line', 'setup', `Trunk ${Math.round(trunkFromVert(Wt))}° from vertical, heels on the wall`); set('Body line', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Static hold'); set('Tempo', 'peak', 'Push tall over 1.6 s, hold, settle; loop continues the hold');
-ex.exercise.reference.note = B.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`${meta.exercise.name}: wrote ${L.write(ex)}\n  ${JSON.stringify({ WALL, costs: [tall.cost, mid.cost, settle.cost].map((c) => +c.toFixed(4)), sw, wallPen: r1(wallPen), wallGap: r1(wallGap), elbow: r1(mt.elbowR), pk: r1(pk), lim: B.limits(poses) })}`);
 X.finishChecks(ex, ID, sw);

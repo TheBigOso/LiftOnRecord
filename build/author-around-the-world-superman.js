@@ -1,4 +1,4 @@
-// Around the World Superman (GymVisual 20136, movement reference only; page not readable at authoring time). Prone on a
+// Around the World Superman. Prone on a
 // mat, arms straight overhead, legs straight. Lift into the superman (arms, chest and legs a few centimetres off the mat;
 // the prone base, lift and arm placement are those of author-superman.js), then sweep the straight arms out wide and
 // around toward the hips with the hands just off the mat, and back overhead; hold, lower. Bilateral. No planted
@@ -90,7 +90,7 @@ keyframes.push({ t: 5.0, pose: 'a0' }, { t: 5.35, pose: 'up50' }, { t: 5.7, pose
 delete poses.peak;
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: meta.props, contacts: [],
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = P.NOTE;
+
 const maxHip = Math.max(...Object.values(poses).map((p) => p.ch.hip_r.flex));
 ex.checks.measure = { name: 'hipFlexion', min: Math.floor(maxHip - 2), max: Math.ceil(maxHip + 2) };
 const sw = P.sweep(ex, [{ joint: 'pelvis', p: L.fk(rest).pelvis.p }]);

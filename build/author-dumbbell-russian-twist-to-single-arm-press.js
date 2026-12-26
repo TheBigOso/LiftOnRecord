@@ -1,12 +1,12 @@
-// Dumbbell Russian Twist to Single Arm Press (GymVisual #20658, page not readable here: movement from the name and
-// standard coaching). Seated on the mat, trunk leaned back about 45 degrees with a long spine, knees bent, heels resting on
+// Dumbbell Russian Twist to Single Arm Press.
+// Seated on the mat, trunk leaned back about 45 degrees with a long spine, knees bent, heels resting on
 // the floor. One dumbbell in the right hand at the right shoulder, palm forward; the left arm reaches forward over the
 // knees for balance. Turn the trunk to the right and back (Russian twist), then press the dumbbell straight up to a
 // straight arm and lower it back to the shoulder. Authored right; the player mirrors. Copied from the military press
 // Russian twist author (core-b lean, b3-chest press solves) with one dumbbell, heels down and a right turn only.
 const B8 = require('./families/b8-44');
 const meta = B8.meta({
-  id: 'dumbbell-russian-twist-to-single-arm-press', name: 'Dumbbell Russian Twist to Single Arm Press', url: 'https://gymvisual.com/videos/20658-dumbbell-russian-twist-to-single-arm-press.html',
+  id: 'dumbbell-russian-twist-to-single-arm-press', name: 'Dumbbell Russian Twist to Single Arm Press', url: '',
   aliases: ['Seated twist and one-arm press', 'Russian twist with single-arm dumbbell press', 'V-sit twist to one-arm press'],
   bodyPart: 'Waist (obliques, abdominals)', secondary: ['Shoulders (front deltoid)', 'Triceps', 'Hip flexors'], equipment: ['Dumbbell', 'Exercise mat (optional)'], difficulty: 'Intermediate',
   mechanics: 'Compound (trunk rotation and shoulder press)', plane: 'Multiplanar',

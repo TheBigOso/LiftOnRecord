@@ -11,14 +11,6 @@
       "Single-leg bridge leg open",
       "Glute bridge leg extend and open"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "21384",
-      "title": "Glute Bridge Alternating Straight Leg Open (female)",
-      "url": "https://gymvisual.com/videos/21384-glute-bridge-alternating-straight-leg-open-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (glutes)",
     "secondaryBodyParts": [
@@ -170,11 +162,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #21384, Glute Bridge Alternating Straight Leg Open (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/21384-glute-bridge-alternating-straight-leg-open-female.html"
-      },
       {
         "id": "ekstrom2007",
         "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

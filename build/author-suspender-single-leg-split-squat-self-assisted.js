@@ -1,5 +1,5 @@
-// Suspender Single Leg Split Squat (self assisted) (GymVisual #2559; page not readable here, movement from the name and
-// standard coaching): facing a suspension anchor on a pull-up bar, a handle in each hand with the arms long in front and
+// Suspender Single Leg Split Squat (self assisted):
+// facing a suspension anchor on a pull-up bar, a handle in each hand with the arms long in front and
 // the straps taut, in a long split stance: right foot forward and flat, left foot back on its ball. Most of the weight
 // stays on the front leg; the hands on the straps help with balance and a little lift. Lower straight down until the
 // front knee is about 90 degrees and the back knee is near the floor, then drive up through the front foot. Drawn as a
@@ -14,7 +14,7 @@ const P = require('./families/b8-48');
 const ID = 'suspender-single-leg-split-squat-self-assisted', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Suspender Single Leg Split Squat (self assisted)', url: 'https://gymvisual.com/animated-gifs/2559-suspender-single-leg-split-squat-self-assisted.html', refTitle: 'Suspender Single Leg Split Squat (self assisted)',
+  id: ID, name: 'Suspender Single Leg Split Squat (self assisted)', url: '', refTitle: 'Suspender Single Leg Split Squat (self assisted)',
   aliases: ['Suspension assisted split squat', 'TRX assisted split squat', 'Strap-assisted single-leg split squat'], bodyPart: 'Hips (glutes)', secondary: ['Quadriceps', 'Hamstrings', 'Core'], equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (hip and knee extension, one leg)', plane: 'Sagittal', side: 'right', laterality: 'Unilateral', cam: 'threeQuarter', difficulty: 'Beginner',
   muscles: { target: ['glute_max_r', 'quads_r'], synergist: ['hamstrings_r', 'adductors_r', 'quads_l'], stabilizer: ['glute_med_r', 'core', 'calves*', 'lats*', 'forearm_flexors*'] },

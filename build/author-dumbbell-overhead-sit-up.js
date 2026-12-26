@@ -1,4 +1,4 @@
-// Dumbbell Overhead Sit-up (GymVisual #11728; page not readable here, movement from the name and standard coaching):
+// Dumbbell Overhead Sit-up:
 // supine, knees bent about 90 degrees, feet flat (planted contacts); one dumbbell held across both hands by the handle,
 // arms straight overhead in line with the trunk and hovering off the mat. Curl up into a full sit-up with the arms staying
 // overhead (dumbbell over the head at the top), then roll back down low back first. Trunk and planted-feet machinery from

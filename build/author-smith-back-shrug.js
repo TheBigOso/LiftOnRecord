@@ -1,4 +1,4 @@
-// Smith Back Shrug (GymVisual #5084; movement reference only, the page could not be read): standing tall in front of the
+// Smith Back Shrug: standing tall in front of the
 // Smith bar with the bar behind the thighs, overhand grip about shoulder width (68 cm between the bar grips, just outside the hips, palms facing
 // back), arms long. The shoulders rise straight up toward the ears (clavicle elevation about 20 degrees, shoulder blades drawn back), hold, and lower
 // slowly; the elbows stay straight and the bar slides up and down the backs of the thighs on vertical rails. Feet planted.
@@ -6,7 +6,7 @@
 const X = require('./families/b8-01');
 X.meta({
   id: 'smith-back-shrug', name: 'Smith Back Shrug', base: 'dumbbell-shrug',
-  url: 'https://gymvisual.com/videos/5084-smith-back-shrug.html',
+  url: '',
   aliases: ['Smith machine behind-the-back shrug', 'Smith behind-back shrug', 'Smith rear shrug'],
   set: {
     'exercise.equipment': ['Smith machine'],

@@ -7,14 +7,6 @@
    "High-to-low cable fly",
    "Standing cable crossover (high pulleys)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18956",
-   "title": "Cable Standing Crossover",
-   "url": "https://gymvisual.com/videos/18956-cable-standing-crossover-male.html",
-   "listing": "Video; the page could not be read here (gymvisual.com is blocked by the proxy), so the movement follows the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest (lower pectoralis major)",
   "secondaryBodyParts": [
@@ -167,11 +159,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18956, Cable Standing Crossover, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18956-cable-standing-crossover-male.html"
-   },
    {
     "id": "welsch2005",
     "title": "Welsch, Bird and Mayhew 2005, electromyographic activity of the pectoralis major and anterior deltoid muscles during three upper-body lifts (J Strength Cond Res 19(2):449-452)",

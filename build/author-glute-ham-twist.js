@@ -1,4 +1,4 @@
-// Glute Ham Twist (GymVisual #11781; page not readable here, movement from the name and standard coaching): twisting
+// Glute Ham Twist: twisting
 // back extension on a glute-ham developer set up as a horizontal back-extension bench: soles on the foot plate (planted),
 // hips just past the pad, legs horizontal, arms crossed on the chest. The trunk hinges down over the pad, then rises and
 // turns the chest about 30 degrees to the right as it comes level with the legs; the next rep turns to the left. Pelvis
@@ -9,7 +9,7 @@ const C = require('./families/b8-62');
 
 const ID = 'glute-ham-twist';
 const meta = F.meta({
-  id: ID, name: 'Glute Ham Twist', url: 'https://gymvisual.com/videos/11781-glute-ham-twist.html',
+  id: ID, name: 'Glute Ham Twist', url: '',
   aliases: ['GHD twist', 'Glute-ham developer twisting back extension', 'Horizontal twisting hyperextension'], bodyPart: 'Waist (obliques, lower back)', secondary: ['Lower back (erectors)', 'Glutes', 'Hamstrings'],
   equipment: ['Glute-ham developer (horizontal back-extension set-up)', 'Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (hip and spine extension with trunk rotation)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: [...F.both('obliques', 'spinal_extensors')], synergist: F.both('glute_max', 'hamstrings'), stabilizer: ['core', ...F.both('calves', 'rhomboids_midtrap')], lengthened: [] },

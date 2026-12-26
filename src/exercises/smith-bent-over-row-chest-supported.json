@@ -11,14 +11,6 @@
       "Smith incline bench row",
       "Smith prone incline row"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25311",
-      "title": "Smith Bent Over Row (chest supported)",
-      "url": "https://gymvisual.com/videos/25311-smith-bent-over-row-chest-supported.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper back (lats)",
     "secondaryBodyParts": [
@@ -190,11 +182,6 @@
       "quads_l": "The legs brace against the floor to keep the chest on the pad."
     },
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25311, Smith Bent Over Row (chest supported), video (movement reference)",
-        "url": "https://gymvisual.com/videos/25311-smith-bent-over-row-chest-supported.html"
-      },
       {
         "id": "fenwick2009",
         "title": "Fenwick, Brown & McGill 2009, comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load and stiffness (J Strength Cond Res 23(2):350-358)",

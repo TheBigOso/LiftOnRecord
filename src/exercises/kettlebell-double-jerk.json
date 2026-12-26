@@ -11,14 +11,6 @@
       "Two-kettlebell jerk",
       "KB double jerk"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16073",
-      "title": "Kettlebell Double Jerk",
-      "url": "https://gymvisual.com/videos/16073-kettlebell-double-jerk.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Power (dip, drive, re-dip and lockout)",
     "bodyPart": "Shoulders (deltoids)",
     "secondaryBodyParts": [
@@ -181,11 +173,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16073, Kettlebell Double Jerk, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16073-kettlebell-double-jerk.html"
-      },
       {
         "id": "crossfit2019",
         "title": "CrossFit 2019, The Thruster (CrossFit Essentials, coaching article, 12 April 2019)",

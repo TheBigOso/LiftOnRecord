@@ -1,4 +1,4 @@
-// Cable Lying Bicep Curl (GymVisual animated GIF 3571; movement reference only, the page could not be read): lying on the
+// Cable Lying Bicep Curl: lying on the
 // back on a mat with the head away from a low pulley, knees bent and feet flat, wide apart, near the tower so the cable runs
 // between the feet and knees. Straight bar (cable attachment 'bar', 50 cm), underhand grip about shoulder width; the upper
 // arms rest on the floor along the sides, elbows on the mat. The forearms curl the bar from just above the hips to over the
@@ -12,7 +12,7 @@ const C = require('./families/eq-cable');
 const ID = 'cable-lying-bicep-curl';
 const meta = B7.metaFrom({
   id: ID, name: 'Cable Lying Bicep Curl', base: 'barbell-lying-biceps-curl',
-  url: 'https://gymvisual.com/animated-gifs/3571-cable-lying-bicep-curl.html',
+  url: '',
   aliases: ['Lying cable curl', 'Supine cable bar curl', 'Floor cable curl'],
   cues: ['Lie on your back on a mat with your feet toward a low pulley, knees bent, feet flat and wide so the cable runs between them. Upper arms on the floor beside the body, underhand grip about shoulder width, bar just above the hips.',
     'Breathe out and curl the bar up over the chest; the elbows stay on the floor.',

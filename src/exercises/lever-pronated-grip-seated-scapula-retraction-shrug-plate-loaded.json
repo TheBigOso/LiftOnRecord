@@ -5,20 +5,12 @@
   },
   "exercise": {
     "id": "lever-pronated-grip-seated-scapula-retraction-shrug-plate-loaded",
-    "name": "Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded)",
+    "name": "Machine Pronated Grip Seated Scapula Retraction Shrug (plate loaded)",
     "aliases": [
       "Machine scapular retraction",
       "Seated row machine scap squeeze",
       "Plate-loaded scapula row, overhand"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13287",
-      "title": "Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded)",
-      "url": "https://gymvisual.com/videos/13287-lever-pronated-grip-seated-scapula-retraction-shrug-plate-loaded.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (mid-back and rear shoulders)",
     "secondaryBodyParts": [
@@ -167,11 +159,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13287, Lever Pronated Grip Seated Scapula Retraction Shrug (plate loaded), video (movement reference)",
-        "url": "https://gymvisual.com/videos/13287-lever-pronated-grip-seated-scapula-retraction-shrug-plate-loaded.html"
-      },
       {
         "id": "lehman2004",
         "title": "Lehman et al. 2004, variations in muscle activation levels during traditional latissimus dorsi weight training exercises (Dynamic Medicine 3:4)",

@@ -1,4 +1,4 @@
-// Dumbbell Kneeling Twist Down-up Raise (GymVisual #19459, movement reference only): tall kneeling on both knees (thighs
+// Dumbbell Kneeling Twist Down-up Raise: tall kneeling on both knees (thighs
 // vertical, toes tucked), one dumbbell held across the body between the flat palms on its end plates (two-hand item, as in
 // author-dumbbell-wood-chop.js). Start with the dumbbell low beside the right hip, trunk turned to the right; raise it
 // diagonally up and across to above the left shoulder with long arms, turning the trunk to the left (hips stay square on
@@ -13,7 +13,7 @@ const H = require('./families/b7-15');
 const HP = require('./families/hips');
 
 const m = H.meta({
-  id: 'dumbbell-kneeling-twist-down-up-raise', name: 'Dumbbell Kneeling Twist Down-up Raise', url: 'https://gymvisual.com/videos/19459-dumbbell-kneeling-twist-down-up-raise-male.html',
+  id: 'dumbbell-kneeling-twist-down-up-raise', name: 'Dumbbell Kneeling Twist Down-up Raise', url: '',
   aliases: ['Kneeling dumbbell low-to-high chop', 'Kneeling dumbbell lift (diagonal)', 'Tall-kneeling reverse wood chop'],
   bodyPart: 'Waist (obliques)', secondary: ['Shoulders', 'Core', 'Hips (glutes, isometric)'], equipment: ['Dumbbell (one)', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Compound (trunk rotation with a diagonal arm raise)', plane: 'Multiplanar', laterality: 'Unilateral pattern (switch sides)', side: 'right',

@@ -11,14 +11,6 @@
       "Stool-supported side plank reach-through",
       "Elevated side plank thread the needle"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13055",
-      "title": "Side Plank Rotation, Padded Stool Supported (male)",
-      "url": "https://gymvisual.com/videos/13055-side-plank-rotation-a-padded-stool-supported.html",
-      "listing": "Video; the page could not be read here (the proxy refuses the site), so the movement follows the exercise name and standard coaching",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (obliques)",
     "secondaryBodyParts": [
@@ -143,11 +135,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #13055, Side Plank Rotation, Padded Stool Supported, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/13055-side-plank-rotation-a-padded-stool-supported.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

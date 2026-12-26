@@ -1,5 +1,5 @@
-// Ball Assisted Lying Bent Knee Hip Adduction (GymVisual #22034; page not readable here, movement from the name and
-// standard coaching): lying on the back on a mat, knees bent about 90 degrees with the feet flat on the floor, a small
+// Ball Assisted Lying Bent Knee Hip Adduction:
+// lying on the back on a mat, knees bent about 90 degrees with the feet flat on the floor, a small
 // soft ball (23 cm) between the knees, arms on the floor by the sides (planted). Squeeze the knees together into the ball
 // (the ball gives a centimetre or two), hold while breathing, release. The feet stay where they are: each key solves the
 // leg channels so the ankle and toe keep their floor spots while the knee moves in (FK only; no leg contacts, so the

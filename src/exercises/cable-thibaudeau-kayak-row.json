@@ -11,14 +11,6 @@
       "Cable kayak pulldown",
       "Seated paddle pulldown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22560",
-      "title": "Cable Thibaudeau Kayak Row",
-      "url": "https://gymvisual.com/videos/22560-cable-thibaudeau-kayak-row.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -160,11 +152,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22560, Cable Thibaudeau Kayak Row, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22560-cable-thibaudeau-kayak-row.html"
-      },
       {
         "id": "lusk2010",
         "title": "Lusk, Hale and Russell 2010, grip width and forearm orientation effects on muscle activity during the lat pull-down (J Strength Cond Res 24(7):1895-1900)",

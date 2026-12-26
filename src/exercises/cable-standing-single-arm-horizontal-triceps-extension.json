@@ -11,14 +11,6 @@
       "Single-arm horizontal cable triceps extension",
       "Standing cable side triceps extension"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19932",
-      "title": "Cable Standing Single Arm Horizontal Triceps Extension",
-      "url": "https://gymvisual.com/videos/19932-cable-standing-single-arm-horizontal-triceps-extension-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper arms (triceps)",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19932, Cable Standing Single Arm Horizontal Triceps Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19932-cable-standing-single-arm-horizontal-triceps-extension-male.html"
-      },
       {
         "id": "kholinne2018",
         "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)",

@@ -1,10 +1,10 @@
-// Dumbbell One Arm Standing Curl (GymVisual #21911, page not readable here: movement from the name and standard
-// coaching). Standing, one dumbbell in the right hand, palm forward; the right arm curls with the elbow by the side to
+// Dumbbell One Arm Standing Curl.
+// Standing, one dumbbell in the right hand, palm forward; the right arm curls with the elbow by the side to
 // about 135 degrees, short squeeze, slow lower. The free arm hangs relaxed. Authored on the right; the player mirrors.
 const B = require('./families/b8-44');
 const { C, M } = B;
 const meta = B.meta({
-  id: 'dumbbell-one-arm-standing-curl', name: 'Dumbbell One Arm Standing Curl', url: 'https://gymvisual.com/videos/21911-dumbbell-one-arm-standing-curl.html',
+  id: 'dumbbell-one-arm-standing-curl', name: 'Dumbbell One Arm Standing Curl', url: '',
   aliases: ['Single-arm standing dumbbell curl', 'One-arm biceps curl', 'Unilateral standing curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal',

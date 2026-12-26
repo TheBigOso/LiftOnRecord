@@ -1,4 +1,4 @@
-// Chest Dip on Straight Bar (GymVisual #22559; page not readable here, movement from the name and standard coaching):
+// Chest Dip on Straight Bar:
 // supported on straight arms on top of a single straight bar (130 cm high, in front of the hips), overhand grip about
 // shoulder width, knees bent and feet together behind. Lean the chest forward over the bar as the elbows bend back and
 // out a little, lowering until the upper arms are about parallel to the floor and the bar is near the lower chest, then
@@ -9,7 +9,7 @@ const { DIP } = require('./families/b7-22-dips');
 const S = require('./families/b8-55');
 
 const meta = F.meta({
-  id: 'chest-dip-on-straight-bar', name: 'Chest Dip on Straight Bar', url: 'https://gymvisual.com/videos/22559-chest-dip-on-straight-bar.html',
+  id: 'chest-dip-on-straight-bar', name: 'Chest Dip on Straight Bar', url: '',
   aliases: ['Straight bar dip', 'Single bar dip', 'Bar dip (chest lean)'], bodyPart: 'Chest (lower pecs)', secondary: ['Upper arms (triceps)', 'Front shoulders', 'Core'],
   equipment: ['Straight bar (dip or pull-up bar at hip height)', 'Body weight'], difficulty: 'Intermediate', mechanics: 'Compound (shoulder flexion from extension, elbow extension)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter',
   muscles: { target: F.both('pec'), synergist: F.both('triceps', 'ant_deltoid'), stabilizer: [...F.both('lats', 'rhomboids_midtrap', 'forearm_flexors', 'serratus'), 'core'], lengthened: [] },

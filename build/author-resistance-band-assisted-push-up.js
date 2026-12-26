@@ -1,5 +1,5 @@
-// Resistance Band Assisted Push-up (GymVisual 17887; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching: a band stretched across a power rack's hooks supports the trunk). High plank
+// Resistance Band Assisted Push-up.
+// High plank
 // on the balls of the feet, hands a little wider than the shoulders, body in one line (planted hand and foot contacts),
 // inside a rack whose uprights stand either side of the waist; a band is set across the two J-hooks and runs under the
 // belly. Lower as one piece with the elbows about 45 degrees from the sides until the chest is a few cm above the floor,

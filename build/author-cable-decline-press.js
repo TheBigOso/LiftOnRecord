@@ -1,4 +1,4 @@
-// Cable Decline Press (GymVisual #016298; page not readable here, movement from the name and standard coaching): lying on
+// Cable Decline Press: lying on
 // a 25-degree decline bench (gear pack decline_bench) between two cable towers, feet hooked under the roller, a D-handle in
 // each hand beside the lower chest. Press up and in until the hands nearly meet over the lower chest, lower back with the
 // elbows about 45 degrees from the trunk. The pulleys sit at bench height beside the head end, where the cables stay clear

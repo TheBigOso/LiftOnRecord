@@ -1,5 +1,5 @@
-// Band Incline Y Raise (GymVisual #16987, Band Incline Y Raise; movement reference only, the page could not be read here,
-// so the movement follows the name): adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down
+// Band Incline Y Raise:
+// adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down
 // on the pad, chin just over the top, balls of the feet planted behind (the chest-supported row set-up). A band is looped
 // low round the upright of a power rack standing in front of the bench; the hands hold the two strands, thumbs forward,
 // arms hanging straight down beside the pad. The straight arms (soft elbows) rise forward and up into a Y, about 45

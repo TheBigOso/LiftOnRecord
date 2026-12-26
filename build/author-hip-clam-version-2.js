@@ -1,4 +1,4 @@
-// Hip Clam (VERSION 2) (GymVisual #25373, page not readable; movement from the name and standard coaching): the bodyweight
+// Hip Clam (VERSION 2): the bodyweight
 // clamshell with no band. Lying on the left side on a mat, head on the outstretched left arm, right hand on the floor in
 // front of the chest (planted contact), hips flexed about 45 degrees and knees about 90 degrees, knees and feet stacked.
 // Keeping the feet together and the pelvis stacked, the top (right) knee opens about 40 degrees around the hip-ankle axis
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const F = require('./families/b4-calvesglutes');
 const GA = require('./families/gear-attach');
 const meta = require('./families/b8-25').spec({
-  id: 'hip-clam-version-2', name: 'Hip Clam (VERSION 2)', url: 'https://gymvisual.com/videos/25373-hip-clam-version-2-male.html', bodyPart: 'Hips',
+  id: 'hip-clam-version-2', name: 'Hip Clam (VERSION 2)', url: '', bodyPart: 'Hips',
   aliases: ['Bodyweight clamshell', 'Side-lying clam', 'Clamshell (no band)'], secondary: ['Glutes'], difficulty: 'Beginner',
   mechanics: 'Isolation (hip abduction with external rotation)', plane: 'Transverse', laterality: 'Unilateral', side: 'right',
   muscles: { target: ['glute_med_r'], synergist: ['glute_max_r'], stabilizer: ['core', 'obliques_r', 'obliques_l'] },

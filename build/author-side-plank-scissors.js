@@ -1,4 +1,4 @@
-// Side Plank Scissors (GymVisual #16097, page not readable; movement from the name and standard coaching): forearm side
+// Side Plank Scissors: forearm side
 // plank on the right side (the player mirrors), right elbow under the shoulder, legs straight and stacked. The hips lift
 // into one straight line; holding it, the top (left) leg lifts a little (hip abduction) and scissors forward and back
 // twice with a straight knee, then returns onto the bottom leg and the hips lower. Contacts: right forearm (wrist IK target,
@@ -11,7 +11,7 @@ const M = require('./families/b8-65');
 const ID = 'side-plank-scissors';
 const ph = { setup: 0.8, lift: 2.0, open: 2.6, f1: 3.3, b1: 4.0, f2: 4.7, b2: 5.4, close: 6.0, down: 7.0, rest: 7.6 };
 const meta = M.meta({
-  id: ID, name: 'Side Plank Scissors', url: 'https://gymvisual.com/videos/16097-side-plank-scissors-female.html',
+  id: ID, name: 'Side Plank Scissors', url: '',
   aliases: ['Side plank scissor kicks', 'Side plank leg swing', 'Side plank with front-back leg scissor'], bodyPart: 'Waist', secondary: ['Hips', 'Thighs'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate', mechanics: 'Compound (isometric side plank with hip flexion and extension of the top leg)', plane: 'Multiplanar',
   laterality: 'Unilateral (authored on the right forearm, top leg scissors)', side: 'right', camera: 'threeQuarter', planted: ['arm_r', 'leg_r', 'leg_l'], measure: 'rootTravel',

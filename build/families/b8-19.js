@@ -1,5 +1,5 @@
 // Batch 8 package b8-19 helpers. Meta comes from a compact spec through build/families/g3-meta.js (via the b7-15
-// wrapper pattern; sources are copied by id from metas already in the repo). GymVisual is a movement reference only:
+// wrapper pattern; sources are copied by id from metas already in the repo). The outside reference is a movement reference only:
 // the pages could not be read here, so movements follow the exercise names and standard coaching.
 const L = require('../lib');
 const { r1, clone } = L;
@@ -8,12 +8,12 @@ const G = require('./g3-meta');
 const COMMON = ['Stop if sharp pain, numbness or giving-way occurs.', 'Choose a dumbbell load you can control for every rep; the load is user-chosen.'];
 function meta(spec) {
   const s = Object.assign({}, spec);
-  const num = s.url.match(/(?:videos|animated-gifs)\/(\d+)-/)[1];
+  const num = (s.url.match(/(?:videos|animated-gifs)\/(\d+)-/) || [])[1];
   s.ref = [num, s.url, s.name, false];
   s.safety = Object.assign({}, s.safety || {});
   s.safety.cautions = [...(s.safety.cautions || []), ...COMMON.filter((c) => !(s.safety.cautions || []).includes(c))];
   const m = G.build(s);
-  m.exercise.reference.note = H.NOTE;
+
   return m;
 }
 // ease keyframe times: f in [0,1] -> t between t0 and t1 with a smoothstep profile
@@ -52,7 +52,7 @@ function inclineFrontRaise(m, { sides = ['r', 'l'], out = 14, lift = 0.0 } = {})
   });
   m.checks.measure = { name: 'trunkFlexion', min: 0, max: 180 }; ex.checks = clone(m.checks);
   B.fitMeasure(ex);
-  require('fs').writeFileSync(require('path').join(__dirname, `../meta/${m.exercise.id}.json`), JSON.stringify(Object.assign(m, { checks: clone(ex.checks) }), null, 1));
+  require('fs').writeFileSync(require('path').join(__dirname, `../meta/${m.exercise.id}.json`), JSON.stringify(require('../clean-meta')(Object.assign(m, { checks: clone(ex.checks) })), null, 1));
   return B.proneFinish(m.exercise.id, ex, P, { held: ['r', 'l'].map((s) => ({ side: s, grip: 'handle', size: { length: 32, diameter: 12 } })), log: { err } });
 }
 const FRONT_RAISE = (o) => ({

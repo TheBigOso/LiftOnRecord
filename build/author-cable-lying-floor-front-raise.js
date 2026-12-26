@@ -1,4 +1,4 @@
-// Cable Lying Floor Front Raise (GymVisual #21324, movement reference only; the page could not be read): lying face up on
+// Cable Lying Floor Front Raise: lying face up on
 // a mat, legs long, the feet toward a cable tower. Both hands hold a straight cable bar (overhand, shoulder width) on the
 // cable from a pulley set a little above the feet, so the cable runs above the legs. From the bar just over the thighs,
 // arms long with a soft fixed elbow, the arms raise the bar in an arc until it is straight above the shoulders (shoulder
@@ -12,7 +12,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-lying-floor-front-raise';
 const meta = M.meta({
-  id: ID, name: 'Cable Lying Floor Front Raise', url: 'https://gymvisual.com/videos/21324-cable-lying-floor-front-raise-male.html',
+  id: ID, name: 'Cable Lying Floor Front Raise', url: '',
   aliases: ['Supine cable front raise', 'Lying cable bar front raise', 'Floor cable front raise'], bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Upper chest (clavicular pectoralis)', 'Serratus anterior'], equipment: ['Cable machine (low pulley)', 'Straight cable bar', 'Mat'],
   mechanics: 'Isolation (shoulder flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l'], synergist: ['pec_r', 'pec_l', 'serratus_r', 'serratus_l', 'biceps_r', 'biceps_l'], stabilizer: ['core', 'triceps_r', 'triceps_l', 'forearm_flexors_r', 'forearm_flexors_l'], lengthened: ['lats_r', 'lats_l'] },

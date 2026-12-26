@@ -12,7 +12,7 @@ const CA = require('./core-a');
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const ease = (u) => u * u * (3 - 2 * u);
 const deg = (v) => `≈${Math.round(v)}°`;
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 
 const limitPen = (paths, w = 2) => (W, pose) => paths.map((pth) => { const [, j, c] = pth.split('.'), lim = rig.byId[j].limits && rig.byId[j].limits[c], v = L.getPath(pose, pth) ?? 0; return lim ? (Math.max(0, lim[0] - v) + Math.max(0, v - lim[1])) * w : 0; });
 
@@ -109,7 +109,7 @@ function mod(meta, poses, keyframes, contacts = []) {
   for (const p of Object.values(poses)) strip(p);
   const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: clone(meta.props || []), contacts,
     timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-  ex.exercise.reference.note = NOTE;
+
   const D = meta.timeline.duration, last = keyframes[keyframes.length - 1].t;
   if (Math.abs(last - D) > 1e-6) throw new Error(`keyframes end at ${last}, timeline ${D}`);
   return ex;

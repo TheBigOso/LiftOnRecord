@@ -1,4 +1,4 @@
-// Standing Calf Raise (GymVisual #301812): feet hip width, toes forward, fingertips resting lightly on a wall for balance. Both feet roll up onto the
+// Standing Calf Raise: feet hip width, toes forward, fingertips resting lightly on a wall for balance. Both feet roll up onto the
 // balls of the feet (about 1 s), pause at the top (0.8 s), lower slowly (1.8 s) until the heels are back on the floor.
 // Each foot pivots about a fixed point under the ball of the foot (a material point on the sole of the rig foot): per key the
 // ankle IK target follows the arc around that point and the foot orientation (ik handRot) carries the heel-up pitch, so the

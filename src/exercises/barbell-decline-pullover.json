@@ -10,14 +10,6 @@
       "Decline bench barbell pullover",
       "Decline straight-arm pullover"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "005287",
-      "title": "Barbell Decline Pullover",
-      "url": "https://gymvisual.com/videos/5287-barbell-decline-pullover.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back and chest (lats, chest)",
     "secondaryBodyParts": [
@@ -146,11 +138,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #005287, Barbell Decline Pullover, video (movement reference)",
-        "url": "https://gymvisual.com/videos/5287-barbell-decline-pullover.html"
-      },
       {
         "id": "campos2014",
         "title": "Campos and Silva 2014, comparison of electromyographic activity during the bench press and barbell pullover exercises (Motriz 20(2):200-205)",

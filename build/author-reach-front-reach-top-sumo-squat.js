@@ -1,5 +1,5 @@
-// Reach Front Reach Top Sumo Squat (GymVisual #14086; page not readable here, movement from the name and standard
-// coaching): wide stance (ankle centres about 60 cm apart), toes out 30 degrees, arms by the sides. Sit down between the
+// Reach Front Reach Top Sumo Squat:
+// wide stance (ankle centres about 60 cm apart), toes out 30 degrees, arms by the sides. Sit down between the
 // heels to about parallel while raising the straight arms forward to shoulder height (front reach), drive up to standing
 // carrying the arms on up overhead (top reach), then lower the arms to the sides. Both feet planted. Bilateral. Squat family
 // (build/families/squat.js) as in author-deep-sumo-squat-pulse.js; arm channels (flexion plane, elbows soft) set per key.

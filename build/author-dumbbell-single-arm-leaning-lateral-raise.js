@@ -1,5 +1,5 @@
-// Dumbbell Single Arm Leaning Lateral Raise (GymVisual #23801, page not readable here: movement from the name and standard
-// coaching). Standing side-on to a rack upright with the feet close to it (planted leg contacts), the left hand holding the
+// Dumbbell Single Arm Leaning Lateral Raise.
+// Standing side-on to a rack upright with the feet close to it (planted leg contacts), the left hand holding the
 // upright at about chest height with the arm nearly straight, the whole body leaning about 15 degrees away from it (to the
 // right) in one straight line. The right arm starts hanging straight down in front of the right thigh (palm in) and rises
 // out to the side, thumb forward and elbow soft, to about shoulder height: the lean lengthens the range at the bottom and
@@ -14,7 +14,7 @@ const EQ = require('./families/equip');
 const M = require('./families/b7-13');
 
 const meta = M.meta({
-  id: 'dumbbell-single-arm-leaning-lateral-raise', name: 'Dumbbell Single Arm Leaning Lateral Raise', url: 'https://gymvisual.com/videos/23801-dumbbell-single-arm-leaning-lateral-raise-male.html',
+  id: 'dumbbell-single-arm-leaning-lateral-raise', name: 'Dumbbell Single Arm Leaning Lateral Raise', url: '',
   aliases: ['Leaning dumbbell lateral raise', 'Lean-away lateral raise', 'One-arm leaning side raise'],
   bodyPart: 'Shoulders (lateral deltoid)', secondary: ['Upper back (trapezius)', 'Core (obliques)'], equipment: ['Dumbbell', 'Rack upright (hand support)'],
   difficulty: 'Intermediate', mechanics: 'Isolation (shoulder)', plane: 'Frontal', laterality: 'Unilateral', side: 'right',

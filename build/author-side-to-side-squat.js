@@ -1,4 +1,4 @@
-// Side to Side Squat (GymVisual #18897; page not readable here, movement from the name and standard coaching): a wide
+// Side to Side Squat: a wide
 // stance (ankle centres 52 cm apart), toes out 15 degrees, hands clasped in front of the chest. Squat down, then shift the
 // hips low from side to side: over the right foot (right knee about 95 degrees, left leg long), back through the middle,
 // over the left foot, back to the middle, and stand. Both feet stay flat and planted; the pelvis stays level and travels
@@ -9,7 +9,7 @@ const H = require('./families/b7-33');
 const HP = require('./families/hips');
 
 const m = H.meta({
-  id: 'side-to-side-squat', name: 'Side to Side Squat', url: 'https://gymvisual.com/videos/18897-side-to-side-squat-male.html',
+  id: 'side-to-side-squat', name: 'Side to Side Squat', url: '',
   aliases: ['Lateral shift squat', 'Side-to-side squat shift', 'Low lateral weight shift'],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Frontal', laterality: 'Bilateral, alternating sides', side: 'bilateral',

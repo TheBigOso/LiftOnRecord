@@ -1,5 +1,5 @@
-// Standing Forearm Pronation with an Asymmetrically Weighted Bar (GymVisual #25472; page not readable here, movement from
-// the name and standard coaching): standing tall, right elbow at the side bent to 90 degrees, forearm forward, the bar held
+// Standing Forearm Pronation with an Asymmetrically Weighted Bar:
+// standing tall, right elbow at the side bent to 90 degrees, forearm forward, the bar held
 // at its unloaded end with the loaded end pointing up (thumb up, palm in); the forearm turns the palm down so the loaded
 // end lowers toward the midline (pronation), then turns back a little past vertical; three reps. Left hand on the hip.
 // Standing base, planted feet and hand-on-hip from author-standing-alternate-glute-kickback.js; the bar is this package's

@@ -1,4 +1,4 @@
-// Band Cross Chest Biceps Curl (GymVisual #9459, movement reference only; page not readable): standing tall, feet hip
+// Band Cross Chest Biceps Curl: standing tall, feet hip
 // width (planted leg contacts), the band looped under the ball of the right foot, left hand on the hip. The right hand
 // starts beside the thigh with a neutral (hammer) grip; the elbow stays near the side as the hand curls up and across the
 // body toward the left shoulder, then lowers the same way. Wrist path about a near-fixed elbow (b6-10 curlPath) with the
@@ -13,7 +13,7 @@ const G10 = require('./families/b6-10');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'band-cross-chest-biceps-curl', name: 'Band Cross Chest Biceps Curl', url: 'https://gymvisual.com/videos/9459-band-cross-chest-biceps-curl-male.html',
+  id: 'band-cross-chest-biceps-curl', name: 'Band Cross Chest Biceps Curl', url: '',
   aliases: ['Band cross-body curl', 'Band cross-body hammer curl', 'Band pinwheel curl'], bodyPart: 'Upper Arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis)'],
   equipment: ['Resistance band (under the right foot)'], mechanics: 'Isolation (elbow)', plane: 'Multiplanar', side: 'right', cam: 'front',
   muscles: { target: ['biceps_r'], synergist: ['forearm_flexors_r'], stabilizer: ['forearm_extensors_r', 'ant_deltoid_r', 'pec_r', 'core', 'obliques_l'] },

@@ -1,4 +1,4 @@
-// Dumbbell Deadlift (GymVisual #030012): feet hip width, a heavy dumbbell beside each foot (outside the shins), neutral
+// Dumbbell Deadlift: feet hip width, a heavy dumbbell beside each foot (outside the shins), neutral
 // grip. From standing tall, push the hips back and bend the knees with a flat back until the dumbbell plates touch down
 // lightly beside the feet (never below the floor), then stand up, hips and shoulders rising together. Like a hex-bar
 // deadlift the load sits beside the body, so the knees bend more than in a straight-bar deadlift (Swinton 2011). The body
@@ -41,7 +41,7 @@ keyframes.push({ t: D, pose: 'd0' });
 const props = [B.heldProp('r', 'handle', SIZE), B.heldProp('l', 'handle', SIZE)];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const held = ['r', 'l'].map((side) => ({ side, grip: 'handle', size: DSZ }));
 const rep = B.sweep(ex, { held, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'] });
 const Wt = F.fk(poses.d0), Wb = F.fk(poses[`d${N}`]), pb_ = poses[`d${N}`];

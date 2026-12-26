@@ -1,4 +1,4 @@
-// Weighted Seated Plate Driver (GymVisual #16517; page not read, movement from the name): seated tall on a flat bench, feet
+// Weighted Seated Plate Driver: seated tall on a flat bench, feet
 // flat (planted), one weight plate held by the rim at 3 and 9 o'clock with long arms out in front at shoulder height. The
 // plate turns like a steering wheel about 50 degrees to the right, back through level to the left, and back to level; the
 // arms stay at shoulder height and the trunk stays square. Bilateral. Seated base: b4-shoulders3 seatedFlat (bench prop);

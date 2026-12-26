@@ -1,4 +1,4 @@
-// Barbell Snatch Pull (GymVisual #11606; page not readable here, movement from the name and standard coaching): from the
+// Barbell Snatch Pull: from the
 // floor with a wide snatch grip (90 cm between the handle centres), feet hip width, toes out 8 degrees, planted (heels rise
 // in the extension). First pull with the back angle held to above the knees; second pull: hips, knees and ankles extend
 // onto the balls of the feet with a big shrug as the bar reaches the hip crease, arms long (no pull under); heels back

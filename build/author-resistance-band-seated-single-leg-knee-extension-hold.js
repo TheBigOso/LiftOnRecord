@@ -1,4 +1,4 @@
-// Resistance Band Seated Single Leg Knee Extension Hold (GymVisual #23838, movement reference only; page not readable):
+// Resistance Band Seated Single Leg Knee Extension Hold:
 // seated tall on the end of a flat bench, hands on the bench behind the hips (planted), left foot flat on the floor
 // (planted), a mini band looped around both ankles. The right knee straightens from about 90 degrees to nearly straight
 // against the band (thigh stays on the bench), is held there for 3 s with the quadriceps squeezed, then lowers slowly.
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3attach');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'resistance-band-seated-single-leg-knee-extension-hold', name: 'Resistance Band Seated Single Leg Knee Extension Hold', url: 'https://gymvisual.com/videos/23838-resistance-band-seated-single-leg-knee-extension-hold-male.html',
+  id: 'resistance-band-seated-single-leg-knee-extension-hold', name: 'Resistance Band Seated Single Leg Knee Extension Hold', url: '',
   aliases: ['Seated banded knee extension hold', 'Mini band seated leg extension isometric', 'Seated quad set with band'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (hip flexors)'],
   equipment: ['Resistance band (mini loop around the ankles)', 'Flat bench'], mechanics: 'Isolation (knee extension, isometric hold)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['quads_r'], synergist: ['hip_flexors_r'], stabilizer: ['core', 'quads_l', 'hamstrings_l'], lengthened: ['hamstrings_r'] },

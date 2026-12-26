@@ -8,14 +8,6 @@
    "Angled lunge",
    "Oblique-angle lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "13451",
-   "title": "Diagonal Lunge",
-   "url": "https://gymvisual.com/animated-gifs/13451-diagonal-lunge.html",
-   "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps, glutes)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #13451, Diagonal Lunge, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/13451-diagonal-lunge.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

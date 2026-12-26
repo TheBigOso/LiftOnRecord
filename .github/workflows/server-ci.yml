@@ -21,14 +21,14 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: gymbro
+        working-directory: liftonrecord
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: gymbro/package-lock.json
+          cache-dependency-path: liftonrecord/package-lock.json
       - run: npm ci
       - name: eslint
         run: npx eslint . --max-warnings=0
@@ -165,9 +165,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: gymbro/package-lock.json
+          cache-dependency-path: liftonrecord/package-lock.json
       - run: npm ci
-        working-directory: gymbro
+        working-directory: liftonrecord
       - name: Scanner self-test
         run: bash scripts/release/test-scan.sh
       - name: Export the release web build and scan every bundle

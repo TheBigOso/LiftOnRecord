@@ -1,4 +1,4 @@
-// Forward Side Top Presses (GymVisual #18524; page not read, movement from the name): a standing bodyweight press drill.
+// Forward Side Top Presses: a standing bodyweight press drill.
 // Feet hip width (planted), knees soft, fists at the front of the shoulders with the elbows down. Both arms press straight
 // forward at shoulder height and back, straight out to the sides at shoulder height and back, then straight up overhead
 // and back. Bilateral (right arm solved per key with B.chain, left mirrored); the side and overhead presses pass through

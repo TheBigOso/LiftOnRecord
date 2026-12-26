@@ -1,4 +1,4 @@
-// Weighted Sandbag Carry (Bear Hug) (GymVisual #22867, movement reference only): a sandbag held lying across the front of
+// Weighted Sandbag Carry (Bear Hug): a sandbag held lying across the front of
 // the chest, both arms wrapped around it and the hands on its front, trunk upright and braced. Walk forward with short,
 // controlled steps (a half step, three full steps and a closing step), then stand with the feet together; the loop restarts
 // at the start mark. Walking keys from the loaded-carry gait (b4-power.js gait); the bag is a body-mounted sandbag fixed
@@ -9,7 +9,7 @@ const { V, r1, clone } = L;
 const P = require('./families/b4-power');
 
 const meta = M.meta({
-  id: 'weighted-sandbag-carry-bear-hug', name: 'Weighted Sandbag Carry (Bear Hug)', url: 'https://gymvisual.com/videos/22867-weighted-sandbag-carry-bear-hug-male.html',
+  id: 'weighted-sandbag-carry-bear-hug', name: 'Weighted Sandbag Carry (Bear Hug)', url: '',
   aliases: ['Sandbag bear hug carry', 'Bear hug walk'], bodyPart: 'Thighs (quadriceps)', secondary: ['Core', 'Upper back', 'Arms'], equipment: ['Sandbag'],
   side: 'bilateral', mechanics: 'Compound (loaded carry)', plane: 'Sagittal',
   muscles: { target: ['quads_r', 'quads_l', 'core'], synergist: ['glute_max_r', 'glute_max_l', 'biceps_r', 'biceps_l', 'calves_r', 'calves_l'], stabilizer: ['spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'glute_med_r', 'glute_med_l', 'obliques_r', 'obliques_l', 'pec_r', 'pec_l'] },

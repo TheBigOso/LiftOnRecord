@@ -7,14 +7,6 @@
    "Backward lunge",
    "Step-back lunge"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "158112",
-   "title": "Bodyweight Rear Lunge",
-   "url": "https://gymvisual.com/videos/8621-bodyweight-rear-lunge.html",
-   "listing": "Video; data sheet: body part Thighs, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #158112, Bodyweight Rear Lunge, video (movement reference)",
-    "url": "https://gymvisual.com/videos/8621-bodyweight-rear-lunge.html"
-   },
    {
     "id": "lunge2015",
     "title": "Hip, knee and ankle joint moments in the single-legged squat, forward lunge and reverse lunge (J Athl Train; PMC4641539)",

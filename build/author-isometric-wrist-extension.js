@@ -1,4 +1,4 @@
-// Isometric Wrist Extension (GymVisual 22055, movement reference only; page not readable at authoring time). Standing
+// Isometric Wrist Extension. Standing
 // tall, feet planted. Right elbow at the side bent 90 degrees, forearm forward and level, palm down. The left hand rests
 // across the back of the right hand and presses down while the right wrist pushes up into it without moving (isometric
 // wrist extension), held about 5 s, then released. Authored on the right (the player mirrors it). The hands are solved

@@ -1,4 +1,4 @@
-// Suspender Scapula Retraction (GymVisual #17984; page not readable here, movement from the name and standard coaching):
+// Suspender Scapula Retraction:
 // a suspension-strap scapular row. Straps with handles hang from a pull-up bar; the athlete faces the anchor and leans
 // back with the body straight from heels to head, heels planted, arms straight toward the anchor, palms facing. Keeping
 // the elbows locked, squeeze the shoulder blades back and together: the chest rises a few cm toward the handles with no
@@ -14,7 +14,7 @@ const ID = 'suspender-scapula-retraction', ENV = (k, d) => +(process.env[k] ?? d
 const unit = B.unit;
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Scapula Retraction', url: 'https://gymvisual.com/videos/17984-suspender-scapula-retraction.html', refTitle: 'Suspender Scapula Retraction', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender Scapula Retraction', url: '', refTitle: 'Suspender Scapula Retraction', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
   aliases: ['TRX scapular retraction', 'Suspension scapular row', 'Strap scap pull'], bodyPart: 'Back (mid trapezius, rhomboids)', secondary: ['Rear shoulders', 'Core'], mechanics: 'Isolation (scapular retraction, straight arms)', plane: 'Sagittal', difficulty: 'Beginner',
   T: [0.6, 1.6, 2.4, 3.6, 4.2], labels: ['Arms long', 'Squeeze the shoulder blades', 'Hold', 'Let the shoulder blades spread', 'Arms long'], phaseIds: ['setup', 'retract', 'top', 'release', 'reset'],
   muscles: { target: ['rhomboids_midtrap*'], synergist: ['upper_traps*', 'post_deltoid*', 'lats*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'biceps*', 'forearm_flexors*'] },

@@ -1,4 +1,4 @@
-// Bodyweight Triceps Extension from Plank Position (GymVisual #16059; movement reference only, the page could not be read):
+// Bodyweight Triceps Extension from Plank Position:
 // a floor "skull crusher" under body weight. High plank on the balls of the feet with the palms flat, hands close
 // (wrists 20 cm apart) and a forearm length ahead of where the elbows will land; bend the elbows straight back toward the
 // feet until the forearms reach the floor (a forearm-plank position with the upper arms vertical), then press through the

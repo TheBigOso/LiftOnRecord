@@ -1,4 +1,4 @@
-// Lying Leg Raise (GymVisual #116312). Bilateral: supine on a mat, arms by the sides palms down (planted hands), legs
+// Lying Leg Raise. Bilateral: supine on a mat, arms by the sides palms down (planted hands), legs
 // straight and together. From a hover with the heels just off the mat, raise both legs to about vertical, pause, and lower
 // slowly back to the hover. The pelvis, upper back and head stay on the mat.
 const L = require('./lib');

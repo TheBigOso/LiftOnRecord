@@ -1,5 +1,5 @@
-// Planche Dip on Parallel Bars (GymVisual #17892; page not readable here, movement from the name and standard
-// coaching): a dip from a straight-body planche lean on parallel bars (dip station, bars 52 cm apart). The body is held in
+// Planche Dip on Parallel Bars:
+// a dip from a straight-body planche lean on parallel bars (dip station, bars 52 cm apart). The body is held in
 // one straight line tilted far forward (about 70 degrees from vertical), shoulders well in front of the hands, legs
 // straight back and together, toes pointed. Keeping the body line, bend the elbows back and lower the shoulders toward
 // the bars, then press back to straight arms. The whole body is held off the floor by the arms and a braced core.
@@ -9,7 +9,7 @@ const { DIP } = require('./families/b7-22-dips');
 const X = require('./families/b7-22-dipsx');
 
 const meta = F.meta({
-  id: 'planche-dip-on-parallel-bars', name: 'Planche Dip on Parallel Bars', url: 'https://gymvisual.com/videos/17892-planche-dip-on-parallel-bars-male.html',
+  id: 'planche-dip-on-parallel-bars', name: 'Planche Dip on Parallel Bars', url: '',
   aliases: ['Planche lean dip', 'Straight-body planche dip', 'Parallel bar planche push'], bodyPart: 'Waist (core) and upper arms', secondary: ['Front shoulders', 'Triceps', 'Chest'],
   equipment: ['Dip station (parallel bars)', 'Body weight'], difficulty: 'Advanced', mechanics: 'Compound (elbow extension with a long-lever planche hold)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['core', ...F.both('ant_deltoid', 'triceps')], synergist: F.both('pec', 'serratus', 'biceps', 'glute_max'), stabilizer: F.both('obliques', 'forearm_flexors', 'lats', 'spinal_extensors', 'quads'), lengthened: [] },

@@ -1,4 +1,4 @@
-// Forward Lunge (GymVisual #347012): stand tall, hands on hips; take a long step forward with the right foot and land
+// Forward Lunge: stand tall, hands on hips; take a long step forward with the right foot and land
 // heel first while the left heel rolls up onto the ball of the foot; lower until the front knee is about 90 degrees and the
 // back knee is just above the floor; push off the front foot to step back to standing. Authored right leg stepping.
 const L = require('./lib');
@@ -49,6 +49,6 @@ set('Front knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}° standing`); se
 set('Back knee', 'setup', '–'); set('Back knee', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°, ${r1(Wb.knee_l.p[1])} cm above the floor (knee joint centre)`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}°`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step back 0.85 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Forward Lunge: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

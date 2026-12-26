@@ -7,14 +7,6 @@
    "Resistance band squat press",
    "Band front squat to press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25245",
-   "title": "Band Squat to Overhead Press",
-   "url": "https://gymvisual.com/videos/25245-band-squat-to-overhead-press.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the data sheet was not read)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -194,11 +186,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25245, Band Squat to Overhead Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25245-band-squat-to-overhead-press.html"
-   },
    {
     "id": "crossfit2019",
     "title": "CrossFit 2019, The Thruster (CrossFit Essentials, coaching article, 12 April 2019)",

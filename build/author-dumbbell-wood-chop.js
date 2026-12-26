@@ -1,5 +1,5 @@
-// Dumbbell Wood Chop (GymVisual 18794, male; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): high-to-low chop. Feet a little wider than the hips (planted leg contacts). One
+// Dumbbell Wood Chop:
+// high-to-low chop. Feet a little wider than the hips (planted leg contacts). One
 // dumbbell held across the body between the flat palms on its end plates (two-hand item, as in the dumbbell Svend press).
 // Start with the dumbbell up above the right shoulder, arms long, trunk turned to the right; chop it down diagonally
 // across the body to the left knee on an arc at about arm's length, turning the trunk and hips to the left and bending the knees into a

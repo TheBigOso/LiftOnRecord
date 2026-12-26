@@ -1,5 +1,5 @@
-// Alternate Ankle Tap Under Sit against Wall (GymVisual #20145; page not readable here, so the movement follows the name and
-// standard coaching; the exact tap target in the reference is uncertain): hold a wall sit (back flat on the wall, feet hip
+// Alternate Ankle Tap Under Sit against Wall:
+// hold a wall sit (back flat on the wall, feet hip
 // width a thigh length out, knees about 90 degrees, arms by the sides). Lift the right foot a few centimetres and tuck it
 // in under the body to tap the right ankle against the inside of the left ankle, then put it back on its spot; then the
 // left. The lifted leg is fitted to ankle targets (hips.js fitLeg) and its contact weight goes to 0 while it is up. The left

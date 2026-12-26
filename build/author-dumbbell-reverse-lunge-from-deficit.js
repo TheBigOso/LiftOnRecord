@@ -1,4 +1,4 @@
-// Dumbbell Reverse Lunge from Deficit (GymVisual #17780, movement reference only): stand on a 10 cm step with a dumbbell
+// Dumbbell Reverse Lunge from Deficit: stand on a 10 cm step with a dumbbell
 // hanging in each hand at the sides (neutral grip). Step the left foot back off the step and land on its ball on the floor,
 // lower until the back knee is just above the floor (the raised front foot gives a deeper front hip and knee than a floor
 // lunge), drive up through the front heel and step back up onto the step. The right foot stays planted on the step.
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'dumbbell-reverse-lunge-from-deficit', name: 'Dumbbell Reverse Lunge from Deficit', url: 'https://gymvisual.com/videos/17780-dumbbell-reverse-lunge-from-deficit-male.html',
+  id: 'dumbbell-reverse-lunge-from-deficit', name: 'Dumbbell Reverse Lunge from Deficit', url: '',
   aliases: ['Deficit reverse lunge', 'Dumbbell deficit rear lunge', 'Reverse lunge off a step'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hamstrings', 'Forearms (grip)'], equipment: ['Dumbbell (two)', 'Step or low box (10 cm)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral (alternate legs)', side: 'right',

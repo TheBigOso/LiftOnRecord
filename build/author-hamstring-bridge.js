@@ -1,4 +1,4 @@
-// Hamstring Bridge (GymVisual #19374, page not readable; movement from the name): supine bridge with the heels planted well
+// Hamstring Bridge: supine bridge with the heels planted well
 // past the knees and the toes pulled up (foot pitched 35 degrees toes-up, resting on the heel), knees only slightly bent
 // (about 45 degrees at the top). Dig the heels in and lift the pelvis until shoulders, hips and knees line up, squeeze, lower.
 // Bilateral. The author-glute-bridge.js solve via b6-14 makeBridge (feet x chosen for the top knee angle); feet planted
@@ -27,7 +27,7 @@ set('Knee flexion', 'setup', `≈${Math.round(H.kneeOf(Wl, 'r'))}°`); set('Knee
 set('Ankle', 'setup', `Toes up ${-PITCH}° off the floor, heel down (ankle ≈${Math.round(H.dorsiOf(Wl, 'r'))}°)`); set('Ankle', 'peak', `Unchanged foot; ankle ≈${Math.round(H.dorsiOf(Wt, 'r'))}°`);
 set('Hip height', 'setup', `Hip joint ${r1(Wl.hip_r.p[1])} cm above the floor`); set('Hip height', 'peak', `${r1(Wt.hip_r.p[1])} cm (+${r1(Wt.hip_r.p[1] - Wl.hip_r.p[1])} cm)`);
 set('Tempo', 'setup', 'Lying 0.8 s'); set('Tempo', 'peak', '1.5 s up, 1.0 s squeeze, 2.0 s down, 0.7 s reset');
-ex.exercise.reference.note = X.NOTE;
+
 const pk = X.fitMeasure(ex, 'rootTravel', 2);
 console.log(`Hamstring Bridge: feet x ${Bq.AX}, roll ${Bq.DP_TOP}°, ankle y ${ankleY('r')} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)} travel ${pk.toFixed(1)}`);
 X.finishChecks(ex, 'hamstring-bridge', rep);

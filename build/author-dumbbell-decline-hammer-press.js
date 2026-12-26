@@ -1,4 +1,4 @@
-// Dumbbell Decline Hammer Press (GymVisual #14579; page not readable here, movement from the name and standard coaching):
+// Dumbbell Decline Hammer Press:
 // lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a dumbbell in each hand with
 // a neutral grip (palms facing, handles along the body). The dumbbells lower beside the lower chest with the elbows tucked
 // about 30 degrees from the trunk, pause, and press straight back up over the lower chest. Bilateral. Built by

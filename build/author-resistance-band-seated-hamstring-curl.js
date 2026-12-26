@@ -1,4 +1,4 @@
-// Resistance Band Seated Hamstring Curl (GymVisual #25639, movement reference only; page not readable): seated tall on the
+// Resistance Band Seated Hamstring Curl: seated tall on the
 // end of a flat bench facing a rack, hands on the bench behind the hips (planted), left foot flat on the floor (planted).
 // A band looped low round the rack upright in front runs back to the right ankle (looped round the lower shin). The right
 // leg starts reaching forward (knee about 25 degrees, heel off the floor); the knee bends, pulling the heel back and down
@@ -14,7 +14,7 @@ const BC = require('./families/b5-bandcore');
 const K = require('./families/b7-08');
 
 const m = K.meta({
-  id: 'resistance-band-seated-hamstring-curl', name: 'Resistance Band Seated Hamstring Curl', url: 'https://gymvisual.com/videos/25639-resistance-band-seated-hamstring-curl-male.html',
+  id: 'resistance-band-seated-hamstring-curl', name: 'Resistance Band Seated Hamstring Curl', url: '',
   aliases: ['Seated band leg curl', 'Seated banded knee flexion', 'Band seated single-leg hamstring curl'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'],
   equipment: ['Resistance band', 'Rack (low band anchor)', 'Flat bench'], mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['core', 'hip_flexors_r', 'quads_l'], lengthened: ['quads_r'] },

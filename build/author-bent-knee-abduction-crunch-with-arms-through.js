@@ -1,5 +1,5 @@
-// Bent Knee Abduction Crunch with Arms Through (GymVisual #17835; page not readable here, movement from the name and
-// standard coaching): supine on a mat with the hips and knees bent about 90 degrees (shins level, tabletop), knees
+// Bent Knee Abduction Crunch with Arms Through:
+// supine on a mat with the hips and knees bent about 90 degrees (shins level, tabletop), knees
 // together, arms reaching straight up toward the ceiling. Curl the head and shoulders up while the knees open out to the sides (hip abduction
 // with a little outward rotation, feet staying close) and bring both straight arms forward and down through the gap between the
 // knees; squeeze, then lower and close the knees. Pelvis on the mat; legs channel-driven (no contacts). Built on core-a

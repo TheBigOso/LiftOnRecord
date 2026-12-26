@@ -7,14 +7,6 @@
    "Dumbbell Cuban rotation (one arm)",
    "Standing scapular-plane external rotation"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "723412",
-   "title": "Dumbbell Standing Scapula External Rotation (male)",
-   "url": "https://gymvisual.com/videos/17585-dumbbell-standing-scapula-external-rotation-male.html",
-   "listing": "Video; data sheet: body part Back, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength / rehabilitation",
   "bodyPart": "Shoulders (rotator cuff)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #723412, Dumbbell Standing Scapula External Rotation (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/17585-dumbbell-standing-scapula-external-rotation-male.html"
-   },
    {
     "id": "sung2023",
     "title": "Sung, Jung, Wang and Kim 2023, the effects of body positions and abduction angles on shoulder muscle activity patterns during external rotation exercises (Healthcare 11(14):1977)",

@@ -1,4 +1,4 @@
-// Barbell Overhead Squat (GymVisual "Barbell Overhead Squat"): the bar held overhead on locked arms with a wide snatch
+// Barbell Overhead Squat: the bar held overhead on locked arms with a wide snatch
 // grip (handle centres GW cm apart), palms up, shoulder blades shrugged up and in; the bar is kept over mid-foot the whole
 // rep (its depth is fixed in the world, its height is the straight-arm reach from the shoulders). Feet about shoulder width
 // (ankle centres 44 cm apart), toes out 25 degrees, both feet planted. The trunk stays more upright than in a back squat,
@@ -37,7 +37,7 @@ const { ex, report: r, contacts, poses } = F.author({
 ex.props = [BB.barbellProp()];
 const SKIP = /^(hand|thumb|forearm)_/;
 const sw = BB.sweep(ex, { skip: SKIP, fixed: ['ankle_r', 'ankle_l', 'toe_r', 'toe_l'], probe: (W, pz, t, o) => { const b = EQ.barAt(W, BB.GRIP).c; o.barX = [Math.min(o.barX ? o.barX[0] : 1e9, b[0]), Math.max(o.barX ? o.barX[1] : -1e9, b[0])]; const h = EQ.segmentClear(W, ...EQ.barGeometry(EQ.barAt(W, BB.GRIP)).caps[0].slice(0, 2), EQ.BAR.shaftR, { skip: /^(?!head|hair|nose|ear|jaw)/ }); o.head = Math.min(o.head ?? 1e9, h.d); } });
-ex.exercise.reference.note = S5.NOTE;
+
 const Wt = L.fk(poses.d0, contacts), Wb = L.fk(poses.bottom, contacts), bt = EQ.barAt(Wt, BB.GRIP), bb = EQ.barAt(Wb, BB.GRIP);
 const hk = (W) => { const v = r1(W.knee_r.p[1] - W.hip_r.p[1]); return v >= 0 ? `${v} cm below` : `${-v} cm above`; };
 const set = H.setKin(ex), d = (v) => `≈${Math.round(v)}°`;

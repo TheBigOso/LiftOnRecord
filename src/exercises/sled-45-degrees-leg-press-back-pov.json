@@ -12,14 +12,6 @@
       "Incline sled leg press",
       "Plate-loaded 45-degree leg press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2967",
-      "title": "Sled 45 degrees Leg Press (Back POV)",
-      "url": "https://gymvisual.com/videos/2967-sled-45-degrees-leg-press-back-pov.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -168,11 +160,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2967, Sled 45 degrees Leg Press (Back POV), video (movement reference)",
-        "url": "https://gymvisual.com/videos/2967-sled-45-degrees-leg-press-back-pov.html"
-      },
       {
         "id": "escamilla1998",
         "title": "Escamilla et al. 1998, biomechanics of the knee during closed kinetic chain and open kinetic chain exercises (Med Sci Sports Exerc 30(4):556-569; PubMed 9565938)",

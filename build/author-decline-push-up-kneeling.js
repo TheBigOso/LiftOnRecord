@@ -1,5 +1,5 @@
-// Decline Push-up (Kneeling) (GymVisual #9164, female; page not readable here, movement from the name and standard
-// coaching): knees and shins resting on a 35 cm box (knees at its front edge, insteps down), hands on the floor a little
+// Decline Push-up (Kneeling):
+// knees and shins resting on a 35 cm box (knees at its front edge, insteps down), hands on the floor a little
 // wider than the shoulders, body in one straight line from the knees to the head sloping down toward the head; lower as
 // one piece about the knees with the elbows tucked about 45 degrees until the chest is a hand's width above the floor,
 // then press up. Bilateral. Palms planted (arm contacts); shins planted on the box top (leg contacts at the ankles, the
@@ -9,7 +9,7 @@ const X = require('./families/b6-14');
 const H = require('./families/b8-59');
 
 const m = H.meta({
-  id: 'decline-push-up-kneeling', name: 'Decline Push-up (Kneeling)', url: 'https://gymvisual.com/videos/9164-decline-push-up-kneeling-female.html',
+  id: 'decline-push-up-kneeling', name: 'Decline Push-up (Kneeling)', url: '',
   aliases: ['Kneeling decline push-up', 'Knees-elevated push-up', 'Decline knee push-up'],
   bodyPart: 'Chest', secondary: ['Front of the shoulders', 'Triceps', 'Core'], equipment: ['Body weight', 'Box or bench (35 cm)'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder and elbow)', plane: 'Sagittal', laterality: 'Bilateral', side: 'bilateral',

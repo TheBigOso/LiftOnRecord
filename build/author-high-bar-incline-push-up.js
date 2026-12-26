@@ -1,4 +1,4 @@
-// High Bar Incline Push-up (GymVisual #20629; page not readable here, movement from the name and standard coaching):
+// High Bar Incline Push-up:
 // incline push-up with the hands gripping a bar set about hip height (bar centre 90 cm up; drawn as a free-standing bar,
 // like a barbell locked in a rack), hands a little wider than the shoulders (wrists 52 cm apart), overhand; feet on the
 // balls on the floor, body in one straight line. Lower the chest toward the bar with the elbows about 30-45 degrees from

@@ -1,4 +1,4 @@
-// Lying Alternate Straight Leg Circle (GymVisual 15155, movement reference only; page not readable at authoring time).
+// Lying Alternate Straight Leg Circle.
 // Supine on a mat, arms by the sides palms down (planted hands), legs straight. The right leg rises straight to about 40
 // degrees and draws one slow circle with the toes (across the midline, down, out, up), then lowers; the left leg repeats.
 // Pelvis, upper back and head stay on the mat. Bilateral, alternating (authoredSide 'bilateral').

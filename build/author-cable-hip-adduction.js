@@ -1,4 +1,4 @@
-// Cable Hip Adduction (GymVisual #4349, movement reference only): an ankle strap on the right ankle clipped to a low pulley
+// Cable Hip Adduction: an ankle strap on the right ankle clipped to a low pulley
 // on the athlete's right. Standing tall on the left leg (planted contact), hands on the hips, the cable holds the right leg
 // out to the side at about 25 degrees of abduction. The nearly straight leg sweeps in across the body, passing just in
 // front of the stance foot, to about 12 degrees of adduction, pauses and returns slowly against the cable. Authored on the
@@ -11,7 +11,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'cable-hip-adduction', name: 'Cable Hip Adduction', url: 'https://gymvisual.com/videos/4349-cable-hip-adduction.html',
+  id: 'cable-hip-adduction', name: 'Cable Hip Adduction', url: '',
   aliases: ['Standing cable adduction', 'Ankle-strap cable adduction', 'Cable inner thigh sweep'], bodyPart: 'Hips (adductors)', secondary: ['Core'], equipment: ['Cable machine (low pulley)', 'Ankle strap'],
   mechanics: 'Isolation (hip adduction)', plane: 'Frontal', side: 'right', cam: 'front',
   muscles: { target: ['adductors_r'], synergist: ['hip_flexors_r'], stabilizer: ['glute_med_l', 'core', 'obliques_r', 'calves_l'], lengthened: ['glute_med_r'] },

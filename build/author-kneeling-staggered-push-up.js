@@ -1,4 +1,4 @@
-// Kneeling Staggered Push-up (GymVisual #11958, page not readable; movement from the name and standard coaching): a knee
+// Kneeling Staggered Push-up: a knee
 // push-up (knees on the mat, shins flat, body straight from the knees to the head) with the hands staggered: the right
 // hand a hand length ahead of the shoulder, the left hand beside the lower chest. Lower as one piece until the chest is
 // just above the floor, press up. Authored with the right hand forward; the player mirrors it for the other side.
@@ -11,7 +11,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'kneeling-staggered-push-up';
 const meta = F8.pushSpec({
-  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Staggered Push-up', url: 'https://gymvisual.com/videos/11958-kneeling-staggered-push-up-female.html', knees: true,
+  planted: ['arm_r', 'arm_l', 'leg_r', 'leg_l'], id: ID, name: 'Kneeling Staggered Push-up', url: '', knees: true,
   aliases: ['Staggered-hand knee push-up', 'Offset-hand kneeling push-up', 'Uneven-hand knee push-up'], laterality: 'Unilateral emphasis (authored with the right hand forward)', side: 'right',
   breathing: ['Breathe in as you lower, breathe out as you press up.', 'About 2 s down, 1 s up'],
   rx: ['3', '6-12 each hand position', '2-0-1-0', '2-3 times a week', 'Wider stagger, then the full staggered push-up on the toes'],

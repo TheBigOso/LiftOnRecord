@@ -11,14 +11,6 @@
       "Jerk caught in a full squat",
       "Squat jerk from the front rack"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "2269",
-      "title": "Squat Jerk",
-      "url": "https://gymvisual.com/animated-gifs/2269-squat-jerk.html",
-      "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs",
     "secondaryBodyParts": [
@@ -198,11 +190,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #2269, Squat Jerk, animated GIF (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/2269-squat-jerk.html"
-      },
       {
         "id": "aspe2014",
         "title": "Aspe & Swinton 2014, electromyographic and kinetic comparison of the back squat and overhead squat (J Strength Cond Res 28(10):2827-2836)",

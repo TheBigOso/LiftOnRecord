@@ -11,14 +11,6 @@
       "Burpee without the jump",
       "Squat thrust to stand"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "8484",
-      "title": "Squat Thrust",
-      "url": "https://gymvisual.com/videos/8484-squat-thrust.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Plyometrics",
     "secondaryBodyParts": [
@@ -164,11 +156,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #8484, Squat Thrust, video (movement reference)",
-        "url": "https://gymvisual.com/videos/8484-squat-thrust.html"
-      },
       {
         "id": "ludewig2004",
         "title": "Ludewig, Hoff, Osowski, Meschke and Rundquist 2004, relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises (Am J Sports Med 32(2):484-493)",

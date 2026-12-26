@@ -162,7 +162,7 @@ function finish({ meta: m, contacts, poses, keyframes, props = [], planted = [],
   }
   const pk = X.fitMeasure(ex, measure, pad);
   if (kin) kin(H.setKin(ex), ex);
-  ex.exercise.reference.note = X.NOTE;
+
   const f = L.write(ex);
   console.log(`${label}: wrote ${f}\n  floor ${rep.floor} ${JSON.stringify(rep.floorAt)} slide ${rep.slide} knee ${rep.kneeR} hip ${rep.hipFlexR} seat ${seat ? r1(seatMin) : '-'} free ${freeFeet.length ? r1(free) : '-'} props ${JSON.stringify(clr)} ${measure} ${pk.toFixed(1)}`);
   const out = fails.slice();

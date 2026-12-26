@@ -1,4 +1,4 @@
-// Cable Jack Hammer Pushdown (GymVisual 19861; movement reference only, page not readable): standing facing a high
+// Cable Jack Hammer Pushdown: standing facing a high
 // pulley, feet hip width (planted leg contacts), knees soft, slight forward lean. A rope (cable 'rope') held at its ends
 // in a hammer grip (palms facing, thumbs up), hands about 28 cm apart throughout. The upper arms stay pinned at the sides while
 // the elbows drive the hands straight down like a jack hammer, from about 95 degrees to nearly straight (about 13 degrees), and return.

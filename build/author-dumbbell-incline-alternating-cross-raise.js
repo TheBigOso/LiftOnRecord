@@ -1,5 +1,5 @@
-// Dumbbell Incline Alternating Cross Raise (GymVisual #22696, page not readable here: movement from the name and standard
-// coaching). Lying back on an adjustable bench with the back pad at 40 degrees, upper back and head on the pad, feet
+// Dumbbell Incline Alternating Cross Raise.
+// Lying back on an adjustable bench with the back pad at 40 degrees, upper back and head on the pad, feet
 // planted. Both arms hang straight down beside the bench, palms in, elbows soft. The right arm rises forward and up in
 // one arc that finishes across the body, the dumbbell over the left shoulder, then lowers back beside the bench; then the
 // left arm crosses to over the right shoulder. Bench base and arc from the incline front raise
@@ -12,7 +12,7 @@ const C = require('./families/b3-chest');
 const { F, S } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-incline-alternating-cross-raise', name: 'Dumbbell Incline Alternating Cross Raise', url: 'https://gymvisual.com/videos/22696-dumbbell-incline-alternating-cross-raise.html',
+  id: 'dumbbell-incline-alternating-cross-raise', name: 'Dumbbell Incline Alternating Cross Raise', url: '',
   aliases: ['Incline alternating cross-body raise', 'Incline bench cross front raise'],
   bodyPart: 'Chest (upper pectoralis)', secondary: ['Shoulders (front deltoid)', 'Core'], equipment: ['Dumbbell', 'Adjustable bench'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder flexion with horizontal adduction)', plane: 'Multiplanar', laterality: 'Bilateral (alternating)', side: 'bilateral',

@@ -1,5 +1,5 @@
-// Bar Band Side Bend Press (GymVisual 11168, animated GIF; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching; the exact pattern on the reference could not be checked). Standing on
+// Bar Band Side Bend Press.
+// Standing on
 // the bands, feet a little wider than the hips, knees soft (planted leg contacts); a light bar held overhand at the front
 // of the shoulders, a band running from under each foot up to each end of the bar. The bar is pressed overhead while the
 // trunk bends sideways to the left (a bent-press style side lean, about 18 degrees), finishing with the arms straight
@@ -16,7 +16,7 @@ const B8 = require('./families/b8-36');
 const ID = 'bar-band-side-bend-press';
 const ENV = (k, d) => +(process.env[k] ?? d);
 const meta = B8.meta({
-  id: ID, name: 'Bar Band Side Bend Press', url: 'https://gymvisual.com/animated-gifs/11168-bar-band-side-bend-press.html',
+  id: ID, name: 'Bar Band Side Bend Press', url: '',
   aliases: ['Band bar side-lean press', 'Band bar bent press', 'Resistance band bar lateral lean overhead press'],
   bodyPart: 'Shoulders', secondary: ['Waist (obliques)', 'Upper Arms (triceps)'], equipment: ['Band bar (light bar)', 'Resistance band (two)'], difficulty: 'Intermediate',
   mechanics: 'Compound (shoulder flexion and abduction, elbow extension, trunk lateral flexion)', plane: 'Frontal', laterality: 'Unilateral lean (to the left; mirrored for the right)', side: 'right',

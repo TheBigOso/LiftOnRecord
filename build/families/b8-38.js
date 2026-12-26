@@ -3,7 +3,7 @@
 //   b7-09.js  capture / mkMeta / rebase / check / finish (derive a module from the closest existing author)
 //   b5-bandcore.js  armSide (two-arm solve on world grip targets), uprightX (rack upright as a band anchor), band props
 // Helpers here:
-//   GV(n, slug, gif)              GymVisual url (movement reference only)
+//   GV(n, slug, gif)              movement reference url (movement reference only)
 //   pallofSpec(o)                 arm spec: both hands together in front of the breastbone, f = 0 (at the chest) .. 1
 //                                 (arms long), optional trunk twist offset; solved per pose so it follows the trunk
 //   armsAll(ex, specFor)          re-solve both arms in every pose of a captured module (specFor(name, pose) -> spec)
@@ -14,7 +14,7 @@ const { V, Q, r1, clone } = L;
 const D = require('./b7-09');
 const B5 = require('./b5-bandcore');
 
-const GV = (n, slug, gif) => `https://gymvisual.com/${gif ? 'animated-gifs' : 'videos'}/${n}-${slug}.html`;
+const GV = (n, slug, gif) => '';
 const GZ = 2.2; // half the gap between the two grip points on one handle
 
 // mid-shoulder point and a level "forward" frame that follows the pelvis heading (yaw only)

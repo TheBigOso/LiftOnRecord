@@ -1,5 +1,5 @@
-// EZ bar Seated Close grip Shoulder Press (GymVisual #16185; page not readable here, movement from the name and standard
-// coaching): seated tall on a flat bench, feet planted (the body of author-barbell-seated-front-raise.js). Both hands hold
+// EZ bar Seated Close grip Shoulder Press:
+// seated tall on a flat bench, feet planted (the body of author-barbell-seated-front-raise.js). Both hands hold
 // an EZ curl bar overhand on the inner cambers (close grip, 30 cm between the grip points), elbows forward and under the
 // bar. From the arms nearly straight overhead the bar is lowered in front of the face to the upper chest, just under the
 // chin, then pressed back up. The bar path is a line from the upper chest to above the forehead, pushed forward wherever

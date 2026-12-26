@@ -1,5 +1,5 @@
-// Lying Alternate Bent Leg Raise (GymVisual #22144; page not readable here, movement from the name and standard
-// coaching): supine marching. On the back on a mat, knees bent about 90 degrees with the feet flat (planted), arms by
+// Lying Alternate Bent Leg Raise:
+// supine marching. On the back on a mat, knees bent about 90 degrees with the feet flat (planted), arms by
 // the sides palms down (planted). Lift the right foot until the thigh is vertical and the shin level (tabletop), pause,
 // lower it softly; then the left. The pelvis stays level and still. The lifting leg's contact goes to weight 0 and its
 // channels at the planted keys are the ones fitted to the IK, so lift-off and touch-down blend without a jump.

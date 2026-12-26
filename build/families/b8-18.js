@@ -6,16 +6,16 @@ const path = require('path');
 const L = require('../lib');
 const { clone } = L;
 
-const LISTING = 'Catalog entry only (gymvisual.com was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.';
+const LISTING = 'Catalog entry only (the page was not readable here; blocked by the proxy). Movement taken from the exercise name and standard coaching.';
 // spec: { id, name, url, aliases, ex: {exercise fields}, cues: {phaseId: text} | [texts], mistakes: [[m, fix]], kin: {oldMeasurePrefix: [newMeasure, norm, sources]},
 //         phases: [[id, label, end, breath, cueText]] (replaces the timeline; cues follow), mod(m) }
 function derive(model, s) {
   const m = clone(JSON.parse(fs.readFileSync(path.join(__dirname, `../meta/${model}.json`), 'utf8')));
   const e = m.exercise, num = (s.url.match(/\/(\d+)-/) || [])[1] || '';
   e.id = s.id; e.name = s.name; e.aliases = s.aliases || [];
-  e.reference = { source: 'GymVisual', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' };
-  const gv = { id: 'gymvisual', title: `GymVisual #${num}, ${s.name}, video (movement reference)`, url: s.url };
-  e.sources = [gv, ...e.sources.filter((x) => x.id !== 'gymvisual')];
+  e.reference = { source: '', productRef: num, title: s.name, url: s.url, listing: LISTING, note: '' };
+  const gv = { id: 'movement-reference', title: `${s.name}, video (movement reference)`, url: s.url };
+  e.sources = [gv, ...e.sources.filter((x) => x.id !== 'movement-reference')];
   if (s.ex) Object.assign(e, clone(s.ex));
   if (s.phases) {
     let t0 = 0;
@@ -40,7 +40,7 @@ function derive(model, s) {
   }
   for (const id of s.addSources || []) if (!e.sources.some((x) => x.id === id)) e.sources.push(findSource(id));
   if (s.mod) s.mod(m);
-  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 
@@ -74,5 +74,5 @@ function gmeta(spec) {
   for (const id of ids) if (!G.SRC[id]) { const x = findSource(id); G.SRC[id] = `${x.title}|${x.url}`; }
   return G.meta(spec);
 }
-const GV = (n, slug) => `https://gymvisual.com/videos/${n}-${slug}.html`;
+const GV = (n, slug) => '';
 module.exports = { gmeta, findSource, derive, rightOnly, bothSides, GV, LISTING };

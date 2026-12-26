@@ -1,5 +1,5 @@
-// Kettlebell Single Leg Deadlift Pass (GymVisual #23073; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): standing on the right leg (knee soft), one kettlebell in the left hand,
+// Kettlebell Single Leg Deadlift Pass:
+// standing on the right leg (knee soft), one kettlebell in the left hand,
 // the left foot just off the floor. Hinge on the right hip with a flat back while the left leg reaches back in line with
 // the trunk; at the bottom the hands meet under the shoulders and the bell is passed from the left hand to the right; stand
 // tall holding it in the right hand, hinge again and pass it back to the left hand at the bottom, stand. Two reps per loop.
@@ -12,7 +12,7 @@ const { V, Q, r1, clone } = L;
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('single-leg-dumbbell-romanian-deadlift', {
-  id: 'kettlebell-single-leg-deadlift-pass', name: 'Kettlebell Single Leg Deadlift Pass', url: 'https://gymvisual.com/videos/23073-kettlebell-single-leg-deadlift-pass.html',
+  id: 'kettlebell-single-leg-deadlift-pass', name: 'Kettlebell Single Leg Deadlift Pass', url: '',
   aliases: ['Single-leg kettlebell deadlift with hand-to-hand pass', 'Kettlebell single-leg RDL pass', 'One-leg deadlift kettlebell pass'],
   exercise: { equipment: ['Kettlebell'] },
   addMuscles: { stabilizer: ['forearm_flexors_r', 'lats_r'] },

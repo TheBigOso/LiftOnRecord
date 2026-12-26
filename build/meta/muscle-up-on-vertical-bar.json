@@ -7,14 +7,6 @@
    "Strict bar muscle-up",
    "Pull-up to straight bar dip"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25923",
-   "title": "Muscle-up (On Vertical Bar)",
-   "url": "https://gymvisual.com/videos/25923-muscle-up-on-vertical-bar.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Back (lats)",
   "secondaryBodyParts": [
@@ -173,11 +165,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25923, Muscle-up (On Vertical Bar), video (movement reference)",
-    "url": "https://gymvisual.com/videos/25923-muscle-up-on-vertical-bar.html"
-   },
    {
     "id": "youdas2010",
     "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

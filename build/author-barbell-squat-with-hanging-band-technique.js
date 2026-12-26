@@ -1,5 +1,5 @@
-// Barbell Squat (with hanging band technique) (GymVisual 9841, animated GIF; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching): a high-bar back squat with an empty bar and a
+// Barbell Squat (with hanging band technique):
+// a high-bar back squat with an empty bar and a
 // kettlebell hanging from a band looped over each sleeve (hanging band technique), so the load sways and the lifter has to
 // control the descent and keep the bar level. Bar on the upper traps just below C7, hands about 80 cm apart, elbows down;
 // feet a little wider than the hips, toes out, both feet planted. About 2 s down to just below parallel, short pause,
@@ -8,7 +8,7 @@
 const B8 = require('./families/b8-36');
 const ID = 'barbell-squat-with-hanging-band-technique';
 const meta = B8.meta({
-  id: ID, name: 'Barbell Squat (with hanging band technique)', url: 'https://gymvisual.com/animated-gifs/9841-barbell-squat-with-hanging-band-technique.html',
+  id: ID, name: 'Barbell Squat (with hanging band technique)', url: '',
   aliases: ['Hanging band squat', 'Back squat with band-suspended kettlebells', 'Earthquake bar style squat'],
   bodyPart: 'Thighs', secondary: ['Hips (glutes)', 'Core', 'Back (spinal erectors)'], equipment: ['Barbell (empty)', 'Resistance band (two)', 'Kettlebell (two)', 'Squat rack'], difficulty: 'Advanced',
   mechanics: 'Compound (knee and hip extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

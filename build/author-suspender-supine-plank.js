@@ -1,4 +1,4 @@
-// Suspender Supine Plank (GymVisual #16251; page not readable here, movement from the name and standard coaching): lying
+// Suspender Supine Plank: lying
 // on the back under a pull-up bar, heels in suspension foot cradles (one strap per foot; src/gear/g3-bars.js 'cradle' at
 // the heel), legs straight, palms on the floor beside the hips. Press the heels down and lift the hips until shoulders,
 // hips and heels form one line, hold, then lower the hips back toward the floor. Each key solves root x / y / pitch and

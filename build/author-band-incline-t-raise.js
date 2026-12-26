@@ -1,5 +1,5 @@
-// Band Incline T Raise (GymVisual #16988; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down on
+// Band Incline T Raise:
+// adjustable bench with the back pad at 45 degrees. Straddle the seat and lie chest-down on
 // the pad, chin just over the top, balls of the feet planted behind. A band is looped low round the upright of a power rack
 // standing in front of the bench; the hands hold the two strands, arms hanging straight down beside the pad. The straight
 // arms (soft elbows) rise out to the sides into a T, square to the trunk, until they are in line with the back, thumbs up;

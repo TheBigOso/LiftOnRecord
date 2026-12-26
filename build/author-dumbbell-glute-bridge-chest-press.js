@@ -1,4 +1,4 @@
-// Dumbbell Glute Bridge Chest Press (GymVisual "Dumbbell Glute Bridge Chest Press", movement reference only): supine on a
+// Dumbbell Glute Bridge Chest Press: supine on a
 // mat, knees bent, feet flat and hip width (planted leg contacts), a dumbbell in each hand at the chest with the backs of
 // the upper arms on the floor (elbows about 45 degrees from the trunk, forearms vertical, palms toward the feet). Drive the
 // hips up into a glute bridge until knees, hips and shoulders form one line; hold the bridge and press the dumbbells straight

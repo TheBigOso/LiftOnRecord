@@ -1,4 +1,4 @@
-// Kettlebell Side Swing (GymVisual #19265; page not readable here, movement from the name and standard coaching): feet wide
+// Kettlebell Side Swing: feet wide
 // and planted, knees soft, both hands on one kettlebell handle with long arms. The bell swings like a pendulum in front of
 // the body from side to side, up to about shoulder height on each side, the chest turning with it (spine rotation, mostly
 // thoracic) and the knees bending a little more as it passes through the bottom. One swing right and one left per loop;

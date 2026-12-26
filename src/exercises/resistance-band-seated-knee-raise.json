@@ -11,14 +11,6 @@
       "Seated hip flexion with mini band",
       "Mini band seated march"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23460",
-      "title": "Resistance Band Seated Knee Raise",
-      "url": "https://gymvisual.com/videos/23460-resistance-band-seated-knee-raise-female.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hip flexors)",
     "secondaryBodyParts": [
@@ -145,11 +137,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23460, Resistance Band Seated Knee Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23460-resistance-band-seated-knee-raise-female.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

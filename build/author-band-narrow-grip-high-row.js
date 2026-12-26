@@ -1,4 +1,4 @@
-// Band Narrow Grip High Row (GymVisual, Band Narrow Grip High Row; movement reference only, page not readable): standing
+// Band Narrow Grip High Row: standing
 // tall facing a rack, feet about hip width, knees soft (planted leg contacts). The band is looped round the rack upright on
 // the midline above head height; the hands hold the two strands close together with a neutral grip (palms facing), arms
 // reaching up toward the upright. The elbows pull down and back close to the body until the hands reach the top of the

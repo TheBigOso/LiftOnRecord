@@ -1,4 +1,4 @@
-// Dumbbell Lying Extension, across face (GymVisual #963, page not readable here): lying on a flat bench, feet planted (leg
+// Dumbbell Lying Extension, across face: lying on a flat bench, feet planted (leg
 // contacts), one dumbbell in the right hand with a neutral grip (palm toward the midline, handle along the body). The upper
 // arm stays still over the shoulder, tilted 10 degrees toward the head and turned in (constant shoulder channels), so as the elbow bends the forearm swings
 // across the body: the dumbbell passes above the chin and face to over the opposite shoulder,

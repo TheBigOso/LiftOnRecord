@@ -1,5 +1,5 @@
-// Handstand Shoulder Tap against the Wall (GymVisual #16145; page not readable here, movement from the name and standard
-// coaching): a back-to-wall handstand, hands just wider than the shoulders a hand length from the wall, arms locked, heels
+// Handstand Shoulder Tap against the Wall:
+// a back-to-wall handstand, hands just wider than the shoulders a hand length from the wall, arms locked, heels
 // resting on the wall. Shift the weight onto the left hand, lift the right hand and tap the right shoulder, put it back;
 // re-centre, shift onto the right hand and tap with the left. Bilateral (alternating). Same frame and solve as
 // author-handstand-hold-on-wall.js (palms planted, legs FK, root x / y / pitch so the heels touch the wall face); the shift
@@ -105,7 +105,7 @@ set('Support elbow', 'setup', `≈${Math.round(mt.elbowR)}° (locked)`); set('Su
 set('Weight shift', 'setup', `Centred, trunk ${Math.round(trunkFromVert(Wc))}° from vertical, heels on the wall`); set('Weight shift', 'peak', `Body slides ${SHIFT} cm toward the support hand`);
 set('Tap', 'setup', 'Both hands on the floor'); set('Tap', 'peak', `Wrist ${r1(handGap)} cm from the shoulder joint (hand on the front of the shoulder)`);
 set('Tempo', 'setup', '0.8 s hold'); set('Tempo', 'peak', '0.5 s shift, 0.6 s up, 0.6 s down, 0.5 s re-centre per side');
-ex.exercise.reference.note = B.NOTE;
+
 const pk = X.fitMeasure(ex, 'trunkFlexion');
 console.log(`${meta.exercise.name}: wrote ${L.write(ex)}\n  ${JSON.stringify({ WALL, cost: +tall.cost.toFixed(4), sw, wallPen: r1(wallPen), wallGap: r1(wallGap), handGap: r1(handGap), pk: r1(pk), lim: B.limits(poses) })}`);
 X.finishChecks(ex, ID, sw);

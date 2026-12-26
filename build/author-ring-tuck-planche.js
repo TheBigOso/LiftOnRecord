@@ -1,4 +1,4 @@
-// Ring Tuck Planche (GymVisual #17990; page not read, movement from the name): gymnastic rings at about hip height (grips
+// Ring Tuck Planche: gymnastic rings at about hip height (grips
 // 100 cm) on a frame. Straight arms, shoulders protracted and leaning ahead of the hands, hips and knees fully bent with the
 // knees tucked to the chest, feet off the floor, back rounded and roughly level. Set up, lean a little further and brace,
 // hold, ease back. Hands planted on the rings (arm contacts at the grips); each key solves root x / y with the body pitch

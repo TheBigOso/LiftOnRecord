@@ -11,14 +11,6 @@
       "One-board bench press",
       "Board press (one board)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18275",
-      "title": "Barbell Bench Press with 1 board",
-      "url": "https://gymvisual.com/videos/18275-barbell-bench-press-with-1-board.html",
-      "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -163,11 +155,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18275, Barbell Bench Press with 1 board, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/18275-barbell-bench-press-with-1-board.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

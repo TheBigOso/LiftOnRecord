@@ -1,4 +1,4 @@
-// Dumbbell Deep Push-up and Renegade Row (GymVisual #16362; page not readable here, movement from the name): high plank with
+// Dumbbell Deep Push-up and Renegade Row: high plank with
 // each hand gripping a hex dumbbell that rests on the floor under the shoulder (neutral grip, handles along the body), feet
 // wider than the hips on the balls of the feet, body in one line. A deep push-up: the raised handles let the chest sink below
 // the level of the hands, between the dumbbells; press back up; then row the right dumbbell to the lower ribs while the left

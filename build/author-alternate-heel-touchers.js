@@ -1,4 +1,4 @@
-// Alternate Heel Touchers (GymVisual 8092, movement reference only; page not readable at authoring time). Supine on a
+// Alternate Heel Touchers. Supine on a
 // mat, knees bent with the feet flat about hip width (planted leg contacts), arms long by the sides. The head and
 // shoulders curl a little off the mat and the hands float just above it; the trunk then side-bends to the right so the
 // right hand slides toward the right heel, passes through the centre and side-bends to the left. Two reaches per side,

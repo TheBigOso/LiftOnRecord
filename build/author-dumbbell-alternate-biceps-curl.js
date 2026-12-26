@@ -1,4 +1,4 @@
-// Dumbbell Alternate Biceps Curl (GymVisual #028512): standing, dumbbells at the sides with neutral palms. The right arm
+// Dumbbell Alternate Biceps Curl: standing, dumbbells at the sides with neutral palms. The right arm
 // curls while supinating (neutral at the bottom, palm up at the top) and lowers back to neutral; then the left. The idle
 // arm hangs still. One 8.4 s loop holds one right and one left rep. Bilateral (both sides authored).
 const L = require('./lib');

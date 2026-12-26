@@ -1,4 +1,4 @@
-// Bodyweight Frog Pump (GymVisual 7068, movement reference only; page not readable at authoring time). Supine on a mat,
+// Bodyweight Frog Pump. Supine on a mat,
 // soles of the feet pressed together close to the hips with the feet on their outer edges and the knees falling wide
 // (hips abducted and turned out), arms on the mat by the sides (planted hands). The pelvis rolls up about the upper back
 // until the hips are about level with the shoulders (glute bridge mechanics from author-glute-bridge.js, feet as in

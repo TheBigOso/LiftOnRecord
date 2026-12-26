@@ -7,14 +7,6 @@
    "All-fours kickback curl",
    "Kneeling leg extension and curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14409",
-   "title": "Kneeling Back Leg Lift Curl",
-   "url": "https://gymvisual.com/videos/14409-kneeling-back-leg-lift-curl-female.html",
-   "listing": "Video (movement reference only; title and number from the package list; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Hips",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14409, Kneeling Back Leg Lift Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/14409-kneeling-back-leg-lift-curl-female.html"
-   },
    {
     "id": "ekstrom2007",
     "title": "Electromyographic analysis of core trunk, hip and thigh muscles during 9 rehabilitation exercises (J Orthop Sports Phys Ther 2007; PubMed 18560185)",

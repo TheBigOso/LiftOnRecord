@@ -1,5 +1,5 @@
-// Alternate Lateral Pulldown (GymVisual #1490; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): an alternating one-arm lat pulldown. Seated on a box under a high pulley, feet flat and
+// Alternate Lateral Pulldown:
+// an alternating one-arm lat pulldown. Seated on a box under a high pulley, feet flat and
 // planted, a D-handle in each hand on the one cable. One arm at a time: the right elbow drives down to the side of the ribs
 // as the right hand comes down to just outside the shoulder and turns to a neutral grip, while the left arm stays long
 // overhead holding its handle; the right arm returns under control, then the left arm does the same. Built on the dual-handle
@@ -7,7 +7,7 @@
 // held at its start position (build/families/b8-29.js alternate). Bilateral (alternating).
 const F = require('./families/b8-29');
 const meta = F.altMeta(F.meta('cable-dual-handle-lat-pulldown', {
-  id: 'alternate-lateral-pulldown', name: 'Alternate Lateral Pulldown', url: 'https://gymvisual.com/animated-gifs/1490-alternate-lateral-pulldown.html',
+  id: 'alternate-lateral-pulldown', name: 'Alternate Lateral Pulldown', url: '',
   aliases: ['Alternating lat pulldown', 'Alternating single-arm cable pulldown', 'Alternate arm lat pulldown'],
   exercise: { laterality: 'Bilateral (alternating)' },
   cues: [
@@ -23,7 +23,7 @@ meta.exercise.muscles.stabilizer = [...new Set([...(meta.exercise.muscles.stabil
 for (const s of ['r', 'l']) if (!meta.activation[`obliques_${s}`]) meta.activation[`obliques_${s}`] = [[0, 0.15], [meta.timeline.duration, 0.15]];
 meta.exercise.muscleNotes = Object.assign({}, meta.exercise.muscleNotes, { obliques_r: 'Keep the trunk square against the one-arm pull.', obliques_l: 'Keep the trunk square against the one-arm pull.' });
 meta.guides = [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 0.5, to: 1.8, label: 'Right hand down to the shoulder' }];
-require('fs').writeFileSync(require('path').join(__dirname, 'meta/alternate-lateral-pulldown.json'), JSON.stringify(meta, null, 1));
+require('fs').writeFileSync(require('path').join(__dirname, 'meta/alternate-lateral-pulldown.json'), JSON.stringify(require('./clean-meta')(meta), null, 1));
 const ex = F.rebaseFrom('cable-dual-handle-lat-pulldown', meta);
 const base = F.read('cable-dual-handle-lat-pulldown'); ex.timeline = base.timeline; ex.activation = require('./meta/cable-dual-handle-lat-pulldown.json').activation;
 F.alternate(ex);

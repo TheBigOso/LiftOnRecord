@@ -7,14 +7,6 @@
       "Bench-supported one-arm reverse fly",
       "One-arm bent-over rear lateral raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22127",
-      "title": "Dumbbell One Arm Reverse Fly (with support)",
-      "url": "https://gymvisual.com/videos/22127-dumbbell-one-arm-reverse-fly-with-support.html",
-      "listing": "Page could not be read (blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders",
     "secondaryBodyParts": [
@@ -156,11 +148,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22127, Dumbbell One Arm Reverse Fly (with support), video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/22127-dumbbell-one-arm-reverse-fly-with-support.html"
-      },
       {
         "id": "campos2020",
         "title": "Campos et al. 2020, different shoulder exercises affect the activation of deltoid portions in resistance-trained individuals (J Hum Kinet 75:5-14)",

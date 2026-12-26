@@ -1,4 +1,4 @@
-// Dumbbell Sumo Deadlift High Pull (GymVisual #1171012): wide stance, toes turned out, one dumbbell held vertically in
+// Dumbbell Sumo Deadlift High Pull: wide stance, toes turned out, one dumbbell held vertically in
 // both hands by the handle (grip 'end' on the right hand, the left hand mirrored on the other side of the handle). From a
 // sumo squat with the dumbbell just off the floor between the feet (flat back, knees out over the toes), stand up
 // explosively, shrug and pull the dumbbell up the body to about chest height with the elbows high and out (above the

@@ -1,4 +1,4 @@
-// Gates Close (GymVisual #22998; page not readable here, movement from the name and the common "close the gate" hip drill):
+// Gates Close:
 // standing tall, hands on the hips. Shift onto the left leg, lift the right knee out to the side (hip flexed, abducted and
 // turned out, knee bent 90 degrees: the gate is open), then sweep the knee around to the front (hip adduction and internal
 // rotation with the thigh level: the gate closes) and lower the foot beside the other. Two reps per loop on the right; the

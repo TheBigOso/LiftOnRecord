@@ -1,5 +1,5 @@
-// Kettlebell Double Snatch (GymVisual #16074; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): a kettlebell in each hand. From standing with the bells beside the thighs,
+// Kettlebell Double Snatch:
+// a kettlebell in each hand. From standing with the bells beside the thighs,
 // hinge to the hang (flat back, bells outside the knees), drive the hips and legs explosively so the bells float up close
 // to the body, pull the elbows high, then punch the hands up through the handles and catch both bells overhead on straight
 // arms (bells on the backs of the forearms) with soft knees; stand tall and fix them overhead, then drop them in an arc in

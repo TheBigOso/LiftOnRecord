@@ -1,5 +1,5 @@
-// Resistance Band Wrist Flexion (GymVisual #22057, movement reference only; page not readable, so the movement follows the
-// name and standard coaching): seated on the end of a flat bench, feet flat (planted leg contacts), a band under each foot
+// Resistance Band Wrist Flexion:
+// seated on the end of a flat bench, feet flat (planted leg contacts), a band under each foot
 // running up to the hand on the same side; forearms along the tops of the thighs, palms up, wrists just past the knees.
 // The forearms stay still; only the wrists move: from the hands drawn back and down by the band to the hands curled up
 // against it, squeeze, slow lower. Bilateral. The seated forearm base and wrist keys are the dumbbell wrist curl's
@@ -9,7 +9,7 @@ const D = require('./families/b7-09');
 const BP = require('./families/b5-bandpull');
 
 const meta = D.mkMeta('dumbbell-wrist-curl', {
-  id: 'resistance-band-wrist-flexion', name: 'Resistance Band Wrist Flexion', url: 'https://gymvisual.com/videos/22057-resistance-band-wrist-flexion.html',
+  id: 'resistance-band-wrist-flexion', name: 'Resistance Band Wrist Flexion', url: '',
   aliases: ['Band wrist curl', 'Seated band wrist curl, palms up', 'Banded wrist flexion'],
   exercise: { equipment: ['Resistance bands (one under each foot)', 'Flat bench'], prescription: { sets: '2-3', reps: '15-25', load: 'Band tension is user-chosen: pick a band you can control through the full range for every rep with 1-3 reps in reserve (clinical opinion).', tempo: '1-1-2-0', frequency: '2-3 times a week', progression: 'More reps, then a slower lowering, then a stronger band' } },
   props: BP.feetBands(),

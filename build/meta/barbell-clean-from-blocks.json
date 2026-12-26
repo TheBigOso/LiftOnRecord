@@ -7,14 +7,6 @@
    "Barbell clean off blocks",
    "Power clean from blocks (above the knee)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "3379",
-   "title": "Barbell Clean From Blocks",
-   "url": "https://gymvisual.com/animated-gifs/3379-barbell-clean-from-blocks.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Weightlifting (whole body)",
   "secondaryBodyParts": [
@@ -226,11 +218,6 @@
    "lats_l": "Keep the bar close to the body in the pull."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #3379, Barbell Clean From Blocks, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/3379-barbell-clean-from-blocks.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

@@ -1,4 +1,4 @@
-// Side Lunge (GymVisual #297212): stand tall, arms reaching forward; take a wide step out to the right, sit the hips back
+// Side Lunge: stand tall, arms reaching forward; take a wide step out to the right, sit the hips back
 // over the right foot (right knee about 85 degrees, left leg straight, both heels down), then push back to the middle.
 // Authored stepping right (the player mirrors for the left).
 const L = require('./lib');
@@ -50,6 +50,6 @@ set('Stepping knee', 'setup', `≈${Math.round(F.kneeOf(Ws, 'r'))}°`); set('Ste
 set('Straight leg', 'setup', `≈${Math.round(F.kneeOf(Ws, 'l'))}°`); set('Straight leg', 'peak', `≈${Math.round(F.kneeOf(Wb, 'l'))}°`);
 set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('Trunk inclination', 'peak', `≈${Math.round(F.trunkLean(Wb))}° forward`);
 set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Side Lunge: wide ${JSON.stringify(wideTop.root)} bottom ${JSON.stringify(bottom.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}  hipL ${JSON.stringify(poses.bottom.ch.hip_l)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }

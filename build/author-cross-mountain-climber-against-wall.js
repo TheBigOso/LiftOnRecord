@@ -1,5 +1,5 @@
-// Cross Mountain Climber against Wall (GymVisual 17916, movement reference only; the page could not be read, so the movement
-// follows the name and standard coaching). Standing incline plank: hands on a wall at about chest height, arms straight,
+// Cross Mountain Climber against Wall.
+// Standing incline plank: hands on a wall at about chest height, arms straight,
 // feet back so the body leans in one line (about 24 degrees from vertical). Drive the right knee up and across toward the
 // left elbow, step it back, then the left knee toward the right elbow. Hands planted on the wall throughout; each foot is
 // planted (weight 1) while down and released (weight 0) for its drive, channels fitted to the planted leg first so the

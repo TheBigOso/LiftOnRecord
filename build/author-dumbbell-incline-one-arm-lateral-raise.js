@@ -1,4 +1,4 @@
-// Dumbbell Incline One Arm Lateral Raise (GymVisual #1368; page not read, movement from the name): side-lying on an
+// Dumbbell Incline One Arm Lateral Raise: side-lying on an
 // incline bench. Authored on the right: the adjustable bench is turned across the athlete (rotY -90, back pad at 45
 // degrees rising toward the athlete's left). The athlete sits side-saddle on the seat (left buttock on it), leans the left
 // side of the trunk on the pad, left arm hooked over the top of the pad, knees bent with both feet on the floor in front

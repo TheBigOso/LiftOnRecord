@@ -12,14 +12,6 @@
       "Front deltoid raise",
       "DB front raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "031012",
-      "title": "Dumbbell Front Raise",
-      "url": "https://gymvisual.com/videos/2942-dumbbell-front-raise.html",
-      "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #031012, Dumbbell Front Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/2942-dumbbell-front-raise.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

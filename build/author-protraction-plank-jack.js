@@ -1,4 +1,4 @@
-// Protraction Plank Jack (GymVisual #17516; page not readable here, movement from the name and standard coaching). A plank
+// Protraction Plank Jack. A plank
 // jack (copied from author-plank-jack.js) with a scapular push: as the feet hop out the chest sinks a little between the
 // straight arms (shoulder blades together, retraction); as they hop back in the hands push the floor away so the upper
 // back rounds slightly (shoulder blades apart, protraction). Arms stay straight, hands planted, hips level. The feet are planted (weight 1, constant targets) while on the
@@ -48,7 +48,7 @@ push(0.5, 'in');
 const D = t;
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: meta.props, contacts,
   timeline: Object.assign(clone(meta.timeline), { duration: D }), poses, keyframes, activation: meta.activation, guides: meta.guides, checks: clone(meta.checks) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 if (Math.abs(D - meta.timeline.duration) > 1e-6) throw new Error(`timeline ${D} s differs from the meta (${meta.timeline.duration} s)`);
 
 // loop scan: planted slides (only while weight 1), floor, hip height range, toe clearance in flight

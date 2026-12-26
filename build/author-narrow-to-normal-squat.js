@@ -1,4 +1,4 @@
-// Narrow to Normal Squat (GymVisual #16641; page not readable here, movement from the name and standard coaching): stand
+// Narrow to Normal Squat: stand
 // with the feet close together, arms reaching forward. Squat with the narrow stance (knees forward over the toes, hips
 // back), stand, step the right foot out to a normal hip-to-shoulder-width stance and squat again, stand, step the right
 // foot back in. Authored stepping out with the right foot (the player mirrors it; alternate sides in practice). The
@@ -11,7 +11,7 @@ const P = require('./families/b8-64');
 const ID = 'narrow-to-normal-squat';
 const both = P.M.both;
 const meta = P.meta({
-  id: ID, name: 'Narrow to Normal Squat', url: 'https://gymvisual.com/videos/16641-narrow-to-normal-squat-female.html',
+  id: ID, name: 'Narrow to Normal Squat', url: '',
   aliases: ['Narrow and normal stance squat', 'Close-stance to hip-width squat', 'Step-out squat'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Calves', 'Core'], equipment: ['Body weight'], difficulty: 'Beginner',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', side: 'alternating',

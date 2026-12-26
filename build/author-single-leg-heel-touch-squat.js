@@ -1,4 +1,4 @@
-// Single Leg Heel Touch Squat (GymVisual #7645; page not readable here, movement from the name and standard coaching):
+// Single Leg Heel Touch Squat:
 // bodyweight step-down heel tap. Stand on an 18 cm box near its front edge, arms reaching forward. Shift onto the right
 // foot, then bend the right knee slowly while the left foot reaches forward over the edge and down until its heel lightly
 // touches the floor in front of the box; straighten the right leg and bring the left foot back onto the box. The right
@@ -13,7 +13,7 @@ const K = require('./families/b4-squats2');
 const F7 = require('./families/b7-22');
 const ID = 'single-leg-heel-touch-squat';
 const meta = F7.meta({
-  id: ID, name: 'Single Leg Heel Touch Squat', url: 'https://gymvisual.com/videos/7645-single-leg-heel-touch-squat.html',
+  id: ID, name: 'Single Leg Heel Touch Squat', url: '',
   aliases: ['Step-down heel tap', 'Single-leg heel tap squat', 'Bodyweight step-down'], bodyPart: 'Hips and thighs (quadriceps, glutes)', secondary: ['Glutes (gluteus medius)', 'Hamstrings', 'Calves and ankle stabilisers', 'Core'],
   equipment: ['Box or step'], difficulty: 'Beginner', mechanics: 'Compound (single-leg knee and hip flexion and extension)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['glute_med_r', 'hamstrings_r', 'calves_r'], stabilizer: ['core', 'adductors_r', 'obliques_r', 'obliques_l', 'ant_deltoid_r', 'ant_deltoid_l'], lengthened: [] },
@@ -99,7 +99,7 @@ const keyframes = [{ t: 0, pose: 'stand' }, { t: 0.8, pose: 'stand' }, { t: 1.2,
   { t: 3.3, pose: 'tapHold' }, { t: 3.4, pose: 'tap' }, { t: 3.75, pose: 'r60' }, { t: 4.05, pose: 'clearR' }, { t: 4.3, pose: 'back' }, { t: 4.5, pose: 'preLand' }, { t: 4.6, pose: 'land' }, { t: 6.0, pose: 'stand' }];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props: [box], contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = K.NOTE;
+
 // the free foot must stay out of the box: lowest point of the left foot shape over the box footprint vs the box top
 let footBox = 1e9, footBoxAt = null;
 const rep = K.scan(ex, { planted: ['leg_r'], box: { center: box.center, size: box.size }, probe: (W, pz, t) => {

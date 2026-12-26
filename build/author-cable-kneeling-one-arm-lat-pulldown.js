@@ -1,4 +1,4 @@
-// Cable Kneeling One Arm Lat Pulldown (GymVisual; movement reference only, the page could not be read): tall kneeling
+// Cable Kneeling One Arm Lat Pulldown: tall kneeling
 // facing a cable tower, both knees on the floor about hip width, toes tucked, hips over the knees (planted leg contacts,
 // b5-cablepush tallKneel). The high pulley is in line with the right shoulder, well above head height and a little in
 // front; the right hand holds a D-handle (cable attachment 'handle'), arm reaching up toward the pulley, palm facing in,
@@ -19,7 +19,7 @@ const B7 = require('./families/b7-01');
 const ID = 'cable-kneeling-one-arm-lat-pulldown';
 const meta = B7.metaFrom({
   id: ID, name: 'Cable Kneeling One Arm Lat Pulldown', base: 'band-kneeling-one-arm-pulldown',
-  url: 'https://gymvisual.com/videos/16336-cable-kneeling-one-arm-lat-pulldown.html',
+  url: '',
   aliases: ['Kneeling single-arm cable pulldown', 'Tall-kneeling one-arm cable lat pulldown', 'Cable one-arm pulldown, kneeling'],
   set: {
     'exercise.equipment': ['Cable machine (high pulley)', 'D-handle', 'Mat (optional, under the knees)'],

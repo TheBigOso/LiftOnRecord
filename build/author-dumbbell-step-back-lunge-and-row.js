@@ -1,5 +1,5 @@
-// Dumbbell Step Back Lunge and Row (GymVisual #10944, page not readable here: movement from the name and standard
-// coaching). Stand tall with a dumbbell in each hand at the sides (palms in). Step the left foot back into a reverse
+// Dumbbell Step Back Lunge and Row.
+// Stand tall with a dumbbell in each hand at the sides (palms in). Step the left foot back into a reverse
 // lunge, sinking until the back knee is just above the floor while the trunk hinges forward with a flat back and the
 // dumbbells hang under the shoulders; row both dumbbells to the hips (elbows back, shoulder blades squeezed), lower them,
 // then drive through the front foot and step back in to stand. The right foot stays planted. Authored with the right leg
@@ -12,7 +12,7 @@ const B = require('./families/b8-43');
 const { F: FS, S: S2, H } = B;
 
 const meta = B.meta({
-  id: 'dumbbell-step-back-lunge-and-row', name: 'Dumbbell Step Back Lunge and Row', url: 'https://gymvisual.com/animated-gifs/10944-dumbbell-step-back-lunge-and-row.html',
+  id: 'dumbbell-step-back-lunge-and-row', name: 'Dumbbell Step Back Lunge and Row', url: '',
   aliases: ['Reverse lunge to bent-over row', 'Dumbbell rear lunge and row', 'Step-back lunge with row'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Back (lats, rhomboids)', 'Upper arms (biceps)', 'Core'], equipment: ['Dumbbell'],
   difficulty: 'Intermediate', mechanics: 'Compound (lunge plus row)', plane: 'Sagittal', laterality: 'Unilateral legs (switch sides), bilateral row', side: 'right',

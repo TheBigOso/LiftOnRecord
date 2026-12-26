@@ -1,5 +1,5 @@
-// Band Side Step with Horizontal Pallof Hold (GymVisual #8954, movement reference only; page not readable, so the movement
-// follows the name and standard coaching): standing side-on to a rack in a quarter squat, feet hip width, a band looped
+// Band Side Step with Horizontal Pallof Hold:
+// standing side-on to a rack in a quarter squat, feet hip width, a band looped
 // round the rack upright on the right at chest height. Both hands hold the band pressed out at arm's length in front of
 // the chest (Pallof hold) and the trunk resists the band's turning pull throughout. Holding the press, the right foot
 // steps out to the side and back in, then the left foot steps out and back, chest square to the front. Bilateral.
@@ -12,7 +12,7 @@ const K = require('./families/b7-08');
 const X = require('./families/b8-37');
 
 const m = K.meta({
-  id: 'band-side-step-with-horizontal-pallof-hold', name: 'Band Side Step with Horizontal Pallof Hold', url: 'https://gymvisual.com/animated-gifs/8954-band-side-step-with-horizontal-pallof-hold.html',
+  id: 'band-side-step-with-horizontal-pallof-hold', name: 'Band Side Step with Horizontal Pallof Hold', url: '',
   aliases: ['Pallof press lateral step', 'Band anti-rotation side step', 'Side step with Pallof hold'], bodyPart: 'Hips (glute medius)', secondary: ['Waist (obliques, core)', 'Thighs'],
   equipment: ['Resistance band', 'Rack upright (band anchor at chest height)'], mechanics: 'Compound (lateral step under an anti-rotation hold)', plane: 'Multiplanar', side: 'bilateral', cam: 'front', difficulty: 'Intermediate',
   muscles: { target: ['glute_med_r', 'glute_med_l', 'obliques_r', 'obliques_l', 'core'], synergist: ['glute_max_r', 'glute_max_l', 'quads_r', 'quads_l', 'adductors_r', 'adductors_l'], stabilizer: ['ant_deltoid_r', 'ant_deltoid_l', 'pec_r', 'pec_l', 'triceps_r', 'triceps_l', 'serratus_r', 'serratus_l', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_r', 'calves_l'] },

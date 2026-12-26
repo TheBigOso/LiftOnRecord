@@ -1,4 +1,4 @@
-// Cable Palm Rotational Row (GymVisual 5112; movement reference only, page not readable): seated on a box facing a low
+// Cable Palm Rotational Row: seated on a box facing a low
 // pulley, feet braced on a box foot plate (knees bent about 25 degrees, planted leg contacts). Two D-handles clipped to the
 // one cable (one 'handle' prop per hand, both on the same pulley). At full reach the palms face down (pronated, handles
 // across); as the handles are rowed to the sides of the waist the forearms turn so the palms finish facing each other

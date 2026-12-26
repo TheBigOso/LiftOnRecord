@@ -1,4 +1,4 @@
-// Weighted Plate Incline Press (GymVisual #25624; page not readable here, movement from the name and standard coaching):
+// Weighted Plate Incline Press:
 // lying on an adjustable bench at 30 degrees (glutes on the seat, upper back and head on the pad, feet planted), both
 // hands hold a weight plate by its rim at 3 and 9 o'clock, palms facing in, thumbs toward the head, so the plate lies
 // parallel to the trunk. From arms long over the shoulders, lower the plate to just above the upper chest (elbows about

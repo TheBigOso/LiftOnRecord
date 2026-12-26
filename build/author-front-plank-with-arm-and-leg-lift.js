@@ -1,5 +1,5 @@
-// Front Plank with Arm and Leg Lift (GymVisual #13322; page not readable here, movement from the name and standard
-// coaching). Forearm plank on a mat. The right arm reaches straight forward to about shoulder level while the straight
+// Front Plank with Arm and Leg Lift.
+// Forearm plank on a mat. The right arm reaches straight forward to about shoulder level while the straight
 // left leg lifts a little past the body line; hold, return; then the left arm and the right leg. The pelvis and trunk
 // stay still and square (root fixed), so the supporting forearm and foot stay planted. Both sides in one loop.
 // Contacts: forearms and feet (prone family); a lifting limb's contact weight goes to 0 and its FK channels at the
@@ -56,7 +56,7 @@ set('Hip extension', 'setup', `Hip ${B.deg(lineHip)} (in line)`); set('Hip exten
 set('Body line', 'setup', `${B.deg(B.bodyLine(W0))} off straight`); set('Body line', 'peak', 'Unchanged (pelvis fixed)');
 set('Pelvis', 'setup', 'Level, square to the mat'); set('Pelvis', 'peak', 'Unchanged (no rotation)');
 set('Tempo', 'setup', '0.8 s plank'); set('Tempo', 'peak', '1 s out, 1 s hold, 1 s back per side');
-ex.exercise.reference.note = B.NOTE;
+
 console.log(`Front Plank with Arm and Leg Lift: wrote ${L.write(ex)}  arm=${JSON.stringify(poses.aTop.ch.shoulder_r)} elb=${poses.aTop.ch.elbow_r.flex} measure=${JSON.stringify(ex.checks.measure)}`);
 const sw = P.sweep(ex, [{ joint: 'elbow_r', p: E.r, when: (pz) => pz.ik.arm_r.weight >= 0.999 }, { joint: 'elbow_l', p: E.l, when: (pz) => pz.ik.arm_l.weight >= 0.999 }]);
 let limbMin = 1e9; H.loopReport(ex, { probe: (W, pz) => { for (const s of ['r', 'l']) { if (pz.ik[`leg_${s}`].weight < 0.999) limbMin = Math.min(limbMin, H.bottomOf(W, `foot_${s}`)); if (pz.ik[`arm_${s}`].weight < 0.999) limbMin = Math.min(limbMin, H.bottomOf(W, `hand_${s}`), H.bottomOf(W, `forearm_${s}`)); } } });

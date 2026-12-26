@@ -1,4 +1,4 @@
-// Smith Squat (GymVisual "Smith Squat"): back squat in a Smith machine. The bar rides on vertical guide rails, so it can
+// Smith Squat: back squat in a Smith machine. The bar rides on vertical guide rails, so it can
 // only travel straight up and down; the feet stand about 20 cm in front of the bar line (more forward than a free squat),
 // letting the hips sit back while the trunk stays fairly upright (about 20 degrees of lean at the bottom). Bar on the upper
 // traps just below C7, hands 80 cm apart (bar grip), elbows down; feet a little wider than the hips, toes out 25 degrees,

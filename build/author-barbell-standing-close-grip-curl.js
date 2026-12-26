@@ -1,5 +1,5 @@
-// Barbell Standing Close Grip Curl (GymVisual #5003; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width (planted leg contacts), underhand grip with the hands inside shoulder
+// Barbell Standing Close Grip Curl:
+// standing tall, feet about hip width (planted leg contacts), underhand grip with the hands inside shoulder
 // width (30 cm between the handle points), elbows at the sides, so the forearms angle in a little toward the hands. The
 // bar starts just off the front of the thighs; both arms curl it up about pinned elbows (a small forward drift at the
 // top), short squeeze, slow lower. The start angle is the smallest that keeps the bar shaft clear of the thighs.

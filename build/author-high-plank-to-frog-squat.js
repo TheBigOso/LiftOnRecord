@@ -1,4 +1,4 @@
-// High Plank to Frog Squat (GymVisual #22657; page not readable here, movement from the name and standard coaching): high
+// High Plank to Frog Squat: high
 // plank on the balls of the feet, hands under the shoulders. Hop both feet forward to land flat outside the hands (toes
 // turned out, knees wide) in a deep frog squat with the hands still planted between the feet and the chest lifted; hold,
 // then lean onto the hands and hop the feet back to the plank. Hands: arm contacts planted for the whole loop (constant

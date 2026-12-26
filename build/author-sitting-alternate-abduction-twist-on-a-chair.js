@@ -1,5 +1,5 @@
-// Sitting Alternate Abduction Twist on a Chair (GymVisual #19036; page not readable here, movement from the name and
-// standard coaching): sitting tall near the front of a chair, hands clasped in front of the chest, feet flat. Turn the chest to the right
+// Sitting Alternate Abduction Twist on a Chair:
+// sitting tall near the front of a chair, hands clasped in front of the chest, feet flat. Turn the chest to the right
 // while the right knee opens out to the right (hip abduction with outward rotation, the foot rolling just off the floor),
 // pause, return to the middle; the next rep goes to the left. Authored on the right (the player mirrors for the left).
 // Right leg FK; the left foot stays planted.
@@ -10,7 +10,7 @@ const B = require('./families/b5-cablepull');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'sitting-alternate-abduction-twist-on-a-chair', name: 'Sitting Alternate Abduction Twist on a Chair', url: 'https://gymvisual.com/videos/19036-sitting-alternate-abduction-twist-on-a-chair-male.html',
+  id: 'sitting-alternate-abduction-twist-on-a-chair', name: 'Sitting Alternate Abduction Twist on a Chair', url: '',
   aliases: ['Seated knee-out twist', 'Chair abduction twist'], bodyPart: 'Hips (gluteus medius)', secondary: ['Core (obliques)'], equipment: ['Chair'],
   mechanics: 'Compound (hip abduction and outward rotation with trunk rotation)', plane: 'Transverse', side: 'right', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['glute_med_r', 'obliques_r', 'obliques_l'], synergist: ['glute_max_r'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'glute_med_l'], lengthened: ['adductors_r'] },

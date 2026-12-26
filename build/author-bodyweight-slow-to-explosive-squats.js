@@ -1,5 +1,5 @@
-// Bodyweight Slow To Explosive Squats (GymVisual #15868; page not readable here, movement from the name and standard
-// coaching): feet about shoulder width, toes out 15 degrees, arms reaching forward at shoulder height. A slow 3.4 s descent
+// Bodyweight Slow To Explosive Squats:
+// feet about shoulder width, toes out 15 degrees, arms reaching forward at shoulder height. A slow 3.4 s descent
 // to thighs about parallel, a short pause, then an explosive drive back up in about 0.45 s, staying on the floor (the
 // fast concentric is the point; no jump). Both feet planted. Bilateral. Squat solve: family squat.js (as
 // author-bodyweight-squat.js) with the tempo changed.
@@ -8,7 +8,7 @@ const { L, H } = F;
 const SQ = require('./families/squat');
 
 const meta = F.meta({
-  id: 'bodyweight-slow-to-explosive-squats', name: 'Bodyweight Slow To Explosive Squats', url: 'https://gymvisual.com/videos/15868-bodyweight-slow-to-explosive-squats-male.html',
+  id: 'bodyweight-slow-to-explosive-squats', name: 'Bodyweight Slow To Explosive Squats', url: '',
   aliases: ['Slow eccentric, fast concentric squat', 'Tempo squat with explosive rise', 'Slow-down fast-up air squat'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps, adductors)', 'Core'], equipment: ['Body weight'],
   difficulty: 'Beginner', mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

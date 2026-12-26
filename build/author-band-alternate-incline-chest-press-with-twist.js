@@ -1,4 +1,4 @@
-// Band Alternate Incline Chest Press with Twist (GymVisual #8346, movement reference only; the page could not be read):
+// Band Alternate Incline Chest Press with Twist:
 // standing with the back to a rack, feet a little wider than the hips, knees soft (planted leg contacts). A band is looped
 // round each upright at about hip height; a band end in each hand beside the chest. The right hand presses forward and up
 // (about 30 degrees above horizontal, a little across) to nearly straight while the chest turns about 25 degrees to the

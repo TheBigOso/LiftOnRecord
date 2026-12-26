@@ -7,14 +7,6 @@
    "Three-way arm press",
    "Forward-side-up presses"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18524",
-   "title": "Forward Side Top Presses",
-   "url": "https://gymvisual.com/videos/18524-forward-side-top-presses-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored with the fists at the shoulders: both arms press straight forward and back, straight out to the sides and back, then straight up overhead and back)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18524, Forward Side Top Presses, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18524-forward-side-top-presses-male.html"
-   },
    {
     "id": "botton2013",
     "title": "Botton, Wilhelm, Ughini, Pinto and Lima 2013, electromyographical analysis of the deltoid between different strength training exercises (Medicina Sportiva 17(2):67-71)",

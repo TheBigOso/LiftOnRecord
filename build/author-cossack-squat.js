@@ -1,4 +1,4 @@
-// Cossack Squat (GymVisual #463212): bodyweight, very wide stance (ankle centres 92 cm), toes out 20 degrees, arms reaching
+// Cossack Squat: bodyweight, very wide stance (ankle centres 92 cm), toes out 20 degrees, arms reaching
 // forward. Sit down over the right foot (right knee about 105, heel down; the pelvis tilts 18 degrees down toward it and the
 // lumbar spine side-bends back, which keeps the straight hip inside the rig's 45-degree abduction) while the left leg
 // straightens and its foot pivots up onto

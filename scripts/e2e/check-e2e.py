@@ -1,6 +1,6 @@
 """End to end check of the app with the server switch ON, against the local stand-in (scripts/e2e/stack.sh).
 
-Drives a switch-on web export in Chrome (Playwright, same tooling as gymbro/scripts/check-*.py) and reads the
+Drives a switch-on web export in Chrome (Playwright, same tooling as liftonrecord/scripts/check-*.py) and reads the
 database directly to prove each step reached the server:
   1 create account and pick a profile name        2 pick exercises, start, log sets
   3 offline: the gateway is blocked, a set is logged, unblocked, it syncs

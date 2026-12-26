@@ -1,5 +1,5 @@
-// Band Reverse Spider Curl (GymVisual #16971, Band Reverse Spider Curl; movement reference only, the page could not be read
-// here, so the movement follows the name): spider-curl set-up (as author-dumbbell-spider-curl.js): back pad set low (30
+// Band Reverse Spider Curl:
+// spider-curl set-up (as author-dumbbell-spider-curl.js): back pad set low (30
 // degrees), lie chest-down high on the pad so the shoulders sit at the top edge and the upper arms hang straight down in
 // front of it, balls of the feet planted behind the bench. A band is looped low round the upright of a power rack
 // standing in front of the bench, and the hands hold the two strands with an overhand grip (palms facing back, knuckles

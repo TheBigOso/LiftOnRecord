@@ -1,4 +1,4 @@
-// Dumbbell JM Press (GymVisual #1121312, Dumbbell JM Bench Press): lying on a flat bench, glutes on the seat, upper back and
+// Dumbbell JM Press: lying on a flat bench, glutes on the seat, upper back and
 // head on the pad, feet planted (leg contacts). Neutral grip (palms facing each other), elbows tucked over the shoulders.
 // A hybrid of a close-grip press and a lying triceps extension: as the elbows bend the upper arms tilt down toward the
 // feet, so the dumbbells travel back toward the upper chest / chin; then the elbows extend and the upper arms return to

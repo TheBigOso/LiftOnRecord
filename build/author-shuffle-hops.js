@@ -1,4 +1,4 @@
-// Shuffle Hops (GymVisual #13836, page not readable; movement from the name and standard coaching): in an athletic stance
+// Shuffle Hops: in an athletic stance
 // (feet hip width, knees and hips bent, chest up, hands up in front), make small quick two-foot hops sideways: two hops to
 // the right, then two hops back to the left, landing softly on the balls of the feet and sinking into the knees each time.
 // A conditioning drill for the legs. Bilateral. Lunge/single-leg family (lunge.js makeFamily via single.js): feet planted
@@ -15,7 +15,7 @@ const ph = [['setup', 'Athletic stance', 0, 0.6, 'natural', 0.3, 'Feet hip width
 ['R1', 'R2', 'L1', 'L2'].forEach((n, i) => ph.push([`hop${n}`, n[0] === 'R' ? 'Hop right' : 'Hop left', +(0.6 + i * HOP).toFixed(2), +(0.6 + (i + 1) * HOP).toFixed(2), 'exhale', 0.85, n[0] === 'R' ? 'Push off both feet and hop sideways to the right; land softly on the balls of the feet, knees bent.' : 'Hop back to the left the same way.']));
 ph.push(['reset', 'Reset', +(0.6 + 4 * HOP).toFixed(2), +(0.6 + 4 * HOP + 0.5).toFixed(2), 'natural', 0.3, 'Settle in the athletic stance, then go again.']);
 const meta = F8.spec({
-  id: ID, name: 'Shuffle Hops', url: 'https://gymvisual.com/videos/13836-shuffle-hops.html', camera: 'front',
+  id: ID, name: 'Shuffle Hops', url: '', camera: 'front',
   aliases: ['Lateral shuffle hops', 'Side-to-side two-foot hops', 'Lateral bunny hops'], bodyPart: 'Hips', secondary: ['Thighs (quadriceps)', 'Calves'],
   equipment: ['Body weight'], difficulty: 'Beginner', mechanics: 'Compound (repeated low two-foot lateral hops)', plane: 'Frontal', laterality: 'Bilateral, both directions',
   muscles: { target: ['quads*', 'calves*', 'glute_max*'], synergist: ['glute_med*', 'adductors*', 'hamstrings*'], stabilizer: ['core', 'obliques*', 'spinal_extensors*'] },

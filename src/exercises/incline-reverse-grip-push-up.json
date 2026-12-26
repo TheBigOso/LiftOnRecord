@@ -11,14 +11,6 @@
       "Bench reverse grip push-up",
       "Incline fingers-back push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22775",
-      "title": "Incline Reverse Grip Push Up",
-      "url": "https://gymvisual.com/videos/22775-incline-reverse-grip-push-up.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -172,11 +164,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22775, Incline Reverse Grip Push Up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22775-incline-reverse-grip-push-up.html"
-      },
       {
         "id": "kim2016",
         "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

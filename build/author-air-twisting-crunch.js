@@ -1,4 +1,4 @@
-// Air Twisting Crunch (GymVisual #11425, movement reference only; page not readable here). Bilateral, alternating: supine
+// Air Twisting Crunch. Bilateral, alternating: supine
 // on a mat with the legs held up in a tabletop (hips and knees about 90 degrees, shins level), fingertips behind the head
 // with the elbows wide. Curl up and rotate the upper trunk so the right elbow travels toward the left knee, squeeze,
 // lower the shoulders back toward the mat; repeat to the other side. The legs stay still in the air (unlike the air bike,

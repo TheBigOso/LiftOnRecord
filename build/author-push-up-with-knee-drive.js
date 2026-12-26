@@ -1,4 +1,4 @@
-// Push-up with Knee Drive (GymVisual #12376; page not readable here, movement from the name and standard coaching): a
+// Push-up with Knee Drive: a
 // standard push-up followed by a knee drive at the top: from the high plank, drive the right knee in under the chest,
 // return the foot, then the left knee, and go into the next push-up. Hands and the standing foot stay planted. Same
 // push-up as author-push-up.js (push family makePush, rep scheme); the driving leg's contact is released (weight 0) and its
@@ -9,7 +9,7 @@ const { makePush } = require('./families/push');
 const H = require('./families/hips');
 const { derive } = require('./families/b8-60');
 const meta = derive('push-up', {
-  id: 'push-up-with-knee-drive', name: 'Push-up with Knee Drive', url: 'https://gymvisual.com/animated-gifs/12376-push-up-with-knee-drive.html',
+  id: 'push-up-with-knee-drive', name: 'Push-up with Knee Drive', url: '',
   aliases: ['Push-up to knee drive', 'Push-up with knee tuck', 'Push-up and mountain climber', 'Plank push-up knee-in'],
   bodyPart: 'Waist (abdominals) and chest', secondaryBodyParts: ['Chest', 'Triceps', 'Hip flexors', 'Front shoulders'],
   muscles: undefined,
@@ -69,7 +69,7 @@ set('Body line', 'setup', `Trunk ${d(top.bodyAng)} above horizontal; trunk-to-le
 set('Wrist extension', 'setup', d(top.wristExt)); set('Wrist extension', 'peak', `${d(bot.wristExt)} at the bottom`);
 set('Knee drive', 'setup', 'Both feet planted in the plank'); set('Knee drive', 'peak', `Hip ${d(poses.r3.ch.hip_r.flex)}, knee ${d(poses.r3.ch.knee_r.flex)}; hips rise ${PIKE} cm; the driving foot clears the floor`);
 set('Tempo', 'setup', 'Top 0.8 s'); set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, then 1.2 s per knee drive');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 const pk = Math.max(...Object.values(poses).map((p) => p.ch.hip_r.flex));
 ex.checks.measure = { name: 'hipFlexion', min: Math.floor(pk - 4), max: Math.ceil(pk + 4) };
 console.log(`Push-up with Knee Drive: wrote ${L.write(ex)}\n  sweep ${JSON.stringify(sw)} footSlide ${r1(footSlide)} kneeLow ${r1(kneeLow)}`);

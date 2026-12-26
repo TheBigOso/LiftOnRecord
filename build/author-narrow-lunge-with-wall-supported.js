@@ -1,4 +1,4 @@
-// Narrow Lunge with Wall Supported (GymVisual #20175, movement reference only): facing a wall in a split stance with the
+// Narrow Lunge with Wall Supported: facing a wall in a split stance with the
 // feet close together side to side (narrow, almost in line), right foot forward, left foot back on its ball; both palms
 // rest on the wall at chest height for balance. Lower straight down until the front knee is about 90 degrees and the back
 // knee is just above the floor, then rise. Feet and hands stay planted. Authored right leg in front (the player mirrors).
@@ -8,7 +8,7 @@ const { r1, clone } = L;
 const { makeSingle } = require('./families/single');
 
 const meta = M.meta({
-  id: 'narrow-lunge-with-wall-supported', name: 'Narrow Lunge with Wall Supported', url: 'https://gymvisual.com/videos/20175-narrow-lunge-with-wall-supported-male.html',
+  id: 'narrow-lunge-with-wall-supported', name: 'Narrow Lunge with Wall Supported', url: '',
   aliases: ['Wall-supported narrow split squat', 'Inline split squat with wall support'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)'], equipment: ['Body weight', 'Wall'], cam: 'side',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'calves_l'], lengthened: ['hip_flexors_l'] },
   notes: { quads_r: 'Front-leg knee extensors lower and raise the body.', glute_max_r: 'Front-leg hip extensor.', adductors_r: 'The narrow stance asks more of the adductors to keep the knee in line (clinical opinion).', hamstrings_r: 'Steady the front knee.', calves_r: 'Steady the front shin.', glute_med_r: 'Keeps the pelvis level on the narrow base; the wall takes some of the balance demand.', core: 'Keeps the trunk tall.', calves_l: 'The back calf holds the heel up.', hip_flexors_l: 'Rear-leg hip flexors lengthen at the bottom.' },

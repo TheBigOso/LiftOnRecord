@@ -1,4 +1,4 @@
-// Oblique V-up on Floor (GymVisual #12549; page not readable here, movement from the name and standard coaching): lying
+// Oblique V-up on Floor: lying
 // on the left side on a mat, legs straight and stacked, the right (top) arm long beside the trunk with the hand toward
 // the thigh, the left arm reaching forward on the mat. Side-bend to lift the trunk and both legs together, the right
 // hand sliding down toward the knee; pause, lower both ends under control. Body-weight version of
@@ -11,7 +11,7 @@ const K = require('./families/b4-squats2');
 const H = require('./families/b7-15');
 
 const m = H.meta({
-  id: 'oblique-v-up-on-floor', name: 'Oblique V-up on Floor', url: 'https://gymvisual.com/videos/12549-oblique-v-up-on-floor.html',
+  id: 'oblique-v-up-on-floor', name: 'Oblique V-up on Floor', url: '',
   aliases: ['Side V-up', 'Lateral V-up', 'Side-lying jackknife'],
   bodyPart: 'Waist (obliques)', secondary: ['Hips (abductors)', 'Core'], equipment: ['Body weight', 'Mat'], difficulty: 'Intermediate',
   mechanics: 'Isolation (trunk lateral flexion with a leg lift)', plane: 'Frontal', laterality: 'Unilateral (switch sides)', side: 'right',

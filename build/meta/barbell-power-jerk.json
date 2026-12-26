@@ -7,14 +7,6 @@
    "Push jerk",
    "Jerk from the rack (power catch)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11620",
-   "title": "Barbell Power Jerk",
-   "url": "https://gymvisual.com/videos/11620-barbell-power-jerk.html",
-   "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (full body)",
   "secondaryBodyParts": [
@@ -179,11 +171,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Barbell Power Jerk, video (movement reference)",
-    "url": "https://gymvisual.com/videos/11620-barbell-power-jerk.html"
-   },
    {
     "id": "soriano2024",
     "title": "Soriano, Jimenez-Ormeno, Lake, McMahon, Gallo-Salazar, Mundy & Comfort 2024, kinetics and kinematics of the push press, push jerk, and split jerk (J Strength Cond Res 38(8):1359-1365)",

@@ -11,14 +11,6 @@
       "Banded drag curl",
       "Elbows-back band curl"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19219",
-      "title": "Resistance Band Drag Curl",
-      "url": "https://gymvisual.com/videos/19219-resistance-band-drag-curl-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms (biceps)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19219, Resistance Band Drag Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19219-resistance-band-drag-curl-male.html"
-      },
       {
         "id": "coratella2023",
         "title": "Coratella et al. 2023, biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy (Sports 11(3):64; PMC10054060)",

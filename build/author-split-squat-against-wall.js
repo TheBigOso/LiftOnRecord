@@ -1,5 +1,5 @@
-// Split Squat against Wall (GymVisual #17910, movement reference only; page not readable here, movement from the name and
-// standard coaching): stand side-on to a wall in a hip-width split stance, right foot forward, left foot back on its ball;
+// Split Squat against Wall:
+// stand side-on to a wall in a hip-width split stance, right foot forward, left foot back on its ball;
 // the left palm rests on the wall at about shoulder height for balance, the right hand on the hip. Lower straight down
 // until the front knee is about 90 degrees and the back knee is just above the floor, then drive back up. Feet and the
 // wall hand stay planted. Authored right leg in front (the player mirrors). Built from
@@ -10,7 +10,7 @@ const M = require('./families/b7-32');
 const { makeSingle } = require('./families/single');
 const ID = 'split-squat-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Split Squat against Wall', url: 'https://gymvisual.com/videos/17910-split-squat-against-wall-male.html',
+  id: ID, name: 'Split Squat against Wall', url: '',
   aliases: ['Wall-supported split squat', 'Split squat with one hand on the wall', 'Side-on wall split squat'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Thighs (adductors, hamstrings)'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (hip, knee and ankle)', side: 'right', laterality: 'Unilateral bias (both feet down; right leg in front)', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: 45, pitch: 12, label: '3/4' } },
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'quads_l'], stabilizer: ['glute_med_r', 'core', 'calves_l'] },

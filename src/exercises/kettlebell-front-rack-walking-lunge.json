@@ -11,14 +11,6 @@
       "Racked kettlebell walking lunge",
       "Front-loaded walking lunge with kettlebells"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25818",
-      "title": "Kettlebell Front Rack Walking Lunge",
-      "url": "https://gymvisual.com/videos/25818-kettlebell-front-rack-walking-lunge-male.html",
-      "listing": "Video (title and number from the package list; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -176,11 +168,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25818, Kettlebell Front Rack Walking Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25818-kettlebell-front-rack-walking-lunge-male.html"
-      },
       {
         "id": "trunklunge2021",
         "title": "Influence of trunk position during three lunge exercises on muscular activation in trained women (PMC8136561)",

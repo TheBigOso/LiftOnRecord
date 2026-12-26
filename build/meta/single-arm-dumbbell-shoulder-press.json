@@ -7,14 +7,6 @@
    "Standing single-arm overhead press",
    "One-arm DB press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "036012",
-   "title": "Dumbbell One Arm Shoulder Press (VERSION 2)",
-   "url": "https://gymvisual.com/videos/13764-dumbbell-one-arm-shoulder-press-version-2.html",
-   "listing": "Video; data sheet: body part Shoulders, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (deltoids)",
   "secondaryBodyParts": [
@@ -156,11 +148,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #036012, Dumbbell One Arm Shoulder Press (VERSION 2), video (movement reference)",
-    "url": "https://gymvisual.com/videos/13764-dumbbell-one-arm-shoulder-press-version-2.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

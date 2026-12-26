@@ -1,5 +1,5 @@
-// Dumbbell Squat (back on stability ball wall) (GymVisual #1913; page not readable here, movement from the name and standard
-// coaching): a 65 cm stability ball pinned between the lower back and a wall, feet about hip width and roughly a thigh
+// Dumbbell Squat (back on stability ball wall):
+// a 65 cm stability ball pinned between the lower back and a wall, feet about hip width and roughly a thigh
 // length in front, a dumbbell in each hand hanging at the sides (neutral grip). Squat down with the trunk upright, rolling
 // the ball down the wall until the thighs are about level (knees about 90 degrees), pause, and stand back up. Feet planted.
 // Shared builder build/families/b8-45.js ballWallSquat (squat family, pelvis straight down; the ball rides the pelvis).
@@ -32,7 +32,7 @@ const KIN = [['Knee flexion', 'About 90 degrees at the bottom, thighs level (cli
   ['Feet from the wall', 'Far enough that the shins stay about vertical at the bottom (common coaching)', []], ['Ball', 'Pinned at the lower back, rolling down the wall with the hips (common coaching)', []], ['Tempo', 'About 2 s down, 1-1.5 s up (clinical opinion)', []]];
 if (require.main === module) module.exports({
   id: 'dumbbell-squat-back-on-stability-ball-wall', name: 'Dumbbell Squat (back on stability ball wall)', aliases: ['Stability ball wall squat with dumbbells', 'Swiss ball wall squat', 'Dumbbell ball squat'],
-  ref: ['1913', 'https://gymvisual.com/animated-gifs/1913-dumbbell-squat-back-on-stability-ball-wall.html', 'Dumbbell Squat (back on stability ball wall)', false],
+  ref: ['', '', 'Dumbbell Squat (back on stability ball wall)', false],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Grip'], equipment: ['Dumbbell', 'Stability ball (65 cm)', 'Wall'], difficulty: 'Beginner', mechanics: 'Compound (knee and hip)', plane: 'Sagittal',
   muscles: { target: ['quads*'], synergist: ['glute_max*', 'adductors*'], stabilizer: ['calves*', 'hamstrings*', 'core', 'forearm_flexors*', 'upper_traps*'], lengthened: [] },
   notes: { quads: 'Main knee extensors; the ball lets the trunk stay upright so the knees do most of the work.', glute_max: 'Extend the hips out of the bottom.', adductors: 'Help extend the hips from the deep position.', forearm_flexors: 'Grip the dumbbells.' },

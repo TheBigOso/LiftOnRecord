@@ -1,5 +1,5 @@
-// Crab Knee to Elbow (GymVisual 17785, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Crab position: knees bent about 90 degrees, feet flat (planted), hands on the floor behind
+// Crab Knee to Elbow.
+// Crab position: knees bent about 90 degrees, feet flat (planted), hands on the floor behind
 // the shoulders with the fingers forward (planted), hips lifted. Lift the right foot and the left hand and bring the right
 // knee across toward the left elbow, return both to the floor, then the left knee toward the right elbow. The pelvis holds
 // its height. The free hand and foot are released (weight 0) with channels fitted to their planted solve first, so the

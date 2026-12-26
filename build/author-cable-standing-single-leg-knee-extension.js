@@ -1,4 +1,4 @@
-// Cable Standing Single Leg Knee Extension (GymVisual 24250; movement reference only, page not readable): an ankle strap
+// Cable Standing Single Leg Knee Extension: an ankle strap
 // (the gear-pack cuff, body-mounted on the right ankle) clipped to a low pulley behind the athlete. Standing tall on the
 // left leg (planted contact), hands on the hips, the right thigh raised in front to about 60 degrees of hip flexion and
 // held there; from the knee bent about 95 degrees the shin swings forward until the knee is straight, pauses, and bends
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-standing-single-leg-knee-extension';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Standing Single Leg Knee Extension', url: 'https://gymvisual.com/videos/24250-cable-standing-single-leg-knee-extension-male.html',
+  id: ID, name: 'Cable Standing Single Leg Knee Extension', url: '',
   aliases: ['Standing cable leg extension', 'Single-leg cable knee extension with ankle strap', 'Standing cable quad extension'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hip flexors (isometric)', 'Hips (stance-side stability)'], equipment: ['Cable machine', 'Ankle strap'],
   difficulty: 'Intermediate', mechanics: 'Isolation (knee)', plane: 'Sagittal', uni: true,

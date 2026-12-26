@@ -1,5 +1,5 @@
-// Single Arm Push-Up on Medicine Ball (GymVisual #10173, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): a push-up with the right hand on top of a medicine ball and the left
+// Single Arm Push-Up on Medicine Ball:
+// a push-up with the right hand on top of a medicine ball and the left
 // hand flat on the floor (both planted, a little wider than the shoulders), on the balls of the feet with the body in one
 // line. Lower the chest toward the floor (the floor-side elbow bends deeper; the body tilts a little toward it), then
 // press back up. Authored with the right hand on the ball; the player mirrors.
@@ -12,7 +12,7 @@ const PS = require('./families/push');
 const GA = require('./families/gear-attach');
 const ID = 'single-arm-push-up-on-medicine-ball';
 const meta = G.meta({
-  id: ID, name: 'Single Arm Push-Up on Medicine Ball', url: 'https://gymvisual.com/animated-gifs/10173-single-arm-push-up-on-medicine-ball-male.html', refTitle: 'Single Arm Push-Up on Medicine Ball',
+  id: ID, name: 'Single Arm Push-Up on Medicine Ball', url: '', refTitle: 'Single Arm Push-Up on Medicine Ball',
   aliases: ['One hand on medicine ball push-up', 'Offset medicine ball push-up', 'Staggered med ball push-up'], bodyPart: 'Chest', secondary: ['Upper arms', 'Shoulders', 'Waist'], equipment: ['Medicine ball'],
   mechanics: 'Compound (push)', plane: 'Sagittal', side: 'right', cam: 'threeQuarter', difficulty: 'Intermediate',
   muscles: { target: [...G.both('pecs')], synergist: [...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: ['core', ...G.both('obliques'), ...G.both('serratus'), ...G.both('rotator_cuff')], lengthened: [] },

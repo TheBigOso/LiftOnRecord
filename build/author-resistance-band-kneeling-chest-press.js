@@ -1,4 +1,4 @@
-// Resistance Band Kneeling Chest Press (GymVisual 19563; movement reference only, page not readable): tall kneeling with
+// Resistance Band Kneeling Chest Press: tall kneeling with
 // the back to a rack, both knees on the floor about hip width, toes tucked, hips over the knees (planted leg contacts,
 // b5-cablepush tallKneel). A band is looped round each rack upright behind the lifter at about shoulder height, one band
 // end per hand. From the hands beside the chest (elbows back and out about 45 degrees, palms down) both arms press

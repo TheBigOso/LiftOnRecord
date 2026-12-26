@@ -1,6 +1,6 @@
 // Batch 8, package b8-60: shared helpers for the b8-60 authors.
 //  - derive(srcId, spec, mod): clone an existing module's meta (build/meta/<srcId>.json) into a new id with its own name,
-//    aliases and GymVisual reference (movement reference only; the page could not be read), then apply mod(m) for the
+//    aliases and movement reference reference (movement reference only; the page could not be read), then apply mod(m) for the
 //    exercise-specific text (cues, mistakes, kinematics norms, phases). Writes build/meta/<id>.json and returns it.
 //  - cues(m, list) / mistakes(m, list) / kin(m, list): replace those blocks from compact arrays.
 const fs = require('fs');
@@ -8,16 +8,16 @@ const path = require('path');
 const L = require('../lib');
 const { clone } = L;
 
-const LISTING = 'Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.';
+const LISTING = 'Catalog entry only (the page could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.';
 function derive(srcId, spec, mod) {
   const m = clone(JSON.parse(fs.readFileSync(path.join(__dirname, `../meta/${srcId}.json`), 'utf8')));
   const e = m.exercise;
   const num = (spec.url.match(/\/(\d+)-/) || [])[1] || '';
   const kind = /animated-gifs/.test(spec.url) ? 'animated GIF' : 'video';
   e.id = spec.id; e.name = spec.name; e.aliases = spec.aliases || [];
-  e.reference = { source: 'GymVisual', productRef: num, title: spec.name, url: spec.url, listing: LISTING, note: '' };
-  e.sources = e.sources.filter((s) => s.id !== 'gymvisual');
-  e.sources.unshift({ id: 'gymvisual', title: `GymVisual #${num}, ${spec.name}, ${kind} (movement reference)`, url: spec.url });
+  e.reference = { source: '', productRef: num, title: spec.name, url: spec.url, listing: LISTING, note: '' };
+  e.sources = e.sources.filter((s) => s.id !== 'movement-reference');
+  e.sources.unshift({ id: 'movement-reference', title: `${spec.name}, ${kind} (movement reference)`, url: spec.url });
   for (const k of ['bodyPart', 'secondaryBodyParts', 'equipment', 'difficulty', 'mechanics', 'plane', 'laterality', 'authoredSide', 'muscles', 'breathing', 'muscleNotes']) if (spec[k] !== undefined) e[k] = spec[k];
   if (spec.rx) e.prescription = Object.assign(e.prescription || {}, spec.rx);
   if (spec.cues) cues(m, spec.cues);
@@ -36,7 +36,7 @@ function derive(srcId, spec, mod) {
   for (const k of Object.keys(e.muscleNotes || {})) if (!mus.includes(k) && !mus.includes(`${k}_r`)) delete e.muscleNotes[k];
   // every kinematics row starts blank; the author fills setup / peak
   for (const k of e.kinematics) { k.setup = k.setup || ''; k.peak = k.peak || ''; }
-  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(m, null, 1));
+  fs.writeFileSync(path.join(__dirname, `../meta/${spec.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // list: [phaseId, text] ; phases point at the first cue of their phase id when theirs is replaced

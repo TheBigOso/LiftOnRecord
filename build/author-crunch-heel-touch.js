@@ -1,5 +1,5 @@
-// Crunch Heel Touch (GymVisual 22724, movement reference only; the page could not be read, so the movement follows the
-// name and standard coaching). Supine, knees bent, feet flat (planted leg contacts), arms long by the sides. Curl the head
+// Crunch Heel Touch.
+// Supine, knees bent, feet flat (planted leg contacts), arms long by the sides. Curl the head
 // and shoulders up, side-bend to the right and touch the right hand toward the right heel, come back to the middle and
 // lower; curl up again and touch the left heel. Pelvis and feet still. Side-bend reach as the b7-39 alternate heel
 // touchers (right arm aimed at the heel, left arm solved on the mirrored pose).

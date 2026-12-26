@@ -1,4 +1,4 @@
-// Rear Pull-up (GymVisual #18679, page not readable; movement from the name and standard coaching): the behind-the-neck
+// Rear Pull-up: the behind-the-neck
 // pull-up on a free-standing pull-up bar. Wide overhand grip (grip points 64 cm apart); from a dead hang the body moves
 // forward under the bar while the head tilts a little forward, the elbows drive straight down beside the trunk and the bar
 // passes behind the head to the base of the neck; lower under control to a full hang. Legs hang with a slight knee bend.
@@ -13,7 +13,7 @@ const M = require('./families/b8-65');
 
 const ID = 'rear-pull-up';
 const meta = M.meta({
-  id: ID, name: 'Rear Pull-up', url: 'https://gymvisual.com/videos/18679-rear-pull-up.html',
+  id: ID, name: 'Rear Pull-up', url: '',
   aliases: ['Behind-the-neck pull-up', 'Pull-up behind the neck', 'Rear wide-grip pull-up'], bodyPart: 'Back', secondary: ['Upper Arms', 'Shoulders'],
   equipment: ['Pull-up bar'], difficulty: 'Advanced', mechanics: 'Compound (vertical pull)', plane: 'Frontal', camera: 'threeQuarter',
   muscles: { target: ['lats*', 'rhomboids_midtrap*'], synergist: ['biceps*', 'post_deltoid*', 'forearm_flexors*', 'infraspinatus*', 'pec*'], stabilizer: ['core', 'obliques*', 'triceps*', 'serratus*', 'hip_flexors*'] },

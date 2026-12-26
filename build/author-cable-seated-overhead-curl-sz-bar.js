@@ -1,4 +1,4 @@
-// Cable Seated Overhead Curl (SZ Bar) (GymVisual #15775; movement reference only, the page could not be read): seated
+// Cable Seated Overhead Curl (SZ Bar): seated
 // tall on a box facing a high pulley, feet flat (planted leg contacts), an SZ (EZ) bar on the cable held underhand on
 // the outer angled grips. The upper arms are raised up and forward toward the pulley (about 130 degrees of shoulder
 // flexion) and stay still while the elbows curl the bar from the arms nearly straight to just above the forehead, short
@@ -12,7 +12,7 @@ const B = require('./families/b5-cablepull');
 
 const ID = 'cable-seated-overhead-curl-sz-bar';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Seated Overhead Curl (SZ Bar)', url: 'https://gymvisual.com/videos/15775-cable-seated-overhead-curl-sz-bar.html',
+  id: ID, name: 'Cable Seated Overhead Curl (SZ Bar)', url: '',
   aliases: ['Seated high-pulley EZ-bar curl', 'Seated cable overhead biceps curl', 'High cable SZ-bar curl (seated)'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Shoulders'], equipment: ['Cable machine (high pulley)', 'SZ (EZ) cable bar', 'Box or bench'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

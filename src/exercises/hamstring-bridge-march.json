@@ -11,14 +11,6 @@
       "Long-lever bridge march",
       "Marching hamstring bridge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20677",
-      "title": "Hamstring Bridge March",
-      "url": "https://gymvisual.com/videos/20677-hamstring-bridge-march-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (hamstrings, glutes)",
     "secondaryBodyParts": [
@@ -169,11 +161,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20677, Hamstring Bridge March, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20677-hamstring-bridge-march-male.html"
-      },
       {
         "id": "lehecka2017",
         "title": "Lehecka et al. 2017, building a better gluteal bridge: EMG of hip muscles during modified single-leg bridges (Int J Sports Phys Ther 12(4):543-549; PMC5534144)",

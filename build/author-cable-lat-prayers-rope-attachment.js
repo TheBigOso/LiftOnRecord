@@ -1,4 +1,4 @@
-// Cable Lat Prayers (rope attachment) (GymVisual 23227; movement reference only, page not readable): tall kneeling on both
+// Cable Lat Prayers (rope attachment): tall kneeling on both
 // knees facing a high pulley, toes tucked (planted leg contacts), the trunk inclined forward about 25 degrees from the
 // hips and held there. Both hands hold the rope ends close together, palms facing (the "prayer" grip), arms long and
 // reaching up toward the pulley. With the elbows soft and fixed, the arms sweep down in a wide arc until the hands reach
@@ -9,7 +9,7 @@ const { K, L, V, R, r1 } = P;
 
 const ID = 'cable-lat-prayers-rope-attachment';
 const meta = P.meta({
-  id: ID, name: 'Cable Lat Prayers (rope attachment)', url: 'https://gymvisual.com/videos/23227-cable-lat-prayers-rope-attachment.html',
+  id: ID, name: 'Cable Lat Prayers (rope attachment)', url: '',
   aliases: ['Kneeling rope lat prayer', 'Kneeling straight-arm rope pulldown', 'Rope lat prayer pulldown'],
   bodyPart: 'Back (lats)', secondary: ['Shoulders (rear)', 'Core'], equipment: ['Cable machine (high pulley)', 'Rope attachment', 'Mat (knees)'],
   mechanics: 'Isolation (shoulder extension)', plane: 'Sagittal',

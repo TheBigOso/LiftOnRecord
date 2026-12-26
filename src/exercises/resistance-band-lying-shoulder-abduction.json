@@ -11,14 +11,6 @@
       "Lying resistance band pull-apart",
       "Floor band reverse fly"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "20473",
-      "title": "Resistance Band Lying Shoulder Abduction",
-      "url": "https://gymvisual.com/videos/20473-resistance-band-lying-shoulder-abduction-female.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (rhomboids, middle trapezius)",
     "secondaryBodyParts": [
@@ -154,11 +146,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #20473, Resistance Band Lying Shoulder Abduction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/20473-resistance-band-lying-shoulder-abduction-female.html"
-      },
       {
         "id": "andersen2010",
         "title": "Andersen, Andersen, Mortensen, Poulsen, Bjørnlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

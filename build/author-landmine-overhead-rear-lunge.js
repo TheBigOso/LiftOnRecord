@@ -1,4 +1,4 @@
-// Landmine Overhead Rear Lunge (GymVisual #18284; page not readable here, movement from the name and standard coaching):
+// Landmine Overhead Rear Lunge:
 // standing facing a landmine pivot, both hands on the end of the sleeve held up overhead on long arms (right hand at the
 // end, left hand just behind it), the bar angled down to the pivot in front. The right foot steps straight back onto its
 // ball and the body lowers until the front (left) knee is about 90 degrees and the back knee is just above the floor;

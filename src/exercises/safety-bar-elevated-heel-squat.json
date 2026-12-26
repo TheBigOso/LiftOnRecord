@@ -11,13 +11,6 @@
       "SSB heel-raised squat",
       "Safety bar squat on a heel wedge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "title": "Safety Bar Elevated Heel Squat",
-      "url": "https://gymvisual.com/animated-gifs/10249-safety-bar-elevated-heel-squat.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -181,11 +174,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Safety Bar Elevated Heel Squat, video (movement reference)",
-        "url": "https://gymvisual.com/animated-gifs/10249-safety-bar-elevated-heel-squat.html"
-      },
       {
         "id": "straub2024",
         "title": "Straub and Powers 2024, a biomechanical review of the squat exercise: implications for clinical practice (Int J Sports Phys Ther)",

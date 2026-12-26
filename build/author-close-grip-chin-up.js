@@ -1,4 +1,4 @@
-// Close Grip Chin-Up (GymVisual 5218, movement reference only; page not readable at authoring time): underhand (supinated)
+// Close Grip Chin-Up: underhand (supinated)
 // grip with the hands close together (grip points 16 cm apart, well inside the shoulders) on a free-standing pull-up bar.
 // From a dead hang set the shoulder blades down, pull with the elbows travelling down and in front of the trunk until the
 // chin clears the bar, hold briefly, lower under control to a full hang. Legs hang with a slight knee bend. Bilateral.

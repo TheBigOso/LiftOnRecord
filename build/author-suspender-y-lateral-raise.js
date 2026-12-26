@@ -1,4 +1,4 @@
-// Suspender Y Lateral Raise (GymVisual #14433; page not readable here, movement from the name and standard coaching): suspension trainer
+// Suspender Y Lateral Raise: suspension trainer
 // straps with handles hang from a pull-up bar; the athlete leans back under them with the body straight from heels to head, heels planted,
 // arms long and straight toward the anchor, handles in the hands with the thumbs up. Keeping the elbows straight, sweep the
 // arms up and out overhead into a Y; the body rises about the heels as the arms go up; pause, then lower the arms back
@@ -13,7 +13,7 @@ const ID = 'suspender-y-lateral-raise', ENV = (k, d) => +(process.env[k] ?? d);
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Y Lateral Raise', url: 'https://gymvisual.com/videos/14433-suspender-y-lateral-raise-female.html', refTitle: 'Suspender Y Lateral Raise', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
+  id: ID, name: 'Suspender Y Lateral Raise', url: '', refTitle: 'Suspender Y Lateral Raise', equipment: ['Suspension trainer straps (handles)', 'Pull-up bar (anchor)'],
   aliases: ['TRX Y raise', 'Suspension trainer Y fly', 'Strap Y lateral raise'], bodyPart: 'Shoulders (lower trapezius, rear and side deltoids)', secondary: ['Upper back', 'Core'], mechanics: 'Isolation (shoulder flexion and abduction, straight arms)', plane: 'Multiplanar',
   labels: ['Arms long in front', 'Sweep up into a Y', 'Hold the Y', 'Lower in front', 'Arms long'], phaseIds: ['setup', 'raise', 'top', 'lower', 'reset'],
   muscles: { target: ['upper_traps*', 'lat_deltoid*', 'post_deltoid*'], synergist: ['rhomboids_midtrap*', 'ant_deltoid*', 'serratus*', 'infraspinatus*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'triceps*'] },

@@ -1,4 +1,4 @@
-// Dumbbell Elevated Heel Front Squat (GymVisual "Dumbbell Elevated Heel Front Squat", movement reference only): both heels
+// Dumbbell Elevated Heel Front Squat: both heels
 // up on a low board (feet pitched 12 degrees heel-up, the balls of the feet on the floor), feet a little narrower than
 // shoulder width, toes out 12 degrees; a dumbbell racked on each shoulder (neutral grip, rear plate on the front of the
 // shoulder, elbows forward). 2 s down to thighs below parallel with the trunk upright, short pause, 1.2 s up. Both feet
@@ -25,7 +25,7 @@ const first = F.squatAuthor(cfg, meta);
 cfg.heel.board = F.heelBoard(L.fk(first.poses.stand, first.contacts));
 const { ex, report: r, contacts, poses } = F.squatAuthor(cfg, meta);
 ex.props = [cfg.heel.board, ...S.DUMBBELLS.map((d) => JSON.parse(JSON.stringify(d)))];
-ex.exercise.reference.note = F.NOTE;
+
 // the rear plate rests on the front of the shoulder (as in the dumbbell front squat): the holding arm's deltoid and upper
 // arm are left out of the rig-shape clearance
 const rep = K.scan(ex, { holds: [{ side: 'r' }, { side: 'l' }], planted: ['leg_r', 'leg_l'], skip: (s, id) => new RegExp(`^(deltoid|upperarm|biceps)_${s}$`).test(id) });

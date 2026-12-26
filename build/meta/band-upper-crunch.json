@@ -7,14 +7,6 @@
    "Resistance band floor crunch",
    "Band-resisted upper crunch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9454",
-   "title": "Band Upper Crunch",
-   "url": "https://gymvisual.com/videos/9454-band-upper-crunch-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (upper abdominals)",
   "secondaryBodyParts": [
@@ -155,11 +147,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9454, Band Upper Crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9454-band-upper-crunch-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

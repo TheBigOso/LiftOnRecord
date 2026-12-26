@@ -1,4 +1,4 @@
-// Band Kneeling Rear Kick (GymVisual #2381, movement reference only): on all fours on a mat with a mini band looped just
+// Band Kneeling Rear Kick: on all fours on a mat with a mini band looped just
 // above both knees. The right knee lifts off the mat and the leg kicks straight back against the band until it is level with
 // the hips and almost straight (hip about 10 degrees past neutral relative to the pelvis, which stays still), then the knee
 // bends and returns under the hip to hover just above the mat. Back flat, hips square. Authored on the right.
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'band-kneeling-rear-kick', name: 'Band Kneeling Rear Kick', url: 'https://gymvisual.com/animated-gifs/2381-band-kneeling-rear-kick.html',
+  id: 'band-kneeling-rear-kick', name: 'Band Kneeling Rear Kick', url: '',
   aliases: ['Mini band quadruped kickback', 'Banded straight-leg rear kick'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Hamstrings', 'Core'], equipment: ['Resistance band (mini loop above the knees)', 'Mat'],
   mechanics: 'Isolation (hip extension)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['glute_max_r'], synergist: ['hamstrings_r'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_med_l', 'spinal_extensors_r', 'spinal_extensors_l', 'serratus_r', 'serratus_l'], lengthened: ['hip_flexors_r'] },

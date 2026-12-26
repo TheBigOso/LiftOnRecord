@@ -11,14 +11,6 @@
       "Isometric chin-up hold with eccentric lowering",
       "Flexed-arm hang to negative chin-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "11251",
-      "title": "Chin-up (izometric and negative)",
-      "url": "https://gymvisual.com/videos/11251-chin-up-izometric-and-negative.html",
-      "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back (lats)",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #11251, Chin-up (izometric and negative), video (movement reference)",
-        "url": "https://gymvisual.com/videos/11251-chin-up-izometric-and-negative.html"
-      },
       {
         "id": "youdas2010",
         "title": "Youdas et al. 2010, surface EMG activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise (J Strength Cond Res 24(12):3404-3414)",

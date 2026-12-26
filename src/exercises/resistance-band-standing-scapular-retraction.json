@@ -11,14 +11,6 @@
       "Band straight-arm scapular retraction",
       "Standing band shoulder blade squeeze"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25206",
-      "title": "Resistance Band Standing Scapular Retraction",
-      "url": "https://gymvisual.com/videos/25206-resistance-band-standing-scapular-retraction-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Resistance Band Standing Scapular Retraction, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25206-resistance-band-standing-scapular-retraction-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

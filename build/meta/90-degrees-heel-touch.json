@@ -7,14 +7,6 @@
    "90-90 heel taps (both legs)",
    "Double-leg heel touch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "9306",
-   "title": "90 degrees Heel Touch",
-   "url": "https://gymvisual.com/videos/9306-90-degrees-heel-touch.html",
-   "listing": "Video (movement reference; page could not be read at authoring time, movement taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (lower abdominals)",
   "secondaryBodyParts": [
@@ -144,11 +136,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #9306, 90 degrees Heel Touch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/9306-90-degrees-heel-touch.html"
-   },
    {
     "id": "drysdale2004",
     "title": "Drysdale, Earl and Hertel 2004, surface EMG of the abdominal muscles during pelvic-tilt and abdominal-hollowing exercises (J Athl Train 39(1):32-36)",

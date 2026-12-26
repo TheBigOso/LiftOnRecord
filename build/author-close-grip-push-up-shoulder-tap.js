@@ -1,4 +1,4 @@
-// Close Grip Push-up Shoulder Tap (GymVisual #22387, page not readable; movement from the name and standard coaching): a
+// Close Grip Push-up Shoulder Tap: a
 // full close-grip push-up (high plank on the balls of the feet, hands under the chest, closer than shoulder width, elbows
 // tucked along the ribs), and at the top of each rep one hand lifts and taps the opposite shoulder while the body shifts a
 // little onto the other hand, then plants again; right hand after the first rep, left after the second. Push-up keys from
@@ -15,7 +15,7 @@ const ID = 'close-grip-push-up-shoulder-tap';
 const T = { hold: 0.3, down: 1.4, pause: 0.1, up: 1.0, D: 2.85 }, A = 1.4, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Close Grip Push-up Shoulder Tap', url: 'https://gymvisual.com/videos/22387-close-grip-push-up-shoulder-tap.html',
+  id: ID, name: 'Close Grip Push-up Shoulder Tap', url: '',
   aliases: ['Close-grip push-up with shoulder taps', 'Narrow push-up shoulder tap', 'Triceps push-up to shoulder tap'], laterality: 'Bilateral, alternating taps',
   bodyPart: 'Upper Arms', secondary: ['Chest', 'Shoulders', 'Core'],
   muscles: { target: ['triceps*', 'pec*', 'ant_deltoid*'], synergist: ['serratus*'], stabilizer: ['core', 'obliques*', 'rhomboids_midtrap*', 'glute_max*', 'quads*'] },

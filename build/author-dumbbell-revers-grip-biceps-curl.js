@@ -1,4 +1,4 @@
-// Dumbbell Revers grip Biceps Curl (GymVisual #1883; page not readable here, movement from the name and standard coaching):
+// Dumbbell Revers grip Biceps Curl:
 // standing, a dumbbell in each hand with an overhand (pronated) grip, palms facing back against the front of the thighs.
 // Both arms curl together, knuckles leading and elbows by the sides, to about 125 degrees; short pause, slow 2.4 s lower.
 // Bilateral. Built like author-dumbbell-biceps-curl.js (b3-curls standing) with the forearms pronated (pron channel about

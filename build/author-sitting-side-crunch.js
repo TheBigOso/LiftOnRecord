@@ -1,4 +1,4 @@
-// Sitting Side Crunch (GymVisual #13043; page not readable here, movement from the name and standard coaching): seated
+// Sitting Side Crunch: seated
 // on the mat, knees bent, feet flat, trunk leaned back about 30 degrees, fingertips behind the head with the elbows wide.
 // Draw the right knee up toward the chest while the trunk side-bends and turns to the right so the right elbow comes
 // down toward the knee; return the foot to the floor, then the left side. The pelvis stays on the mat; the supporting

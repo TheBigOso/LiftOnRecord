@@ -1,5 +1,5 @@
-// Cable Standing Alternating Diagonal Chest Press (VERSION 3) (GymVisual 24418; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching): standing facing away from two cable towers, feet
+// Cable Standing Alternating Diagonal Chest Press (VERSION 3):
+// standing facing away from two cable towers, feet
 // about hip width (planted leg contacts), knees soft, slight forward lean with the trunk braced. A D-handle in each hand on
 // its own cable from a LOW pulley behind and out to the side (tower_r on the right, tower_l on the left), pronated grip.
 // Both handles start beside the chest. The right arm presses on a diagonal, forward, upward and in toward the midline (a

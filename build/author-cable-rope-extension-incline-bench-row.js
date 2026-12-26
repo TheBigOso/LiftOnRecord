@@ -1,5 +1,5 @@
-// Cable Rope Extension Incline Bench Row (GymVisual #3094, movement reference only; the page could not be read, so the
-// movement is read from the name as a chest-supported rope row): an adjustable bench at 40 degrees faces a low pulley;
+// Cable Rope Extension Incline Bench Row:
+// an adjustable bench at 40 degrees faces a low pulley;
 // the athlete straddles the seat with the chest on the pad, chin just over the top, balls of the feet planted behind
 // (the body solve of the incline chest-supported row, b6-02 inclineChestBody). Both hands hold the rope ends with a
 // neutral grip (palms facing, rope pulled apart so the hands pass outside the pad, about 40 cm apart, kept constant), arms long, hanging forward and down toward the pulley in
@@ -18,7 +18,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-rope-extension-incline-bench-row';
 const meta = M.meta({
-  id: ID, name: 'Cable Rope Extension Incline Bench Row', url: 'https://gymvisual.com/animated-gifs/3094-cable-rope-extension-incline-bench-row.html',
+  id: ID, name: 'Cable Rope Extension Incline Bench Row', url: '',
   aliases: ['Chest-supported incline cable rope row', 'Incline bench rope row (low pulley)', 'Prone incline cable row with rope'], bodyPart: 'Back (middle back)', secondary: ['Latissimus dorsi', 'Rear deltoids', 'Biceps'], equipment: ['Cable machine (low pulley)', 'Rope attachment', 'Adjustable bench (incline)'],
   mechanics: 'Compound (shoulder extension, scapular retraction, elbow flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'lats_r', 'lats_l'], synergist: ['post_deltoid_r', 'post_deltoid_l', 'biceps_r', 'biceps_l'], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'spinal_extensors_r', 'spinal_extensors_l', 'core'], lengthened: ['rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'lats_r', 'lats_l'] },

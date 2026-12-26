@@ -1,4 +1,4 @@
-// Sumo Squat with Heel Raise (GymVisual #22995; page not readable here, movement from the name and standard coaching):
+// Sumo Squat with Heel Raise:
 // a wide stance (ankle centres about 54 cm apart) with the toes turned out 35 degrees, hands clasped in front of the
 // chest. Sink into the sumo squat with the trunk upright, then, staying low, raise both heels about 24 degrees onto the
 // balls of the feet, pause, lower the heels and stand up. The balls of the feet never move (each foot pivots about a
@@ -9,7 +9,7 @@ const H = require('./families/b7-33');
 const HP = require('./families/hips');
 
 const m = H.meta({
-  id: 'sumo-squat-with-heel-raise', name: 'Sumo Squat with Heel Raise', url: 'https://gymvisual.com/videos/22995-sumo-squat-with-heel-raise-male.html',
+  id: 'sumo-squat-with-heel-raise', name: 'Sumo Squat with Heel Raise', url: '',
   aliases: ['Plié squat with calf raise', 'Sumo squat calf raise', 'Wide squat heel lift'],
   bodyPart: 'Thighs (quadriceps, adductors)', secondary: ['Calves', 'Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Multiplanar', laterality: 'Bilateral, symmetric', side: 'bilateral',

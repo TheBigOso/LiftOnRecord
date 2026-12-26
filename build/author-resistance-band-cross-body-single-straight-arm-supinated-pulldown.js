@@ -1,5 +1,5 @@
-// Resistance Band Cross Body Single Straight Arm Supinated Pulldown (GymVisual 16147; movement reference only, page not
-// readable): standing tall facing a rack, feet about hip width (planted leg contacts), knees soft, left hand on the hip.
+// Resistance Band Cross Body Single Straight Arm Supinated Pulldown:
+// standing tall facing a rack, feet about hip width (planted leg contacts), knees soft, left hand on the hip.
 // The band is looped round the left rack upright high up, in front and to the left. The right hand holds it underhand
 // (supinated: palm turned up, away from the line of pull), the arm straight (elbow fixed at a soft 10 degrees) reaching
 // up and across the body toward the anchor. The straight arm sweeps diagonally down across the front of the body to

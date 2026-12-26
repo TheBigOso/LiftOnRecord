@@ -1,4 +1,4 @@
-// Ring Wide Pull-up (GymVisual #17572; page not readable here, movement from the name and standard coaching): gymnastic
+// Ring Wide Pull-up: gymnastic
 // rings hang from a high bar, anchored wide, so the overhand grip on the rings is well outside the shoulders. From a dead
 // hang (arms straight, shoulders up by the ears) set the shoulder blades down and pull until the chin rises above the
 // rings with the elbows driving down and out, hold briefly, lower under control. Legs hang with a slight knee bend.
@@ -12,7 +12,7 @@ const EQ = require('./families/equip');
 const G = require('./families/gear-bars');
 const F = require('./families/b7-17');
 const meta = F.meta({
-  id: 'ring-wide-pull-up', name: 'Ring Wide Pull-up', url: 'https://gymvisual.com/videos/17572-ring-wide-pull-up-male.html', refTitle: 'Ring Wide Pull-up',
+  id: 'ring-wide-pull-up', name: 'Ring Wide Pull-up', url: '', refTitle: 'Ring Wide Pull-up',
   aliases: ['Wide-grip ring pull-up', 'Ring pull-up, wide', 'Gymnastic ring wide pull-up'], bodyPart: 'Back (lats)', secondary: ['Biceps', 'Upper back', 'Core'], equipment: ['Gymnastic rings', 'High bar (anchor)'],
   mechanics: 'Compound (shoulder adduction and elbow flexion)', plane: 'Frontal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['lats*'], synergist: ['biceps*', 'rhomboids_midtrap*', 'post_deltoid*', 'forearm_flexors*', 'infraspinatus*'], stabilizer: ['core', 'obliques*', 'pec*', 'triceps*', 'serratus*', 'hip_flexors*'] },

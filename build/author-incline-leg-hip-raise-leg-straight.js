@@ -1,5 +1,5 @@
-// Incline Leg Hip Raise, legs straight (GymVisual #005063; page not readable here, movement from the name and standard
-// coaching): lying head-up on a 25-degree incline (gear pack decline_bench), hands gripping the roller behind the head
+// Incline Leg Hip Raise, legs straight:
+// lying head-up on a 25-degree incline (gear pack decline_bench), hands gripping the roller behind the head
 // (planted), legs straight and just off the board. Raise the straight legs to vertical, then curl the hips off the board
 // pushing the feet toward the ceiling; lower the hips, then the legs. Built by g3-benches.declineHeadUp. Bilateral.
 const G = require('./families/g3-benches');

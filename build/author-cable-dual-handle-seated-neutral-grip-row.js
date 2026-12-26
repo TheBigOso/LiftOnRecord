@@ -1,4 +1,4 @@
-// Cable Dual Handle Seated Neutral Grip Row (GymVisual 24132; movement reference only, page not readable): seated on a
+// Cable Dual Handle Seated Neutral Grip Row: seated on a
 // box facing a low pulley, feet braced on a box foot plate (knees bent about 25 degrees, planted leg contacts). Two
 // D-handles clipped to the one cable (one 'handle' prop per hand, both on the same pulley), neutral grip (palms facing
 // in). From a full reach (arms long, hands close together toward the pulley, shoulder blades forward, trunk about 12

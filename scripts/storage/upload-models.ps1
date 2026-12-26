@@ -3,8 +3,8 @@
   Uploads the top 250 exercise models (glb) to the exercise-models bucket in Supabase Storage (GYM-241).
 
 .DESCRIPTION
-  Run on Ryan's PC from a checkout of the gym repo. It reads gymbro/src/data/model-manifest.json (made by
-  gymbro/scripts/make-model-manifest.py), checks each exports/<slug>.glb against the manifest (size and SHA256),
+  Run on Ryan's PC from a checkout of the gym repo. It reads liftonrecord/src/data/model-manifest.json (made by
+  liftonrecord/scripts/make-model-manifest.py), checks each exports/<slug>.glb against the manifest (size and SHA256),
   uploads it to <project>/storage/v1/object/exercise-models/<path> with upsert, then checks the public address answers
   with the right size. Every step is written to a log file. Safe to run again: a model already in the bucket with the
   right size is skipped unless -Force is given.
@@ -49,7 +49,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # the progress bar makes Invoke-WebRequest very slow on Windows PowerShell
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-if (-not $ManifestPath) { $ManifestPath = Join-Path $RepoRoot 'gymbro\src\data\model-manifest.json' }
+if (-not $ManifestPath) { $ManifestPath = Join-Path $RepoRoot 'liftonrecord\src\data\model-manifest.json' }
 if (-not $ExportsDir) { $ExportsDir = Join-Path $RepoRoot 'exports' }
 if (-not $LogPath) {
   $logDir = Join-Path $RepoRoot 'scripts\storage\logs'
@@ -82,7 +82,7 @@ function Get-PublicSize([string]$Path) {
   }
 }
 
-if (-not (Test-Path $ManifestPath)) { throw "No manifest at $ManifestPath (run gymbro/scripts/make-model-manifest.py)." }
+if (-not (Test-Path $ManifestPath)) { throw "No manifest at $ManifestPath (run liftonrecord/scripts/make-model-manifest.py)." }
 $manifest = Get-Content -Raw -Path $ManifestPath | ConvertFrom-Json
 $bucket = $manifest.bucket
 $models = @($manifest.models)

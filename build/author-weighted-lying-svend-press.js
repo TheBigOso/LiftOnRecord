@@ -1,4 +1,4 @@
-// Weighted Lying Svend Press (GymVisual #19168, page not readable; movement from the name and standard coaching): lying on
+// Weighted Lying Svend Press: lying on
 // the back on the floor, knees bent and feet flat (planted leg contacts), one dumbbell held horizontally across the body and
 // squeezed between the flat palms over the lower chest (two-hand item: attach.with, as author-dumbbell-svend-press.js;
 // fingers up, elbows out). Squeezing hard, the dumbbell presses straight up until the arms are almost straight over the
@@ -15,7 +15,7 @@ const ID = 'weighted-lying-svend-press';
 const DB = require('./families/dumbbell');
 const M = require('./families/b5-misc');
 const meta = S.spec({
-  id: ID, name: 'Weighted Lying Svend Press', url: 'https://gymvisual.com/videos/19168-weighted-lying-svend-press-male.html', camera: 'side', difficulty: 'Beginner',
+  id: ID, name: 'Weighted Lying Svend Press', url: '', camera: 'side', difficulty: 'Beginner',
   aliases: ['Lying dumbbell squeeze press', 'Supine Svend press with dumbbell', 'Floor dumbbell squeeze press'], secondary: ['Shoulders', 'Upper Arms'], equipment: ['Dumbbell', 'Mat'],
   mechanics: 'Compound (isometric squeeze of the load between the palms with a vertical press)', planted: ['leg_r', 'leg_l'],
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'triceps*'], stabilizer: ['serratus*', 'core', 'forearm_flexors*'] },

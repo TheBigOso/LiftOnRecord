@@ -1,4 +1,4 @@
-// Cable Forearm Pronation (GymVisual #19962, movement reference only; the page could not be read): seated on the end of
+// Cable Forearm Pronation: seated on the end of
 // a flat bench, feet flat (planted leg contacts), leaning forward a little, the right forearm resting along the top of
 // the right thigh with the hand just past the knee. The right hand holds a D-handle on the cable from a low pulley beside
 // the right knee, so the cable pulls the hand into supination (palm up). From palm up, the forearm turns the palm down
@@ -15,7 +15,7 @@ const M = require('./families/b7-05');
 
 const ID = 'cable-forearm-pronation';
 const meta = M.meta({
-  id: ID, name: 'Cable Forearm Pronation', url: 'https://gymvisual.com/videos/19962-cable-forearm-pronation-male.html',
+  id: ID, name: 'Cable Forearm Pronation', url: '',
   aliases: ['Seated cable pronation', 'Cable forearm rotation, palm down', 'One-arm cable pronator curl'], bodyPart: 'Forearms (pronators)', secondary: ['Wrist flexors'], equipment: ['Cable machine (low pulley)', 'D-handle', 'Flat bench'],
   mechanics: 'Isolation (forearm pronation)', plane: 'Transverse', side: 'right', cam: 'front',
   muscles: { target: ['forearm_flexors_r'], synergist: [], stabilizer: ['forearm_extensors_r', 'biceps_r', 'triceps_r'], lengthened: ['biceps_r'] },

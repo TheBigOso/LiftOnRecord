@@ -1,5 +1,5 @@
-// EZ bar Incline Pronated Grip Front Raise (GymVisual #21221; page not readable here, movement from the name and standard
-// coaching): lying face down on an adjustable bench set to 45 degrees, chest on the pad with the chin just over the top,
+// EZ bar Incline Pronated Grip Front Raise:
+// lying face down on an adjustable bench set to 45 degrees, chest on the pad with the chin just over the top,
 // straddling the seat on the balls of the feet (gear-g3-bars proneIncline, as author-ez-barbell-anti-gravity-press.js).
 // Both hands hold an EZ curl bar overhand (pronated) on the outer cambers, 44 cm between the grip points, arms hanging
 // straight down from the shoulders. With the elbows nearly straight the arms rise forward in front of the head until they

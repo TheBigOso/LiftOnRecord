@@ -7,14 +7,6 @@
    "Power clean off blocks",
    "Power clean from blocks (knee height)"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "11619",
-   "title": "Barbell Power Clean from Blocks",
-   "url": "https://gymvisual.com/videos/11619-barbell-power-clean-from-blocks.html",
-   "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Full body (hips, thighs, upper back)",
   "secondaryBodyParts": [
@@ -207,11 +199,6 @@
    "biceps_l": "Keeps the arms long until the jump; works as the arms pull under."
   },
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #11619, Barbell Power Clean from Blocks, video (movement reference only)",
-    "url": "https://gymvisual.com/videos/11619-barbell-power-clean-from-blocks.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

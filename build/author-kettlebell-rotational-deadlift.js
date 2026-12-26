@@ -1,5 +1,5 @@
-// Kettlebell Rotational Deadlift (GymVisual #14939; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): feet a little wider than the hips, both feet planted, one kettlebell
+// Kettlebell Rotational Deadlift:
+// feet a little wider than the hips, both feet planted, one kettlebell
 // held by the handle in both hands, arms long. Hinge and bend the knees while turning the hips and ribs toward the right,
 // so the bell travels down to the floor in front of the right foot, light touch, then stand up and turn back to face forward,
 // squeezing the glutes at the top. A deadlift with a rotation (the hips and obliques control the turn). Right side
@@ -14,7 +14,7 @@ const EQ = require('./families/equip');
 const { makeFamily } = require('./families/lunge');
 
 const meta = D.mkMeta('dumbbell-deadlift', {
-  id: 'kettlebell-rotational-deadlift', name: 'Kettlebell Rotational Deadlift', url: 'https://gymvisual.com/videos/14939-kettlebell-rotational-deadlift-male.html',
+  id: 'kettlebell-rotational-deadlift', name: 'Kettlebell Rotational Deadlift', url: '',
   aliases: ['Kettlebell rotating deadlift', 'Kettlebell diagonal deadlift', 'Kettlebell deadlift with rotation'],
   exercise: { equipment: ['Kettlebell'], laterality: 'Unilateral direction (authored turning to the right; alternate sides)', authoredSide: 'right', difficulty: 'Intermediate', plane: 'Multiplanar', secondaryBodyParts: ['Waist (obliques)', 'Back', 'Thighs'],
     muscles: { target: ['glute_max_r', 'glute_max_l', 'hamstrings_r', 'hamstrings_l'], synergist: ['quads_r', 'quads_l', 'spinal_extensors_r', 'spinal_extensors_l', 'obliques_r', 'obliques_l', 'glute_med_r', 'glute_med_l'], stabilizer: ['core', 'adductors_r', 'adductors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'lats_r', 'lats_l'] } },

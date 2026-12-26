@@ -1,4 +1,4 @@
-// Band Behind Neck Shoulder Press (GymVisual 10721; movement reference only, page not readable): standing on the bands,
+// Band Behind Neck Shoulder Press: standing on the bands,
 // feet wider than hip width, knees soft (planted leg contacts); one band per hand under the ball of its own foot
 // (anchorJoint toe_r / toe_l). Wide grip: the hands start behind the head at about ear level, palms forward, elbows out to
 // the sides and under the hands, head tipped slightly forward; both arms press straight up to nearly straight over the

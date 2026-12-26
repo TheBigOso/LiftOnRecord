@@ -170,5 +170,5 @@ function gate(name, rep, { minClear = -0.5, maxJump = 4 } = {}) {
   if (rep.jump && rep.jump.v > maxJump) bad.push(`channel jump ${rep.jump.v} deg (${rep.jump.k} at ${rep.jump.t}s)`);
   if (bad.length) { console.error(`FAIL ${name}: ${bad.join('; ')}`); process.exitCode = 1; }
 }
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 module.exports = { qArr, fromShoulder, rackFrame, RACK, RACK_FRONT, rackArms, armSolve, chOf, RACK_PATHS, pressArm, mirrorArms, SUMO_OFFSET, sumoArms, HEEL_PT, footQ, heelPivot, heelContact, mirrorPose, scan, gate, holdPoints, NOTE };

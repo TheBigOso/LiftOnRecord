@@ -1,5 +1,5 @@
-// Cable One Arm Decline Chest Fly (GymVisual 21337; movement reference only, the page could not be read, so the movement
-// follows the name and standard coaching): lying head-down on a bench set at a 15-degree decline beside a low pulley
+// Cable One Arm Decline Chest Fly:
+// lying head-down on a bench set at a 15-degree decline beside a low pulley
 // (feet planted on the floor). The right hand holds a D-handle on the cable from the pulley near the floor beside the
 // bench at chest level; the left hand rests on the hip. From the hand over the lower chest the arm opens in a wide arc
 // with a fixed soft elbow bend until the upper arm is about level with the bench, pause, then hugs back up along the same

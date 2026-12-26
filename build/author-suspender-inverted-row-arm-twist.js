@@ -1,5 +1,5 @@
-// Suspender Inverted Row Arm Twist (GymVisual #16342; page not readable here, movement from the name and standard
-// coaching): two suspension straps hang from one anchor on a pull-up bar; the athlete leans back under it with the body
+// Suspender Inverted Row Arm Twist:
+// two suspension straps hang from one anchor on a pull-up bar; the athlete leans back under it with the body
 // straight from heels to head, heels planted, a handle in each hand with a neutral grip (palms facing, thumbs toward the
 // head), arms long. Row the chest up to the hands and twist the forearms on the way up so the palms turn to face the head
 // (underhand) at the top, elbows close to the sides; squeeze, then lower and turn back to neutral. The body turns about
@@ -12,7 +12,7 @@ const ID = 'suspender-inverted-row-arm-twist', ENV = (k, d) => +(process.env[k] 
 const unit = (v) => V.scale(v, 1 / V.len(v));
 
 const meta = F.rowMeta({
-  id: ID, name: 'Suspender Inverted Row Arm Twist', url: 'https://gymvisual.com/videos/16342-suspender-inverted-row-arm-twist-female.html', refTitle: 'Suspender Inverted Row Arm Twist',
+  id: ID, name: 'Suspender Inverted Row Arm Twist', url: '', refTitle: 'Suspender Inverted Row Arm Twist',
   aliases: ['Suspension row with twist', 'TRX row with supination', 'Suspension neutral-to-underhand row'], bodyPart: 'Back', secondary: ['Biceps', 'Rear shoulders', 'Forearms', 'Core'],
   equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
   muscles: { target: ['lats*', 'rhomboids_midtrap*'], synergist: ['biceps*', 'post_deltoid*', 'forearm_flexors*'], stabilizer: ['core', 'spinal_extensors*', 'glute_max*', 'hamstrings*', 'upper_traps*'] },

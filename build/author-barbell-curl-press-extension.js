@@ -1,5 +1,5 @@
-// Barbell Curl Press Extension (GymVisual #14937 "Barbell Curl Press Extension (male)"; page not readable here, movement from
-// the name and standard coaching): a standing arm complex with one underhand (supinated) grip about shoulder width (40 cm
+// Barbell Curl Press Extension:
+// a standing arm complex with one underhand (supinated) grip about shoulder width (40 cm
 // between the handle centres). From the bar hanging at the thighs: curl it to the shoulders with the elbows at the sides; press
 // it overhead (palms still facing back, bar path pushed just far enough forward to pass the face) to straight arms; keep the
 // upper arms beside the head and bend only the elbows to lower the bar behind the head (overhead triceps extension), extend

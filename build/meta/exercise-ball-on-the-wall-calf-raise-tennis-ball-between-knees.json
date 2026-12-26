@@ -7,14 +7,6 @@
    "Stability ball wall calf raise",
    "Calf raise with tennis ball between the knees"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "7016",
-   "title": "Exercise Ball on the Wall Calf Raise (tennis ball between knees)",
-   "url": "https://gymvisual.com/animated-gifs/7016-exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Calves (gastrocnemius)",
   "secondaryBodyParts": [
@@ -145,13 +137,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #7016, Exercise Ball on the Wall Calf Raise (tennis ball between knees), video (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/7016-exercise-ball-on-the-wall-calf-raise-tennis-ball-between-knees.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

@@ -1,4 +1,4 @@
-// Suspender Abduction Lunge (GymVisual #16270; page not readable here, movement from the name and standard coaching): a
+// Suspender Abduction Lunge: a
 // suspension side lunge. Facing a suspension anchor on a pull-up bar, a handle in each hand with long arms and the
 // straps taut, feet in a wide stance (about one leg length between the ankles), toes forward. Sit the hips back and over
 // to the right, bending the right knee to about 85 degrees while the left leg stays straight, then push back to the
@@ -14,7 +14,7 @@ const P = require('./families/b8-48');
 const ID = 'suspender-abduction-lunge', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Suspender Abduction Lunge', url: 'https://gymvisual.com/videos/16270-suspender-abduction-lunge-female.html', refTitle: 'Suspender Abduction Lunge',
+  id: ID, name: 'Suspender Abduction Lunge', url: '', refTitle: 'Suspender Abduction Lunge',
   aliases: ['Suspension side lunge', 'TRX lateral lunge', 'Suspension lateral lunge'], bodyPart: 'Thighs (adductors and quadriceps)', secondary: ['Glutes', 'Core'], equipment: ['Suspension trainer (straps with handles)', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (hip and knee, frontal plane)', plane: 'Frontal', side: 'right', laterality: 'Unilateral', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['quads_r', 'glute_max_r', 'adductors_r'], synergist: ['adductors_l', 'glute_med_r', 'hamstrings_r'], stabilizer: ['core', 'calves*', 'lats*', 'forearm_flexors*'] },

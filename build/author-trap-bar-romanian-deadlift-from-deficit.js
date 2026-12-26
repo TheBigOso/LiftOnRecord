@@ -1,5 +1,5 @@
-// Trap Bar Romanian Deadlift from Deficit (GymVisual #22160; page not readable here, movement from the name and standard
-// coaching): standing on a 10 cm platform inside a hex (trap) bar, feet about hip width (planted), neutral grip on the side
+// Trap Bar Romanian Deadlift from Deficit:
+// standing on a 10 cm platform inside a hex (trap) bar, feet about hip width (planted), neutral grip on the side
 // handles (62 cm between the handle centres), arms straight, soft knees. From standing tall, push the hips back with a flat
 // back and a little more knee bend (to about 28 degrees), letting the bar sink toward the level of the platform until the
 // trunk is close to level (the plates stay off the floor), then drive the hips

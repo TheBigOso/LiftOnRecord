@@ -7,14 +7,6 @@
    "Resistance band overhead throw",
    "Band overhand hit"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23065",
-   "title": "Resistance Band Overhead Hit",
-   "url": "https://gymvisual.com/videos/23065-resistance-band-overhead-hit-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual, Resistance Band Overhead Hit, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23065-resistance-band-overhead-hit-male.html"
-   },
    {
     "id": "andersen2010",
     "title": "Andersen, Andersen, Mortensen, Poulsen, Bjornlund and Zebis 2010, muscle activation and perceived loading during rehabilitation exercises: comparison of dumbbells and elastic resistance (Phys Ther 90(4):538-549)",

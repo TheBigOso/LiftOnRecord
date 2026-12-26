@@ -1,4 +1,4 @@
-// Kettlebell One Arm Thruster (GymVisual 21112, movement reference only): one kettlebell racked at the right shoulder (fist
+// Kettlebell One Arm Thruster: one kettlebell racked at the right shoulder (fist
 // in front of the shoulder, forearm vertical, elbow down and in, palm facing in), the free left arm out to the side for
 // balance. Front squat down until the hip crease is just below the knees, then one continuous drive up in which the leg
 // drive pops the bell off the shoulder and the arm presses it straight up to lockout overhead (palm forward-in); the bell
@@ -46,7 +46,7 @@ ex.keyframes = [{ t: 0, pose: 'stand' }, { t: 0.6, pose: 'stand' }, { t: 0.95, p
   { t: 2.12, pose: 'bottomSettle' }, { t: 2.2, pose: 'bottom' }, { t: 2.5, pose: 'rise50' }, { t: 2.75, pose: 'rise20' }, { t: 2.92, pose: 'p1' }, { t: 3.1, pose: 'p2' }, { t: 3.3, pose: 'lock' },
   { t: 3.7, pose: 'lockHold' }, { t: 4.1, pose: 'p2' }, { t: 4.45, pose: 'p1' }, { t: 4.8, pose: 'stand' }, { t: 6.0, pose: 'stand' }];
 ex.props = [X.kbProp('r')];
-ex.exercise.reference.note = X.NOTE;
+
 const rep = X.scan(ex, { planted: ['leg_r', 'leg_l'], kb: ['r'] });
 const Wt = L.fk(poses.stand, contacts), Wl = L.fk(poses.lock, contacts);
 const elev = (W) => V.angle(V.sub(W.elbow_r.p, W.shoulder_r.p), [0, -1, 0]);

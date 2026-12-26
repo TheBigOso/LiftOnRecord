@@ -7,14 +7,6 @@
    "Dumbbell raise and press complex",
    "Front raise press combo"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "23232",
-   "title": "Dumbbell Front Raise Shoulders Press Combo",
-   "url": "https://gymvisual.com/videos/23232-dumbbell-front-raise-shoulders-press-combo-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior and middle deltoid)",
   "secondaryBodyParts": [
@@ -162,11 +154,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #23232, Dumbbell Front Raise Shoulders Press Combo, video (movement reference)",
-    "url": "https://gymvisual.com/videos/23232-dumbbell-front-raise-shoulders-press-combo-male.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

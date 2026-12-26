@@ -1,4 +1,4 @@
-// Lying Around the World (GymVisual #9012; page not readable here, movement from the name and standard coaching): supine
+// Lying Around the World: supine
 // on a mat, palms planted by the hips (arm contacts). Both straight legs lift together and the feet draw a big circle:
 // up, out to the right, down, across to the left and back up (one circle), then the same circle the other way; the legs
 // lower to the mat. The legs stay together (the right hip abducts while the left adducts) and the pelvis stays still.

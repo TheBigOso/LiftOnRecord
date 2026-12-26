@@ -11,14 +11,6 @@
       "Wide knee push-up",
       "Kneeling wide-grip push-up"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22570",
-      "title": "Kneeling Wide Hand Push Up",
-      "url": "https://gymvisual.com/videos/22570-kneeling-wide-hand-push-up.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22570, Kneeling Wide Hand Push Up, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22570-kneeling-wide-hand-push-up.html"
-      },
       {
         "id": "kim2016",
         "title": "Kim, Kim and Ha 2016, effect of the push-up exercise at different palmar width on muscle activities (J Phys Ther Sci 28(2):446-449; PMC4792988)",

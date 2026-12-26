@@ -7,14 +7,6 @@
    "Weighted lateral squat walk",
    "Dumbbell side shuffle walk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17978",
-   "title": "Dumbbell Lateral Walk (male)",
-   "url": "https://gymvisual.com/videos/17978-dumbbell-lateral-walk-male.html",
-   "listing": "Video; the page could not be read here (blocked), so the movement follows the name and standard coaching (half squat, dumbbells at the sides, side steps).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (glutes) and thighs",
   "secondaryBodyParts": [
@@ -171,11 +163,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17978, Dumbbell Lateral Walk (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/17978-dumbbell-lateral-walk-male.html"
-   },
    {
     "id": "macadam2015",
     "title": "Macadam, Cronin & Contreras 2015, gluteal muscle activity in dynamic hip abduction and hip external rotation exercise: a systematic review (Int J Sports Phys Ther 10(5):573-591; PMC4595911)",

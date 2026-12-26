@@ -7,14 +7,6 @@
    "One-arm side triceps push-up",
    "Lying side triceps extension push-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17110",
-   "title": "Side Lying Single Arm Triceps Push-up",
-   "url": "https://gymvisual.com/videos/17110-side-lying-single-arm-triceps-push-up-male.html",
-   "listing": "Video page, movement reference only (gymvisual.com could not be read from the authoring environment; the movement is taken from the exercise name and standard coaching practice).",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Upper arms (triceps)",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17110, Side Lying Single Arm Triceps Push-up, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17110-side-lying-single-arm-triceps-push-up-male.html"
-   },
    {
     "id": "boehler2011",
     "title": "Boehler 2011, electromyographic analysis of the triceps brachii muscle during a variety of triceps exercises (MS thesis, University of Wisconsin-La Crosse, ACE-sponsored; 15 women, 8 exercises at 70% 1RM)",

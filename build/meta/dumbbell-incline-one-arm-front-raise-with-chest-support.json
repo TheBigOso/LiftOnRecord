@@ -6,14 +6,6 @@
    "Chest-supported single-arm front raise",
    "Prone incline one-arm front raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10138",
-   "title": "Dumbbell Incline One Arm Front Raise with Chest Support",
-   "url": "https://gymvisual.com/animated-gifs/10138-dumbbell-incline-one-arm-front-raise-with-chest-support.html",
-   "listing": "Animated GIF (title and number from the catalog link; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (anterior deltoid)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10138, Dumbbell Incline One Arm Front Raise with Chest Support (movement reference only)",
-    "url": "https://gymvisual.com/animated-gifs/10138-dumbbell-incline-one-arm-front-raise-with-chest-support.html"
-   },
    {
     "id": "coratella2020",
     "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

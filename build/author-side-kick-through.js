@@ -1,4 +1,4 @@
-// Side Kick Through (GymVisual #15867; page not readable here, movement from the name and standard coaching): the animal
+// Side Kick Through: the animal
 // flow kick-through. From the beast (hands under the shoulders, knees under the hips hovering a few cm off the mat, on the
 // balls of the feet), the left hand lifts, the hips turn to the left and the right leg threads under the body and kicks
 // straight out to the left side (heel just off the mat), the body now supported on the right hand and the left foot with

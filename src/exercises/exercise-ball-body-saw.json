@@ -10,14 +10,6 @@
       "Stability ball body saw",
       "Swiss ball forearm plank saw"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "14471",
-      "title": "Exercise Ball Body Saw",
-      "url": "https://gymvisual.com/videos/14471-exercise-ball-body-saw.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (core)",
     "secondaryBodyParts": [
@@ -158,11 +150,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #14471, Exercise Ball Body Saw, video (movement reference)",
-        "url": "https://gymvisual.com/videos/14471-exercise-ball-body-saw.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

@@ -1,4 +1,4 @@
-// High Plank Hip Tap (GymVisual #18782; page not readable here, movement from the name and standard coaching): high
+// High Plank Hip Tap: high
 // plank on the balls of the feet (feet a little wider than hip width), hands under the shoulders, body in one line. The
 // body shifts slightly onto the left hand, the right hand reaches back along the side and touches the outside of the right
 // hip, then plants again; then the left hand taps the left hip (exact mirror). Hips stay level. Built on b8-27 plankTaps

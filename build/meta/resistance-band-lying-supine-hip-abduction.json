@@ -7,14 +7,6 @@
    "Lying banded leg slides apart",
    "Mini-band supine hip abduction"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22169",
-   "title": "Resistance Band Lying Supine Hip Abduction",
-   "url": "https://gymvisual.com/videos/22169-resistance-band-lying-supine-hip-abduction-female.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -148,11 +140,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22169, Resistance Band Lying Supine Hip Abduction, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22169-resistance-band-lying-supine-hip-abduction-female.html"
-   },
    {
     "id": "selkowitz2013",
     "title": "Selkowitz, Beneck & Powers 2013, which exercises target the gluteal muscles while minimizing activation of the tensor fascia lata? Fine-wire EMG of 11 exercises (J Orthop Sports Phys Ther 43(2):54-64)",

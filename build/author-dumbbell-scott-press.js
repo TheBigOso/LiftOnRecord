@@ -1,4 +1,4 @@
-// Dumbbell Scott Press (GymVisual #5329; page not readable here, movement from the name and standard coaching): seated
+// Dumbbell Scott Press: seated
 // on the adjustable bench with the back pad upright (85 degrees), back and buttocks on the pad, feet flat (planted leg
 // contacts). The dumbbells start beside the shoulders with the elbows out in the frontal plane (a little behind the
 // usual scapular-plane press), forearms vertical, palms forward; press up and in along an arc until the inner ends of

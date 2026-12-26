@@ -1,4 +1,4 @@
-// Lying Scissors Cross (GymVisual #15532; page not readable here, movement from the name and standard coaching): supine
+// Lying Scissors Cross: supine
 // on a mat, palms planted by the hips (arm contacts). Both straight legs lift a little off the mat, open out to the sides,
 // then cross at the shins, the right leg passing over the left; open again, then the left crosses over the right, and so
 // on (horizontal scissors). The upper leg of each cross rides a little higher so the legs pass without touching. The

@@ -1,5 +1,5 @@
-// Standing Leg Abduction Chair Supported (GymVisual #25751; page not readable here, movement from the name and standard
-// coaching): standing tall behind a chair, both hands on top of the backrest (planted hand contacts), weight on the left
+// Standing Leg Abduction Chair Supported:
+// standing tall behind a chair, both hands on top of the backrest (planted hand contacts), weight on the left
 // leg (planted). Lift the straight right leg out to the side (hip abduction, toes pointing forward) to about 30 degrees
 // without tipping the trunk, pause, lower slowly. Authored on the right (the player mirrors).
 const L = require('./lib');
@@ -7,7 +7,7 @@ const G = require('./families/gear-g3attach');
 const C = require('./families/b7-20');
 
 const m = C.meta({
-  id: 'standing-leg-abduction-chair-supported', name: 'Standing Leg Abduction Chair Supported', url: 'https://gymvisual.com/videos/25751-standing-leg-abduction-chair-supported-male.html',
+  id: 'standing-leg-abduction-chair-supported', name: 'Standing Leg Abduction Chair Supported', url: '',
   aliases: ['Standing side leg raise holding a chair', 'Chair-supported hip abduction'], bodyPart: 'Hips (gluteus medius)', secondary: ['Hips (gluteus minimus)', 'Core'], equipment: ['Chair'],
   mechanics: 'Isolation (hip abduction)', plane: 'Frontal', side: 'right', cam: 'front', difficulty: 'Beginner',
   muscles: { target: ['glute_med_r'], synergist: ['glute_max_r'], stabilizer: ['glute_med_l', 'quads_l', 'core', 'obliques_r', 'obliques_l'], lengthened: ['adductors_r'] },

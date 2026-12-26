@@ -11,14 +11,6 @@
       "Two-hand dumbbell wrist rotation",
       "Dumbbell steering-wheel twist"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "17299",
-      "title": "Dumbbell Standing Hands Torsion (male)",
-      "url": "https://gymvisual.com/videos/17299-dumbbell-standing-hands-torsion-male.html",
-      "listing": "Video; the page could not be read here (blocked). The movement follows the name and a written description of the same catalog exercise: one dumbbell upright in both hands in front of the body, rotated through the forearms and wrists with the elbows by the ribs.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Forearms",
     "secondaryBodyParts": [
@@ -148,11 +140,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #17299, Dumbbell Standing Hands Torsion (male), video (movement reference)",
-        "url": "https://gymvisual.com/videos/17299-dumbbell-standing-hands-torsion-male.html"
-      },
       {
         "id": "ryu1991",
         "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

@@ -9,14 +9,6 @@
     "aliases": [
       "Seated barbell shrug"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16187",
-      "title": "Barbell Seated Shrug (male)",
-      "url": "https://gymvisual.com/videos/16187-barbell-seated-shrug.html",
-      "listing": "Video (The GymVisual page could not be read from this environment (proxy refused the host), so the title and product number come from the listing URL and the movement follows the exercise name and standard coaching.)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Back",
     "secondaryBodyParts": [
@@ -148,13 +140,7 @@
         "sources": []
       }
     ],
-    "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16187, Barbell Seated Shrug, video (movement reference only)",
-        "url": "https://gymvisual.com/videos/16187-barbell-seated-shrug.html"
-      }
-    ],
+    "sources": [],
     "safety": {
       "cautions": [
         "Neck pain: smaller range and lighter bar.",

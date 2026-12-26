@@ -1,5 +1,5 @@
-// Standing Alternating Knee Drive Chair Supported (GymVisual #25741; page not readable here, movement from the name and
-// standard coaching): standing tall beside a sturdy chair, left hand resting on top of its backrest, right hand on the
+// Standing Alternating Knee Drive Chair Supported:
+// standing tall beside a sturdy chair, left hand resting on top of its backrest, right hand on the
 // hip. Drive the right knee up to about hip height, lower it, then drive the left knee up: alternating knee drives, the
 // trunk tall. Both legs in one loop (the chair stays on the left; the player's mirror puts it on the right).
 const L = require('./lib');
@@ -10,7 +10,7 @@ const F = require('./families/b7-21');
 
 const ID = 'standing-alternating-knee-drive-chair-supported';
 const meta = G.meta({
-  id: ID, name: 'Standing Alternating Knee Drive Chair Supported', url: 'https://gymvisual.com/videos/25741-standing-alternating-knee-drive-chair-supported-male.html',
+  id: ID, name: 'Standing Alternating Knee Drive Chair Supported', url: '',
   aliases: ['Chair-supported alternating knee raise', 'Standing march holding a chair', 'Supported high-knee march'], bodyPart: 'Thighs (hip flexors)', secondary: ['Glutes (stance leg)', 'Core'], equipment: ['Chair (support)'],
   mechanics: 'Isolation (hip flexion)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: { target: G.both('hip_flexors'), synergist: [...G.both('quads'), 'core'], stabilizer: G.both('glute_med', 'glute_max', 'calves'), lengthened: [] },

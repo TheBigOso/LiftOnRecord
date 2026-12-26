@@ -1,5 +1,5 @@
-// Barbell Front Step Up (GymVisual #8915; movement reference only, the page could not be read here, so the movement follows
-// the name and standard coaching): a step-up onto a box of about knee height with the barbell in the front rack (across the
+// Barbell Front Step Up:
+// a step-up onto a box of about knee height with the barbell in the front rack (across the
 // front delts, in the fingers, elbows up). Place the whole right foot on the box, drive through it to stand tall on the box,
 // step the left foot down behind under control, then the right. Authored right leg leading. Built from the step-up author
 // (planted feet, rolling back foot, box) with the b5-extra front-rack arms solved once relative to the upper trunk.
@@ -7,7 +7,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('step-up', {
-  id: 'barbell-front-step-up', name: 'Barbell Front Step Up', url: 'https://gymvisual.com/animated-gifs/8915-barbell-front-step-up.html',
+  id: 'barbell-front-step-up', name: 'Barbell Front Step Up', url: '',
   aliases: ['Barbell front rack step-up', 'Front-loaded barbell step-up', 'Front squat grip step-up'],
   exercise: { equipment: ['Barbell', 'Box (about 40 cm)', 'Squat rack (to unrack the bar)'], difficulty: 'Intermediate',
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'ant_deltoid_r', 'ant_deltoid_l'] } },

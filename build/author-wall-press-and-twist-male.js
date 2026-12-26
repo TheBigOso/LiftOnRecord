@@ -1,5 +1,5 @@
-// Wall Press and Twist (Male) (GymVisual #14067, movement reference only; page not readable here, movement from the name
-// and standard coaching): a wall push-up with a rotation. Stand facing a wall, hands on it at shoulder height, feet back,
+// Wall Press and Twist (Male):
+// a wall push-up with a rotation. Stand facing a wall, hands on it at shoulder height, feet back,
 // body leaning in one line. Do a wall push-up; at the top take the right hand off the wall and turn the chest to the right,
 // opening the right arm out and up to the side (a T at the wall) while the left hand stays planted; turn back, replace
 // the hand, push-up again and open to the left. Feet planted. Built from author-push-up-wall.js (b8-24 wallKit); the
@@ -8,7 +8,7 @@ const K = require('./families/b8-24');
 const { L, V, r1, clone, both } = K;
 const ID = 'wall-press-and-twist-male';
 const meta = K.meta({
-  id: ID, name: 'Wall Press and Twist (Male)', url: 'https://gymvisual.com/videos/14067-wall-press-and-twist-male.html', refTitle: 'Wall Press and Twist (Male)',
+  id: ID, name: 'Wall Press and Twist (Male)', url: '', refTitle: 'Wall Press and Twist (Male)',
   aliases: ['Wall push-up with rotation', 'Wall T push-up', 'Wall press and open'], bodyPart: 'Waist (obliques)', secondary: ['Chest (pectorals)', 'Upper arms (triceps)', 'Shoulders'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (incline push-up with trunk rotation)', plane: 'Transverse', side: 'bilateral', laterality: 'Bilateral, alternating', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -40, pitch: 12, label: '3/4' } },
   muscles: { target: ['core', ...both('obliques')], synergist: both('pec', 'triceps', 'ant_deltoid'), stabilizer: both('serratus', 'post_deltoid', 'rhomboids_midtrap', 'glute_med') },

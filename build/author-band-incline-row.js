@@ -1,4 +1,4 @@
-// Band Incline Row (GymVisual, Band Incline Row; movement reference only): adjustable bench at 40 degrees. Straddle the
+// Band Incline Row: adjustable bench at 40 degrees. Straddle the
 // seat, chest on the pad with the chin just over the top, legs either side of the seat with the balls of the feet planted
 // on the floor behind. A band is looped low round the upright of a power rack standing in front of the bench, and the
 // hands hold the two strands (neutral grip), arms hanging straight outside the pad. Row both hands to the lower ribs,
@@ -68,7 +68,7 @@ const RK = BP.rackAnchor({ x: AX, y: AY }), ANCHOR = RK.anchor;
 const props = [bench.prop, RK.rack, RK.band];
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 // body vs bench (B.sweep, no held items), strands vs body (BP.scan) and vs the bench boxes
 const rep = B.sweep(ex, { fixed: ['pelvis', 'ankle_r', 'ankle_l'], boxes, bodySkip: ['chest', 'pecs_r', 'pecs_l', 'ribcage', 'abdomen'] });
 let strandBox = { d: 1e9 };

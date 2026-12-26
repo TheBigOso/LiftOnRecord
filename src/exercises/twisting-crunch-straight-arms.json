@@ -11,14 +11,6 @@
       "Twisting crunch with arm reach",
       "Oblique reach crunch (alternating)"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "7982",
-      "title": "Twisting Crunch (Straight Arms)",
-      "url": "https://gymvisual.com/videos/7982-twisting-crunch-straight-arms-male.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, obliques)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Twisting Crunch (Straight Arms), video (movement reference)",
-        "url": "https://gymvisual.com/videos/7982-twisting-crunch-straight-arms-male.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

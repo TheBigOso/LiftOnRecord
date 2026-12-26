@@ -1,4 +1,4 @@
-// Side Plank Clamshell (GymVisual #984912): kneeling side plank on the right forearm, authored on the right side (the player
+// Side Plank Clamshell: kneeling side plank on the right forearm, authored on the right side (the player
 // mirrors). Lying on the right side (head toward -X, chest facing +Z), right elbow under the shoulder with the forearm
 // pointing forward, hips flexed about 30 degrees and knees about 90 degrees, feet stacked behind. From the hips resting on
 // the mat, the hips lift into a straight shoulder-hip-knee line pivoting on the right forearm and the right knee; with the

@@ -1,4 +1,4 @@
-// Dumbbell Overhead Side Lunge (GymVisual #3663; page not readable here, movement from the name and standard coaching):
+// Dumbbell Overhead Side Lunge:
 // stand tall with one dumbbell locked out overhead in the right hand (palm in, arm vertical in the world whatever the trunk
 // does; b4-squats2 pressArm as in the dumbbell overhead lunge), left hand on the hip; take a wide step out to the right, sit the hips back
 // over the right foot (right knee about 85 degrees, left leg straight, both heels down), then push back to the middle.
@@ -12,7 +12,7 @@ const K = require('./families/b4-squats2');
 const G = require('./families/b6-03');
 const X = require('./families/b8-47');
 const meta = X.derive({
-  base: 'side-lunge', id: 'dumbbell-overhead-side-lunge', name: 'Dumbbell Overhead Side Lunge', url: 'https://gymvisual.com/animated-gifs/3663-dumbbell-overhead-side-lunge.html',
+  base: 'side-lunge', id: 'dumbbell-overhead-side-lunge', name: 'Dumbbell Overhead Side Lunge', url: '',
   aliases: ['Single-arm overhead lateral lunge', 'Dumbbell overhead lateral lunge', 'Waiter side lunge', 'One-arm overhead side lunge'], equipment: ['Dumbbell (one)'], difficulty: 'Intermediate',
   secondaryBodyParts: ['Shoulders (overhead hold)', 'Core'],
   muscles: { stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'calves_r', 'calves_l', 'lat_deltoid_r', 'ant_deltoid_r', 'triceps_r', 'upper_traps_r', 'serratus_r', 'obliques_l'] },
@@ -83,7 +83,7 @@ set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('T
 const armV = (W) => L.V.angle(L.V.sub(W.wrist_r.p, W.shoulder_r.p), [0, 1, 0]);
 set('Overhead arm', 'setup', `Wrist ${r1(armV(Ws))}° from vertical over the shoulder, elbow ≈${Math.round(poses.stand.ch.elbow_r.flex)}°`); set('Overhead arm', 'peak', `≈${r1(armV(Wb))}° from vertical at the bottom (the arm stays vertical in the world)`);
 set('Tempo', 'peak', 'Step out 0.6 s, 1.2 s down, 0.3 s pause, 0.85 s up, step in 0.65 s');
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 console.log(`Dumbbell Overhead Side Lunge: clear ${JSON.stringify(rep2.clear)} dbFloor ${rep2.dbFloor} jump ${JSON.stringify(rep2.jump)} armErr ${r1(armErr)} wide ${JSON.stringify(wideTop.root)} bottom ${JSON.stringify(bottom.root)} wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}  hipL ${JSON.stringify(poses.bottom.ch.hip_l)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }
 K.gate('dumbbell-overhead-side-lunge', rep2, { maxJump: 6 });

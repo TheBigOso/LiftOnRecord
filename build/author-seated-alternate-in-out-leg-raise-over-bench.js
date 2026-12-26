@@ -1,5 +1,5 @@
-// Seated Alternate In Out Leg Raise over Bench (GymVisual #18505; page not readable here, movement from the name and
-// standard coaching): sitting across the end of a flat bench, leaning back about 20 degrees, hands gripping the edges of
+// Seated Alternate In Out Leg Raise over Bench:
+// sitting across the end of a flat bench, leaning back about 20 degrees, hands gripping the edges of
 // the pad behind the hips, both legs held out long with the heels off the floor. Pull the right knee in toward the chest
 // while the left leg stays out, push it back out; then the left knee. The feet never touch down. Hands planted on the
 // bench (arm contacts); the pelvis is still and the legs are channel-driven (b7-22-chair seated, handsOnSeat, loop with

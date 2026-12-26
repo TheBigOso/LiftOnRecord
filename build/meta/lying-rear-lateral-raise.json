@@ -7,14 +7,6 @@
    "Incline prone rear lateral raise",
    "Prone dumbbell reverse fly"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "14677",
-   "title": "Lying Rear Lateral Raise",
-   "url": "https://gymvisual.com/videos/14677-lying-rear-lateral-raise.html",
-   "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Shoulders (posterior deltoid)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #14677, Lying Rear Lateral Raise, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/14677-lying-rear-lateral-raise.html"
-   },
    {
     "id": "schoenfeld2013",
     "title": "Schoenfeld et al. 2013, effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise (J Strength Cond Res 27(10):2644-2649)",

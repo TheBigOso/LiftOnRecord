@@ -11,14 +11,6 @@
       "Alternating one-arm triceps pushdown",
       "Cable alternating triceps pressdown"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "13756",
-      "title": "Cable Alternate Triceps Extension",
-      "url": "https://gymvisual.com/videos/13756-cable-alternate-triceps-extension.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment, so the movement was taken from the exercise name and standard coaching: alternating one-arm pushdowns with a D-handle in each hand)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper Arms",
     "secondaryBodyParts": [
@@ -173,11 +165,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Cable Alternate Triceps Extension, video (movement reference)",
-        "url": "https://gymvisual.com/videos/13756-cable-alternate-triceps-extension.html"
-      },
       {
         "id": "kholinne2018",
         "title": "The different role of each head of the triceps brachii muscle in elbow extension (Acta Orthop Traumatol Turc 2018;52(3):201-205; PubMed 29503079; EMG plus OpenSim at 0-180 degrees of shoulder elevation)",

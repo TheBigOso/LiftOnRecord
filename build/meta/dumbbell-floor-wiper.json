@@ -7,14 +7,6 @@
    "Dumbbell windshield wiper (arms locked out)",
    "Lying dumbbell floor wiper"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10918",
-   "title": "Dumbbell Floor Wiper",
-   "url": "https://gymvisual.com/animated-gifs/10918-dumbbell-floor-wiper.html",
-   "listing": "Animated GIF (movement reference only; the page could not be read from the authoring environment (the proxy refuses gymvisual.com), so the movement follows the exercise name and standard coaching; authored lying on the back with one dumbbell held by its ends on straight arms over the chest (the floor wiper usually done with a barbell pressed up), straight legs pointing up and sweeping side to side by rolling the pelvis while the upper back stays flat)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -139,11 +131,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10918, Dumbbell Floor Wiper, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/10918-dumbbell-floor-wiper.html"
-   },
    {
     "id": "konrad2001",
     "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

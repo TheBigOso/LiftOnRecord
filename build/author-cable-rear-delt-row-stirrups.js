@@ -1,4 +1,4 @@
-// Cable Rear Delt Row (stirrups) (GymVisual animated GIF 1695; movement reference only, the page could not be read):
+// Cable Rear Delt Row (stirrups):
 // standing tall facing a cable tower with the pulley at about shoulder height, feet hip width (planted leg contacts),
 // knees soft. Two stirrup (D-) handles are clipped to the one cable, one in each hand, palms down. From the arms reaching
 // forward toward the pulley (shoulder blades forward), the handles are rowed back with the elbows high and wide (upper
@@ -12,7 +12,7 @@ const B = require('./families/b5-cablepull');
 const K = require('./families/b7-06');
 const ID = 'cable-rear-delt-row-stirrups';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Rear Delt Row (stirrups)', url: 'https://gymvisual.com/animated-gifs/1695-cable-rear-delt-row-stirrups.html',
+  id: ID, name: 'Cable Rear Delt Row (stirrups)', url: '',
   aliases: ['Cable rear delt row with two handles', 'Standing cable high row to the shoulders', 'Wide-elbow cable row (stirrups)'],
   bodyPart: 'Shoulders (posterior deltoid)', secondary: ['Upper back (rhomboids, middle trapezius)'], equipment: ['Cable machine (pulley at shoulder height)', 'Two stirrup (D-) handles'],
   difficulty: 'Beginner', mechanics: 'Compound (pull)', plane: 'Transverse',

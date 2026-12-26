@@ -1,4 +1,4 @@
-// Push-Up Jack (GymVisual #11254, page not readable; movement from the name and standard coaching): from a high plank with
+// Push-Up Jack: from a high plank with
 // the feet together, hop the feet out wide (a jumping-jack with the legs) as you start the push-up, lower the chest toward
 // the floor and press up with the feet wide, then hop the feet back together at the top. Bilateral. Palms planted all
 // through (arm contacts); feet planted on the balls (leg contacts) except in the two short hops, where the legs go FK
@@ -15,7 +15,7 @@ const ID = 'push-up-jack';
 const T = { hold: 0.75, down: 1.3, pause: 0.15, up: 1.0, D: 3.6 };
 const t3 = T.hold + T.down + T.pause + T.up;
 const meta = F8.pushSpec({
-  id: ID, name: 'Push-Up Jack', url: 'https://gymvisual.com/videos/11254-push-up-jack.html', camera: 'threeQuarter',
+  id: ID, name: 'Push-Up Jack', url: '', camera: 'threeQuarter',
   aliases: ['Jumping jack push-up', 'Push-up with feet jack', 'Plank jack push-up'], secondary: ['Upper Arms', 'Shoulders', 'Hips (abductors)'],
   muscles: { target: ['pec*', 'triceps*', 'ant_deltoid*'], synergist: ['serratus*', 'glute_med*', 'core'], stabilizer: ['obliques*', 'rhomboids_midtrap*', 'glute_max*', 'quads*', 'adductors*', 'calves*'] },
   notes: { pec: 'Main mover: presses the body away from the floor.', triceps: 'Straightens the elbows.', ant_deltoid: 'Flexes the shoulders in the press.', serratus: 'Holds the shoulder blades on the ribs.', glute_med: 'Hops the legs out wide.', adductors: 'Bring the legs back together.', core: 'Keeps the body in one line while the feet hop.', obliques: 'Resist the trunk twisting.', rhomboids_midtrap: 'Control the shoulder blades as the body lowers.', glute_max: 'Keeps the hips from sagging.', quads: 'Keep the legs straight.', calves: 'Spring the feet off the floor.' },

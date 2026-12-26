@@ -1,5 +1,5 @@
-// Standing Plate Presses (GymVisual #2672, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching): the shoulder version of the plate press. Standing tall, feet hip width (planted), a
+// Standing Plate Presses:
+// the shoulder version of the plate press. Standing tall, feet hip width (planted), a
 // weight plate held flat-on in front of the chest with the hands on the rim at 3 and 9 o'clock. Press the plate up past
 // the face to straight arms overhead (the plate just in front of the head), pause, and lower it back to the chest. The
 // chest version presses straight forward (standing-plate-press). Bilateral. Built on b7-16 standBody; both arms solved
@@ -9,7 +9,7 @@ const F = require('./families/b8-51');
 const { H33, B7, L, r1 } = F;
 const ID = 'standing-plate-presses';
 const m = F.meta({
-  id: ID, name: 'Standing Plate Presses', url: 'https://gymvisual.com/animated-gifs/2672-standing-plate-presses.html',
+  id: ID, name: 'Standing Plate Presses', url: '',
   aliases: ['Standing plate overhead press', 'Plate shoulder press (standing)', 'Overhead plate press'],
   bodyPart: 'Shoulders', secondary: ['Upper Arms', 'Upper back', 'Core'], equipment: ['Weight plate'], difficulty: 'Beginner',
   mechanics: 'Compound (shoulder flexion and elbow extension)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

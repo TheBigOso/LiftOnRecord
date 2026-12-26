@@ -5,7 +5,7 @@ const STOP = 'Stop if sharp pain, numbness, tingling or giving-way occurs.';
 spec({
   id: 'barbell-standing-close-grip-curl', model: 'barbell-standing-wide-grip-biceps-curl', name: 'Barbell Standing Close Grip Curl',
   aliases: ['Close-grip barbell curl', 'Narrow-grip barbell curl', 'Standing close-grip biceps curl'],
-  url: 'https://gymvisual.com/videos/5003-barbell-standing-close-grip-curl.html', bodyPart: 'Biceps',
+  url: '', bodyPart: 'Biceps',
   rx: { load: 'Barbell load is user-chosen: about what you curl with a shoulder-width grip or a little less; no swing, about 2 reps in reserve.' },
   cues: ['Stand tall, underhand grip with the hands about a fist width inside the shoulders, bar resting on the thighs, elbows at the sides.', 'Curl the bar up in an arc, elbows pinned to the sides.', 'Squeeze the biceps at the top without letting the elbows drift forward.', 'Lower slowly to straight arms.', 'Arms long, stay tall, start the next rep without a swing.'],
   labels: ['Bar on the thighs, close grip'],
@@ -18,7 +18,7 @@ spec({
 spec({
   id: 'ez-barbell-reverse-grip-curl', model: 'ez-barbell-curl', name: 'EZ Barbell Reverse Grip Curl',
   aliases: ['EZ bar reverse curl', 'Overhand EZ bar curl', 'Pronated EZ curl'],
-  url: 'https://gymvisual.com/videos/5279-ez-barbell-reverse-grip-curl.html', bodyPart: 'Forearms', secondaryBodyParts: ['Upper arms (biceps)'],
+  url: '', bodyPart: 'Forearms', secondaryBodyParts: ['Upper arms (biceps)'],
   muscles: { target: ['forearm_extensors*', 'biceps*'], synergist: [], stabilizer: ['forearm_flexors*', 'ant_deltoid*', 'upper_traps*', 'core'] },
   notes: { forearm_extensors: 'Hold the wrists straight against the overhand bar; the brachioradialis does much of the elbow bending in a reverse curl (Marcolin 2018).', biceps: 'Helps bend the elbows, less than in an underhand curl because the forearms are turned down.', forearm_flexors: 'Grip the bar.', ant_deltoid: 'Holds the upper arms still at the sides.', upper_traps: 'Steady the shoulders; do not shrug.', core: 'Keeps the trunk still, no swing.' },
   rx: { load: 'Barbell load is user-chosen: clearly lighter than an underhand EZ curl; no swing, about 2 reps in reserve.' },
@@ -33,7 +33,7 @@ spec({
 spec({
   id: 'ez-barbell-close-grip-preacher-curl', model: 'barbell-preacher-curl', name: 'EZ Barbell Close Grip Preacher Curl',
   aliases: ['Close-grip EZ bar preacher curl', 'EZ preacher curl, inner grip', 'Narrow-grip EZ preacher curl'],
-  url: 'https://gymvisual.com/videos/4354-ez-barbell-close-grip-preacher-curl.html', equipment: ['EZ curl bar', 'Preacher bench'],
+  url: '', equipment: ['EZ curl bar', 'Preacher bench'],
   cues: ['Set the seat so the armpits rest on the top of the pad; sit tall, chest against the pad, feet flat. Underhand grip on the inner bends of the EZ bar, the backs of the upper arms flat on the pad, arms nearly straight.', 'Breathe out and curl the bar up; the elbows and upper arms stay on the pad.', 'Squeeze with the forearms about vertical; do not let the shoulders roll forward or lift off the pad.', 'Breathe in and lower slowly, 2-3 s, until the arms are nearly straight; keep control at the bottom.', 'Arms nearly straight, not locked or hanging off the pad; repeat.'],
   notes: { biceps: 'Main mover: bends the elbows with the upper arms fixed on the pad; the close grip is often felt more in the long (outer) head.' },
   kin: [['Forearm rotation (wrist pron channel, 0 = palm up/forward, 90 = thumb up)', 'Palms up, turned a little toward neutral by the EZ bend (clinical opinion)']],
@@ -43,7 +43,7 @@ spec({
 spec({
   id: 'ez-barbell-seated-curls', model: 'ez-barbell-curl', name: 'EZ Barbell Seated Curls',
   aliases: ['Seated EZ bar curl', 'Seated EZ curl', 'EZ bar curl on a bench'],
-  url: 'https://gymvisual.com/videos/2961-ez-barbell-seated-curls.html', equipment: ['EZ curl bar', 'Flat bench'],
+  url: '', equipment: ['EZ curl bar', 'Flat bench'],
   cues: ['Sit tall on the end of a bench, feet flat; underhand grip on the outer bends of the EZ bar, bar just above the thighs, elbows at the sides.', 'Curl the bar up in an arc, elbows pinned to the sides, trunk still.', 'Squeeze the biceps at the top without letting the elbows drift forward.', 'Lower slowly until the bar is just above the thighs.', 'Do not rest the bar on the thighs; stay tall and go again.'],
   labels: ['Bar just above the thighs', 'Curl up', 'Squeeze', 'Lower slowly', 'Just above the thighs'],
   mistakes: [['Rocking the trunk back', 'Sit tall and keep the trunk still; lighten the bar.'], ['Bouncing the bar off the thighs', 'Stop just above the thighs and curl again.'], ['Elbows drifting forward', 'Keep the elbows at the sides.'], ['Wrists curling in', 'Keep the wrists straight.']],
@@ -54,7 +54,7 @@ spec({
 spec({
   id: 'barbell-lying-close-grip-underhand-row-on-rack', model: 'barbell-lying-row-on-rack', name: 'Barbell Lying Close Grip Underhand Row on Rack',
   aliases: ['Close-grip underhand lying row', 'Reverse-grip seal row on a rack', 'Supinated close-grip bench row'],
-  url: 'https://gymvisual.com/videos/16190-barbell-lying-close-grip-underhand-row-on-rack.html',
+  url: '',
   cues: ['Lie face down on a high flat bench inside a rack, chin past the end; bar on the safety pins below, underhand grip a little inside shoulder width.', 'Drive the elbows back close to the sides and pull the bar up to the bench under the lower chest.', 'Touch the bench and squeeze the shoulder blades together.', 'Lower slowly to straight arms.', 'Set the bar on the pins for a moment; stay flat on the bench.'],
   notes: { biceps: 'Bend the elbows; the underhand grip gives them more of the work than an overhand row.', lats: 'Main mover: pull the upper arms back close to the sides.' },
   mistakes: [['Lifting the chest off the bench', 'Keep the chest and hips on the pad; lighten the bar.'], ['Elbows flaring out', 'Keep the elbows close to the sides with the underhand grip.'], ['Turning it into a curl', 'Lead with the elbows; the forearms stay close to vertical.'], ['Dropping the bar onto the pins', 'Lower under control and set it down quietly.']],
@@ -65,7 +65,7 @@ spec({
 spec({
   id: 'barbell-incline-rear-delt-row', model: 'barbell-reverse-grip-incline-bench-row', name: 'Barbell Incline Rear Delt Row',
   aliases: ['Chest-supported barbell rear delt row', 'Incline bench wide-grip rear delt row', 'Prone incline barbell rear delt row'],
-  url: 'https://gymvisual.com/videos/14688-barbell-incline-rear-delt-row.html', bodyPart: 'Back', secondaryBodyParts: ['Rear shoulders', 'Mid back'],
+  url: '', bodyPart: 'Back', secondaryBodyParts: ['Rear shoulders', 'Mid back'],
   muscles: { target: ['post_deltoid*', 'rhomboids_midtrap*'], synergist: ['infraspinatus*', 'lats*', 'biceps*', 'forearm_flexors*'], stabilizer: ['core', 'spinal_extensors*', 'quads*'] },
   notes: { post_deltoid: 'Main mover: pulls the upper arms out and back with the elbows flared (horizontal abduction).', rhomboids_midtrap: 'Squeeze the shoulder blades together at the top.', infraspinatus: 'Helps the rear deltoid move the upper arm back and holds the shoulder.', lats: 'Help a little; less than in a close-elbow row.', biceps: 'Bend the elbows.', forearm_flexors: 'Grip the bar.', core: 'Holds the trunk on the pad.', spinal_extensors: 'Keep the back flat on the pad.', quads: 'Hold the legs in place behind the bench.' },
   cues: ['Set the bench to about 40 degrees, chest on the pad, chin over the top, feet planted behind; wide overhand grip, arms hanging.', 'Pull the elbows up and out to the sides, about level with the shoulders.', 'Squeeze the rear shoulders and shoulder blades together for a moment; the chest stays on the pad.', 'Lower slowly to straight arms.', 'Arms long, chest on the pad, repeat.'],
@@ -79,7 +79,7 @@ spec({
 spec({
   id: 'barbell-decline-wide-grip-pullover', model: 'barbell-decline-pullover', name: 'Barbell Decline Wide Grip Pullover',
   aliases: ['Wide-grip decline barbell pullover', 'Decline bench wide pullover', 'Wide barbell pullover, decline'],
-  url: 'https://gymvisual.com/videos/22759-barbell-decline-wide-grip-pullover.html', bodyPart: 'Back', secondaryBodyParts: ['Chest', 'Triceps'],
+  url: '', bodyPart: 'Back', secondaryBodyParts: ['Chest', 'Triceps'],
   cues: ['Lie on the decline bench, feet hooked under the roller, a barbell held over the chest with straight arms, hands well outside the shoulders.', 'Breathe in and lower the bar in an arc over and past the head, arms nearly straight.', 'Pause with the upper arms about level with the floor; feel the stretch in the lats and chest.', 'Breathe out and pull the bar back over the chest in the same arc.', 'Bar over the chest; repeat.'],
   notes: { lats: 'Main mover: pull the arms from overhead back over the chest; the wide grip is often felt more in the lats.' },
   mistakes: [['Bending the elbows a lot (turns into a triceps extension)', 'Keep a small fixed elbow bend.'], ['Going too deep', 'Stop with the upper arms about level with the floor; the wide grip reaches the end range sooner.'], ['Arching the back off the bench', 'Keep the ribs down.'], ['Too heavy a bar', 'Start with an empty bar.']],
@@ -89,7 +89,7 @@ spec({
 spec({
   id: 'barbell-incline-triceps-extension-skull-crusher', model: 'barbell-lying-triceps-extension-skull-crusher', name: 'Barbell Incline Triceps Extension Skull Crusher',
   aliases: ['Incline skull crusher', 'Incline barbell lying triceps extension', 'Incline bench skull crusher'],
-  url: 'https://gymvisual.com/videos/11705-barbell-incline-triceps-extension-skull-crusher.html', equipment: ['Barbell', 'Adjustable bench (incline)'],
+  url: '', equipment: ['Barbell', 'Adjustable bench (incline)'],
   cues: ['Set the bench to about 30 degrees and lie back, feet planted; overhand grip a little inside shoulder width, arms straight over the shoulders.', 'Keep the upper arms still and bend only the elbows, lowering the bar toward the forehead.', 'Stop a few centimetres above the forehead.', 'Straighten the elbows to press the bar back up.', 'Arms straight, not locked; repeat.'],
   labels: ['Arms straight over the shoulders', 'Lower toward the forehead', 'Bar above the forehead', 'Straighten the elbows', 'Reset at the top'],
   notes: { triceps: 'Main mover: straighten the elbows; on the incline the arm angle keeps the long head under load at the bottom.' },
@@ -100,7 +100,7 @@ spec({
 spec({
   id: 'barbell-decline-wide-grip-press', model: 'smith-decline-bench-press', name: 'Barbell Decline Wide Grip Press',
   aliases: ['Wide-grip decline bench press', 'Decline barbell bench press, wide grip', 'Wide decline press'],
-  url: 'https://gymvisual.com/videos/22758-barbell-decline-wide-grip-press.html', equipment: ['Barbell', 'Decline bench', 'Bench-press stands'],
+  url: '', equipment: ['Barbell', 'Decline bench', 'Bench-press stands'],
   cues: ['Hook the feet under the roller and lie back on the decline bench, shoulder blades drawn back; wide overhand grip, bar unracked over the shoulders.', 'Breathe in and lower the bar under control to the lower chest, elbows out wider than in a standard press.', 'Touch the lower chest lightly; keep the upper back tight.', 'Breathe out and press the bar back up over the shoulders.', 'Arms straight, not locked; re-brace and repeat.'],
   labels: ['Arms straight, bar over the shoulders', 'Lower', 'Bar touches the lower chest', 'Press up', 'Reset at the top'],
   notes: { pec: 'Main mover; the wide grip and the decline put more of the work on the chest and less on the triceps (Saeterbakken 2021).' },
@@ -113,7 +113,7 @@ const DECL_SAFETY = (extra) => ({ cautions: ['Press with a spotter: the bar trav
 spec({
   id: 'ez-barbell-decline-close-grip-face-press', model: 'ez-bar-california-skullcrusher', name: 'EZ Barbell Decline Close grip Face Press',
   aliases: ['EZ bar decline face press', 'Decline close-grip EZ face press', 'Decline EZ bar press to the face'],
-  url: 'https://gymvisual.com/animated-gifs/1949-ez-barbell-decline-close-grip-face-press.html', equipment: ['EZ curl bar', 'Decline bench', 'Bench-press stands'], difficulty: 'Advanced',
+  url: '', equipment: ['EZ curl bar', 'Decline bench', 'Bench-press stands'], difficulty: 'Advanced',
   cues: ['Hook the feet under the roller and lie back on the decline bench. Hold an EZ bar overhand on the inner bends (close grip) over the shoulders, arms straight.', 'Breathe in and bend the elbows while the upper arms tip a little toward the feet, so the bar comes down toward the face.', 'Stop a few centimetres above the face; no contact.', 'Breathe out and press the bar back up, straightening the elbows as the upper arms return.', 'Arms straight over the shoulders; re-brace and repeat.'],
   labels: ['Arms straight, bar over the shoulders', 'Lower toward the face', 'Bar above the face', 'Press up', 'Reset at the top'],
   notes: { triceps: 'Main mover: the elbows bend deeply and extend under load (a press between a skull crusher and a close-grip press).', pec: 'Helps press the upper arms back up from the tipped position; the decline favours the lower chest fibres.' },
@@ -124,7 +124,7 @@ spec({
 spec({
   id: 'barbell-decline-close-grip-to-skull-press', model: 'ez-bar-california-skullcrusher', name: 'Barbell Decline Close Grip To Skull Press',
   aliases: ['Decline skull press', 'Decline close-grip press to the forehead', 'Decline barbell skull press'],
-  url: 'https://gymvisual.com/videos/22684-barbell-decline-close-grip-to-skull-press.html', equipment: ['Barbell', 'Decline bench', 'Bench-press stands'], difficulty: 'Advanced',
+  url: '', equipment: ['Barbell', 'Decline bench', 'Bench-press stands'], difficulty: 'Advanced',
   cues: ['Hook the feet under the roller and lie back on the decline bench. Overhand grip a little inside shoulder width, bar over the shoulders, arms straight.', 'Breathe in and bend the elbows, letting the upper arms tip only slightly toward the feet, so the bar comes down over the forehead.', 'Stop a few centimetres above the forehead; no contact.', 'Breathe out and press the bar back up over the shoulders.', 'Arms straight over the shoulders; re-brace and repeat.'],
   labels: ['Arms straight, bar over the shoulders', 'Lower toward the forehead', 'Bar above the forehead', 'Press up', 'Reset at the top'],
   notes: { triceps: 'Main mover: the elbows bend deeply and extend under load, mostly like a skull crusher with a little press.', pec: 'Helps a little as the upper arms return; the decline favours the lower chest fibres.' },
@@ -139,7 +139,7 @@ const OHP_SAFETY = (extra) => ({ cautions: ['Take the bar from a rack set at abo
 spec({
   id: 'barbell-standing-close-grip-military-press', model: 'barbell-half-kneeling-shoulders-press', name: 'Barbell Standing Close Grip Military Press',
   aliases: ['Close-grip standing barbell press', 'Narrow-grip military press', 'Close-grip overhead press'],
-  url: 'https://gymvisual.com/videos/2959-barbell-standing-close-grip-military-press.html', bodyPart: 'Shoulders (front)', secondaryBodyParts: ['Arms (triceps)', 'Core'], equipment: ['Barbell', 'Squat rack'],
+  url: '', bodyPart: 'Shoulders (front)', secondaryBodyParts: ['Arms (triceps)', 'Core'], equipment: ['Barbell', 'Squat rack'],
   muscles: OHP_MUSCLES, notes: Object.assign({}, OHP_NOTES, { triceps: 'Straighten the elbows; the close grip gives them more of the work.', ant_deltoid: 'Main mover: with the elbows forward the front deltoids do most of the lifting.' }),
   cues: ['Stand tall, feet hip width, glutes squeezed; overhand grip about shoulder width, bar at the front of the shoulders, elbows in front of the bar.', 'Brace and press the bar straight up, moving the head back just enough to let it pass.', 'Lock the arms out with the bar over the shoulders and the head through.', 'Lower slowly back to the front of the shoulders.', 'Re-brace at the shoulders and repeat.'],
   labels: ['Bar at the front of the shoulders', 'Press overhead', 'Arms straight overhead', 'Lower to the shoulders', 'Reset at the shoulders'],
@@ -150,7 +150,7 @@ spec({
 spec({
   id: 'barbell-standing-military-press-close-stance', model: 'barbell-half-kneeling-shoulders-press', name: 'Barbell Standing Military Press (close stance)',
   aliases: ['Feet-together barbell military press', 'Narrow-stance overhead press', 'Close-stance strict press'],
-  url: 'https://gymvisual.com/videos/23863-barbell-standing-military-press-close-stance.html', bodyPart: 'Shoulders (front)', secondaryBodyParts: ['Arms (triceps)', 'Core'], equipment: ['Barbell', 'Squat rack'],
+  url: '', bodyPart: 'Shoulders (front)', secondaryBodyParts: ['Arms (triceps)', 'Core'], equipment: ['Barbell', 'Squat rack'],
   muscles: OHP_MUSCLES, notes: Object.assign({}, OHP_NOTES, { core: 'Bracing keeps the ribs down; the narrow base makes the trunk work harder to stay still.', glute_med: 'Steadies the hips over the narrow base.' }),
   cues: ['Stand tall with the feet close together, glutes squeezed; overhand grip just outside the shoulders, bar at the front of the shoulders.', 'Brace and press the bar straight up, moving the head back just enough to let it pass.', 'Lock the arms out with the bar over the shoulders and the head through.', 'Lower slowly back to the front of the shoulders.', 'Re-brace at the shoulders and repeat.'],
   labels: ['Bar at the front of the shoulders', 'Press overhead', 'Arms straight overhead', 'Lower to the shoulders', 'Reset at the shoulders'],
@@ -162,7 +162,7 @@ spec({
 spec({
   id: 'barbell-standing-overhead-triceps-extension', model: 'barbell-seated-overhead-triceps-extension', name: 'Barbell Standing Overhead Triceps Extension',
   aliases: ['Standing barbell French press', 'Standing overhead barbell triceps extension', 'Standing barbell overhead extension'],
-  url: 'https://gymvisual.com/videos/22371-barbell-standing-overhead-triceps-extension.html', equipment: ['Barbell'],
+  url: '', equipment: ['Barbell'],
   cues: ['Stand tall, feet hip width, glutes and abs braced. Hold the bar overhead with straight arms, overhand grip a little narrower than shoulder width.', 'Breathe in and bend the elbows, lowering the bar behind the head; elbows point up and stay close to the head.', 'Bar behind the head at about neck height, upper arms beside the ears, trunk tall.', 'Breathe out and straighten the elbows to press the bar back overhead.', 'Arms straight but not locked, ribs down; repeat.'],
   notes: { core: 'Bracing keeps the ribs down and stops the lower back arching; standing asks more of it than sitting.' },
   mistakes: [['Elbows flaring wide', 'Keep the elbows pointing up, about head width apart.'], ['Upper arms dropping forward as you press', 'Keep the upper arms beside the head; only the forearms move.'], ['Lower back arching', 'Squeeze the glutes, brace the abs and keep the ribs down; use a lighter bar.'], ['Bar hitting the back of the head or neck', 'Lower only as far as you can control, with the elbows high.']],
@@ -173,7 +173,7 @@ spec({
 spec({
   id: 'barbell-standing-front-raise-over-head', model: 'barbell-seated-front-raise', name: 'Barbell Standing Front Raise Over Head',
   aliases: ['Barbell front raise to overhead', 'Standing barbell full front raise', 'Overhead barbell front raise'],
-  url: 'https://gymvisual.com/animated-gifs/1605-barbell-standing-front-raise-over-head.html', equipment: ['Barbell'],
+  url: '', equipment: ['Barbell'],
   notes: { upper_traps: 'Rotate the shoulder blades up for the overhead part of the raise.', serratus: 'Rotates the shoulder blades up with the traps above shoulder height.', ant_deltoid: 'Main mover: raises the straight arms forward and up.' },
   cues: ['Stand tall, feet hip width. Hold the bar overhand about shoulder width apart in front of the thighs, arms straight with soft elbows.', 'Breathe out and raise the bar forward and up with nearly straight arms, past shoulder height, all the way overhead.', 'Arms overhead beside the ears, ribs down, no lean back.', 'Lower slowly in about 2 s back to the thighs along the same arc.', 'Brief pause in front of the thighs; repeat.'],
   labels: ['Bar in front of the thighs', 'Raise to overhead', 'Overhead', 'Lower', 'Pause in front of the thighs'],
@@ -186,7 +186,7 @@ spec({
 spec({
   id: 'barbell-pin-front-squat', model: 'barbell-front-chest-squat', name: 'Barbell Pin Front Squat',
   aliases: ['Front squat from pins', 'Dead-stop front squat', 'Anderson front squat'],
-  url: 'https://gymvisual.com/videos/16197-barbell-pin-front-squat.html', equipment: ['Barbell', 'Power rack'],
+  url: '', equipment: ['Barbell', 'Power rack'],
   phases: [
     ['setup', 'Bar on the pins, thighs parallel', 0, 0.8, 'inhale', 0.3, 'Set the pins so the bar rests on them with the thighs about parallel. Squat under it into the front rack: bar on the front delts against the throat, fingertips under it, elbows high, feet about shoulder width.'],
     ['rise', 'Drive up from the pins', 0.8, 2.2, 'exhale', 1.0, 'Brace hard and drive up from a dead stop, elbows and chest leading.'],
@@ -205,7 +205,7 @@ const RDL_SAFETY = (extra) => ({ cautions: ['Learn the hip hinge with a light ba
 spec({
   id: 'barbell-sumo-romanian-deadlift', model: 'barbell-stiff-legged-deadlift', name: 'Barbell Sumo Romanian Deadlift',
   aliases: ['Sumo RDL', 'Wide-stance Romanian deadlift', 'Sumo stance barbell RDL'],
-  url: 'https://gymvisual.com/videos/11249-barbell-sumo-romanian-deadlift.html', bodyPart: 'Hips', secondaryBodyParts: ['Back of the thighs (hamstrings)', 'Inner thighs (adductors)', 'Lower back'],
+  url: '', bodyPart: 'Hips', secondaryBodyParts: ['Back of the thighs (hamstrings)', 'Inner thighs (adductors)', 'Lower back'],
   muscles: { target: ['glute_max*', 'hamstrings*', 'adductors*'], synergist: ['spinal_extensors*'], stabilizer: ['lats*', 'upper_traps*', 'rhomboids_midtrap*', 'forearm_flexors*', 'obliques*', 'core', 'glute_med*', 'calves*'], lengthened: ['hamstrings*', 'adductors*'] },
   notes: { glute_max: 'Main mover: extends the hips to stand up.', hamstrings: 'Lengthen as the hips push back and help extend them.', adductors: 'The wide stance gives the adductors a bigger share of hip extension.', spinal_extensors: 'Hold the back flat under the load.', glute_med: 'Keeps the knees pushed out over the toes.', lats: 'Keep the bar close to the legs.' },
   cues: ['Stand tall with the feet wide and toes turned out, bar in front of the hips, overhand grip with the hands inside the knees, arms straight.', 'Push the hips back and lower the bar between the knees with a flat back; the knees stay soft and pushed out.', 'Stop when the hamstrings and inner thighs are stretched, about mid-shin, before the back starts to round.', 'Drive the hips forward and stand up tall, the bar close to the body.', 'Squeeze the glutes at the top without leaning back; re-brace for the next rep.'],
@@ -218,7 +218,7 @@ spec({
 spec({
   id: 'barbell-romanian-deadlift-to-row', model: 'barbell-stiff-legged-deadlift', name: 'Barbell Romanian Deadlift to Row',
   aliases: ['RDL to bent-over row', 'Romanian deadlift row combo', 'Barbell RDL and row'],
-  url: 'https://gymvisual.com/videos/17979-barbell-romanian-deadlift-to-row-male.html', bodyPart: 'Hips', secondaryBodyParts: ['Back (lats, mid back)', 'Back of the thighs (hamstrings)'], difficulty: 'Intermediate', mechanics: 'Compound (hip, shoulder and elbow)',
+  url: '', bodyPart: 'Hips', secondaryBodyParts: ['Back (lats, mid back)', 'Back of the thighs (hamstrings)'], difficulty: 'Intermediate', mechanics: 'Compound (hip, shoulder and elbow)',
   muscles: { target: ['hamstrings*', 'glute_max*', 'lats*', 'rhomboids_midtrap*'], synergist: ['spinal_extensors*', 'post_deltoid*', 'biceps*', 'adductors*'], stabilizer: ['upper_traps*', 'forearm_flexors*', 'obliques*', 'core', 'calves*'], lengthened: ['hamstrings*'] },
   notes: { hamstrings: 'Lengthen as the hips push back and pull the trunk up again.', glute_max: 'Extends the hips to stand up.', lats: 'Row the bar up with the elbows driving back.', rhomboids_midtrap: 'Squeeze the shoulder blades together at the top of the row.', spinal_extensors: 'Hold the back flat in the hinge, longer than in a plain RDL because of the row.', post_deltoid: 'Helps pull the upper arms back.', biceps: 'Bend the elbows in the row.' },
   phases: [
@@ -240,7 +240,7 @@ spec({
 spec({
   id: 'barbell-lying-preacher-curl', model: 'barbell-preacher-curl', name: 'Barbell Lying Preacher Curl',
   aliases: ['Prone high-bench barbell curl', 'Lying high bench barbell curl', 'Face-down barbell preacher curl'],
-  url: 'https://gymvisual.com/animated-gifs/1553-barbell-lying-preacher-curl.html', equipment: ['Barbell', 'High flat bench'],
+  url: '', equipment: ['Barbell', 'High flat bench'],
   cues: ['Lie face down on a high flat bench with the armpits at its end; let the arms hang straight down, the backs of the upper arms against the end of the bench. Underhand grip about shoulder width.', 'Breathe out and curl the bar up toward the forehead; the upper arms stay against the bench.', 'Squeeze briefly a few centimetres short of the head.', 'Breathe in and lower slowly, 2-3 s, until the arms are nearly straight.', 'Arms nearly straight, not hanging loose; repeat.'],
   labels: ['Arms hanging, nearly straight', 'Curl up', 'Squeeze', 'Lower slowly', 'Arms nearly straight again'],
   notes: { biceps: 'Main mover: bends the elbows with the upper arms fixed against the bench end; the hanging start loads the biceps at long length.', ant_deltoid: 'Holds the upper arms against the bench end.' },
@@ -253,7 +253,7 @@ spec({
 spec({
   id: 'barbell-decline-shrug', model: 'smith-decline-bench-press', name: 'Barbell Decline Shrug',
   aliases: ['Decline bench scapular shrug', 'Lying decline barbell shrug', 'Decline scapular protraction'],
-  url: 'https://gymvisual.com/videos/16936-barbell-decline-shrug.html', bodyPart: 'Back', secondaryBodyParts: ['Shoulder blades (serratus)', 'Chest'], equipment: ['Barbell', 'Decline bench', 'Bench-press stands'], mechanics: 'Isolation (shoulder blades)', difficulty: 'Beginner',
+  url: '', bodyPart: 'Back', secondaryBodyParts: ['Shoulder blades (serratus)', 'Chest'], equipment: ['Barbell', 'Decline bench', 'Bench-press stands'], mechanics: 'Isolation (shoulder blades)', difficulty: 'Beginner',
   muscles: { target: ['serratus*'], synergist: ['pec*', 'rhomboids_midtrap*'], stabilizer: ['triceps*', 'ant_deltoid*', 'forearm_flexors*', 'core'] },
   notes: { serratus: 'Main mover: spreads the shoulder blades forward around the rib cage to lift the bar.', pec: 'The chest helps pull the shoulder blades forward.', rhomboids_midtrap: 'Control the bar back down as the shoulder blades squeeze together.', triceps: 'Keep the elbows straight.', ant_deltoid: 'Hold the arms vertical.', forearm_flexors: 'Grip the bar.', core: 'Holds the trunk on the board.' },
   phases: [
@@ -274,7 +274,7 @@ spec({
 spec({
   id: 'barbell-pendlay-row-from-deficit', model: 'barbell-reverse-grip-bent-over-row', name: 'Barbell Pendlay Row from Deficit',
   aliases: ['Deficit Pendlay row', 'Pendlay row on a platform', 'Deficit barbell row from the floor'],
-  url: 'https://gymvisual.com/videos/24012-barbell-pendlay-row-from-deficit.html', bodyPart: 'Back', secondaryBodyParts: ['Mid back', 'Rear shoulders', 'Biceps'], equipment: ['Barbell', 'Low platform'], difficulty: 'Advanced',
+  url: '', bodyPart: 'Back', secondaryBodyParts: ['Mid back', 'Rear shoulders', 'Biceps'], equipment: ['Barbell', 'Low platform'], difficulty: 'Advanced',
   notes: { lats: 'Main mover: pull the bar from the floor with the elbows driving back.', spinal_extensors: 'Hold the back flat with the trunk close to level, harder from the deficit.', hamstrings: 'Hold the hips in the hinge.', biceps: 'Bend the elbows.' },
   phases: [
     ['setup', 'Plates on the floor', 0, 0.8, 'inhale', 0.4, 'Stand on a low platform, feet hip width; hinge until the trunk is close to level with a flat back, knees bent, overhand grip a little wider than the shoulders, plates on the floor.'],
@@ -292,7 +292,7 @@ spec({
 spec({
   id: 'barbell-diagonal-leg-lift-rollout', model: 'barbell-rollout', name: 'Barbell Diagonal Leg Lift Rollout',
   aliases: ['Barbell rollout with diagonal leg lift', 'Kneeling rollout leg raise', 'Rollout with leg lift'],
-  url: 'https://gymvisual.com/videos/22663-barbell-diagonal-leg-lift-rollout.html', bodyPart: 'Hips', secondaryBodyParts: ['Abdominals (core)', 'Glutes'], difficulty: 'Advanced', laterality: 'Unilateral (one leg lifts; alternate sides)',
+  url: '', bodyPart: 'Hips', secondaryBodyParts: ['Abdominals (core)', 'Glutes'], difficulty: 'Advanced', laterality: 'Unilateral (one leg lifts; alternate sides)',
   muscles: { target: ['core', 'obliques*', 'glute_max_r'], synergist: ['lats*', 'triceps*', 'ant_deltoid*', 'glute_med_r', 'hamstrings_r'], stabilizer: ['serratus*', 'pec*', 'glute_max_l', 'glute_med_l', 'spinal_extensors*', 'forearm_flexors*'] },
   notes: { core: 'Resists the low back sagging as the bar rolls out (anti-extension).', obliques: 'Resist the trunk twisting when one knee leaves the mat.', glute_max: 'Lifts the leg back (hip extension) and holds it in line with the trunk.', glute_med: 'Moves the lifted leg out on the diagonal; on the kneeling side it holds the pelvis level.', hamstrings: 'Help extend the lifted hip.', lats: 'Pull the bar back in.', spinal_extensors: 'Hold the trunk in line while the leg lifts.' },
   phases: [

@@ -10,14 +10,6 @@
       "Sandbag walking lunge",
       "Sandbag back-rack walking lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19697",
-      "title": "Weighted Bag Walking Lunge",
-      "url": "https://gymvisual.com/videos/19697-weighted-bag-walking-lunge-male.html",
-      "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -166,11 +158,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19697, Weighted Bag Walking Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19697-weighted-bag-walking-lunge-male.html"
-      },
       {
         "id": "park2016",
         "title": "Park et al. 2016, comparative analysis of lunge techniques: forward, reverse, walking lunge (ISBS proceedings)",

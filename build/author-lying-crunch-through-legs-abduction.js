@@ -1,5 +1,5 @@
-// Lying Crunch Through Legs Abduction (GymVisual #16706, movement reference only; page not readable here, movement from
-// the name and standard coaching): supine on a mat with both legs straight up toward the ceiling and spread wide in a V
+// Lying Crunch Through Legs Abduction:
+// supine on a mat with both legs straight up toward the ceiling and spread wide in a V
 // (hips about 84 degrees flexed and about 28 degrees abducted, knees soft, still), arms reaching up. Curl the head and
 // shoulder blades off the mat and reach both hands up through the gap between the legs, pause, lower with control. The
 // pelvis and legs stay still; the curl is spine and neck flexion. Built from author-vertical-sit-up.js (core-a lying base
@@ -9,7 +9,7 @@ const { L, V, r1, clone, both } = K;
 const F = K.F38, CA = F.CA;
 const ID = 'lying-crunch-through-legs-abduction';
 const meta = K.meta({
-  id: ID, name: 'Lying Crunch Through Legs Abduction', url: 'https://gymvisual.com/videos/16706-lying-crunch-through-legs-abduction-male.html',
+  id: ID, name: 'Lying Crunch Through Legs Abduction', url: '',
   aliases: ['Legs-up V crunch, reach through', 'Straddle legs-up crunch', 'Wide-leg vertical crunch'], bodyPart: 'Waist (rectus abdominis)', secondary: ['Hips (hip flexors, abductors)'], equipment: ['Body weight', 'Exercise mat'],
   mechanics: 'Isolation (trunk flexion with the legs held up and apart)', side: 'bilateral', cam: 'threeQuarter',
   camPresets: { threeQuarter: { yaw: 40, pitch: 16, label: '3/4' }, front: { yaw: 90, pitch: 12, label: 'Front' } },

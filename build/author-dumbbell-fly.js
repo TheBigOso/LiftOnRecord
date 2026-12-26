@@ -1,4 +1,4 @@
-// Dumbbell Fly (GymVisual #030812): lying on a flat bench, glutes on the seat and the upper back and head on the pad, feet
+// Dumbbell Fly: lying on a flat bench, glutes on the seat and the upper back and head on the pad, feet
 // planted (leg contacts). A dumbbell in each hand with a neutral grip (palms facing each other at the top). The arms open
 // in a wide arc with the elbows held at a soft fixed bend (about 22 degrees, elbow angle about 158 as in Solstad 2020) until
 // the upper arms are about level with the bench, pause in the stretch, then sweep back up along the same arc and squeeze.

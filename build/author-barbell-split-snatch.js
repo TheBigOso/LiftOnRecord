@@ -1,4 +1,4 @@
-// Barbell Split Snatch (GymVisual #11910; page not readable here, movement from the name and standard coaching): the
+// Barbell Split Snatch: the
 // snatch caught in a split. From the floor with a wide snatch grip (90 cm between the handle centres), feet about hip
 // width, toes out 15 degrees. First pull with the back angle held to above the knees; jump: hips, knees and ankles extend
 // onto the balls of the feet with a shrug; high pull and turnover (the bar passes the face) while the feet leave the floor

@@ -1,4 +1,4 @@
-// Kneeling Shoulder Tap (GymVisual #10493; page not readable here, movement from the name and standard coaching): a
+// Kneeling Shoulder Tap: a
 // kneeling plank on a mat: hands under the shoulders (palms planted), knees and shins on the mat (planted shin contacts,
 // instep down), hips extended so the body is one line from the knees to the head. The right hand lifts and taps the left
 // shoulder while the body shifts a little onto the left hand, then returns; then the left hand taps the right shoulder.
@@ -72,7 +72,7 @@ for (const k of ['lift', 'tapR', 'holdR']) { poses[k].ik.arm_r.weight = 0; poses
 const keyframes = [['plank', 0], ['plank', 0.6], ['shift', 0.9], ['lift', 1.15], ['tapR', 1.4], ['holdR', 1.8], ['lift', 2.1], ['shift', 2.4], ['plank', 2.8],
   ['shiftL', 3.1], ['liftL', 3.35], ['tapL', 3.6], ['holdL', 4.0], ['liftL', 4.3], ['shiftL', 4.6], ['plank', 5.0], ['plank', 5.2]].map(([pose, t]) => ({ t, pose }));
 const ex = CB.moduleOf(meta, poses, keyframes, contacts);
-ex.exercise.reference.note = P.NOTE;
+
 const trunk = (p) => { const W = L.fk(p, contacts); return V.angle(V.sub(W.neck_c7.p, W.pelvis.p), [0, 1, 0]); };
 const tk = Object.values(poses).map(trunk);
 ex.checks.measure = { name: 'trunkFlexion', min: Math.floor(Math.min(...tk)) - 2, max: Math.ceil(Math.max(...tk)) + 2 };

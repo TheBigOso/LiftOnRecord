@@ -1,5 +1,5 @@
-// Barbell Front Rack Rear Lunge (GymVisual #12173; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): the bar in the front rack (across the front delts, in the fingers,
+// Barbell Front Rack Rear Lunge:
+// the bar in the front rack (across the front delts, in the fingers,
 // elbows up); step the left foot straight back onto its ball, lower until the front (right) knee is about 90 degrees and
 // the back knee is just above the floor, trunk upright, drive up through the front foot and step back in. Authored right
 // leg working (the left steps back). Built from the bodyweight rear lunge author (planted front foot, rolling back foot)
@@ -8,7 +8,7 @@ const L = require('./lib');
 const G = require('./families/b8-42');
 
 const meta = G.mkMeta('bodyweight-rear-lunge', {
-  id: 'barbell-front-rack-rear-lunge', name: 'Barbell Front Rack Rear Lunge', url: 'https://gymvisual.com/animated-gifs/12173-barbell-front-rack-rear-lunge.html',
+  id: 'barbell-front-rack-rear-lunge', name: 'Barbell Front Rack Rear Lunge', url: '',
   aliases: ['Barbell front rack reverse lunge', 'Front-loaded barbell reverse lunge', 'Front rack back lunge'],
   exercise: { equipment: ['Barbell', 'Squat rack (to unrack the bar)'], difficulty: 'Intermediate', laterality: 'Unilateral', authoredSide: 'right',
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'ant_deltoid_r', 'ant_deltoid_l'] } },

@@ -1,4 +1,4 @@
-// Ring Knee Tuck Row (GymVisual #15642; page not readable here, movement from the name and standard coaching): read here
+// Ring Knee Tuck Row: read here
 // as the tuck front-lever row on rings. Hanging from gymnastic rings (neutral grip, palms facing), knees pulled in to the
 // chest in a tight tuck, back level with the floor and the face up, arms straight with the rings above the hips. Keeping
 // the tuck and the back level, row the rings down to the hips by pulling the elbows back past the trunk, then lower to
@@ -14,7 +14,7 @@ const X14 = require('./families/b6-14');
 const ID = 'ring-knee-tuck-row', ENV = (k, d) => +(process.env[k] ?? d);
 
 const meta = F.meta({
-  id: ID, name: 'Ring Knee Tuck Row', url: 'https://gymvisual.com/videos/15642-ring-knee-tuck-row-male.html', refTitle: 'Ring Knee Tuck Row',
+  id: ID, name: 'Ring Knee Tuck Row', url: '', refTitle: 'Ring Knee Tuck Row',
   aliases: ['Tuck front lever row', 'Ring tuck row', 'Tucked lever pull'], bodyPart: 'Back (lats)', secondary: ['Core', 'Rear shoulders', 'Biceps'], equipment: ['Gymnastic rings', 'Pull-up bar (anchor)'],
   mechanics: 'Compound (shoulder extension and elbow flexion, hanging)', plane: 'Sagittal', side: 'bilateral', cam: 'threeQuarter', difficulty: 'Advanced',
   muscles: { target: ['lats*', 'core'], synergist: ['post_deltoid*', 'rhomboids_midtrap*', 'biceps*', 'forearm_flexors*', 'triceps*'], stabilizer: ['hip_flexors*', 'obliques*', 'serratus*', 'infraspinatus*', 'pec*'] },

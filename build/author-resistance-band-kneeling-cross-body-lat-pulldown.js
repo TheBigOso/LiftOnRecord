@@ -1,4 +1,4 @@
-// Resistance Band Kneeling Cross Body Lat Pulldown (GymVisual 19218; movement reference only, page not readable): tall
+// Resistance Band Kneeling Cross Body Lat Pulldown: tall
 // kneeling facing a rack, both knees on the floor about hip width, toes tucked, hips over the knees (planted leg contacts,
 // b5-cablepush tallKneel), left hand on the hip. The band is looped round the LEFT rack upright high up, in front and
 // across the body; the right hand holds it, arm reaching up and across toward the anchor, palm facing in. The elbow pulls

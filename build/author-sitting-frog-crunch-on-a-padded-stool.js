@@ -1,5 +1,5 @@
-// Sitting Frog Crunch on a padded stool (GymVisual #16208, movement reference only; the page could not be read, so the
-// movement follows the name and standard coaching): seated on the front half of a padded stool, leaning back about 35
+// Sitting Frog Crunch on a padded stool:
+// seated on the front half of a padded stool, leaning back about 35
 // degrees on straight-ish arms with the hands gripping the stool edges behind the hips, legs long in front with the feet
 // off the floor. Crunch: draw the knees in toward the chest, letting them open out (frog: knees apart, heels together)
 // while the trunk curls forward to meet them; pause, then push the legs long again and lean back. Built on the b8-51 stool
@@ -8,7 +8,7 @@ const F = require('./families/b8-51');
 const { H33, L, r1 } = F;
 const ID = 'sitting-frog-crunch-on-a-padded-stool';
 const m = F.meta({
-  id: ID, name: 'Sitting Frog Crunch on a padded stool', url: 'https://gymvisual.com/videos/16208-sitting-frog-crunch-on-a-padded-stool.html',
+  id: ID, name: 'Sitting Frog Crunch on a padded stool', url: '',
   aliases: ['Seated frog crunch on a stool', 'Seated frog tuck', 'Stool frog knee tuck'],
   bodyPart: 'Waist (abdominals, hip flexors)', secondary: ['Hips (hip flexors)', 'Thighs'], equipment: ['Padded stool'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip and trunk flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

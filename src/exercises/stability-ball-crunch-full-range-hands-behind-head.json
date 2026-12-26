@@ -11,14 +11,6 @@
       "Exercise ball crunch",
       "Full range ball crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "5154",
-      "title": "Stability Ball Crunch (Full range hands behind head)",
-      "url": "https://gymvisual.com/videos/5154-stability-ball-crunch-full-range-hands-behind-head.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (rectus abdominis)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #5154, Stability Ball Crunch (Full range hands behind head), video (movement reference)",
-        "url": "https://gymvisual.com/videos/5154-stability-ball-crunch-full-range-hands-behind-head.html"
-      },
       {
         "id": "sternlicht2007",
         "title": "Sternlicht, Rugg, Fujii, Tomomitsu and Seki 2007, electromyographic comparison of a stability ball crunch with a traditional crunch (J Strength Cond Res 21(2):506-509)",

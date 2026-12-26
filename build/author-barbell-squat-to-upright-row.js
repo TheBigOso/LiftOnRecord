@@ -1,5 +1,5 @@
-// Barbell Squat to Upright Row (GymVisual #3407; movement reference only, the page could not be read here, so the movement
-// follows the name and standard coaching): standing with the bar hanging at arm's length in front of the thighs, overhand
+// Barbell Squat to Upright Row:
+// standing with the bar hanging at arm's length in front of the thighs, overhand
 // grip about shoulder width, feet a little wider than the hips. Squat down with the chest up and the arms long (the bar
 // slides down in front of the thighs toward the knees), drive up to standing and flow straight into an upright row:
 // elbows lead up and out to about shoulder height with the bar close to the body at the lower chest; lower the bar back to
@@ -20,7 +20,7 @@ const rows = [['setup', 'Stand, bar at the thighs', 0.6], ['squat', 'Squat down,
 const tl = G.timeline(rows);
 const TT = [0, ...tl.phases.map((p) => p.end)];
 const meta = G.mkMeta('barbell-shoulder-grip-upright-row', {
-  id: 'barbell-squat-to-upright-row', name: 'Barbell Squat to Upright Row', url: 'https://gymvisual.com/animated-gifs/3407-barbell-squat-to-upright-row.html',
+  id: 'barbell-squat-to-upright-row', name: 'Barbell Squat to Upright Row', url: '',
   aliases: ['Barbell squat and upright row', 'Squat upright row combo', 'Barbell squat to high pull (upright row)'],
   exercise: { bodyPart: 'Thighs', secondaryBodyParts: ['Shoulders', 'Hips', 'Upper back'], mechanics: 'Compound (squat + upright row)', difficulty: 'Intermediate',
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l', 'lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'ant_deltoid_r', 'ant_deltoid_l', 'biceps_r', 'biceps_l', 'forearm_flexors_r', 'forearm_flexors_l'], stabilizer: ['core', 'spinal_extensors_r', 'spinal_extensors_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l', 'calves_r', 'calves_l'] } },

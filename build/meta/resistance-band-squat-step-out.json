@@ -7,14 +7,6 @@
    "Mini band squat with side step",
    "Squat walk-out with knee band"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18898",
-   "title": "Resistance Band Squat Step Out",
-   "url": "https://gymvisual.com/videos/18898-resistance-band-squat-step-out-male.html",
-   "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus medius)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18898, Resistance Band Squat Step Out, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18898-resistance-band-squat-step-out-male.html"
-   },
    {
     "id": "macadam2015",
     "title": "Macadam, Cronin & Contreras 2015, gluteal muscle activity in dynamic hip abduction and hip external rotation exercise: a systematic review (Int J Sports Phys Ther 10(5):573-591; PMC4595911)",

@@ -1,4 +1,4 @@
-// Dumbbell Bent Arm Lateral Raise (GymVisual #21373; page not read, movement from the name): standing tall, feet hip
+// Dumbbell Bent Arm Lateral Raise: standing tall, feet hip
 // width (planted), knees soft. Elbows bent 90 degrees at the sides with the forearms pointing forward and the palms facing
 // in. The upper arms rise out to the sides in the scapular plane (25 degrees in front of the frontal plane) to shoulder
 // height while the forearms keep pointing forward (the elbow angle stays at 90, no humeral rotation), so the palms end

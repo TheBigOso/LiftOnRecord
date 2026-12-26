@@ -11,14 +11,6 @@
       "Isometric heel dig hamstring hold",
       "Lying hamstring set"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "22168",
-      "title": "Lying Supine Isometric Single Leg Hamstring Curl",
-      "url": "https://gymvisual.com/videos/22168-lying-supine-isometric-single-leg-hamstring-curl-female.html",
-      "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (hamstrings)",
     "secondaryBodyParts": [
@@ -131,11 +123,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #22168, Lying Supine Isometric Single Leg Hamstring Curl, video (movement reference)",
-        "url": "https://gymvisual.com/videos/22168-lying-supine-isometric-single-leg-hamstring-curl-female.html"
-      },
       {
         "id": "mcallister2014",
         "title": "McAllister, Hammond, Schilling, Ferreria, Reed & Weiss 2014, muscle activation during various hamstring exercises (J Strength Cond Res 28(6):1573-1580)",

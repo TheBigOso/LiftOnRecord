@@ -1,5 +1,5 @@
-// Barbell Decline Close Grip To Skull Press (GymVisual #22684; page not readable here, movement from the name and standard
-// coaching): lying on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent with the feet
+// Barbell Decline Close Grip To Skull Press:
+// lying on a 20-degree decline bench (gear pack decline_bench), head at the low end, knees bent with the feet
 // hooked under the ankle roller (b8-14.js declineBase, the set-up of author-smith-decline-bench-press.js without the Smith
 // machine). Overhand close grip on a straight barbell (34 cm between the handle centres, a little inside the shoulders), turning
 // arms straight over the shoulders. A press toward the skull (forehead): as the elbows bend, the upper arms tilt a little

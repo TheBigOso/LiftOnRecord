@@ -11,14 +11,6 @@
       "Smith lateral lunge",
       "Smith single-side lateral lunge"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25207",
-      "title": "Smith Unilateral Side Lunge",
-      "url": "https://gymvisual.com/videos/25207-smith-unilateral-side-lunge-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps, adductors)",
     "secondaryBodyParts": [
@@ -176,11 +168,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25207, Smith Unilateral Side Lunge, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25207-smith-unilateral-side-lunge-male.html"
-      },
       {
         "id": "riemann2013",
         "title": "Riemann et al. 2013, biomechanical comparison of forward and lateral lunges at varying step lengths (J Sports Med Phys Fitness 53:130-138)",

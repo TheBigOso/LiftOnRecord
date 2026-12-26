@@ -1,4 +1,4 @@
-// Band Lying Leg Curl (GymVisual #22589, movement reference only): lying face down on a mat, arms resting overhead, a mini
+// Band Lying Leg Curl: lying face down on a mat, arms resting overhead, a mini
 // band looped around both ankles. The left leg stays long on the mat and anchors the band; the right heel curls toward the
 // glutes against it to about 110 degrees of knee flexion with the foot flexed, pause, and lowers slowly. Hips stay pressed
 // into the mat. Authored on the right.
@@ -10,7 +10,7 @@ const GA = require('./families/gear-attach');
 const G = require('./families/gear-g3attach');
 
 const meta = G.meta({
-  id: 'band-lying-leg-curl', name: 'Band Lying Leg Curl', url: 'https://gymvisual.com/videos/22589-band-lying-leg-curl.html',
+  id: 'band-lying-leg-curl', name: 'Band Lying Leg Curl', url: '',
   aliases: ['Prone mini band hamstring curl', 'Banded lying leg curl'], bodyPart: 'Thighs (hamstrings)', secondary: ['Calves'], equipment: ['Resistance band (mini loop around the ankles)', 'Mat'],
   mechanics: 'Isolation (knee flexion)', plane: 'Sagittal', side: 'right', cam: 'side',
   muscles: { target: ['hamstrings_r'], synergist: ['calves_r'], stabilizer: ['glute_max_r', 'core'], lengthened: ['quads_r'] },

@@ -1,4 +1,4 @@
-// Side Bend Arms Above (GymVisual #16609; page not readable here, movement from the name and standard coaching): standing
+// Side Bend Arms Above: standing
 // tall, feet hip width (planted), knees soft. Both arms reach straight overhead with the hands together, then the trunk bends
 // straight sideways to the right, back up through the centre, to the left and back; the arms come down. The bend is spine
 // lateral flexion (lumbar and thoracic) with a small pelvis shift away from the bend; the arms keep their channels so they

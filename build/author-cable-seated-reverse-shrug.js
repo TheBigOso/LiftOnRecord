@@ -1,4 +1,4 @@
-// Cable Seated Reverse Shrug (GymVisual 17438; movement reference only, page not readable): seated on a box under a high
+// Cable Seated Reverse Shrug: seated on a box under a high
 // pulley, feet flat on the floor (planted leg contacts), trunk upright with a slight lean back. A lat bar (cable
 // attachment 'bar', 120 cm) held overhand a little wider than the shoulders, arms straight overhead. Without bending the
 // elbows, the shoulder blades are pulled down from fully lifted (the bar drawing the shoulders up toward the ears) to fully

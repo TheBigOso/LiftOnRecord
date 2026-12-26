@@ -11,14 +11,6 @@
       "Mini band speed step-outs",
       "Band ankle tap-outs"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "19955",
-      "title": "Resistance Band Speed Step",
-      "url": "https://gymvisual.com/videos/19955-resistance-band-speed-step-male.html",
-      "listing": "Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Hips (gluteus medius)",
     "secondaryBodyParts": [
@@ -153,11 +145,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #19955, Resistance Band Speed Step, video (movement reference)",
-        "url": "https://gymvisual.com/videos/19955-resistance-band-speed-step-male.html"
-      },
       {
         "id": "macadam2015",
         "title": "Macadam, Cronin & Contreras 2015, gluteal muscle activity in dynamic hip abduction and hip external rotation exercise: a systematic review (Int J Sports Phys Ther 10(5):573-591; PMC4595911)",

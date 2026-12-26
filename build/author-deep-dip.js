@@ -1,4 +1,4 @@
-// Deep Dip (GymVisual #23228; page not readable here, movement from the name and standard coaching): parallel bar dip
+// Deep Dip: parallel bar dip
 // through a full range. Supported on a dip station (bars 52 cm apart) with straight arms, trunk leaning slightly forward,
 // knees bent with the feet behind. Lower well past the usual depth, until the shoulders sit clearly below the elbows
 // (elbows bent well past 90 degrees), pause briefly, then press back to straight arms. Bilateral. Built by
@@ -8,7 +8,7 @@ const { DIP } = require('./families/b7-22-dips');
 const B = require('./families/g3-benches');
 
 const meta = F.meta({
-  id: 'deep-dip', name: 'Deep Dip', url: 'https://gymvisual.com/videos/23228-deep-dip-male.html',
+  id: 'deep-dip', name: 'Deep Dip', url: '',
   aliases: ['Full range of motion dip', 'Deep parallel bar dip', 'Ass-to-grass dip'], bodyPart: 'Upper arms (triceps)', secondary: ['Chest (lower pecs)', 'Front shoulders', 'Core'],
   equipment: ['Dip station (parallel bars)', 'Body weight'], difficulty: 'Advanced', mechanics: 'Compound (elbow extension, shoulder flexion from deep extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side',
   muscles: Object.assign({}, DIP.muscles, { lengthened: F.both('pec', 'ant_deltoid') }), notes: DIP.notes, breathing: DIP.breathing,

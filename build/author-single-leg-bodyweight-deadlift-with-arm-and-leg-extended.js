@@ -1,5 +1,5 @@
-// Single Leg Bodyweight Deadlift with Arm and Leg Extended (GymVisual #12526; page not readable here, movement from the
-// name and standard coaching): balanced on the right leg, hinge at the hip; the left leg extends straight back while the
+// Single Leg Bodyweight Deadlift with Arm and Leg Extended:
+// balanced on the right leg, hinge at the hip; the left leg extends straight back while the
 // arms reach forward, ending in one long line from the hands to the back heel; hold, stand back up. Single-leg hinge
 // solve copied from author-single-leg-dumbbell-romanian-deadlift.js (no dumbbell); the arms rise from hanging to reaching
 // forward in line with the trunk in proportion to the hinge.

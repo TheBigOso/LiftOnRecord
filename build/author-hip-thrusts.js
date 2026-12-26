@@ -1,4 +1,4 @@
-// Hip Thrusts (GymVisual 13808, movement reference only; page not readable at authoring time): bodyweight hip thrust.
+// Hip Thrusts: bodyweight hip thrust.
 // Shoulder blades on the edge of a 42 cm bench, both feet flat about hip width (planted leg contacts), arms spread along
 // the bench top (planted hand contacts). The trunk pivots on the bench edge: hips drop toward the floor, then drive up
 // until the trunk is level and the shins vertical; 0.8 s squeeze, 2 s down. Bilateral. Built on the single-leg hip thrust

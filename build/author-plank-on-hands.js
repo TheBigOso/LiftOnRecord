@@ -1,4 +1,4 @@
-// Plank on Hands (GymVisual #11881; page not readable here, movement from the name and standard coaching): high
+// Plank on Hands: high
 // (straight-arm) plank. Hands under the shoulders a little wider than shoulder width, arms straight, on the balls of the
 // feet, body in one straight line from the head to the heels; held still with the shoulders pushed away from the floor
 // and the glutes and abs braced. Bilateral isometric hold. Palms planted (arm contacts, constant targets), feet planted
@@ -11,7 +11,7 @@ const { X } = C;
 
 const ID = 'plank-on-hands';
 const meta = F.meta({
-  id: ID, name: 'Plank on Hands', url: 'https://gymvisual.com/videos/11881-plank-on-hands.html',
+  id: ID, name: 'Plank on Hands', url: '',
   aliases: ['High plank', 'Straight-arm plank', 'Push-up position plank'], bodyPart: 'Waist (abs)', secondary: ['Shoulders (front deltoid, serratus)', 'Chest', 'Glutes and quads'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Isometric (anti-extension trunk hold on straight arms)', plane: 'Sagittal', side: 'bilateral', cam: 'side', props: [C.MAT],
   muscles: { target: ['core', ...F.both('obliques')], synergist: F.both('serratus', 'ant_deltoid', 'pec'), stabilizer: F.both('triceps', 'quads', 'glute_max', 'hip_flexors'), lengthened: [] },

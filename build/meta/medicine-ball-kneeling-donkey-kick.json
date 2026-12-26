@@ -7,14 +7,6 @@
    "Ball-behind-knee kickback",
    "Quadruped hip extension with medicine ball"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24267",
-   "title": "Medicine Ball Kneeling Donkey Kick",
-   "url": "https://gymvisual.com/videos/24267-medicine-ball-kneeling-donkey-kick-female.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (gluteus maximus)",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24267, Medicine Ball Kneeling Donkey Kick, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24267-medicine-ball-kneeling-donkey-kick-female.html"
-   },
    {
     "id": "neto2020",
     "title": "Krause Neto, Soares, Vieira et al. 2020, gluteus maximus activation during common strength and hypertrophy exercises: a systematic review (J Sports Sci Med 19(1):195-203)",

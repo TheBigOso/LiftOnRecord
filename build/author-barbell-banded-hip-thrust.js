@@ -1,4 +1,4 @@
-// Barbell Banded Hip Thrust (GymVisual #22730, movement reference only): the barbell hip thrust with a mini band just above
+// Barbell Banded Hip Thrust: the barbell hip thrust with a mini band just above
 // the knees. Shoulder blades on the edge of a 42 cm bench, feet flat about hip width (planted), a loaded barbell across
 // the hip crease held in place by both hands just outside the hips. The trunk pivots on the bench edge: hips drop toward
 // the floor, then drive up until the trunk is level and the shins vertical while the knees press out against the band;
@@ -12,7 +12,7 @@ const GA = require('./families/gear-attach');
 const EQ = require('./families/equip');
 const BB = require('./families/barbell');
 const meta = G.meta({
-  id: 'barbell-banded-hip-thrust', name: 'Barbell Banded Hip Thrust', url: 'https://gymvisual.com/videos/22730-barbell-banded-hip-thrust.html',
+  id: 'barbell-banded-hip-thrust', name: 'Barbell Banded Hip Thrust', url: '',
   aliases: ['Banded barbell hip thrust', 'Hip thrust with a mini band'], bodyPart: 'Hips (gluteus maximus)', secondary: ['Gluteus medius', 'Hamstrings', 'Quadriceps'], equipment: ['Barbell', 'Resistance band (mini loop above the knees)', 'Flat bench'],
   mechanics: 'Compound (hip extension)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: G.both('glute_max'), synergist: [...G.both('glute_med'), ...G.both('hamstrings'), ...G.both('quads')], stabilizer: ['core', ...G.both('spinal_extensors'), ...G.both('adductors'), ...G.both('forearm_flexors')], lengthened: G.both('hip_flexors') },

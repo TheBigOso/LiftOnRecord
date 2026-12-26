@@ -11,14 +11,6 @@
       "Incline prone W raise",
       "W raise with external rotation"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "18431",
-      "title": "Dumbbell Prone W Raise",
-      "url": "https://gymvisual.com/videos/18431-dumbbell-prone-w-raise-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored lying chest-down on a 45-degree incline bench: from hanging arms, the elbows bend and draw back and out while the forearms turn up into a W)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Upper back (middle and lower trapezius, rhomboids)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #18431, Dumbbell Prone W Raise, video (movement reference)",
-        "url": "https://gymvisual.com/videos/18431-dumbbell-prone-w-raise-male.html"
-      },
       {
         "id": "ekstrom2003",
         "title": "Ekstrom, Donatelli & Soderberg 2003, surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles (J Orthop Sports Phys Ther 33(5):247-258)",

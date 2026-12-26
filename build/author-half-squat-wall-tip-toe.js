@@ -1,4 +1,4 @@
-// Half Squat Wall Tip Toe (GymVisual #18334; movement reference only, the page could not be read): back flat on a wall,
+// Half Squat Wall Tip Toe: back flat on a wall,
 // up on the balls of the feet (heels about 35 degrees up), feet hip width a little out from the wall; slide down to a
 // half squat (about 60 degrees of knee flexion), hold, slide up with the heels still high. Bilateral. Family b7-34.js
 // wallSit with the b6-03 squatAuthor heel raise (feet pitched heel-up about the ball of the foot, no board).

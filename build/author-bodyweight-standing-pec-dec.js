@@ -1,4 +1,4 @@
-// Bodyweight Standing Pec Dec (GymVisual 22377, movement reference only; page not readable at authoring time). Standing
+// Bodyweight Standing Pec Dec. Standing
 // tall, feet planted. Goalpost arms: upper arms out at shoulder height, elbows bent 90 degrees, forearms vertical, palms
 // forward. Swing the arms in like a machine pec deck until the forearms meet in front of the face, squeeze, open back out.
 // Bilateral, symmetric. The closed shoulder plane is solved so the forearms just touch (family b7-26.js).

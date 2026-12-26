@@ -1,5 +1,5 @@
-// Hanging Front Lever Hold (GymVisual 20298; movement reference only, the page could not be read, so the movement follows
-// the name and standard coaching): from a still dead hang on a pull-up bar (overhand grip, hands about shoulder width),
+// Hanging Front Lever Hold:
+// from a still dead hang on a pull-up bar (overhand grip, hands about shoulder width),
 // the athlete pulls the straight arms down toward the hips and lifts the whole body, straight from shoulders to feet,
 // to horizontal and face up; holds about 3 s with the shoulder blades down and the body braced, then lowers under
 // control to the hang. Hands planted on the bar; each key solves the root so the centre of mass stays under the hands

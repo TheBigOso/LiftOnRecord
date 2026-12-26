@@ -1,5 +1,5 @@
-// Lying Bent Knee Raise and Extend (GymVisual #17836; page not readable here, movement from the name and standard
-// coaching): supine on a mat, knees bent, feet on the mat, arms by the sides palms down. The feet lift and the knees come
+// Lying Bent Knee Raise and Extend:
+// supine on a mat, knees bent, feet on the mat, arms by the sides palms down. The feet lift and the knees come
 // over the hips (tabletop, hips and knees at 90 degrees), the legs straighten out on a diagonal, bend back to tabletop and
 // the feet return to the mat. Bilateral. Supine base (root, spine, planted hands) copied from author-lying-knee-raise.js;
 // the feet-down leg shape is that of the glute bridge start (author-glute-bridge-march.js), fitted to the mat.

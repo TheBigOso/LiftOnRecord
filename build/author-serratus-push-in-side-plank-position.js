@@ -1,5 +1,5 @@
-// Serratus Push in Side Plank Position (GymVisual #20482, page not readable; movement from the name and standard
-// coaching): a straight-arm side plank on the right hand (hand under the shoulder, feet stacked, body in one line). With
+// Serratus Push in Side Plank Position:
+// a straight-arm side plank on the right hand (hand under the shoulder, feet stacked, body in one line). With
 // the elbow straight, let the chest sink toward the hand as the shoulder blade slides in toward the spine, then push the
 // floor away so the blade wraps around the ribs and the body rises a few cm; repeat. Authored on the right side (the
 // player mirrors). Frame from b7-38 sidePlank (support 'hand'); each key fixes the support shoulder blade channels and
@@ -10,7 +10,7 @@ const F8 = require('./families/b8-63');
 
 const ID = 'serratus-push-in-side-plank-position';
 const meta = F8.spec({
-  id: ID, name: 'Serratus Push in Side Plank Position', url: 'https://gymvisual.com/videos/20482-serratus-push-in-side-plank-position-female.html', camera: 'threeQuarter',
+  id: ID, name: 'Serratus Push in Side Plank Position', url: '', camera: 'threeQuarter',
   aliases: ['Side plank scapular push-up', 'Side plank serratus press', 'Straight-arm side plank protraction'], bodyPart: 'Chest (serratus anterior)', secondary: ['Waist (obliques)', 'Shoulders'],
   equipment: ['Body weight', 'Exercise mat'], difficulty: 'Intermediate', mechanics: 'Isolation (scapular protraction with a straight arm in a side plank)', plane: 'Frontal', laterality: 'Unilateral (authored on the right hand)', side: 'right',
   muscles: { target: ['serratus_r'], synergist: ['obliques_r', 'obliques_l', 'pec_r'], stabilizer: ['core', 'glute_med_r', 'triceps_r', 'ant_deltoid_r', 'lat_deltoid_r', 'infraspinatus_r'] },

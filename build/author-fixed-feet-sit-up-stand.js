@@ -1,5 +1,5 @@
-// Fixed Feet Sit-Up Stand (GymVisual 14817, movement reference only; the page could not be read, so the movement follows
-// the name and standard coaching: sit-up to stand without moving the feet). Supine, knees well bent with the heels close
+// Fixed Feet Sit-Up Stand.
+// Supine, knees well bent with the heels close
 // to the buttocks, feet flat and planted (leg contacts, never released), arms reaching forward. Sit all the way up, lean
 // the chest over the knees and lift the hips off the mat into a deep squat over the feet, stand up, then squat back down,
 // sit between the feet and roll back to the mat. Sit-up keys from b6-17 sitUpBody; the squat and stand keys place the hip

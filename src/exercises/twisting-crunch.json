@@ -11,14 +11,6 @@
       "Oblique crunch (alternating)",
       "Elbow-to-knee crunch"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "462012",
-      "title": "Twisting Crunch",
-      "url": "https://gymvisual.com/videos/10729-twisting-crunch.html",
-      "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, obliques)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #462012, Twisting Crunch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/10729-twisting-crunch.html"
-      },
       {
         "id": "konrad2001",
         "title": "Konrad, Schmitz and Denner 2001, neuromuscular evaluation of trunk-training exercises (J Athl Train 36(2):109-118; PMC155519)",

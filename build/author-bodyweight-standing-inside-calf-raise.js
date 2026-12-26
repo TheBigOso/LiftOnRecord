@@ -1,11 +1,11 @@
-// Bodyweight Standing Inside Calf Raise (GymVisual #23081, page not readable; movement from the name and standard coaching):
+// Bodyweight Standing Inside Calf Raise:
 // standing tall, feet hip width with the toes turned in about 20 degrees (heels apart), hands on the hips. Both heels rise
 // onto the balls of the feet, short hold, slow lowering. Each foot pivots about a fixed point under the ball of the foot
 // (build/families/b8-25.js calfRaise, as author-bodyweight-explosive-calf-raise.js). Bilateral.
 const C = require('./families/b8-25');
 const ID = 'bodyweight-standing-inside-calf-raise';
 const meta = C.spec({
-  id: ID, name: 'Bodyweight Standing Inside Calf Raise', url: 'https://gymvisual.com/videos/23081-bodyweight-standing-inside-calf-raise-male.html', bodyPart: 'Calves',
+  id: ID, name: 'Bodyweight Standing Inside Calf Raise', url: '', bodyPart: 'Calves',
   aliases: ['Toes-in calf raise', 'Pigeon-toed heel raise', 'Internally rotated calf raise'], secondary: ['Feet and ankles'],
   mechanics: 'Isolation (ankle plantarflexion)',
   muscles: { target: ['calves*'], synergist: [], stabilizer: ['quads*', 'glute_med*', 'core'] },

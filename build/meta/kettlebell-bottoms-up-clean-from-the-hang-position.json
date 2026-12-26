@@ -7,14 +7,6 @@
    "Kettlebell bottoms-up clean",
    "Hang clean to bottoms-up hold"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "2023",
-   "title": "Kettlebell Bottoms Up Clean From The Hang Position",
-   "url": "https://gymvisual.com/animated-gifs/2023-kettlebell-bottoms-up-clean-from-the-hang-position.html",
-   "listing": "Animated GIF (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Power (hang clean with a bottoms-up catch)",
   "bodyPart": "Upper arms and grip (with hips)",
   "secondaryBodyParts": [
@@ -163,11 +155,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #2023, Kettlebell Bottoms Up Clean From The Hang Position, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/2023-kettlebell-bottoms-up-clean-from-the-hang-position.html"
-   },
    {
     "id": "nsca_clean",
     "title": "Caulfield, Hornsby & Haff, power exercises: power clean (and hang power clean variation), excerpt from NSCA Essentials of Strength Training and Conditioning, 5th edition (Haff & Triplett, eds.; Human Kinetics)",

@@ -7,14 +7,6 @@
    "Stool elbow-to-knee twist",
    "Seated cross-body knee raise"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "16209",
-   "title": "Sitting Twist Knee Raise on a padded stool",
-   "url": "https://gymvisual.com/videos/16209-sitting-twist-knee-raise-on-a-padded-stool.html",
-   "listing": "Catalog entry only (gymvisual.com not read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques and abdominals)",
   "secondaryBodyParts": [
@@ -148,13 +140,7 @@
     "sources": []
    }
   ],
-  "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #16209, Sitting Twist Knee Raise on a padded stool, video (movement reference)",
-    "url": "https://gymvisual.com/videos/16209-sitting-twist-knee-raise-on-a-padded-stool.html"
-   }
-  ],
+  "sources": [],
   "safety": {
    "cautions": [
     "Stop if sharp pain, numbness or cramping occurs.",

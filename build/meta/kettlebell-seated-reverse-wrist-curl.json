@@ -7,14 +7,6 @@
    "Seated kettlebell wrist extension",
    "Kettlebell palms-down wrist curl"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "25215",
-   "title": "Kettlebell Seated Reverse Wrist Curl",
-   "url": "https://gymvisual.com/videos/25215-kettlebell-seated-reverse-wrist-curl-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the movement follows the name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Forearms",
   "secondaryBodyParts": [],
@@ -142,11 +134,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #25215, Kettlebell Seated Reverse Wrist Curl, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25215-kettlebell-seated-reverse-wrist-curl-male.html"
-   },
    {
     "id": "ryu1991",
     "title": "Ryu, Cooney, Askew, An and Chao 1991, functional ranges of motion of the wrist joint (J Hand Surg Am 16(3):409-419; 40 adults, biaxial wrist electrogoniometer)",

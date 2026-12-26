@@ -11,14 +11,6 @@
       "Dumbbell front raise to overhead",
       "Full-range front raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "23071",
-      "title": "Dumbbell Full Front Raise Catch",
-      "url": "https://gymvisual.com/videos/23071-dumbbell-full-front-raise-catch-male.html",
-      "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (the proxy refused gymvisual.com), so the data sheet was not read; the movement is taken from the exercise name and standard coaching practice; authored as a full-range front raise from the thighs to overhead with a short hold (the catch) at the top before the slow lowering)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Shoulders (anterior deltoid)",
     "secondaryBodyParts": [
@@ -157,11 +149,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #23071, Dumbbell Full Front Raise Catch, video (movement reference)",
-        "url": "https://gymvisual.com/videos/23071-dumbbell-full-front-raise-catch-male.html"
-      },
       {
         "id": "coratella2020",
         "title": "Coratella et al. 2020, an electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders (Int J Environ Res Public Health 17(17):6015)",

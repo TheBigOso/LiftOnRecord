@@ -1,4 +1,4 @@
-// Cable Biceps Curl (with arm blaster) (GymVisual, Cable Biceps Curl with arm blaster; movement reference only): standing
+// Cable Biceps Curl (with arm blaster): standing
 // tall facing a low pulley, feet about hip width (planted leg contacts), knees soft. A straight bar (cable attachment
 // 'bar', two hands, underhand grip about shoulder width) hangs from the pulley. An arm blaster is a rigid strap-on plate
 // across the front of the trunk that locks the elbows at the sides; the library has no arm-blaster prop, so it is not

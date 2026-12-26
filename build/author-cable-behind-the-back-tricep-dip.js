@@ -1,4 +1,4 @@
-// Cable Behind The Back Tricep Dip (GymVisual 21472; movement reference only, page not readable): standing tall facing
+// Cable Behind The Back Tricep Dip: standing tall facing
 // away from a high pulley, feet hip width (planted leg contacts), knees soft. A short straight bar (cable attachment
 // 'bar', 80 cm, hands 64 cm apart, overhand) is held behind the back; the upper arms point down and back (shoulders
 // extended about 25 degrees) and stay still while only the elbows move: from the bar raised behind the lower back
@@ -12,7 +12,7 @@ const K = require('./families/b7-06');
 
 const ID = 'cable-behind-the-back-tricep-dip';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable Behind The Back Tricep Dip', url: 'https://gymvisual.com/videos/21472-cable-behind-the-back-tricep-dip-male.html',
+  id: ID, name: 'Cable Behind The Back Tricep Dip', url: '',
   aliases: ['Standing cable behind-the-back triceps press', 'Cable reverse dip behind the back', 'Behind-the-back cable triceps extension (bar)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Shoulders (posterior deltoid, isometric)'], equipment: ['Cable machine', 'Straight bar attachment'],
   difficulty: 'Intermediate', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

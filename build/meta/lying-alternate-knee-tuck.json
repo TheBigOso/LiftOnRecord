@@ -7,14 +7,6 @@
    "Lying alternating knee-to-chest",
    "Lying leg tuck, alternating"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "18952",
-   "title": "Lying Alternate Knee Tuck",
-   "url": "https://gymvisual.com/videos/18952-lying-alternate-knee-tuck-male.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Hips (hip flexors) and core",
   "secondaryBodyParts": [
@@ -149,11 +141,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #18952, Lying Alternate Knee Tuck, video (movement reference)",
-    "url": "https://gymvisual.com/videos/18952-lying-alternate-knee-tuck-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

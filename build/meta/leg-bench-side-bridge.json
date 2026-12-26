@@ -7,14 +7,6 @@
    "Decline side bridge",
    "Side plank with feet on a bench"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "4404",
-   "title": "Leg Bench Side Bridge",
-   "url": "https://gymvisual.com/animated-gifs/4404-leg-bench-side-bridge.html",
-   "listing": "Animated GIF (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (obliques)",
   "secondaryBodyParts": [
@@ -138,11 +130,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #4404, Leg Bench Side Bridge, animated GIF (movement reference)",
-    "url": "https://gymvisual.com/animated-gifs/4404-leg-bench-side-bridge.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,5 +1,5 @@
-// Dumbbell Over Bench Revers Wrist Curl (GymVisual #11588; page not readable here, movement from the name and standard
-// coaching): kneeling on both knees (toes tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk
+// Dumbbell Over Bench Revers Wrist Curl:
+// kneeling on both knees (toes tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk
 // leaning forward from the hips, both forearms lying across the pad with the palms down (overhand), a light dumbbell in each
 // hand, wrists just past the far edge. The forearms stay still; only the wrists move: from flexion (hands hanging down past
 // the edge) to extension (knuckles lifted), short hold, slow lower. Bilateral. Family b6-05.js (wristCurl, kneeling base).

@@ -1,12 +1,12 @@
 // Batch 8, package b8-21: meta generator helpers. Each new meta starts from the closest existing module's meta (same
 // rig/timeline/check structure), then the exercise identity, reference, cues, mistakes and any changed timeline are
-// replaced. GymVisual pages are used only as a movement reference (the site is not readable here).
+// replaced. movement reference pages are used only as a movement reference (the site is not readable here).
 const fs = require('fs');
 const path = require('path');
 const META = path.join(__dirname, '..', 'meta');
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const load = (id) => JSON.parse(fs.readFileSync(path.join(META, `${id}.json`), 'utf8'));
-const NOTE = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+const NOTE = 'Reference used only to identify the movement. This rig, model and animation are original.';
 
 // piecewise-linear time map [[old, new], ...] (sorted); applied to phases, activation, guides and duration
 function remap(m, pts) {
@@ -27,7 +27,7 @@ function mk(model, o) {
   const m = clone(load(model)), e = m.exercise;
   const num = (o.url.match(/\/(\d+)-/) || [])[1] || '';
   e.id = o.id; e.name = o.name; e.aliases = o.aliases;
-  e.reference = { source: 'GymVisual', productRef: num, title: o.name, url: o.url, listing: 'Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching', note: NOTE };
+  e.reference = { source: '', productRef: num, title: o.name, url: o.url, listing: 'Page not readable here (proxy blocked); movement taken from the exercise name and standard coaching', note: NOTE };
   if (o.bodyPart) e.bodyPart = o.bodyPart;
   if (o.secondary) e.secondaryBodyParts = o.secondary;
   if (o.equipment) e.equipment = o.equipment;
@@ -44,11 +44,11 @@ function mk(model, o) {
   }
   if (o.mistakes) e.mistakes = o.mistakes.map(([a, b], i) => ({ id: `m${i + 1}`, mistake: a, fix: b }));
   if (o.breathing) e.breathing = o.breathing;
-  // source list: replace the model's GymVisual source with this one
-  e.sources = (e.sources || []).filter((s) => s.id !== 'gymvisual');
-  e.sources.unshift({ id: 'gymvisual', title: `GymVisual #${num}, ${o.name}, video (movement reference)`, url: o.url });
+  // source list: replace the model's movement reference source with this one
+  e.sources = (e.sources || []).filter((s) => s.id !== 'movement-reference');
+  e.sources.unshift({ id: 'movement-reference', title: `${o.name}, video (movement reference)`, url: o.url });
   if (o.edit) o.edit(m, e);
-  fs.writeFileSync(path.join(META, `${o.id}.json`), JSON.stringify(m, null, 1) + '\n');
+  fs.writeFileSync(path.join(META, `${o.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1) + '\n');
   return m;
 }
 // rename muscles (activation, muscle lists, notes): map {old: new}

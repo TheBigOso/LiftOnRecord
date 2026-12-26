@@ -1,4 +1,4 @@
-// Band Shrug (GymVisual 13782; movement reference only, page not readable): standing tall on the middle of the band, feet
+// Band Shrug: standing tall on the middle of the band, feet
 // hip width (planted leg contacts), one band end under the ball of each foot (anchorJoint toe_r / toe_l) and a handle in
 // each hand just in front of the thighs, palms facing in, arms long. The shoulder girdles elevate straight up (sc elevate
 // about 25 degrees), hold 1 s, lower slowly to a slight stretch; the band tightens as the shoulders rise. Arms stay long;
@@ -51,7 +51,7 @@ poses.down = poses.e0; poses.up = poses[`e${N}`];
 const props = B5.bandProps({ anchorJoint: 'toe_r', color: B5.COLOR.medium });
 const ex = { schemaVersion: '1.0.0', rig: { ref: L.rigDef.rigId }, exercise: clone(meta.exercise), camera: meta.camera, props, contacts: F.contacts,
   timeline: meta.timeline, poses, keyframes, activation: meta.activation, guides: meta.guides, checks: meta.checks };
-ex.exercise.reference.note = B.NOTE;
+
 const rep = B.sweep(ex, { fixed: ['ankle_r', 'ankle_l', 'pelvis'] });
 const brep = G.bandCheck('band-shrug', ex, { minLine: 0.5, skip: /^(hand|thumb|forearm|foot)_/ });
 const Wd = F.fk(poses.down), Wu = F.fk(poses.up);

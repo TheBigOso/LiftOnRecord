@@ -3,7 +3,7 @@
 // same way every time; sources are copied by id from meta files already in the repo).
 const G = require('./g3-meta');
 
-const GV = (n, slug, title, gif = false) => [String(n), `https://gymvisual.com/${gif ? 'animated-gifs' : 'videos'}/${n}-${slug}-male.html`, title, false];
+const GV = (n, slug, title, gif = false) => [String(n), '', title, false];
 const BASE_CAUTION = ['Stop if you feel sharp, pinching or radiating pain.'];
 const TEMPO = (a) => ['Tempo', 'About ' + a + ' (clinical opinion)', []];
 

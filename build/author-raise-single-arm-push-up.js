@@ -1,5 +1,5 @@
-// Raise Single Arm Push up (GymVisual animated GIF #2159, movement reference only; page not readable, movement from the name
-// and standard coaching): a full push-up (high plank on the balls of the feet, hands a little wider than the shoulders, body
+// Raise Single Arm Push up:
+// a full push-up (high plank on the balls of the feet, hands a little wider than the shoulders, body
 // in one line); at the top of each rep the body shifts slightly onto one hand and the other arm reaches straight forward to
 // about shoulder height (thumb up), holds, and is planted again; right arm after the first rep, left after the second.
 // Push-up keys from b4-floorpush makePushG (palms and feet planted); the raise from b7-25 pushLift (body shift, free arm
@@ -16,7 +16,7 @@ const ID = 'raise-single-arm-push-up';
 const T = { hold: 0.3, down: 1.4, pause: 0.1, up: 1.0, D: 2.85 }, A = 1.8, t3 = T.hold + T.down + T.pause + T.up;
 const ph = [T.hold, T.hold + T.down + T.pause, t3, t3 + A, t3 + A + T.hold + T.down + T.pause, 2 * t3 + A, 2 * t3 + 2 * A, 2 * t3 + 2 * A + 0.2].map((v) => +v.toFixed(2));
 const meta = M.pushMeta({
-  id: ID, name: 'Raise Single Arm Push up', url: 'https://gymvisual.com/animated-gifs/2159-raise-single-arm-push-up.html',
+  id: ID, name: 'Raise Single Arm Push up', url: '',
   aliases: ['Push-up with arm raise', 'Push-up to single-arm reach', 'Alternating arm reach push-up'], bodyPart: 'Chest', secondary: ['Upper Arms', 'Shoulders', 'Waist'],
   difficulty: 'Intermediate', mechanics: 'Compound (closed-chain horizontal press) with an anti-rotation hold', laterality: 'Bilateral, alternating arm raises', camera: 'threeQuarter',
   muscles: { target: ['pec*', 'triceps*', 'ant_deltoid*'], synergist: ['serratus*', 'obliques*'], stabilizer: ['core', 'rhomboids_midtrap*', 'glute_max*', 'quads*', 'lat_deltoid*'] },

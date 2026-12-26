@@ -1,5 +1,5 @@
-// Kettlebell Half Kneeling Shoulder Press (GymVisual #13812; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): right knee down on a pad under the hip with the toes tucked, left
+// Kettlebell Half Kneeling Shoulder Press:
+// right knee down on a pad under the hip with the toes tucked, left
 // foot flat in front (both knees about 90 degrees, b4-shoulders3 halfKneel), trunk tall, left hand on the hip. One
 // kettlebell racked at the right shoulder (grip 'rack': bell on the back of the forearm, elbow tucked), pressed straight up
 // to lockout over the shoulder, pause, lowered back to the rack. The legs and pelvis stay still. Authored on the right

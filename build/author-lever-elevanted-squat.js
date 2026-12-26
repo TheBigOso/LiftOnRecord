@@ -1,6 +1,5 @@
-// Lever Elevanted Squat (GymVisual 16536, listed as "Lever Elevanted Squat"; movement reference only, the page could not
-// be read, so the movement follows the name and standard coaching, read as a heel-elevated squat on a plate-loaded lever
-// squat machine): the heels stand on a low block, the machine's shoulder yoke (the lever's end, with handles where the
+// Machine Elevanted Squat:
+// the heels stand on a low block, the machine's shoulder yoke (the lever's end, with handles where the
 // hands are) rests on the upper traps and the lever pivots behind the athlete. Squat to full depth with the trunk upright
 // (the heel lift lets the knees travel forward), then stand. The body motion is the authored barbell elevated-heel squat,
 // resampled densely; the yoke follows the bar position across the back, the pivot is fitted to the bar path and each
@@ -9,7 +8,7 @@
 const B7 = require('./families/b7-03');
 const ID = 'lever-elevanted-squat';
 B7.meta({
-  id: ID, name: 'Lever Elevanted Squat', url: B7.gv(ID, 16536), aliases: ['Lever elevated-heel squat', 'Heels-elevated lever squat', 'Plate-loaded squat machine, heels raised'],
+  id: ID, name: 'Machine Elevanted Squat', url: B7.gv(ID, 16536), aliases: ['Lever elevated-heel squat', 'Heels-elevated lever squat', 'Plate-loaded squat machine, heels raised'],
   bodyPart: 'Thighs (quadriceps, glutes)', secondary: ['Hips', 'Lower back'], equipment: ['Lever (plate-loaded squat machine)', 'Heel block (plates or wedge)'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle extension)', laterality: 'Bilateral, symmetric',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['adductors*', 'hamstrings*', 'calves*'], stabilizer: ['core', 'spinal_extensors*', 'obliques*', 'glute_med*', 'upper_traps*', 'forearm_flexors*'] },

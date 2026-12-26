@@ -1,4 +1,4 @@
-// Cable Prone Single Leg Curl (VERSION 3) (GymVisual 24420; movement reference only, page not readable): lying face down
+// Cable Prone Single Leg Curl (VERSION 3): lying face down
 // on a mat with the feet toward a cable tower, arms folded overhead with the forehead resting on them, an ankle strap on
 // the right ankle clipped to a low pulley past the feet. The left leg stays long on the mat; the right heel curls toward
 // the glutes against the cable to about 110 degrees of knee flexion, the foot flexed, and lowers slowly back to just off

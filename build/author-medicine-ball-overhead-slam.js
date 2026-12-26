@@ -1,4 +1,4 @@
-// Medicine Ball Overhead Slam (GymVisual #11444, movement reference only): standing with the feet a little wider than the
+// Medicine Ball Overhead Slam: standing with the feet a little wider than the
 // hips (planted), a medicine ball held in both hands at the chest. Reach the ball up overhead with long arms, then slam it
 // down hard: hips hinge back, knees bend and the arms drive the ball to the floor just in front of the feet. Squat down
 // with it, pick it up and stand tall with the ball back at the chest. The ball stays between the hands (it is drawn
@@ -12,7 +12,7 @@ const G = require('./families/gear-g3attach');
 const F = require('./families/b4-calvesglutes');
 
 const meta = G.meta({
-  id: 'medicine-ball-overhead-slam', name: 'Medicine Ball Overhead Slam', url: 'https://gymvisual.com/videos/11444-medicine-ball-overhead-slam.html',
+  id: 'medicine-ball-overhead-slam', name: 'Medicine Ball Overhead Slam', url: '',
   aliases: ['Med ball slam', 'Overhead ball slam', 'Medicine ball slam'], bodyPart: 'Full body (core and shoulders)', secondary: ['Lats', 'Hips', 'Thighs'], equipment: ['Medicine ball (slam ball)'],
   mechanics: 'Compound (power)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Intermediate',
   muscles: { target: ['core', ...G.both('lats')], synergist: [...G.both('glute_max'), ...G.both('hamstrings'), ...G.both('triceps'), ...G.both('ant_deltoid')], stabilizer: [...G.both('quads'), ...G.both('spinal_extensors'), ...G.both('calves')], lengthened: [] },

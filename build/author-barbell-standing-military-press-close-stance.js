@@ -1,5 +1,5 @@
-// Barbell Standing Military Press (close stance) (GymVisual #23863; page not readable here, movement from the name and
-// standard coaching): the strict standing barbell military press with the feet close together (ankle centres 12 cm apart,
+// Barbell Standing Military Press (close stance):
+// the strict standing barbell military press with the feet close together (ankle centres 12 cm apart,
 // toes nearly straight), which narrows the base and makes the trunk and hips work harder to stay still. Overhand grip just
 // outside the shoulders (58 cm between the handle centres). The bar starts at the front of the shoulders, is pressed past
 // the face (head back a little) to straight arms overhead with the bar over the shoulders; short hold, slow lower.

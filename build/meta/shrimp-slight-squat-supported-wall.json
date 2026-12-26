@@ -7,14 +7,6 @@
    "Assisted shrimp quarter squat",
    "Shrimp squat with wall support"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21386",
-   "title": "Shrimp Slight Squat Supported Wall",
-   "url": "https://gymvisual.com/videos/21386-shrimp-slight-squat-supported-wall-female.html",
-   "listing": "Video (title and number from the catalog listing; gymvisual.com could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Thighs",
   "secondaryBodyParts": [
@@ -140,11 +132,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #21386, Shrimp Slight Squat Supported Wall, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21386-shrimp-slight-squat-supported-wall-female.html"
-   },
    {
     "id": "muyor2020",
     "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

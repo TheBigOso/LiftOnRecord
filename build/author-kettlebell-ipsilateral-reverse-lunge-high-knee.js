@@ -1,4 +1,4 @@
-// Kettlebell Ipsilateral Reverse Lunge High Knee (GymVisual #23074; page not readable here, movement from the name and standard coaching): one kettlebell in the right hand hanging at arm length beside the
+// Kettlebell Ipsilateral Reverse Lunge High Knee: one kettlebell in the right hand hanging at arm length beside the
 // thigh (neutral grip), left hand on the hip; the left foot steps straight back onto its ball, lower until the right (front)
 // knee is about 90 degrees and the back knee is just above the floor, drive through the right heel and swing the left knee
 // up to hip height (a high knee, balanced on the right leg), pause, then lower the left foot beside the right. The

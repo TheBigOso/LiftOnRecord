@@ -1,5 +1,5 @@
-// Knuckle Push-up against Wall (GymVisual #19152, movement reference only; page not readable here, movement from the name
-// and standard coaching): the wall push-up on the fists. Stand facing a wall, feet hip width and well back, fists on the
+// Knuckle Push-up against Wall:
+// the wall push-up on the fists. Stand facing a wall, feet hip width and well back, fists on the
 // wall at about shoulder height and shoulder width (knuckles flat on the wall, thumbs up, wrists straight), arms straight,
 // body leaning in one line. Lean in as one piece, elbows about 30-45 degrees from the body, until the face is close to the
 // wall; pause; press back to straight arms. Built from author-push-up-wall.js (b8-24 wallKit with fist contacts: the
@@ -8,7 +8,7 @@ const K = require('./families/b8-24');
 const { L, V, both } = K;
 const ID = 'knuckle-push-up-against-wall';
 const meta = K.meta({
-  id: ID, name: 'Knuckle Push-up against Wall', url: 'https://gymvisual.com/videos/19152-knuckle-push-up-against-wall-male.html',
+  id: ID, name: 'Knuckle Push-up against Wall', url: '',
   aliases: ['Knuckle wall push-up', 'Fist wall push-up', 'Wall push-up on the fists'], bodyPart: 'Chest (pectorals)', secondary: ['Upper arms (triceps)', 'Shoulders (front delts)', 'Forearms (wrist stabilizers)'], equipment: ['Body weight', 'Wall'],
   mechanics: 'Compound (horizontal push, incline)', side: 'bilateral', cam: 'threeQuarter', camPresets: { threeQuarter: { yaw: -40, pitch: 12, label: '3/4' } },
   muscles: { target: both('pec'), synergist: both('triceps', 'ant_deltoid'), stabilizer: ['core', ...both('serratus', 'forearm_flexors', 'forearm_extensors')] },

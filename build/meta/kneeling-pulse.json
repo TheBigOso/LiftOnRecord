@@ -8,14 +8,6 @@
    "Tall-kneeling glute pulse",
    "Kneeling sit-back pulse"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "10803",
-   "title": "Kneeling Pulse",
-   "url": "https://gymvisual.com/videos/10803-kneeling-pulse.html",
-   "listing": "Page could not be read here (gymvisual.com is blocked by the proxy); the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps) and glutes",
   "secondaryBodyParts": [
@@ -139,11 +131,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #10803, Kneeling Pulse, video (movement reference; page not readable here)",
-    "url": "https://gymvisual.com/videos/10803-kneeling-pulse.html"
-   },
    {
     "id": "macadam2019",
     "title": "Macadam and Feser 2019, gluteus maximus EMG excitation during dynamic body-weight hip extension: a systematic review (Int J Sports Phys Ther 14(1):14-31; PMC6350668)",

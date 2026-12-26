@@ -7,14 +7,6 @@
    "Two-dumbbell split jerk",
    "Dumbbell lunge jerk"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "1170512",
-   "title": "Dumbbell Split Jerk",
-   "url": "https://gymvisual.com/videos/25231-dumbbell-split-jerk.html",
-   "listing": "Video; data sheet: body part Weightlifts, equipment Dumbbell, exercise type Strength",
-   "note": ""
-  },
   "type": "Power (Olympic lift variation)",
   "bodyPart": "Full body (thighs, hips and shoulders)",
   "secondaryBodyParts": [
@@ -176,11 +168,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #1170512, Dumbbell Split Jerk, video (movement reference)",
-    "url": "https://gymvisual.com/videos/25231-dumbbell-split-jerk.html"
-   },
    {
     "id": "liu2024",
     "title": "Liu, He, Ye, Guo, Pan, Zhu & Meng 2024, comparative analysis of the kinematic characteristics of lunge-style and squat-style jerk techniques in elite weightlifters (Life 14(9):1086)",

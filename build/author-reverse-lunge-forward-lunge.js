@@ -1,4 +1,4 @@
-// Reverse Lunge Forward Lunge (GymVisual #17957; page not readable here, movement from the name and standard coaching):
+// Reverse Lunge Forward Lunge:
 // hands on hips; the right foot steps straight back into a reverse lunge (left knee about 90 degrees, back knee just above
 // the floor), drives back up and, without setting down beside the left, swings straight through into a long step forward:
 // a forward lunge on the same right leg (heel first, the left heel rolling up onto its ball), then pushes back to standing.
@@ -11,7 +11,7 @@ const { makeFamily } = require('./families/lunge');
 const H = require('./families/b7-33');
 
 const m = H.meta({
-  id: 'reverse-lunge-forward-lunge', name: 'Reverse Lunge Forward Lunge', url: 'https://gymvisual.com/videos/17957-reverse-lunge-forward-lunge-male.html',
+  id: 'reverse-lunge-forward-lunge', name: 'Reverse Lunge Forward Lunge', url: '',
   aliases: ['Reverse to forward lunge', 'Pendulum lunge', 'Back-and-forth lunge'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Core'], equipment: ['Body weight'], difficulty: 'Intermediate',
   mechanics: 'Compound (hip, knee and ankle)', plane: 'Sagittal', laterality: 'Unilateral, alternating', side: 'right',

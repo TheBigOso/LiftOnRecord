@@ -12,14 +12,6 @@
       "Shrimp squat on a box",
       "Deficit shrimp pistol"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "25814",
-      "title": "Shrimp Squat from Deficit",
-      "url": "https://gymvisual.com/videos/25814-shrimp-squat-from-deficit.html",
-      "listing": "Catalog entry only (gymvisual.com could not be read; blocked by the proxy). Movement from the exercise name and standard coaching.",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
     "secondaryBodyParts": [
@@ -149,11 +141,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #25814, Shrimp Squat from Deficit, video (movement reference)",
-        "url": "https://gymvisual.com/videos/25814-shrimp-squat-from-deficit.html"
-      },
       {
         "id": "muyor2020",
         "title": "Muyor, Martín-Fuentes, Rodríguez-Ridao & Antequera-Vique 2020, EMG activity of gluteus medius, gluteus maximus, biceps femoris and the vasti during the monopodal squat, forward lunge and lateral step-up (PLoS ONE 15(4):e0230841)",

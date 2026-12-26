@@ -1,4 +1,4 @@
-// Weighted Bag Good Morning (GymVisual #20039; page not readable here, movement from the name and standard coaching): feet
+// Weighted Bag Good Morning: feet
 // hip width, knees soft, a sandbag (55 cm long, 22 cm across) lying across the upper back on the traps, both hands holding
 // it near its ends. Push the hips back and tip the trunk forward with a flat back until it is close to level (hip flexion
 // about 80-90 degrees, knees about 20 degrees, as in Vigotsky 2015), then drive the hips forward to stand tall. The bag is

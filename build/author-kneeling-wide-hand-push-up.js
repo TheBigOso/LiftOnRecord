@@ -1,4 +1,4 @@
-// Kneeling Wide Hand Push Up (GymVisual #22570; page not readable here, movement from the name and standard coaching):
+// Kneeling Wide Hand Push Up:
 // knee plank on a mat (knees behind the hips, shins flat, insteps down) with the hands placed well wider than the
 // shoulders (wrists 70 cm apart); lower as one piece about the knees with the elbows out to the sides until the chest is
 // just above the floor, then press up. Bilateral. Palms planted (arm contacts, constant targets); legs planted at the
@@ -12,7 +12,7 @@ const { PUSH, X } = C;
 
 const ID = 'kneeling-wide-hand-push-up';
 const meta = F.meta({
-  id: ID, name: 'Kneeling Wide Hand Push Up', url: 'https://gymvisual.com/videos/22570-kneeling-wide-hand-push-up.html',
+  id: ID, name: 'Kneeling Wide Hand Push Up', url: '',
   aliases: ['Wide push-up on knees', 'Wide knee push-up', 'Kneeling wide-grip push-up'], bodyPart: 'Chest', secondary: ['Shoulders (front deltoid)', 'Arms (triceps)', 'Core'],
   equipment: ['Body weight', 'Mat'], difficulty: 'Beginner', mechanics: 'Compound (horizontal shoulder adduction, elbow extension)', plane: 'Transverse', side: 'bilateral', cam: 'threeQuarter', props: [C.MAT],
   muscles: { target: F.both('pec'), synergist: F.both('ant_deltoid', 'triceps'), stabilizer: ['core', ...F.both('serratus', 'obliques', 'glute_max')], lengthened: [] },

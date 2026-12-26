@@ -10,14 +10,6 @@
       "Smith machine incline close-grip bench press",
       "Smith incline close-grip press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "24275",
-      "title": "Smith Incline Close Grip Bench Press",
-      "url": "https://gymvisual.com/videos/24275-smith-incline-close-grip-bench-press.html",
-      "listing": "Video (title from the listing URL; the page could not be fetched from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Triceps",
     "secondaryBodyParts": [
@@ -184,11 +176,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual, Smith Incline Close Grip Bench Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/24275-smith-incline-close-grip-bench-press.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

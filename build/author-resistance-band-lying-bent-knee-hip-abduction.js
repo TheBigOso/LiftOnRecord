@@ -1,4 +1,4 @@
-// Resistance Band Lying Bent Knee Hip Abduction (GymVisual 17519; movement reference only, page not readable): lying on
+// Resistance Band Lying Bent Knee Hip Abduction: lying on
 // the back on a mat, knees bent and feet flat about hip width apart, arms resting on the floor, a mini band looped round
 // both thighs just above the knees. Keeping the feet and pelvis still, both knees open out against the band (each thigh
 // turning out about the hip-to-ankle line, hip abduction with external rotation), pause, and close slowly. Bilateral,
@@ -9,7 +9,7 @@ const GA = require('./families/gear-attach');
 
 const ID = 'resistance-band-lying-bent-knee-hip-abduction';
 const meta = K.writeMeta({
-  id: ID, name: 'Resistance Band Lying Bent Knee Hip Abduction', url: 'https://gymvisual.com/videos/17519-resistance-band-lying-bent-knee-hip-abduction-female.html',
+  id: ID, name: 'Resistance Band Lying Bent Knee Hip Abduction', url: '',
   aliases: ['Supine banded knee opening', 'Hook-lying band hip abduction', 'Lying mini-band knee abduction'],
   bodyPart: 'Hips (gluteus medius)', secondary: ['Hips (deep external rotators, gluteus maximus)'], equipment: ['Mini band (loop)', 'Exercise mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction and external rotation)', plane: 'Frontal', noCable: true,

@@ -1,5 +1,5 @@
-// Kettlebell Atlas Swing (GymVisual #19170; page not readable here, movement from the name and standard coaching; read here
-// as a diagonal low-to-high rotational swing): feet wide and planted, both hands on one kettlebell handle with long arms.
+// Kettlebell Atlas Swing:
+// feet wide and planted, both hands on one kettlebell handle with long arms.
 // Hinge and bend the knees while turning the chest to the right so the bell drops outside the right knee, then drive the
 // hips and legs and swing the bell diagonally up across the body to above the left shoulder, standing tall with the chest
 // turned left; control it back down the same diagonal. Authored to the right (low right, high left; the player mirrors).

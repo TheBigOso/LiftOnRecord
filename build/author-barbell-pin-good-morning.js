@@ -1,5 +1,5 @@
-// Barbell Pin Good Morning (GymVisual #16198, movement reference only; page not readable here, movement from the name and
-// standard coaching): a good morning started from a dead stop on the safety pins. Inside a power rack with the pins set at
+// Barbell Pin Good Morning:
+// a good morning started from a dead stop on the safety pins. Inside a power rack with the pins set at
 // the bottom of the hinge, the lifter sets up bent over under the bar: bar on the upper traps (high bar, hands just
 // outside the shoulders), feet hip width, knees soft, back flat, trunk tipped forward about 60 degrees. Brace, drive the
 // hips forward and stand tall; then push the hips back and lower the bar with a flat back until it settles on the pins

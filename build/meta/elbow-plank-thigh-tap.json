@@ -7,14 +7,6 @@
    "Forearm plank reach-back",
    "Elbow plank with thigh touch"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22701",
-   "title": "Elbow Plank Thigh Tap",
-   "url": "https://gymvisual.com/videos/22701-elbow-plank-thigh-tap-male.html",
-   "listing": "Video (movement reference only; the page could not be read from the authoring environment, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (core, obliques)",
   "secondaryBodyParts": [
@@ -158,11 +150,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22701, Elbow Plank Thigh Tap, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22701-elbow-plank-thigh-tap-male.html"
-   },
    {
     "id": "escamilla2016",
     "title": "Escamilla et al. 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379)",

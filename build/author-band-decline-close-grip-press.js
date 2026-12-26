@@ -1,5 +1,5 @@
-// Band Decline Close Grip Press (GymVisual #025241; page not readable here, movement from the name and standard
-// coaching): lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a band handle in
+// Band Decline Close Grip Press:
+// lying on a 25-degree decline bench (gear pack decline_bench), feet hooked under the roller, a band handle in
 // each hand (one band per hand, tied at shoulder height to the uprights of a rack beyond the head end). Hands about 22 cm apart over the
 // lower chest, elbows tucked; press straight up to straight arms, lower back. Built by g3-benches.declineArms. Bilateral.
 const L = require('./lib');

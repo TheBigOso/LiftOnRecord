@@ -1,5 +1,5 @@
-// Kettlebell Alternating Hang Clean (GymVisual #2016; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): a kettlebell in each hand, arms long at the sides. Hinge to the hang
+// Kettlebell Alternating Hang Clean:
+// a kettlebell in each hand, arms long at the sides. Hinge to the hang
 // (bells just above the knees, flat back), drive the hips and clean the right bell to the rack (bell on the back of the
 // forearm, elbow tucked, soft knees) while the left bell stays hanging; stand tall, lower the right bell back to the hang;
 // then clean the left bell the same way. Clean keys from build/families/b4-power.js (hinge bodies, clean arm path and the

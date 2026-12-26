@@ -12,14 +12,6 @@
       "Double-leg heel raise",
       "Bodyweight calf raise"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "301812",
-      "title": "Standing Calf Raise (female)",
-      "url": "https://gymvisual.com/videos/12529-standing-calf-raise-female.html",
-      "listing": "Video; data sheet: body part Calves, equipment Body weight, exercise type Strength",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Calves",
     "secondaryBodyParts": [
@@ -152,11 +144,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #301812, Standing Calf Raise (female), video (movement reference)",
-        "url": "https://gymvisual.com/videos/12529-standing-calf-raise-female.html"
-      },
       {
         "id": "fujisawa2015",
         "title": "Fujisawa et al. 2015, ankle plantar flexor activity in the double-leg heel raise and walking (J Phys Ther Sci 27(5):1523-1526; PMC4483433)",

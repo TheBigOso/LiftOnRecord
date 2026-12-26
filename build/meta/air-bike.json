@@ -7,14 +7,6 @@
    "Bicycle maneuver",
    "Elbow-to-knee bicycle"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "000312",
-   "title": "Air Bike (male)",
-   "url": "https://gymvisual.com/videos/4156-air-bike-male.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, obliques)",
   "secondaryBodyParts": [
@@ -161,11 +153,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #000312, Air Bike (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/4156-air-bike-male.html"
-   },
    {
     "id": "ace2001",
     "title": "ACE-sponsored study, Francis and Davis (San Diego State University Biomechanics Lab) 2001, best and worst abdominal exercises, 30 adults, EMG relative to a crunch (ACE FitnessMatters, May/June 2001)",

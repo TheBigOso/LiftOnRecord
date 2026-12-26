@@ -1,5 +1,5 @@
-// Kettlebell Seated Reverse Wrist Curl (GymVisual #25215; movement reference only, the page could not be read here, so
-// the movement follows the name and standard coaching): sitting on the end of a bench, feet planted, forearms along the
+// Kettlebell Seated Reverse Wrist Curl:
+// sitting on the end of a bench, feet planted, forearms along the
 // thighs with the wrists just past the knees, a kettlebell in each hand held by the handle with the palms down
 // (pronated), the bells (light, 18 cm bells) hanging from the handles; the feet are drawn back under the bench edge so the bells clear
 // the shins. Lift the knuckles by extending only the wrists, pause, lower slowly
@@ -10,7 +10,7 @@ const L = require('./lib');
 const D = require('./families/b7-09');
 
 const meta = D.mkMeta('dumbbell-reverse-wrist-curl', {
-  id: 'kettlebell-seated-reverse-wrist-curl', name: 'Kettlebell Seated Reverse Wrist Curl', url: 'https://gymvisual.com/videos/25215-kettlebell-seated-reverse-wrist-curl-male.html',
+  id: 'kettlebell-seated-reverse-wrist-curl', name: 'Kettlebell Seated Reverse Wrist Curl', url: '',
   aliases: ['Kettlebell reverse wrist curl', 'Seated kettlebell wrist extension', 'Kettlebell palms-down wrist curl'],
   exercise: { equipment: ['Kettlebells (2)', 'Flat bench'] },
   cues: [

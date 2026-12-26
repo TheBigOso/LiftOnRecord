@@ -1,5 +1,5 @@
-// Kettlebell Half Kneeling Halo (GymVisual #19223; movement reference only, the page could not be read here, so the
-// movement follows the name and standard coaching): half-kneeling, right knee on the floor under the hip (toes tucked),
+// Kettlebell Half Kneeling Halo:
+// half-kneeling, right knee on the floor under the hip (toes tucked),
 // left foot flat in front with the knee at about 90 degrees, trunk tall, glutes squeezed. The kettlebell is held upside
 // down by the handle in both hands in front of the chin and circled closely around the head: past the right ear, behind
 // the head, past the left ear, back to the front; pause, then circle the other way. The half-kneeling base takes the legs
@@ -12,7 +12,7 @@ const D = require('./families/b7-09');
 const K = require('./families/b4-shoulders3');
 
 const meta = D.mkMeta('kettlebell-around-head-rotation', {
-  id: 'kettlebell-half-kneeling-halo', name: 'Kettlebell Half Kneeling Halo', url: 'https://gymvisual.com/videos/19223-kettlebell-half-kneeling-halo-male.html',
+  id: 'kettlebell-half-kneeling-halo', name: 'Kettlebell Half Kneeling Halo', url: '',
   aliases: ['Half-kneeling kettlebell halo', 'Kneeling KB halo', 'Kettlebell halo, half kneeling'],
   exercise: { laterality: 'Bilateral arms (both directions); half-kneeling stance authored with the right knee down, switch legs between sets', authoredSide: 'right',
     muscles: { target: ['ant_deltoid_r', 'ant_deltoid_l', 'lat_deltoid_r', 'lat_deltoid_l', 'upper_traps_r', 'upper_traps_l'], synergist: ['post_deltoid_r', 'post_deltoid_l', 'triceps_r', 'triceps_l', 'serratus_r', 'serratus_l', 'infraspinatus_r', 'infraspinatus_l', 'rhomboids_midtrap_r', 'rhomboids_midtrap_l'], stabilizer: ['core', 'obliques_r', 'obliques_l', 'glute_max_r', 'hip_flexors_r', 'glute_med_l', 'forearm_flexors_r', 'forearm_flexors_l', 'biceps_r', 'biceps_l'] } },

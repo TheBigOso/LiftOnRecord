@@ -17,7 +17,7 @@ function retime(ex, map) {
   for (const k of ex.keyframes) k.t = +f(k.t).toFixed(3);
   return ex;
 }
-// meta(spec): g3-meta write with the GymVisual block from the package list (url + name); phases are
+// meta(spec): g3-meta write with the movement reference block from the package list (url + name); phases are
 // [id, label, start, end, breath, effort, cue]; sources by id from the metas already in the repo.
 const GM = require('./g3-meta');
 const STOP = 'Stop if sharp pain, numbness, tingling or giving-way occurs.';
@@ -27,9 +27,9 @@ function meta(spec) {
   s.safety = Object.assign({ cautions: [], modify: [], regressions: [], progressions: [] }, spec.safety || {});
   if (!s.safety.cautions.includes(STOP)) s.safety.cautions.unshift(STOP);
   const m = GM.build(s);
-  m.exercise.reference.note = require('./hips').NOTE;
+
   if (spec.props) m.props = spec.props;
-  require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(m, null, 1));
+  require('fs').writeFileSync(require('path').join(__dirname, '../meta', `${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 // keyframes from [phaseId, fraction, pose] triples on the meta phase table

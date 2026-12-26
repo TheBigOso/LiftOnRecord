@@ -10,14 +10,6 @@
       "Bench press with the feet flat",
       "Flat-foot bench press"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "16503",
-      "title": "Barbell Feet Flat Bench Press",
-      "url": "https://gymvisual.com/videos/16503-barbell-feet-flat-bench-press-male.html",
-      "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Chest",
     "secondaryBodyParts": [
@@ -161,11 +153,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #16503, Barbell Feet Flat Bench Press, video (movement reference)",
-        "url": "https://gymvisual.com/videos/16503-barbell-feet-flat-bench-press-male.html"
-      },
       {
         "id": "saeterbakken2021",
         "title": "Saeterbakken, Stien, Pedersen, Solstad, Cumming and Andersen 2021, the effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men (Int J Environ Res Public Health 18(12):6444; PMC8296276)",

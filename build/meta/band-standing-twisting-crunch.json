@@ -7,14 +7,6 @@
    "Band standing cross crunch",
    "Standing band crunch with twist"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "22556",
-   "title": "Band standing twisting crunch",
-   "url": "https://gymvisual.com/videos/22556-band-standing-twisting-crunch.html",
-   "listing": "Video (title and number from the catalog listing; the page could not be read from this environment, so the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #22556, Band standing twisting crunch, video (movement reference)",
-    "url": "https://gymvisual.com/videos/22556-band-standing-twisting-crunch.html"
-   },
    {
     "id": "mcgill1998",
     "title": "McGill 1998, low back exercises: evidence for improving exercise regimens (Phys Ther 78(7):754-765; PMID 9672547)",

@@ -1,4 +1,4 @@
-// Plank Shoulder Tap (GymVisual #11955, page not readable; movement from the name and standard coaching): a high plank on
+// Plank Shoulder Tap: a high plank on
 // the balls of the feet (hands under the shoulders, arms straight, feet about hip width, body in one line); the right hand
 // lifts and taps the left shoulder while the body shifts slightly onto the left hand, plants again, then the left hand taps
 // the right shoulder. The hips stay level and square. The plank is the top key of b4-floorpush makePushG (palms and feet
@@ -13,7 +13,7 @@ const S = require('./families/b7-25');
 const ID = 'plank-shoulder-tap';
 const A = 1.6, ph = [0.4, 0.4 + A, 0.4 + 2 * A, 0.6 + 2 * A].map((v) => +v.toFixed(2));
 const meta = S.pushSpec({
-  id: ID, name: 'Plank Shoulder Tap', url: 'https://gymvisual.com/videos/11955-plank-shoulder-tap.html', bodyPart: 'Waist',
+  id: ID, name: 'Plank Shoulder Tap', url: '', bodyPart: 'Waist',
   secondary: ['Shoulders', 'Chest'], mechanics: 'Isometric (anti-rotation plank with alternating arm reach)', difficulty: 'Beginner',
   aliases: ['High plank shoulder tap', 'Shoulder taps', 'Plank with alternating shoulder taps'], laterality: 'Bilateral, alternating taps', plane: 'Transverse',
   muscles: { target: ['core', 'obliques*'], synergist: ['ant_deltoid*', 'serratus*', 'pec*', 'triceps*'], stabilizer: ['glute_max*', 'glute_med*', 'quads*', 'rhomboids_midtrap*'] },

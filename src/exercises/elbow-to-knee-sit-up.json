@@ -11,14 +11,6 @@
       "Cross-body sit-up",
       "Sit-up with twist"
     ],
-    "reference": {
-      "source": "GymVisual",
-      "productRef": "7635",
-      "title": "Elbow to Knee Sit-up",
-      "url": "https://gymvisual.com/videos/7635-elbow-to-knee-sit-up.html",
-      "listing": "Page could not be read (gymvisual.com is blocked by the network proxy); movement taken from the exercise name and standard coaching practice",
-      "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-    },
     "type": "Strength",
     "bodyPart": "Waist (abdominals, hip flexors)",
     "secondaryBodyParts": [
@@ -159,11 +151,6 @@
       }
     ],
     "sources": [
-      {
-        "id": "gymvisual",
-        "title": "GymVisual #7635, Elbow to Knee Sit-up, video (movement reference; page not readable here)",
-        "url": "https://gymvisual.com/videos/7635-elbow-to-knee-sit-up.html"
-      },
       {
         "id": "escamilla2016",
         "title": "Escamilla, Lewis, Pecson, Imamura and Andrews 2016, muscle activation among supine, prone and side position exercises with and without a Swiss ball (Sports Health 8(4):372-379; PMC4922527)",

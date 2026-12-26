@@ -6,14 +6,6 @@
    "Wall-supported narrow split squat",
    "Inline split squat with wall support"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "20175",
-   "title": "Narrow Lunge with Wall Supported",
-   "url": "https://gymvisual.com/videos/20175-narrow-lunge-with-wall-supported-male.html",
-   "listing": "Video (movement reference only). The page could not be read from the authoring environment (gymvisual.com is blocked by the proxy), so the movement is taken from the exercise name and standard coaching practice.",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -147,11 +139,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #20175, Narrow Lunge with Wall Supported, video (movement reference)",
-    "url": "https://gymvisual.com/videos/20175-narrow-lunge-with-wall-supported-male.html"
-   },
    {
     "id": "song2023",
     "title": "Song et al. 2023, effects of step lengths on lower-extremity biomechanics during the split squat (Front Bioeng Biotechnol 11:1277493)",

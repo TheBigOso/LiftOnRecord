@@ -1,4 +1,4 @@
-// Dumbbell Incline One Arm Fly (GymVisual #21341; page not readable here, movement from the name and standard coaching):
+// Dumbbell Incline One Arm Fly:
 // lying on an adjustable bench with the back pad at 30 degrees, glutes in the crease, upper back and head on the pad, feet
 // planted a little wide (leg contacts). One dumbbell in the right hand, neutral grip; the arm opens in a wide arc with the
 // elbow held at a soft fixed bend (about 22 degrees of flexion, Solstad 2020) until the upper arm is about level with the

@@ -7,14 +7,6 @@
    "Jackknife sit-up",
    "Pike-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "362212",
-   "title": "V-up (male)",
-   "url": "https://gymvisual.com/videos/8007-v-up-male.html",
-   "listing": "Video; data sheet: body part Waist, equipment Body weight, exercise type Strength",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals)",
   "secondaryBodyParts": [
@@ -152,11 +144,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #362212, V-up (male), video (movement reference)",
-    "url": "https://gymvisual.com/videos/8007-v-up-male.html"
-   },
    {
     "id": "andersson1997",
     "title": "Andersson, Nilsson, Ma and Thorstensson 1997, abdominal and hip flexor muscle activation during various training exercises (Eur J Appl Physiol 75:115-123; PMID 9118976)",

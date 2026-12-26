@@ -7,7 +7,7 @@ const S = [];
 const add = (base, spec) => S.push([base, spec]);
 
 add('barbell-lying-row-on-rack', {
-  id: 'barbell-lying-close-grip-overhand-row-on-rack', name: 'Barbell Lying Close Grip Overhand Row on Rack', url: 'https://gymvisual.com/animated-gifs/12199-barbell-lying-close-grip-overhand-row-on-rack.html',
+  id: 'barbell-lying-close-grip-overhand-row-on-rack', name: 'Barbell Lying Close Grip Overhand Row on Rack', url: '',
   aliases: ['Close-grip barbell bench row', 'Close-grip chest-supported barbell row', 'Narrow overhand prone row on a high bench'],
   cues: { setup: 'Lie face down on a high flat bench inside a rack, chin past the end; bar on the safety pins below, overhand grip with the hands close together (about a fist width inside the shoulders).',
     pull: 'Drive the elbows back and up, close to the sides of the bench, and pull the bar up to the bench under the lower chest.' },
@@ -17,7 +17,7 @@ add('barbell-lying-row-on-rack', {
 });
 
 add('barbell-shoulder-grip-upright-row', {
-  id: 'barbell-wide-grip-upright-row-front-pov', name: 'Barbell Wide Grip Upright Row (front POV)', url: 'https://gymvisual.com/videos/17204-barbell-wide-grip-upright-row-front-pov.html',
+  id: 'barbell-wide-grip-upright-row-front-pov', name: 'Barbell Wide Grip Upright Row (front POV)', url: '',
   aliases: ['Wide-grip barbell upright row', 'Wide upright row', 'Barbell upright row, wide grip'],
   cues: { setup: 'Stand tall, feet about hip width, knees soft, ribs down. Overhand grip about 1.5 times shoulder width, bar hanging against the thighs.',
     pull: 'Breathe out and lead with the elbows out to the sides: pull the bar straight up close to the body.',
@@ -31,7 +31,7 @@ add('barbell-shoulder-grip-upright-row', {
 });
 
 add('barbell-stiff-legged-deadlift', {
-  id: 'barbell-wide-stance-stiff-leg-deadlift', name: 'Barbell Wide Stance Stiff Leg Deadlift', url: 'https://gymvisual.com/animated-gifs/3410-barbell-wide-stance-stiff-leg-deadlift.html',
+  id: 'barbell-wide-stance-stiff-leg-deadlift', name: 'Barbell Wide Stance Stiff Leg Deadlift', url: '',
   aliases: ['Wide-stance stiff-leg deadlift', 'Sumo-stance stiff-leg deadlift', 'Wide-stance straight-leg deadlift'],
   muscles: { target: ['hamstrings*', 'glute_max*'], synergist: ['spinal_extensors*', 'adductors*'], stabilizer: ['lats*', 'upper_traps*', 'rhomboids_midtrap*', 'forearm_flexors*', 'obliques*', 'core', 'calves*', 'glute_med*'] },
   notes: { adductors: 'The wide stance puts the adductors to work extending the hips and lengthens them at the bottom.', glute_med: 'Holds the knees out over the turned-out feet.' },
@@ -43,7 +43,7 @@ add('barbell-stiff-legged-deadlift', {
 });
 
 add('barbell-incline-reverse-grip-press', {
-  id: 'barbell-wide-reverse-grip-bench-press', name: 'Barbell Wide Reverse Grip Bench Press', url: 'https://gymvisual.com/videos/22800-barbell-wide-reverse-grip-bench-press.html',
+  id: 'barbell-wide-reverse-grip-bench-press', name: 'Barbell Wide Reverse Grip Bench Press', url: '',
   aliases: ['Wide underhand bench press', 'Wide supinated-grip bench press', 'Wide reverse-grip flat bench press'],
   equipment: ['Barbell', 'Flat bench', 'Bench-press stands'],
   cues: { setup: 'Lie on a flat bench, shoulder blades back and down, feet planted. Underhand grip clearly wider than the shoulders, thumbs wrapped around the bar; take the bar out to straight arms over the shoulders.',
@@ -56,7 +56,7 @@ add('barbell-incline-reverse-grip-press', {
 });
 
 add('barbell-lying-triceps-extension-skull-crusher', {
-  id: 'barbell-reverse-grip-skull-crusher', name: 'Barbell Reverse Grip Skull crusher', url: 'https://gymvisual.com/videos/22827-barbell-reverse-grip-skull-crusher.html',
+  id: 'barbell-reverse-grip-skull-crusher', name: 'Barbell Reverse Grip Skull crusher', url: '',
   aliases: ['Reverse-grip skull crusher', 'Underhand lying triceps extension', 'Supinated-grip barbell skull crusher'],
   cues: { setup: 'Lie on a flat bench, feet flat on the floor. Hold the bar underhand (palms toward the face), hands about shoulder width, arms straight up over the shoulders.',
     lower: 'Breathe in and bend only the elbows: the bar travels in an arc down toward the forehead, palms facing you.' },
@@ -66,7 +66,7 @@ add('barbell-lying-triceps-extension-skull-crusher', {
 });
 
 add('barbell-seated-overhead-triceps-extension', {
-  id: 'olympic-barbell-standing-triceps-extension', name: 'Olympic Barbell Standing Triceps Extension', url: 'https://gymvisual.com/videos/26005-olympic-barbell-standing-triceps-extension.html',
+  id: 'olympic-barbell-standing-triceps-extension', name: 'Olympic Barbell Standing Triceps Extension', url: '',
   aliases: ['Standing barbell overhead triceps extension', 'Standing barbell French press', 'Standing overhead barbell extension'],
   equipment: ['Olympic barbell'],
   muscles: { target: ['triceps*'], synergist: [], stabilizer: ['ant_deltoid*', 'lat_deltoid*', 'upper_traps*', 'serratus*', 'forearm_flexors*', 'core', 'spinal_extensors*', 'glute_max*'] },
@@ -80,7 +80,7 @@ add('barbell-seated-overhead-triceps-extension', {
 });
 
 add('barbell-incline-reverse-grip-press', {
-  id: 'barbell-reverse-grip-floor-press', name: 'Barbell Reverse Grip Floor Press', url: 'https://gymvisual.com/animated-gifs/10033-barbell-reverse-grip-floor-press.html',
+  id: 'barbell-reverse-grip-floor-press', name: 'Barbell Reverse Grip Floor Press', url: '',
   aliases: ['Underhand barbell floor press', 'Supinated-grip floor press', 'Reverse-grip floor press'],
   bodyPart: 'Upper arms (triceps) and chest', secondary: ['Shoulders (front)'], equipment: ['Barbell', 'Exercise mat'],
   muscles: { target: ['triceps*', 'pec*'], synergist: ['ant_deltoid*'], stabilizer: ['biceps*', 'serratus*', 'rhomboids_midtrap*', 'forearm_flexors*', 'core'] },
@@ -101,7 +101,7 @@ const SUMO_MIST = [['Knees caving in', 'Push the knees out over the toes all the
 const SUMO_KIN = (extra) => [['Knee flexion', 'Knees bent at the start, straight at lockout (common coaching)'], ['Hip flexion', 'Hips above the knees and below the shoulders at the start (clinical opinion); the sumo style starts with the trunk more upright than the conventional style (Escamilla 2002)', ['escamilla2002']], ['Trunk inclination', 'Back flat; trunk inclined at the start and upright at lockout (Escamilla 2002)', ['escamilla2002']], ['Bar path', 'Bar starts over mid-foot and travels nearly straight up, close to the legs (common coaching)'], ['Stance', 'Wide sumo stance with the toes out: trunk more upright and knees more bent than in the conventional style (Escamilla 2002; Hanen 2025)', ['escamilla2002', 'hanen2025']], ...extra, ['Tempo', 'Controlled lift and lowering; reset on the floor between reps (clinical opinion)']];
 
 add('barbell-sumo-deadlift-from-blocks', {
-  id: 'barbell-sumo-deadlift-from-deficit', name: 'Barbell Sumo Deadlift from Deficit', url: 'https://gymvisual.com/videos/16199-barbell-sumo-deadlift-from-deficit.html',
+  id: 'barbell-sumo-deadlift-from-deficit', name: 'Barbell Sumo Deadlift from Deficit', url: '',
   aliases: ['Deficit sumo deadlift', 'Sumo deadlift standing on a platform', 'Sumo deficit pull'],
   equipment: ['Barbell', 'Low platform'],
   cues: { setup: 'Stand on a low, solid platform (about 2.5-5 cm; one plate works) with a wide stance, toes turned out, shins close to the bar; plates on the floor. Grip overhand with the hands inside the knees, chest up, hips down, back flat.',
@@ -115,7 +115,7 @@ add('barbell-sumo-deadlift-from-blocks', {
 });
 
 add('barbell-sumo-deadlift-from-blocks', {
-  id: 'barbell-paused-sumo-deadlift', name: 'Barbell Paused Sumo Deadlift', url: 'https://gymvisual.com/videos/14011-barbell-paused-sumo-deadlift.html',
+  id: 'barbell-paused-sumo-deadlift', name: 'Barbell Paused Sumo Deadlift', url: '',
   aliases: ['Pause sumo deadlift', 'Sumo deadlift with a pause below the knee', 'Sumo pause pull'],
   equipment: ['Barbell'],
   muscles: SUMO_MUS,
@@ -134,7 +134,7 @@ add('barbell-sumo-deadlift-from-blocks', {
 });
 
 add('barbell-stiff-legged-deadlift', {
-  id: 'barbell-staggered-stance-stiff-legged-deadlift', name: 'Barbell Staggered Stance Stiff Legged Deadlift', url: 'https://gymvisual.com/videos/25346-barbell-staggered-stance-stiff-legged-deadlift-female.html',
+  id: 'barbell-staggered-stance-stiff-legged-deadlift', name: 'Barbell Staggered Stance Stiff Legged Deadlift', url: '',
   aliases: ['Barbell B-stance stiff-leg deadlift', 'Barbell kickstand stiff-leg deadlift', 'Staggered-stance barbell straight-leg deadlift'],
   laterality: 'Unilateral bias (one leg works, the other steadies)', side: 'right',
   muscles: { target: ['hamstrings_r', 'glute_max_r'], synergist: ['spinal_extensors*', 'adductors_r', 'hamstrings_l', 'glute_max_l'], stabilizer: ['glute_med_r', 'forearm_flexors*', 'lats*', 'upper_traps*', 'rhomboids_midtrap*', 'obliques*', 'core', 'calves*'], lengthened: ['hamstrings_r'] },
@@ -148,7 +148,7 @@ add('barbell-stiff-legged-deadlift', {
 });
 
 add('barbell-standing-wide-grip-biceps-curl', {
-  id: 'barbell-wide-grip-drag-curl', name: 'Barbell Wide-grip Drag Curl', url: 'https://gymvisual.com/animated-gifs/5425-barbell-wide-grip-drag-curl.html',
+  id: 'barbell-wide-grip-drag-curl', name: 'Barbell Wide-grip Drag Curl', url: '',
   aliases: ['Wide-grip barbell drag curl', 'Wide drag curl', 'Barbell drag curl, wide underhand grip'],
   muscles: { target: ['biceps*'], synergist: ['forearm_extensors*', 'post_deltoid*'], stabilizer: ['forearm_flexors*', 'rhomboids_midtrap*', 'core', 'upper_traps*'] },
   notes: { biceps: 'Flexes the elbow with the shoulder extended behind the trunk, which keeps the long head long (clinical opinion).', post_deltoid: 'Draws the elbows back as the bar rises.', forearm_extensors: 'Hold the wrists straight.', forearm_flexors: 'Grip the bar.', rhomboids_midtrap: 'Keep the shoulder blades back at the top.', core: 'Keeps the trunk still.', upper_traps: 'Steady the shoulder girdle.' },
@@ -163,7 +163,7 @@ add('barbell-standing-wide-grip-biceps-curl', {
 });
 
 add('barbell-standing-wide-grip-biceps-curl', {
-  id: 'barbell-squatting-bicep-curl', name: 'Barbell Squatting Bicep Curl', url: 'https://gymvisual.com/videos/25649-barbell-squatting-bicep-curl.html',
+  id: 'barbell-squatting-bicep-curl', name: 'Barbell Squatting Bicep Curl', url: '',
   aliases: ['Barbell curl in a squat hold', 'Squat-hold barbell curl', 'Isometric squat with barbell curls'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Thighs (quadriceps, isometric)', 'Hips'], mechanics: 'Isolation (elbow) in an isometric squat hold',
   muscles: { target: ['biceps*'], synergist: ['forearm_flexors*', 'ant_deltoid*'], stabilizer: ['quads*', 'glute_max*', 'adductors*', 'core', 'spinal_extensors*', 'calves*'] },
@@ -181,7 +181,7 @@ add('barbell-standing-wide-grip-biceps-curl', {
 });
 
 add('dumbbell-spider-curl', {
-  id: 'barbell-incline-reverse-grip-spider-curl-with-chest-support', name: 'Barbell Incline Reverse grip Spider Curl with Chest Support', url: 'https://gymvisual.com/animated-gifs/10076-barbell-incline-reverse-grip-spider-curl-with-chest-support.html',
+  id: 'barbell-incline-reverse-grip-spider-curl-with-chest-support', name: 'Barbell Incline Reverse grip Spider Curl with Chest Support', url: '',
   aliases: ['Barbell reverse spider curl', 'Chest-supported reverse-grip barbell curl', 'Incline bench reverse spider curl'],
   bodyPart: 'Forearms', secondary: ['Upper arms (biceps, brachialis)'], equipment: ['Barbell', 'Adjustable bench'],
   muscles: { target: ['forearm_extensors*', 'biceps*'], synergist: [], stabilizer: ['forearm_flexors*', 'ant_deltoid*', 'rhomboids_midtrap*'] },
@@ -195,7 +195,7 @@ add('dumbbell-spider-curl', {
 });
 
 add('barbell-palms-up-wrist-curl-over-a-bench', {
-  id: 'barbell-incline-wrist-curl-with-chest-support', name: 'Barbell Incline Wrist Curl with Chest Support', url: 'https://gymvisual.com/animated-gifs/10075-barbell-incline-wrist-curl-with-chest-support.html',
+  id: 'barbell-incline-wrist-curl-with-chest-support', name: 'Barbell Incline Wrist Curl with Chest Support', url: '',
   aliases: ['Chest-supported barbell wrist curl', 'Incline bench hanging wrist curl', 'Prone incline barbell wrist curl'],
   equipment: ['Barbell', 'Adjustable bench'],
   muscles: { target: ['forearm_flexors*'], synergist: [], stabilizer: ['forearm_extensors*', 'biceps*', 'ant_deltoid*', 'rhomboids_midtrap*'] },
@@ -210,7 +210,7 @@ add('barbell-palms-up-wrist-curl-over-a-bench', {
 });
 
 add('barbell-standing-twist', {
-  id: 'barbell-side-bent-version-2', name: 'Barbell Side Bent (version 2)', url: 'https://gymvisual.com/videos/926-barbell-side-bent-version-2.html',
+  id: 'barbell-side-bent-version-2', name: 'Barbell Side Bent (version 2)', url: '',
   aliases: ['Barbell side bend', 'Standing barbell side bend (bar on the back)', 'Back-rack barbell lateral bend'],
   bodyPart: 'Waist (obliques)', plane: 'Frontal', mechanics: 'Isolation (trunk lateral flexion)',
   muscles: { target: ['obliques*'], synergist: ['core', 'spinal_extensors*'], stabilizer: ['glute_med*', 'glute_max*', 'upper_traps*', 'rhomboids_midtrap*'] },
@@ -228,7 +228,7 @@ add('barbell-standing-twist', {
 });
 
 add('barbell-standing-twist', {
-  id: 'barbell-sitting-on-floor-oblique-twist', name: 'Barbell Sitting on Floor Oblique Twist', url: 'https://gymvisual.com/animated-gifs/12370-barbell-sitting-on-floor-oblique-twist.html',
+  id: 'barbell-sitting-on-floor-oblique-twist', name: 'Barbell Sitting on Floor Oblique Twist', url: '',
   aliases: ['Seated barbell twist on the floor', 'Floor-seated barbell trunk rotation', 'Long-sit barbell twist'],
   equipment: ['Barbell', 'Exercise mat'],
   muscles: { target: ['obliques*'], synergist: ['core', 'spinal_extensors*'], stabilizer: ['hip_flexors*', 'upper_traps*', 'rhomboids_midtrap*'] },
@@ -242,7 +242,7 @@ add('barbell-standing-twist', {
 });
 
 add('barbell-front-chest-squat', {
-  id: 'barbell-front-squat-from-blocks', name: 'Barbell Front Squat (from blocks)', url: 'https://gymvisual.com/animated-gifs/8341-barbell-front-squat-from-blocks.html',
+  id: 'barbell-front-squat-from-blocks', name: 'Barbell Front Squat (from blocks)', url: '',
   aliases: ['Pin front squat', 'Front squat from the pins', 'Dead-stop front squat'],
   equipment: ['Barbell', 'Power rack with safety pins'],
   phases: [
@@ -259,7 +259,7 @@ add('barbell-front-chest-squat', {
 });
 
 add('barbell-front-chest-squat', {
-  id: 'barbell-jerk-dip-squat', name: 'Barbell Jerk Dip Squat', url: 'https://gymvisual.com/animated-gifs/3388-barbell-jerk-dip-squat.html',
+  id: 'barbell-jerk-dip-squat', name: 'Barbell Jerk Dip Squat', url: '',
   aliases: ['Jerk dip and drive', 'Barbell jerk dip', 'Dip squat (jerk drill)'],
   bodyPart: 'Thighs', secondary: ['Hips', 'Calves'], difficulty: 'Intermediate', mechanics: 'Compound (knee, hip and ankle)',
   muscles: { target: ['quads*', 'glute_max*'], synergist: ['calves*', 'adductors*'], stabilizer: ['core', 'spinal_extensors*', 'upper_traps*', 'ant_deltoid*', 'lat_deltoid*'] },
@@ -282,7 +282,7 @@ add('barbell-front-chest-squat', {
 });
 
 add('barbell-hang-power-clean', {
-  id: 'barbell-clean-from-blocks', name: 'Barbell Clean From Blocks', url: 'https://gymvisual.com/animated-gifs/3379-barbell-clean-from-blocks.html',
+  id: 'barbell-clean-from-blocks', name: 'Barbell Clean From Blocks', url: '',
   aliases: ['Block clean', 'Barbell clean off blocks', 'Power clean from blocks (above the knee)'],
   bodyPart: 'Weightlifting (whole body)', equipment: ['Barbell', 'Pulling blocks'],
   phases: [
@@ -300,7 +300,7 @@ add('barbell-hang-power-clean', {
 });
 
 add('barbell-clean-and-jerk', {
-  id: 'barbell-split-clean', name: 'Barbell Split Clean', url: 'https://gymvisual.com/videos/11627-barbell-split-clean.html',
+  id: 'barbell-split-clean', name: 'Barbell Split Clean', url: '',
   aliases: ['Split clean', 'Barbell clean with a split catch', 'Split-style clean'],
   bodyPart: 'Weightlifting (whole body)', laterality: 'Bilateral arms; split catch authored with the right foot forward', side: 'right',
   muscles: { target: ['glute_max*', 'quads*', 'hamstrings*', 'upper_traps*'], synergist: ['calves*', 'ant_deltoid*', 'lat_deltoid*', 'spinal_extensors*', 'adductors*'], stabilizer: ['core', 'obliques*', 'rhomboids_midtrap*', 'forearm_flexors*', 'biceps*', 'glute_med*'] },
@@ -345,16 +345,16 @@ const BRAD = (seated) => ({
   checks: seated ? { stillJoints: ['pelvis'], plantedContacts: ['leg_r', 'leg_l'] } : { stillJoints: [], plantedContacts: ['leg_r', 'leg_l'] },
 });
 add('barbell-half-kneeling-shoulders-press', Object.assign(BRAD(true), {
-  id: 'barbell-seated-bradford-rocky-press', name: 'Barbell Seated Bradford Rocky Press', url: 'https://gymvisual.com/animated-gifs/1581-barbell-seated-bradford-rocky-press.html',
+  id: 'barbell-seated-bradford-rocky-press', name: 'Barbell Seated Bradford Rocky Press', url: '',
   aliases: ['Seated Bradford press', 'Seated Rocky press', 'Seated front-to-back barbell press'],
 }));
 add('barbell-half-kneeling-shoulders-press', Object.assign(BRAD(false), {
-  id: 'barbell-standing-bradford-press', name: 'Barbell Standing Bradford Press', url: 'https://gymvisual.com/videos/25317-barbell-standing-bradford-press.html',
+  id: 'barbell-standing-bradford-press', name: 'Barbell Standing Bradford Press', url: '',
   aliases: ['Bradford press', 'Standing front-to-back barbell press', 'Standing Rocky press'],
 }));
 
 add('barbell-sumo-deadlift-from-blocks', {
-  id: 'barbell-jefferson-deadlift', name: 'Barbell Jefferson Deadlift', url: 'https://gymvisual.com/animated-gifs/14258-barbell-jefferson-deadlift.html',
+  id: 'barbell-jefferson-deadlift', name: 'Barbell Jefferson Deadlift', url: '',
   aliases: ['Jefferson lift', 'Straddle deadlift', 'Barbell straddle lift'],
   equipment: ['Barbell'],
   muscles: { target: ['quads*', 'glute_max*', 'adductors*'], synergist: ['hamstrings*', 'spinal_extensors*'], stabilizer: ['core', 'obliques*', 'upper_traps*', 'rhomboids_midtrap*', 'forearm_flexors*', 'glute_med*', 'calves*'] },

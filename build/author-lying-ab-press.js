@@ -1,4 +1,4 @@
-// Lying Ab Press (GymVisual #21369; page not readable here, movement from the name and standard coaching): supine on a
+// Lying Ab Press: supine on a
 // mat with the hips and knees at about 90 degrees (tabletop), arms resting by the sides. Curl the head and shoulders up
 // and press both palms into the fronts of the thighs just above the knees while the thighs press back into the hands
 // (an isometric push that keeps the abdominals braced), hold, release and lower. The pelvis stays on the mat and the legs

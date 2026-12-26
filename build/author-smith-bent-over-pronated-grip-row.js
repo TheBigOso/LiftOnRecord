@@ -1,5 +1,5 @@
-// Smith Bent Over Pronated Grip Row (GymVisual #24690; movement reference only, the page could not be read, so the
-// movement follows the name and standard coaching): feet hip width and planted, soft knees, hip hinge with a flat back to
+// Smith Bent Over Pronated Grip Row:
+// feet hip width and planted, soft knees, hip hinge with a flat back to
 // about 35 degrees above level; overhand grip a little wider than the shoulders (50 cm between the handle centres) on the
 // Smith bar, which hangs from straight arms in front of the knees and is rowed up the guide rails to the lower chest /
 // upper belly, elbows travelling back and a little out (about 45 degrees from the trunk), shoulder blades squeezing; pause,
@@ -8,7 +8,7 @@
 // sits on it (build/families/b8-29.js smithRow on gear-g3lower smithify, mode 'arms'). Bilateral.
 const F = require('./families/b8-29');
 F.smithRow({
-  id: 'smith-bent-over-pronated-grip-row', name: 'Smith Bent Over Pronated Grip Row', url: 'https://gymvisual.com/videos/24690-smith-bent-over-pronated-grip-row-female.html',
+  id: 'smith-bent-over-pronated-grip-row', name: 'Smith Bent Over Pronated Grip Row', url: '',
   aliases: ['Smith machine bent-over row', 'Smith overhand row', 'Smith machine pronated row'], gw: 50, ez: 12,
   cues: [
     'Set the pegs at about knee height. Overhand grip a little wider than the shoulders, turn the bar off the pegs, knees soft, hinge until the trunk is about 30-40 degrees above the floor, back flat, bar hanging under the shoulders.',

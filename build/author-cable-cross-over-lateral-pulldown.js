@@ -1,5 +1,5 @@
-// Cable Cross Over Lateral Pulldown (GymVisual 6534, Cable Cross over Lateral Pulldown; movement reference only, page not
-// readable): tall kneeling on a mat midway between the two towers of a cable crossover, knees about hip width under the
+// Cable Cross Over Lateral Pulldown:
+// tall kneeling on a mat midway between the two towers of a cable crossover, knees about hip width under the
 // hips, toes tucked (planted leg contacts). One D-handle in each hand, each on the cable from its own high pulley, up and
 // out to the side (tower_r on the right, tower_l on the left). From the arms long, reaching up and out toward the
 // pulleys with the palms forward (shoulders lifted), the shoulder blades draw down and the elbows pull down and in along

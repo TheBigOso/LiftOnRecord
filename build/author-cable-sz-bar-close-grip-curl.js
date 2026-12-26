@@ -1,4 +1,4 @@
-// Cable SZ bar Close Grip Curl (GymVisual #14797; movement reference only, the page could not be read): standing tall
+// Cable SZ bar Close Grip Curl: standing tall
 // facing a low pulley, feet about hip width (planted leg contacts), knees soft, an SZ (EZ) curl bar on the cable held
 // underhand on the inner angled grips, hands closer than shoulder width (about 22 cm apart). The upper arms stay pinned
 // at the sides while the elbows curl the bar from just in front of the thighs to the upper chest, then lower slowly.
@@ -9,7 +9,7 @@ const P = require('./families/b8-30');
 
 const ID = 'cable-sz-bar-close-grip-curl';
 const meta = K.writeMeta({
-  id: ID, name: 'Cable SZ bar Close Grip Curl', url: 'https://gymvisual.com/videos/14797-cable-sz-bar-close-grip-curl.html',
+  id: ID, name: 'Cable SZ bar Close Grip Curl', url: '',
   aliases: ['Cable close-grip EZ-bar curl', 'Standing cable curl, narrow SZ grip', 'Low-pulley close-grip EZ curl'],
   bodyPart: 'Upper arms (biceps)', secondary: ['Forearms'], equipment: ['Cable machine (low pulley)', 'SZ (EZ) cable bar'],
   difficulty: 'Beginner', mechanics: 'Isolation (elbow)', plane: 'Sagittal',

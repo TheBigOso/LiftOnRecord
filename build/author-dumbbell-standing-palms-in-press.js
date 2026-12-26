@@ -1,5 +1,5 @@
-// Dumbbell Standing Palms In Press (GymVisual #13770; page not readable here, movement from the name and standard
-// coaching): standing tall, feet about hip width, knees soft, ribs down. Dumbbells at the front of the shoulders with a
+// Dumbbell Standing Palms In Press:
+// standing tall, feet about hip width, knees soft, ribs down. Dumbbells at the front of the shoulders with a
 // neutral grip (palms facing each other) and the elbows forward under the wrists (about 60 degrees in front of the frontal
 // plane); press straight up to nearly straight arms, palms still in, and lower in about 2 s. Bilateral. Family
 // b8-21-arms.js press (b4-shoulders2 pressKeys with a neutral palm and a forward elbow plane).

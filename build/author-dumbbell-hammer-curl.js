@@ -1,4 +1,4 @@
-// Dumbbell Hammer Curl (GymVisual #031312): standing, neutral grip (palms facing in, thumbs up) the whole way. Both arms
+// Dumbbell Hammer Curl: standing, neutral grip (palms facing in, thumbs up) the whole way. Both arms
 // curl together with the elbows by the sides, short squeeze, slow 2.4 s lower. Bilateral.
 const L = require('./lib');
 const C = require('./families/b3-curls');

@@ -3,7 +3,7 @@
 # machine that has it and fix any key the CLI refuses. The real project's Auth settings are set in the dashboard
 # (or with `supabase config push`) by the integrator after Ryan approves. No secrets here: every secret is env(...).
 
-project_id = "gymbro"
+project_id = "liftonrecord"
 
 [api]
 enabled = true
@@ -28,7 +28,7 @@ file_size_limit = "50MiB"
 enabled = true
 # The app's address. Changes once the app name and domain are chosen (CLAUDE.md, plan decision 7).
 site_url = "http://localhost:8081"
-additional_redirect_urls = ["gymbro://auth-callback", "http://localhost:8081/auth-callback"]
+additional_redirect_urls = ["liftonrecord://auth-callback", "http://localhost:8081/auth-callback"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true
@@ -59,7 +59,7 @@ port = 465
 user = "resend"
 pass = "env(RESEND_API_KEY)"
 admin_email = "no-reply@example.com"
-sender_name = "gymbro"
+sender_name = "Lift On Record"
 
 # Two-factor: owner and developer accounts must use it (Ryan, 2026-12-08). grant_developer and remove_developer
 # refuse a session without aal2. Everyone else may turn it on later.

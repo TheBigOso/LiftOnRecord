@@ -7,14 +7,6 @@
    "Hanging bent-knee raise",
    "Hanging knee-up"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "21522",
-   "title": "Hanging Knee Raise",
-   "url": "https://gymvisual.com/videos/21522-hanging-knee-raise-male.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time, so the movement is taken from the exercise name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Waist (abdominals, hip flexors)",
   "secondaryBodyParts": [
@@ -153,11 +145,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual 21522, Hanging Knee Raise, video (movement reference)",
-    "url": "https://gymvisual.com/videos/21522-hanging-knee-raise-male.html"
-   },
    {
     "id": "axler1997",
     "title": "Axler and McGill 1997, low-back loads over a variety of abdominal exercises: searching for the safest abdominal challenge (Med Sci Sports Exerc 29(6):804-811)",

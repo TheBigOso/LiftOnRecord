@@ -1,4 +1,4 @@
-// Reverse plank (GymVisual #1403; page not readable here, movement from the name and standard coaching). Reverse plank
+// Reverse plank. Reverse plank
 // on a mat: hands flat on the mat a little outside and slightly toward the feet from the shoulders, fingers pointing
 // toward the feet (planted), arms straight, heels on the mat (planted), hips lifted so the body is one straight line from
 // the shoulders to the heels, face up. Held with steady breathing: on each breath the hips settle a few mm and are
@@ -10,7 +10,7 @@ const B = require('./families/b6-18');
 const C = require('./families/core-a');
 const K = require('./families/b7-37');
 const meta = require('./families/b8-28-meta').derive('reverse-plank-leg-lift', {
-  id: 'reverse-plank', name: 'Reverse plank', url: 'https://gymvisual.com/videos/1403-reverse-plank.html',
+  id: 'reverse-plank', name: 'Reverse plank', url: '',
   aliases: ['Reverse plank hold', 'Supine plank (straight arms)', 'Back plank'],
   ex: { bodyPart: 'Back (posterior chain) and glutes', difficulty: 'Beginner', mechanics: 'Isometric posterior chain hold (anti-sag)', secondaryBodyParts: ['Hips (glutes, hamstrings)', 'Shoulders (posterior deltoid)', 'Arms (triceps)'],
     breathing: { pattern: 'Breathe steadily through the hold; squeeze the glutes on each exhale.', cadence: 'About one breath every 3 s' },

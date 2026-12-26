@@ -1,4 +1,4 @@
-// Dumbbell Seated Hammer Curl (GymVisual #12480, movement reference only; the page could not be read): sitting tall on the
+// Dumbbell Seated Hammer Curl: sitting tall on the
 // end of a flat bench, feet flat, dumbbells hanging beside the bench in a neutral grip (palms facing in, thumbs forward).
 // Both arms curl together with the elbows by the sides, thumbs up the whole way, short squeeze, slow lower. Bilateral.
 // The seated curl path, bench and body placement are the authored module's (src/exercises/seated-dumbbell-curl.json,
@@ -8,7 +8,7 @@ const { clone } = L;
 const b = base('seated-dumbbell-curl');
 
 const m = H.meta({
-  id: 'dumbbell-seated-hammer-curl', name: 'Dumbbell Seated Hammer Curl', url: 'https://gymvisual.com/videos/12480-dumbbell-seated-hammer-curl.html',
+  id: 'dumbbell-seated-hammer-curl', name: 'Dumbbell Seated Hammer Curl', url: '',
   aliases: ['Seated hammer curl', 'Seated neutral-grip dumbbell curl', 'Bench hammer curl'],
   bodyPart: 'Upper arms (biceps, brachialis)', secondary: ['Forearms (brachioradialis)'], equipment: ['Dumbbell (two)', 'Flat bench'], difficulty: 'Beginner',
   mechanics: 'Isolation (elbow flexion)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

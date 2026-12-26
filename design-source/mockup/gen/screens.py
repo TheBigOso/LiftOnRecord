@@ -2212,7 +2212,7 @@ SOSCRIPT = """class Component extends DCLogic {
       frFind: (e) => this.frFind(e),
       frAsk: (e) => this.frAsk(e),
       frAnswer: (e) => this.frAnswer(e),
-      frScan: (e) => { const r = this.root(e); this.say(r.querySelector('.fr-reqs'), 'The camera opens here. Scan a friend\u2019s gymbro code to send them a friend request. The phone\u2019s own camera works too.'); },
+      frScan: (e) => { const r = this.root(e); this.say(r.querySelector('.fr-reqs'), 'The camera opens here. Scan a friend\u2019s Lift On Record code to send them a friend request. The phone\u2019s own camera works too.'); },
       frCut: (e) => this.frCut(e),
       frOpen: (e) => this.frOpen(e),
       qrOpen: (e) => this.qrOpen(e),
@@ -2740,7 +2740,7 @@ def identity():
            '<rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2.5v2.5H14zM20 14v.01M17.500 20H20v-2.500M14 20v.01"></path></svg>')
     qr = (f'<div class="qr-box row top g16" role="group" aria-label="My QR code" style="display: none; padding: 14px; border-radius: 12px; border: 2px solid #FF7A1A; background: rgba(255,122,26,.08)">{qr_svg()}'
           f'<div class="col g8 grow" style="min-width: 0"><span class="lbl">My QR code</span><span class="qr-name d t3" style="overflow-wrap: anywhere">TheBigOso#7777</span>'
-          f'<span class="sm mute">A friend scans this with their phone camera, or with Scan a code in gymbro, to add you.</span>'
+          f'<span class="sm mute">A friend scans this with their phone camera, or with Scan a code in Lift On Record, to add you.</span>'
           f'<span class="xs mute">This code never expires. Make a new code to stop the old one working.</span>'
           f'<div class="row wrap g8"><button type="button" class="btn quiet s">Make a new code</button><button type="button" class="btn sec s" onClick="{{{{ qrT }}}}">Close</button></div></div></div>')
     return f"""<section class="card pad col g16"><div class="row g16"><span class="av" style="width: 84px; height: 84px; font-size: 32px">R</span>
@@ -2817,7 +2817,7 @@ def contacts_card(size):
     return f"""<section class="card pad col g12"><h2 class="d t2">Contacts</h2>
 <div class="row g12" style="min-height: 56px; padding: 6px 0"><span class="col grow"><span class="b">Find friends from my contacts</span><span class="sm mute">Off until you allow it. Asks your permission first.</span></span>
 <button type="button" role="switch" aria-checked="false" aria-label="Find friends from my contacts" data-a="sw" onClick="{{{{ ct }}}}" class="ct-sw sw"></button></div>
-<div class="ct-ask col g12" style="{box}"><span class="b">Allow gymbro to check your contacts?</span><span class="sm mute">We only look for contacts who already use gymbro. Your contact list is never uploaded or kept, and nobody is added or messaged unless you tap.</span>
+<div class="ct-ask col g12" style="{box}"><span class="b">Allow Lift On Record to check your contacts?</span><span class="sm mute">We only look for contacts who already use Lift On Record. Your contact list is never uploaded or kept, and nobody is added or messaged unless you tap.</span>
 <div class="row wrap g8"><button type="button" class="btn pri s" data-a="allow" onClick="{{{{ ct }}}}">Allow contacts</button><button type="button" class="btn sec s" data-a="no" onClick="{{{{ ct }}}}">Not now</button></div>
 <span class="note">In the app, the full permission screen opens here. <a href="{href('Consent', size)}" style="color: #FFA35C; text-decoration: underline">See that screen</a></span></div>
 <button type="button" class="btn sec s" data-a="del" onClick="{{{{ ct }}}}">Delete my contact matches</button>
@@ -2927,7 +2927,7 @@ PRSCRIPT = """class Component extends DCLogic {
       if (sw.classList.contains('on')) { set(false); text = 'Off. We no longer check your contacts.'; }
       else ask.style.display = ask.style.display === 'none' ? 'flex' : 'none';
     }
-    if (a === 'allow') { set(true); ask.style.display = 'none'; text = 'On. Contacts who already use gymbro show up under Find friends.'; }
+    if (a === 'allow') { set(true); ask.style.display = 'none'; text = 'On. Contacts who already use Lift On Record show up under Find friends.'; }
     if (a === 'no') { ask.style.display = 'none'; text = 'Still off. Nothing was checked.'; }
     if (a === 'del') { ask.style.display = 'none'; del.style.display = del.style.display === 'none' ? 'flex' : 'none'; }
     if (a === 'delyes') { del.style.display = 'none'; text = 'Contact matches deleted. Friends you already accepted stay friends.'; }
@@ -3056,7 +3056,7 @@ def profile(size):
 
 # ------------------------------------------------------------------ Consent
 def consent_body(size):
-    pts = [('Only matches', 'We check which of your contacts already use gymbro.'), ('Nothing uploaded', 'Your contacts are scrambled on your phone first. We never upload or keep your contact list.'),
+    pts = [('Only matches', 'We check which of your contacts already use Lift On Record.'), ('Nothing uploaded', 'Your contacts are scrambled on your phone first. We never upload or keep your contact list.'),
            ('You stay in control', 'Nobody is added or messaged unless you tap.')]
     rows = ''.join(f'<li class="row top g12"><span class="hl" style="width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none">{ic("check", 20, 2.6)}</span>'
                    f'<span class="col grow"><span class="b" style="font-size: 17px">{t}</span><span class="mute">{d}</span></span></li>' for t, d in pts)

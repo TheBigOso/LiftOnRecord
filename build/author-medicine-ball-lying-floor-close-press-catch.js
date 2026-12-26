@@ -1,5 +1,5 @@
-// Medicine Ball Lying Floor Close Press Catch (GymVisual #23111, movement reference only; the page could not be read, so
-// the movement follows the name and standard coaching): lying on the back on a mat, knees bent and feet flat (planted), a
+// Medicine Ball Lying Floor Close Press Catch:
+// lying on the back on a mat, knees bent and feet flat (planted), a
 // medicine ball held on the chest with the hands on its sides (a close, neutral grip, elbows tucked). Press the ball
 // straight up explosively to arm's length (it is released and caught at the top; the release point is drawn and the
 // ball stays between the hands), catch it and absorb it back down to the chest. Bilateral.
@@ -9,7 +9,7 @@ const { L, H, G } = B7;
 const { r1 } = L;
 const ID = 'medicine-ball-lying-floor-close-press-catch';
 const meta = G.meta({
-  id: ID, name: 'Medicine Ball Lying Floor Close Press Catch', url: 'https://gymvisual.com/videos/23111-medicine-ball-lying-floor-close-press-catch-male.html', refTitle: 'Medicine Ball Lying Floor Close Press Catch',
+  id: ID, name: 'Medicine Ball Lying Floor Close Press Catch', url: '', refTitle: 'Medicine Ball Lying Floor Close Press Catch',
   aliases: ['Medicine ball chest toss lying', 'Supine med ball press and catch', 'Lying medicine ball chest throw'], bodyPart: 'Chest', secondary: ['Upper arms', 'Shoulders'], equipment: ['Medicine ball', 'Mat'],
   mechanics: 'Compound (push, power)', plane: 'Sagittal', side: 'bilateral', cam: 'side', difficulty: 'Beginner',
   muscles: { target: [...G.both('pecs'), ...G.both('triceps')], synergist: [...G.both('ant_deltoid'), ...G.both('serratus')], stabilizer: ['core', ...G.both('rotator_cuff')], lengthened: [] },

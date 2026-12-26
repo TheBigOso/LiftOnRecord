@@ -1,4 +1,4 @@
-// Reverse Lunge (leg kick) (GymVisual #14568, movement reference only): stand tall, hands on the hips; step the left foot
+// Reverse Lunge (leg kick): stand tall, hands on the hips; step the left foot
 // back into a reverse lunge, drive up through the front heel and swing the left leg straight through into a controlled
 // front kick (hip about 65 degrees, knee straight), then lower it and set it down beside the right. The right foot stays
 // planted the whole loop. Authored right leg working.
@@ -8,7 +8,7 @@ const { r1 } = L;
 
 const LUNGE_MUSCLES = { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r', 'hip_flexors_l', 'quads_l'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l'], lengthened: ['hamstrings_l'] };
 const meta = M.meta({
-  id: 'reverse-lunge-leg-kick', name: 'Reverse Lunge (leg kick)', url: 'https://gymvisual.com/videos/14104-reverse-lunge-leg-kick-male.html',
+  id: 'reverse-lunge-leg-kick', name: 'Reverse Lunge (leg kick)', url: '',
   aliases: ['Reverse lunge to front kick', 'Rear lunge kick'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Hip flexors', 'Core'], equipment: ['Body weight'],
   side: 'alternating', muscles: LUNGE_MUSCLES,
   notes: { quads_r: 'Front-leg knee extensors control the lowering and drive the return; the reverse lunge loads the knee less than the forward lunge (PMC4641539).', glute_max_r: 'Front-leg hip extensor, working hardest out of the bottom.', adductors_r: 'Adductor magnus assists hip extension.', hamstrings_r: 'Assist hip extension and steady the knee.', calves_r: 'Steady the front shin.', hip_flexors_l: 'Swing the left leg through and up into the kick.', quads_l: 'Rectus femoris flexes the hip and holds the kicking knee straight.', hamstrings_l: 'Lengthen at the top of the kick.', glute_med_r: 'Keeps the pelvis level on the narrow base.', core: 'Keeps the pelvis from tucking under as the leg kicks.', spinal_extensors: 'Keep the trunk tall over the standing leg.', glute_med_r: 'Keeps the pelvis level on the single standing leg during the kick.' },

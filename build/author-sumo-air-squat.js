@@ -1,4 +1,4 @@
-// Sumo Air Squat (GymVisual #11329, animated GIF; page not readable here, movement from the name and standard coaching): a
+// Sumo Air Squat: a
 // bodyweight wide-stance squat at a normal tempo. Feet about 1.5x shoulder width, toes out about 30 degrees, arms by the
 // sides; sit the hips straight down between the heels to thighs about parallel while the arms swing straight forward to
 // shoulder height as a counterbalance, knees pushed out over the toes; stand up and lower the arms. Both feet planted
@@ -182,7 +182,7 @@ set('Arms', 'setup', 'By the sides'); set('Arms', 'peak', `Straight forward, upp
 set('Tempo', 'setup', 'Stand 0.8 s');
 set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 0.6 s reset');
 ex.checks.measure = { name: 'kneeFlexion', min: Math.floor(knee[1] - 5), max: Math.ceil(knee[1] + 5) };
-ex.exercise.reference.note = 'Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original.';
+
 // rig v2: keep leg angles in (-180, 180] (the IK can land a full turn away)
 for (const q of Object.values(ex.poses)) for (const j of ['hip_r', 'hip_l', 'knee_r', 'knee_l', 'ankle_r', 'ankle_l']) for (const c in (q.ch[j] || {})) if (Math.abs(q.ch[j][c]) > 180) q.ch[j][c] = Math.round(L.wrap(q.ch[j][c]) * 1e6) / 1e6;
 L.write(ex);

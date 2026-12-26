@@ -1,4 +1,4 @@
-// Band Seated Lateral Raise (GymVisual, Band Seated Lateral Raise; movement reference only): seated tall on the end of a
+// Band Seated Lateral Raise: seated tall on the end of a
 // flat bench (no back support), thighs on the seat, feet flat and a little wider than the hips (planted leg contacts). One
 // band per hand, each looped under the ball of its own foot (anchorJoint toe_r / toe_l), so the strands run up from the
 // feet outside the knees to the hands beside the bench. The arms rise out to the sides in the scapular plane (30 degrees in

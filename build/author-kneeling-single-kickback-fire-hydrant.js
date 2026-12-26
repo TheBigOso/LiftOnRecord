@@ -1,5 +1,5 @@
-// Kneeling Single Kickback Fire Hydrant (GymVisual #18098; page not readable here, movement from the name and standard
-// coaching): on all fours on a mat (prone.js allFours: hands under the shoulders, knees under the hips). The right leg kicks
+// Kneeling Single Kickback Fire Hydrant:
+// on all fours on a mat (prone.js allFours: hands under the shoulders, knees under the hips). The right leg kicks
 // straight back until it is level with the trunk (hip extension, knee nearly straight), bends back in until the knee hovers
 // under the hip, then lifts out to the side with the knee bent (fire hydrant: hip abduction to the rig's 45-degree limit
 // with the shin level), and lowers to the mat. Kick keys as the kneeling hamstring curl's leg lift, hydrant keys as

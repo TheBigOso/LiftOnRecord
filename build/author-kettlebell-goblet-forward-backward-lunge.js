@@ -1,5 +1,5 @@
-// Kettlebell Goblet Forward Backward Lunge (GymVisual #19611; page not readable here, movement from the name and standard
-// coaching): one kettlebell held by the horns against the chest (build/families/b7-10.js goblet: palms on the horns, elbows
+// Kettlebell Goblet Forward Backward Lunge:
+// one kettlebell held by the horns against the chest (build/families/b7-10.js goblet: palms on the horns, elbows
 // down, solved once and carried with the trunk). The right leg does both halves: a forward lunge (long step, heel first,
 // back heel rolls up, front knee about 90 degrees, push back to standing) then without a pause a reverse lunge (the right
 // foot steps straight back onto its ball, the left is the front leg, step back in). Authored right leg moving (the player

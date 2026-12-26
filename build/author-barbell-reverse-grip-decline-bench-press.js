@@ -1,5 +1,5 @@
-// Barbell Reverse Grip Decline Bench Press (GymVisual #22798; page not readable here, movement from the name and standard
-// coaching): bench press on a 20-degree decline bench (gear pack decline_bench) with an underhand (supinated) grip, palms
+// Barbell Reverse Grip Decline Bench Press:
+// bench press on a 20-degree decline bench (gear pack decline_bench) with an underhand (supinated) grip, palms
 // toward the face, thumbs pointing out, a little wider than the shoulders (60 cm between the handle centres). Lying with the
 // head at the low end, knees bent about 90 degrees with the feet hooked under the ankle roller near the high end (planted
 // contacts), shoulder blades drawn back. The lying base is authored flat and moved onto the board (gear-benches boardFrame;

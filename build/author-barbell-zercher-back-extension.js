@@ -1,4 +1,4 @@
-// Barbell Zercher Back Extension (GymVisual #20178; page not readable here, movement from the name and standard coaching):
+// Barbell Zercher Back Extension:
 // 45-degree back extension bench (gear pack hyperextension_bench), soles on the foot plate under the heel roller, legs
 // straight, thighs on the hip pad just below the hip crease. A light barbell (34 cm plates) is held in the crooks of the
 // elbows (Zercher hold): elbows bent and in front of the stomach, forearms up, hands together in front of the chest. The

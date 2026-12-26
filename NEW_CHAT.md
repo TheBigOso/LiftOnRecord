@@ -14,7 +14,7 @@ The batch tools are in tools/batch/ (see its README).
 Working rules:
 - Never push to main. Work on a branch.
 - Before any merge, show me the file list, the diff of shared files and screenshots or stills of the result, then end with a clickable Approve button.
-- GymVisual is a movement reference only: links, never its media.
+- GymVisual: never its media, and no name or links in the exercises (Ryan, 2026-12-25).
 - Never write the section-sign symbol; write "section".
 - For big batches, use 20 helper agents end to end, keep a timing log, and send exports and renders to my PC (tools/batch/local).
 

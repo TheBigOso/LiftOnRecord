@@ -8,14 +8,6 @@
    "Rack-supported deep squat",
    "Holding-on deep squat"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "17611",
-   "title": "Potty Squat with Support",
-   "url": "https://gymvisual.com/videos/17611-potty-squat-with-support.html",
-   "listing": "Video (movement reference; the page could not be read at authoring time: gymvisual.com is blocked by the proxy, so the movement comes from the name and standard coaching practice)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Thighs (quadriceps)",
   "secondaryBodyParts": [
@@ -166,11 +158,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #17611, Potty Squat with Support, video (movement reference)",
-    "url": "https://gymvisual.com/videos/17611-potty-squat-with-support.html"
-   },
    {
     "id": "zawadka2020",
     "title": "Zawadka et al. 2020, How are squat timing and kinematics in the sagittal plane related to squat depth? (J Sports Sci Med 19:500-507)",

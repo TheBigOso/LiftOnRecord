@@ -1,4 +1,4 @@
-// Crunch with Leg Lift (GymVisual #21364; page not readable here, movement from the name and standard coaching).
+// Crunch with Leg Lift.
 // Unilateral (authored right; the player mirrors): supine on a mat, left knee bent about 90 degrees with the foot flat
 // (planted), right leg straight on the mat, fingertips behind the head with the elbows wide. Curl the head, shoulders and
 // shoulder blades off the mat while the straight right leg lifts to about 45 degrees; squeeze, then lower both together,

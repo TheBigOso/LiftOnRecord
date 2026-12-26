@@ -1,4 +1,4 @@
-// Russian Twist Chop (GymVisual #18100; page not readable here, movement from the name and standard coaching): seated on
+// Russian Twist Chop: seated on
 // the mat, knees bent, feet flat (planted), trunk leaned back about 45 degrees, hands clasped with the arms long. Chop
 // diagonally: the clasped hands start high beside the left shoulder (trunk turned left) and sweep down across the body
 // to beside the right hip (trunk turned right), back up, then the mirror chop from high right to low left. Pelvis and

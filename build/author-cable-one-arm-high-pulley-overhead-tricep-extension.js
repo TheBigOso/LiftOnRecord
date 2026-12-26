@@ -1,4 +1,4 @@
-// Cable One Arm High Pulley Overhead Tricep Extension (GymVisual 8365; movement reference only, page not readable):
+// Cable One Arm High Pulley Overhead Tricep Extension:
 // standing facing away from a high pulley in a short split stance (left foot forward, planted leg contacts), trunk leaning
 // forward about 25 degrees from the hips, left hand on the hip. The right hand holds a D-handle (neutral grip, palm in)
 // on the cable that runs back and up over the right shoulder to the pulley. The upper arm points forward and up beside
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-one-arm-high-pulley-overhead-tricep-extension';
 const meta = P.meta({
-  id: ID, name: 'Cable One Arm High Pulley Overhead Tricep Extension', url: 'https://gymvisual.com/animated-gifs/8365-cable-one-arm-high-pulley-overhead-tricep-extension.html',
+  id: ID, name: 'Cable One Arm High Pulley Overhead Tricep Extension', url: '',
   aliases: ['Single-arm high-pulley overhead triceps extension', 'One-arm cable overhead extension facing away', 'Single-arm cable French press (high pulley)'],
   bodyPart: 'Upper arms (triceps)', secondary: ['Core'], equipment: ['Cable machine (high pulley)', 'D-handle'],
   mechanics: 'Isolation (elbow)', plane: 'Sagittal', uni: true,

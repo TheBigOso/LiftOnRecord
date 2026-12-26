@@ -1,4 +1,4 @@
-// Single Leg Hip Thrust (GymVisual #207112): shoulder blades on the edge of a 42 cm bench, right foot flat (planted leg
+// Single Leg Hip Thrust: shoulder blades on the edge of a 42 cm bench, right foot flat (planted leg
 // contact), left knee lifted and held up for the whole set (setup and reset included). The trunk pivots on the bench edge: hips drop toward the floor, then drive up until
 // the trunk is level and the right shin vertical; 0.8 s squeeze, 2 s down. Hands on hips. Authored on the right leg.
 const L = require('./lib');

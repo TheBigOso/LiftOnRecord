@@ -1,5 +1,5 @@
-// Dumbbell Seated Military Hold Alternate Leg Raise on Floor (GymVisual #16924; movement reference only, the page could not
-// be read here, so the movement follows the name and standard coaching): long sitting on a mat, legs straight and together,
+// Dumbbell Seated Military Hold Alternate Leg Raise on Floor:
+// long sitting on a mat, legs straight and together,
 // trunk tall and leaning back a little, both dumbbells held locked out overhead (palms forward, arms straight over the
 // shoulders). Keeping the dumbbells still overhead, lift the right straight leg off the mat (toes pointed), hold, lower it;
 // then the left. Bilateral (both sides authored). Built on the b7-38 long-sit base (sit bones on the mat, pelvis pitch for the
@@ -22,7 +22,7 @@ const on = (r, h, lo) => [r, h, lo], hold = (v) => [v, v, v];
 const act = (base, r, l, end) => [base, base, ...r, ...l, end ?? base];
 const both = (id) => [`${id}_r`, `${id}_l`];
 const meta = G.mkMeta('siting-floor-leg-raise', {
-  id: 'dumbbell-seated-military-hold-alternate-leg-raise-on-floor', name: 'Dumbbell Seated Military Hold Alternate Leg Raise on Floor', url: 'https://gymvisual.com/videos/16924-dumbbell-seated-military-hold-alternate-leg-raise-on-floor.html',
+  id: 'dumbbell-seated-military-hold-alternate-leg-raise-on-floor', name: 'Dumbbell Seated Military Hold Alternate Leg Raise on Floor', url: '',
   aliases: ['Seated overhead dumbbell hold with alternating leg raise', 'Long-sit overhead hold leg raise', 'Seated floor leg raise with dumbbells overhead'],
   exercise: { bodyPart: 'Waist', secondaryBodyParts: ['Hips (hip flexors)', 'Shoulders'], equipment: ['Dumbbells', 'Exercise mat'], laterality: 'Alternating', authoredSide: 'bilateral', difficulty: 'Intermediate', mechanics: 'Isolation (hip flexion) with an isometric overhead hold',
     muscles: { target: [...both('hip_flexors'), 'core'], synergist: [...both('quads'), ...both('obliques')], stabilizer: [...both('ant_deltoid'), ...both('lat_deltoid'), ...both('triceps'), ...both('upper_traps'), ...both('serratus'), ...both('spinal_extensors')], lengthened: both('hamstrings') } },

@@ -1,4 +1,4 @@
-// Side Plank Supported Wall (GymVisual #16521; page not readable here, movement from the name and standard coaching): a
+// Side Plank Supported Wall: a
 // forearm side plank with the feet braced against a wall. Right side down (the player mirrors): right elbow under the
 // shoulder, legs straight and stacked, the soles of both feet pressed flat against the wall behind them, top hand on the
 // hip. The wall steadies the stacked feet so the hips can lift into one straight line and hold (two breathing settles),
@@ -7,7 +7,7 @@
 const F = require('./families/b7-38');
 const { L, V, r1 } = F;
 const meta = require('./families/b8-28-meta').derive('side-plank', {
-  id: 'side-plank-supported-wall', name: 'Side Plank Supported Wall', url: 'https://gymvisual.com/videos/16521-side-plank-supported-wall-male.html',
+  id: 'side-plank-supported-wall', name: 'Side Plank Supported Wall', url: '',
   aliases: ['Wall-supported side plank', 'Side plank with feet against the wall', 'Feet-braced side plank'],
   ex: { equipment: ['Body weight', 'Mat', 'Wall'], difficulty: 'Beginner', mechanics: 'Isometric (anti-lateral flexion) with the feet braced on a wall',
     prescription: { sets: '2-4 per side', reps: '1 hold per set', tempo: 'Hold 10-30 s per side', frequency: '2-4 times a week', progression: 'Longer holds, then the side plank without the wall' } },

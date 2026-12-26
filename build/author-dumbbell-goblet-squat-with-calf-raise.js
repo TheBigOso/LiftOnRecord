@@ -1,5 +1,5 @@
-// Dumbbell Goblet Squat with Calf Raise (GymVisual #17967; page not readable here, movement from the name and standard
-// coaching): stand a little wider than hip width, toes slightly out, one dumbbell held upright at the chest by the top
+// Dumbbell Goblet Squat with Calf Raise:
+// stand a little wider than hip width, toes slightly out, one dumbbell held upright at the chest by the top
 // plate (goblet). Squat down between the heels until the thighs are about parallel, stand up, then rise onto the balls of
 // the feet, hold briefly and lower the heels. Both feet planted (heels lift in the raise). Bilateral. Squat and calf-raise
 // keys from b7-32 squatKey (as author-bodyweight-calf-raise-and-front-squat.js), goblet arms from b3-legs gobletArms
@@ -11,7 +11,7 @@ const M = require('./families/b7-32');
 const B = require('./families/b3-legs');
 const X = require('./families/b8-19');
 const m = X.meta({
-  id: 'dumbbell-goblet-squat-with-calf-raise', name: 'Dumbbell Goblet Squat with Calf Raise', url: 'https://gymvisual.com/videos/17967-dumbbell-goblet-squat-with-calf-raise.html',
+  id: 'dumbbell-goblet-squat-with-calf-raise', name: 'Dumbbell Goblet Squat with Calf Raise', url: '',
   aliases: ['Goblet squat to calf raise', 'Goblet squat and heel raise', 'Dumbbell squat with calf raise'],
   bodyPart: 'Thighs (quadriceps)', secondary: ['Calves', 'Hips (glutes)', 'Upper back (holding the dumbbell)'], equipment: ['Dumbbell (one)'], difficulty: 'Beginner',
   mechanics: 'Compound (squat) plus isolation (ankle)', plane: 'Sagittal', laterality: 'Bilateral, symmetric', side: 'bilateral',

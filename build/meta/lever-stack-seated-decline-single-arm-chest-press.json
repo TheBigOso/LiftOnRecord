@@ -1,20 +1,12 @@
 {
  "exercise": {
   "id": "lever-stack-seated-decline-single-arm-chest-press",
-  "name": "Lever Stack Seated Decline Single Arm Chest Press",
+  "name": "Machine Stack Seated Decline Single Arm Chest Press",
   "aliases": [
    "Selectorized single-arm decline chest press",
    "One-arm machine decline press (weight stack)",
    "Iso-lateral decline press, one arm"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "24350",
-   "title": "Lever Stack Seated Decline Single Arm Chest Press",
-   "url": "https://gymvisual.com/videos/24350-lever-stack-seated-decline-single-arm-chest-press-male.html",
-   "listing": "Video (movement reference only; the page could not be fetched from the authoring environment (gymvisual.com is blocked by the proxy), so the data sheet was not read and the movement follows the exercise name and standard coaching)",
-   "note": ""
-  },
   "type": "Strength",
   "bodyPart": "Chest",
   "secondaryBodyParts": [
@@ -168,11 +160,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #24350, Lever Stack Seated Decline Single Arm Chest Press, video (movement reference)",
-    "url": "https://gymvisual.com/videos/24350-lever-stack-seated-decline-single-arm-chest-press-male.html"
-   },
    {
     "id": "saeterbakken2012",
     "title": "Saeterbakken & Fimland 2012, muscle activity of the core during bilateral, unilateral, seated and standing resistance exercise (Eur J Appl Physiol 112:1671-1678)",

@@ -7,14 +7,6 @@
    "Two-hand overhead dumbbell extension",
    "Seated French press"
   ],
-  "reference": {
-   "source": "GymVisual",
-   "productRef": "218812",
-   "title": "Dumbbell Seated Triceps Extension",
-   "url": "https://gymvisual.com/videos/5147-dumbbell-seated-triceps-extension.html",
-   "listing": "Video; data sheet: body part Upper Arms, equipment Dumbbell, exercise type Strength",
-   "note": "Reference used only to identify the movement. No GymVisual media is stored here; this rig, model and animation are original."
-  },
   "type": "Strength",
   "bodyPart": "Upper Arms",
   "secondaryBodyParts": [
@@ -160,11 +152,6 @@
    }
   ],
   "sources": [
-   {
-    "id": "gymvisual",
-    "title": "GymVisual #218812, Dumbbell Seated Triceps Extension, video (movement reference)",
-    "url": "https://gymvisual.com/videos/5147-dumbbell-seated-triceps-extension.html"
-   },
    {
     "id": "overhead2022",
     "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position (Eur J Sport Sci, online 2022, DOI 10.1080/17461391.2022.2100279; PubMed 35819335; 21 adults, 12 weeks)",

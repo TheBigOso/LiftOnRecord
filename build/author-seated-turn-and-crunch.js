@@ -1,4 +1,4 @@
-// Seated Turn and Crunch (GymVisual #18569; page not readable here, movement from the name and standard coaching): sit on
+// Seated Turn and Crunch: sit on
 // the mat leaning back with the feet hovering, hands together in front of the chest. Pull both knees in toward the chest
 // (crunch) while the trunk turns to the right, extend the legs forward and turn back to the middle, then knees in with a
 // turn to the left. Bilateral (both sides in one loop). Seated lean-back frame, arms and trunk rotation copied from

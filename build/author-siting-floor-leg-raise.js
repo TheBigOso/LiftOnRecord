@@ -1,4 +1,4 @@
-// Siting Floor Leg Raise (GymVisual #20910; page not readable here, movement from the name and standard coaching): long
+// Siting Floor Leg Raise: long
 // sitting on the mat, legs straight and together, hands planted on the mat behind the hips (fingers forward), chest tall and
 // leaning back a little. Both straight legs lift off the mat (hip flexion, toes pointed), hold, and lower slowly until the
 // heels touch. The trunk leans back a few more degrees as the legs rise. Hands: arm contacts (constant targets, weight 1),

@@ -21,11 +21,11 @@ const X = require('./b6-14');
   const dir = path.join(__dirname, '../meta');
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
-    try { const m = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); for (const s of (m.exercise && m.exercise.sources) || []) if (s.id !== 'gymvisual' && !G.SRC[s.id] && s.url) G.SRC[s.id] = `${s.title}|${s.url}`; } catch (e) { /* skip */ }
+    try { const m = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); for (const s of (m.exercise && m.exercise.sources) || []) if (s.id !== 'movement-reference' && !G.SRC[s.id] && s.url) G.SRC[s.id] = `${s.title}|${s.url}`; } catch (e) { /* skip */ }
   }
 })();
 
-const LISTING = 'Catalog entry only (gymvisual.com not read; the proxy refused the connection). Movement from the exercise name and standard coaching.';
+const LISTING = 'Catalog entry only (the page not read; the proxy refused the connection). Movement from the exercise name and standard coaching.';
 const BAND_CAUTION = 'Check the band for nicks or tears before use and anchor it securely; a band that snaps or slips can hit the face.';
 // spec.ph: [[label, dur, cue, breath?], x5] for setup, lift, hold, lower, reset (w work levels fixed)
 function meta(s) {
@@ -35,9 +35,9 @@ function meta(s) {
   const safety = Object.assign({ cautions: [], modify: [], regressions: [], progressions: [] }, s.safety || {});
   if (s.band !== false) safety.cautions = [BAND_CAUTION, ...safety.cautions];
   const m = G.meta(Object.assign({}, s, { phases, safety }));
-  m.exercise.reference.listing = LISTING;
-  if (/animated-gifs/.test(s.url)) m.exercise.sources[0].title = m.exercise.sources[0].title.replace(', video (', ', animated GIF (');
-  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(m, null, 1));
+
+  if (/animated-gifs/.test(s.url))
+  fs.writeFileSync(path.join(__dirname, `../meta/${s.id}.json`), JSON.stringify(require('../clean-meta')(m), null, 1));
   return m;
 }
 

@@ -1,4 +1,4 @@
-// Cable Standing Contralateral Chest Press (GymVisual 21518; movement reference only, page not readable): standing in a
+// Cable Standing Contralateral Chest Press: standing in a
 // split stance facing away from a cable pulley set at chest height behind and a little to the right, the LEFT foot
 // forward (opposite the pressing arm: contralateral; planted leg contacts), knees soft, left hand on the hip. The right
 // hand holds a D-handle (palm down) beside the chest with the elbow back. The hand presses forward and slightly in until
@@ -9,7 +9,7 @@ const { K, L, V, r1 } = P;
 
 const ID = 'cable-standing-contralateral-chest-press';
 const meta = P.meta({
-  id: ID, name: 'Cable Standing Contralateral Chest Press', url: 'https://gymvisual.com/videos/21518-cable-standing-contralateral-chest-press.html',
+  id: ID, name: 'Cable Standing Contralateral Chest Press', url: '',
   aliases: ['Split-stance single-arm cable chest press', 'Opposite-leg-forward cable press', 'Standing one-arm cable press, contralateral stance'],
   bodyPart: 'Chest (pectoralis)', secondary: ['Shoulders (front)', 'Upper arms (triceps)', 'Core (anti-rotation)'], equipment: ['Cable machine (pulley at chest height)', 'D-handle'],
   mechanics: 'Compound (push)', plane: 'Transverse', uni: true,

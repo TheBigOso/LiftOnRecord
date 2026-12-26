@@ -1,5 +1,5 @@
-// Seated Elbow Chest Fly on a Chair (GymVisual #19586; page not readable here, movement from the name and standard
-// coaching): sitting tall near the front of a chair, feet flat (planted). Hands are loosely fisted by the front of the
+// Seated Elbow Chest Fly on a Chair:
+// sitting tall near the front of a chair, feet flat (planted). Hands are loosely fisted by the front of the
 // shoulders with the elbows bent fully and lifted out to the sides at about shoulder height ("chicken wings"). Squeezing the
 // chest, the elbows sweep forward in the horizontal plane until they meet in front of the chest, pause, then open back out
 // wide with the shoulder blades squeezing. The hands stay by the shoulders; only the shoulder plane and the shoulder blades
@@ -11,7 +11,7 @@ const Y = require('./families/b7-19');
 const ID = 'seated-elbow-chest-fly-on-a-chair';
 const meta = Y.meta({
   id: ID, name: 'Seated Elbow Chest Fly on a Chair', aliases: ['Chair elbow fly', 'Seated elbow squeeze', 'Hands-to-shoulders chest fly'],
-  ref: ['19586', 'https://gymvisual.com/videos/19586-seated-elbow-chest-fly-on-a-chair-male.html', 'Seated Elbow Chest Fly on a Chair', false],
+  ref: ['', '', 'Seated Elbow Chest Fly on a Chair', false],
   bodyPart: 'Chest', secondary: ['Shoulders', 'Upper back'], equipment: ['Chair'], difficulty: 'Beginner', mechanics: 'Isolation (shoulder horizontal adduction / abduction)', plane: 'Transverse',
   muscles: { target: ['pec*'], synergist: ['ant_deltoid*', 'serratus*', 'post_deltoid*', 'rhomboids_midtrap*'], stabilizer: ['lat_deltoid*', 'upper_traps*', 'core'], lengthened: ['pec*'] },
   notes: { pec: 'Draws the elbows together across the front of the body.', ant_deltoid: 'Brings the arms forward and holds them up.', serratus: 'Slides the shoulder blades forward as the elbows meet.', post_deltoid: 'Opens the elbows back out.', rhomboids_midtrap: 'Squeezes the shoulder blades together on the way out.', lat_deltoid: 'Holds the elbows at shoulder height.', upper_traps: 'Supports the raised arms.', core: 'Keeps the trunk tall.' },

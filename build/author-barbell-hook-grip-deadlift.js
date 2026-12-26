@@ -1,4 +1,4 @@
-// Barbell Hook grip Deadlift (GymVisual #17598; page not readable here, movement from the name and standard coaching):
+// Barbell Hook grip Deadlift:
 // conventional deadlift from the floor with a hook grip. Feet about hip width under the bar, toes out 8 degrees, both feet
 // planted. Overhand hook grip just outside the knees (54 cm between the handle centres; the thumb wrapped under the index
 // and middle fingers is not resolved by the hand model, which shows a closed overhand grip), arms straight. Plates on the

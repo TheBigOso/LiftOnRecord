@@ -1,4 +1,4 @@
-// Barbell Bench Press with 1 board (GymVisual #18275; page not readable here, movement from the name and standard coaching):
+// Barbell Bench Press with 1 board:
 // flat barbell bench press with a single 2x6 board (about 4 cm thick, 26 cm long) lying along the sternum, held by a
 // partner or banded to the bar. Feet planted, glutes on the seat, upper back and head on the pad, shoulder blades set.
 // Overhand grip, 78 cm between the handle centres; the bar lowers to the board over the lower chest with the elbows about
