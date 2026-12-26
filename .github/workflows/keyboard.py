@@ -47,7 +47,12 @@ def find(want, tries=8, scroll=False):
         time.sleep(2)
     print('NOT FOUND', want, [(r, t[:30]) for r, t, b in nodes() if r or t][:80]); print(sh('logcat', '-d', '-s', 'ReactNativeJS:V')[-2000:]); sys.exit(2)
 def tap(want, **k):
-    rid, text, b = find(want, **k); sh('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); print('tapped', rid or text); time.sleep(2.5)
+    rid, text, b = find(want, **k)
+    for _ in range(5):  # never tap something through a bar that floats over it
+        over = [x for r, t, x in nodes() if r in ('finish-workout', 'lets-go', 'next-pick', 'stats-reopen') and r != want]
+        if not any(x[1] - 10 < (b[1] + b[3]) // 2 for x in over if x[1] > 900) or want in ('stats-reopen', 'stats-done'): break
+        sh('shell', 'input', 'swipe', '540', '1500', '540', '1150', '400'); time.sleep(1.5); rid, text, b = find(want)
+    if 1: sh('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); print('tapped', rid or text); time.sleep(2.5)
     if not alive(): crash(f'after {want}')
 def say(want, words): tap(want); sh('shell', 'input', 'text', words); sh('shell', 'input', 'keyevent', '111'); time.sleep(1)
 for k in range(12):  # wait for a working emulator first; a sick one is no test of the app
@@ -109,4 +114,17 @@ for n in (last, 1):
     if n == last:
         for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '200')
 shot('keyboard-down'); ok(box('finish-workout') is not None, 'Finish workout is back when the keyboard is down')
+def check(want, name):
+    """Tap one box, and see that it sits above the keyboard."""
+    time.sleep(2); top = keyboard_top(); b = box(want); print(f'{name}: keyboard top {top}, box {b}')
+    ok(top is not None, f'{name}: the real keyboard is up'); ok(bool(top and b and b[3] <= top and b[3] - b[1] > 60), f'{name}: the box is above the keyboard'); shot(name.replace(' ', '-'))
+for _ in range(4): sh('shell', 'input', 'swipe', '540', '900', '540', '1900', '200')
+time.sleep(1); tap('sets-gear'); time.sleep(2); g = [r for r in ids() if r.startswith('standard-')]; print('gear panel', g)
+v = next((r for r in g if r in ('standard-reps-value', 'standard-reps-box', 'standard-reps-number', 'standard-reps')), None)
+if v: tap(v); check(v, 'gear panel reps')
+sh('shell', 'input', 'keyevent', '111'); time.sleep(1.5); tap('standard-done')
+sh('shell', 'input', 'keyevent', '111'); tap('finish-workout'); time.sleep(5)
+tap('stats-save-name', scroll=True); check('stats-save-name', 'workout name')
+sh('shell', 'input', 'text', 'ChestDay'); time.sleep(1); ok('ChestDay' in (text('stats-save-name') or ''), 'the workout name takes what is typed')
+sh('shell', 'input', 'keyevent', '111'); time.sleep(2); ok(box('bottom-bar') is not None and box('stats-reopen') is not None, 'the bottom buttons are back when the keyboard is down')
 print('FAILED: ' + '; '.join(bad) if bad else 'ALL PASSED'); sys.exit(1 if bad else 0)
