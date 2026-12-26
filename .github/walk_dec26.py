@@ -186,4 +186,51 @@ if tap('model-drag', must=False, wait=3, low=1900):
     tap('model-drag', must=False, wait=3, low=1900); said.append(words('model-status'))
     ok('playing' in (said[0] or '') and 'paused' in (said[1] or ''), f'tapping the model: {said}')
 else: ok(False, 'the 3D model is not there')
+
+def top_of_page():
+    for _ in range(4): adb('shell', 'input', 'swipe', '540', '800', '570', '1900', '150')
+    time.sleep(1.5)
+def lines(): return [a['text'] for a in nodes() if re.search(r'(lb|Bodyweight) ×', a.get('text', ''))]
+# A slanted drag on the model turns it and never changes the exercise
+a = find('model-drag')
+if a and a['b'][3] - a['b'][1] > 200:
+    y = (max(a['b'][1], 350) + min(a['b'][3], 1800)) // 2; adb('shell', 'input', 'swipe', '800', str(y), '500', str(y + 170), '110'); time.sleep(3)
+top_of_page(); ok(strip() == before, f'a slanted drag on the model: {strip()}')
+ok(not find('finish-workout'), 'no Finish workout on the first exercise (GYM-374)')
+# Add a set, no Close set (GYM-382, GYM-383)
+tap('sets-add-below', low=1950, must=False); ok(find('set-5'), 'Add a set gives a set 5'); shot('added')
+ok(not find('set-close-\\d'), 'no Close set button')
+tap('set-done-5', low=1950, must=False)
+top_of_page(); adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '400'); time.sleep(1.5)
+kept = lines(); print('sets now', kept)
+# Finish workout on the last exercise, and Add workout when its sets are done (GYM-373, GYM-374)
+top_of_page()
+for _ in range(3): tap('strip-next', scrolls=0, must=False, wait=2)
+ok('4 of 4' in (strip() or '') and find('finish-workout'), f'Finish workout shows on {strip()}'); shot('last-exercise')
+for n_ in range(1, 7):
+    if not tap(f'set-done-{n_}', scrolls=1, must=False, wait=2): break
+if keyboard_top(): ok(False, 'the keyboard is still up after the last set')
+ok(find('Add workout'), 'Add workout shows after the last set'); shot('add-workout')
+tap('sets-add', must=False, low=1950); ok(any(a.get('resource-id', '').startswith('ex-pick-') for a in nodes()), 'Add workout opens the exercise list'); shot('list')
+# Next time every set starts as it was (GYM-376)
+if not tap('resume-bar-resume', scrolls=0, must=False): adb('shell', 'input', 'keyevent', '4'); time.sleep(3)
+top_of_page()
+for _ in range(4):
+    if find('finish-workout'): break
+    tap('strip-next', scrolls=0, must=False, wait=2)
+if tap('finish-workout', scrolls=0, must=False):
+    shot('stats'); tap('stats-done', must=False); time.sleep(2)
+    tap('home-start-workout', must=False); tap('group-Chest', must=False)
+    tap('next-pick', must=False); tap('ex-pick-' + picks[0], must=False, low=1700); tap('lets-go', must=False); time.sleep(5)
+    top_of_page(); adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '400'); time.sleep(1.5); shot('next-time')
+    again = lines(); ok(kept and again[:len(kept)] == kept[:len(again)] and len(again) > 1, f'next time: {again}, last time {kept}')
+else: ok(False, 'could not finish')
+# The switch in Workout settings turns the tap off (GYM-380)
+top_of_page(); tap('menu-button', scrolls=0, must=False); tap('Workout settings', scrolls=2, must=False)
+if tap('tap-to-play-switch', scrolls=14, must=False, low=1950):
+    shot('switch'); adb('shell', 'input', 'keyevent', '4'); time.sleep(3)
+    if not find('sets-card|set-1'): tap('Workout', scrolls=0, must=False)
+    if tap('model-drag', scrolls=12, must=False, wait=3, low=1700): ok('paused' in (words('model-status') or ''), f'switched off, a tap on the model: {words("model-status")}')
+    else: ok(False, 'the model was not found after the switch')
+else: ok(False, 'the switch was not found')
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')
