@@ -35,5 +35,7 @@ export const oldSpellings: Readonly<Record<string, string>> = {
 
 /** Exercises that are in the library twice: the hidden copy, to the one the lists show. A workout that holds the copy still opens. */
 export const hiddenCopies: Readonly<Record<string, string>> = {
+  'bodyweight-side-lying-shoulder-external-rotation': 'side-lying-external-rotation',
+  'dumbbell-contralateral-forward-lunge': 'dumbbell-one-arm-lunge',
   'dumbbell-revers-grip-biceps-curl': 'dumbbell-reverse-grip-biceps-curl',
 };

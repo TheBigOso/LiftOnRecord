@@ -30,9 +30,17 @@ test('every old spelling belongs to an exercise that now has another name, and i
   }
 });
 
-test('a hidden copy has the same name as the exercise the lists show', () => {
+test('a hidden copy points to an exercise the lists show, which has its name or finds it in search', () => {
+  assert.equal(Object.keys(hiddenCopies).length, 3);
+  const aliases = new Map(index.map(([id, , other]) => [id, other]));
   for (const [copy, shown] of Object.entries(hiddenCopies)) {
-    assert.equal(names.get(copy), names.get(shown));
+    assert.ok(names.has(copy) && names.has(shown), `${copy} or ${shown} is not in the library`);
     assert.ok(!hiddenCopies[shown]);
+    assert.ok([names.get(shown), ...aliases.get(shown)!].includes(names.get(copy)!), `${names.get(copy)} does not find ${shown}`);
   }
+});
+
+test('no two exercises in the lists share the name Frog Crunch (issue 993)', () => {
+  assert.equal(names.get('frog-crunch'), 'Frog Crunch');
+  assert.equal(names.get('frog-crunch-2'), 'Frog Tuck Crunch');
 });

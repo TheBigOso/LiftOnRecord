@@ -1,4 +1,4 @@
-// Frog Crunch:
+// Frog Tuck Crunch:
 // supine on a mat, fingertips
 // behind the head, elbows wide, shoulders curled just off the mat, legs long and hovering a hand's width above the mat
 // with the heels together. Pull the knees in toward the chest with the knees opening out (hips flexed, abducted and

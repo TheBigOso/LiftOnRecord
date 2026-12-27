@@ -281,7 +281,7 @@ const SPECS = {
     camera: 'side', planted: ['arm_r', 'arm_l'], measure: 'hipFlexion',
   },
   'frog-crunch-2': {
-    name: 'Frog Crunch', aliases: ['Frog tuck crunch', 'Frog-leg tuck crunch', 'In-and-out frog crunch'],
+    name: 'Frog Tuck Crunch', aliases: ['Frog-leg tuck crunch', 'In-and-out frog crunch'],
     bodyPart: 'Waist (abdominals)', secondary: ['Hips (hip flexors, adductors)'], equipment: ['Body weight', 'Exercise mat (optional)'], difficulty: 'Intermediate',
     mechanics: 'Trunk flexion with hip flexion (tuck), frog-leg position', plane: 'Sagittal',
     muscles: { target: ['core', 'hip_flexors_r', 'hip_flexors_l'], synergist: ['obliques_r', 'obliques_l', 'glute_med_r', 'glute_med_l'], stabilizer: ['quads_r', 'quads_l', 'adductors_r', 'adductors_l', 'ant_deltoid_r', 'ant_deltoid_l'] },

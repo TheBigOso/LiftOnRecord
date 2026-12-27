@@ -180,7 +180,7 @@ async def sheet_checks(pg, size):
         ok(not await el(pg, '', 'bottom-bar'), f'{size} bottom bar shows over the sheet')
     else:
         ok(await shown(pg, '', 'frame-covered'), f'{size} frame not covered')
-    ok(await text(pg, SA, 'sa-label') == 'Search all 2,870 exercises', f'{size} label {await text(pg, SA, "sa-label")}')
+    ok(await text(pg, SA, 'sa-label') == 'Search all 2,868 exercises', f'{size} label {await text(pg, SA, "sa-label")}')
     ok(await text(pg, SA, 'sa-groups-text') == 'Chest, Back', f'{size} drop-down text {await text(pg, SA, "sa-groups-text")}')
     # 10 drop-down: All, today's groups first and tagged, others unchecked
     await open_groups(pg)
@@ -198,7 +198,7 @@ async def sheet_checks(pg, size):
     ok(names and names[0].lower() <= names[-1].lower(), f'{size} A to Z not in order {names[:1]} {names[-1:]}')
     ok(len(rest) == 50 and not {r['id'] for r in rest} & {r['id'] for r in star + rec}, f'{size} A to Z page {len(rest)}')
     head = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4a"] [data-testid="sa-all"] [role=heading]');return e?e.innerText:null}""")
-    ok(head == 'All 2,870 exercises, A to Z', f'{size} A to Z heading {head}')
+    ok(head == 'All 2,868 exercises, A to Z', f'{size} A to Z heading {head}')
     await tap(pg, SA, 'sa-show-more'); ok(len(await sheet_rows(pg, 'sa-all')) == 100, f'{size} show more')
     # 12 All checks every group; unchecking it empties the list; checking each group checks All again
     await open_groups(pg); await tap(pg, SA, 'sa-group-all')
@@ -226,7 +226,7 @@ async def sheet_checks(pg, size):
     await type_search(pg, 'bench press')
     rows = await sheet_rows(pg)
     ok(rows and all('bench' in r['label'].lower() or 'press' in r['label'].lower() for r in rows), f'{size} search bench press rows {rows[:3]}')
-    ok(await text(pg, SA, 'sa-label') == 'Search all 2,870 exercises', f'{size} label changed while searching')
+    ok(await text(pg, SA, 'sa-label') == 'Search all 2,868 exercises', f'{size} label changed while searching')
     await type_search(pg, 'pecs')
     groups = {await group_of(r['label']) for r in await sheet_rows(pg)}
     ok('Chest' in groups, f'{size} pecs found {groups}')

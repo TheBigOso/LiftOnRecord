@@ -10,7 +10,8 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
 - No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
 - Sign-in is required; there is no guest mode.
-- Exercise names that began with "Lever" now begin with "Machine" (GYM-367). 28 misspelled names were corrected (GYM-399). These are the two exceptions to never renaming library exercises.
+- Exercise names that began with "Lever" now begin with "Machine" (GYM-367). 28 misspelled names were corrected (GYM-399). The second of two exercises called Frog Crunch is now Frog Tuck Crunch (issue 993). These are the three exceptions to never renaming library exercises.
+- An exercise that is in the library twice shows once in the lists. The copy is hidden, not deleted, and workouts that hold it still open (GYM-399, issues 989 and 993).
 - The new red-muscle 3D models go into the phone app together as one group, later. Until then they are reviewed in the demo (2026-12-25).
 - Open source the way Supabase does it (Apache 2.0) is planned. First take the GymVisual list (`visual-catalog/`) out of the repo and get a legal check. The exercises themselves carry no GymVisual name or links (GYM-365). No license is added yet.
 - Daily walkthrough and daily meetup are off. The app build on pull requests stays on.
