@@ -6,8 +6,9 @@
 
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentRef } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
+import { TypingScrollView } from '@/components/typing-scroll-view';
 import { spacing } from '@/constants/theme';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -106,7 +107,7 @@ export function ProfileScreen() {
   return (
     <View style={styles.root} testID={`screen-${screens.profile.number}`}>
       <View ref={behind} style={styles.scroll}>
-      <ScrollView
+      <TypingScrollView
         style={styles.scroll}
         contentContainerStyle={[styles.body, size !== 'phone' && styles.bodyWide]}
         aria-hidden={qr}
@@ -139,7 +140,7 @@ export function ProfileScreen() {
             ))}
           </View>
         ) : null}
-      </ScrollView>
+      </TypingScrollView>
       </View>
       {qr ? <QrSheet onClose={() => setQr(false)} /> : null}
     </View>

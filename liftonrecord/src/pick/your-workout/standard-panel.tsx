@@ -7,10 +7,11 @@
  */
 
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TypingScrollView } from '@/components/typing-scroll-view';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useKeyboardSpace } from '@/hooks/use-keyboard-open';
 import { useRestoreFocus } from '@/hooks/use-restore-focus';
@@ -72,7 +73,7 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
             </Text>
             <Button label="Done" variant="primary" testID="standard-done" style={styles.done} onPress={close} />
           </View>
-          <ScrollView style={size === 'phone' ? styles.scroll : styles.scrollWide} contentContainerStyle={styles.body}>
+          <TypingScrollView style={size === 'phone' ? styles.scroll : styles.scrollWide} contentContainerStyle={styles.body}>
             <Switch label="Use what I did last time" on={workout.useLastTime} onChange={(next) => flip('useLastTime', next)} testID="use-last-time" />
             <Text style={type.small}>An exercise done before starts with last time&apos;s sets, reps and weight.</Text>
             <Switch label="Use my standard" on={workout.useStandard} onChange={(next) => flip('useStandard', next)} testID="use-standard" />
@@ -171,7 +172,7 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
               </Text>{' '}
               to change the standard reps.
             </Text>
-          </ScrollView>
+          </TypingScrollView>
         </View>
       </View>
     </Modal>

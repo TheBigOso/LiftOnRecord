@@ -10,6 +10,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { TextField } from '@/components/text-field';
+import { TypingScrollView } from '@/components/typing-scroll-view';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { search } from '@/home/search';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -117,7 +118,7 @@ function EditForm({ id, workout, wide }: { id: string; workout: SavedWorkout; wi
 
   return (
     <View style={styles.root} testID={`screen-${screens.savedWorkoutEdit.number}`}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]} keyboardShouldPersistTaps="handled">
+      <TypingScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]} keyboardShouldPersistTaps="handled">
         <View style={styles.stack}>
           <TextField
             label="Workout name"
@@ -194,7 +195,7 @@ function EditForm({ id, workout, wide }: { id: string; workout: SavedWorkout; wi
             <Button label="Cancel" testID="saved-edit-cancel" style={[styles.action, wide && styles.actionWide]} onPress={backToDetail} />
           </View>
         </View>
-      </ScrollView>
+      </TypingScrollView>
     </View>
   );
 }

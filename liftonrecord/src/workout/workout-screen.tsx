@@ -84,9 +84,16 @@ export function WorkoutScreen() {
   useEffect(() => {
     if (!keyboardOpen) typingIn.current = null;
   }, [keyboardOpen]);
+  const typingLater = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(typingLater.current), []);
   const showTypingSet = () => {
     if (Platform.OS !== 'android') return;
-    requestAnimationFrame(() => {
+    requestAnimationFrame(moveTypingSet);
+    // And once more when the keyboard is still: some come up in two steps (see typing-scroll-view.tsx).
+    clearTimeout(typingLater.current);
+    typingLater.current = setTimeout(moveTypingSet, 350);
+  };
+  const moveTypingSet = () => {
       const host = content.current;
       if (!typingIn.current || !host) return;
       typingIn.current.measureLayout(
@@ -101,7 +108,6 @@ export function WorkoutScreen() {
         },
         () => {}
       );
-    });
   };
   const [openRequest, setOpenRequest] = useState<{ index: number; stamp: number } | undefined>(undefined);
   const howRef = useRef<React.ComponentRef<typeof View>>(null);
