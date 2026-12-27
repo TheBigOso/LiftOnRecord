@@ -31,7 +31,7 @@ import {
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
-import { selectAgain, selectOnEnter, selectOnFocus, tapAgain } from './select-number';
+import { selectAgain, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
@@ -258,13 +258,12 @@ export function SetsCard({
           ref={countBox}
           onFocus={() => {
             setCountDraft(countText(rows));
-            selectOnEnter(countBox);
           }}
           onBlur={commitCount}
           onSubmitEditing={commitCount}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus={selectOnFocus}
+          selectTextOnFocus={selectOnFocus(countDraft !== null)}
           {...{ [tapAgain]: () => {
             if (countDraft === null || countDraft === countText(rows)) selectAgain(countBox);
           } }}
@@ -518,9 +517,10 @@ function NumberLine({
     onValue(next);
   };
   const box = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const [entered, setEntered] = useState(false);
   const enter = () => {
     before.current = value;
-    selectOnEnter(box);
+    setEntered(true);
     onMessage('');
     onEnter();
   };
@@ -531,6 +531,7 @@ function NumberLine({
     Keyboard.dismiss();
   };
   const commit = () => {
+    setEntered(false);
     if (draft === null) return;
     const parsed = parse(draft);
     setDraft(null);
@@ -559,7 +560,7 @@ function NumberLine({
           onSubmitEditing={commit}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus={selectOnFocus}
+          selectTextOnFocus={selectOnFocus(entered)}
           {...{ [tapAgain]: () => {
             if (draft === null) selectAgain(box);
           } }}
