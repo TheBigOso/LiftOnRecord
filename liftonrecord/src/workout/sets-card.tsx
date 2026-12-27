@@ -12,7 +12,7 @@ import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { areaHidden } from '@/slim/slim-loop';
-import type { LastTime, PlannedSet } from '@/state/today-workout';
+import { getTodayWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 
 import {
   addOne,
@@ -31,6 +31,7 @@ import {
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
+import { selectAgain, selectOnEnter, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
@@ -103,6 +104,7 @@ export function SetsCard({
   const [countDraft, setCountDraft] = useState<string | null>(null);
   /** Set done has just opened the next set: the keyboard may blink as the cursor moves over. */
   const movedOn = useRef(false);
+  const countBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   const upNext = upNextIndex(rows);
   const done = rows.filter((row) => row.done);
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
@@ -118,7 +120,19 @@ export function SetsCard({
     return () => hidden.remove();
   }, []);
 
+  /** Plus and minus go on from a count that is still being typed, and close the keyboard (GYM-391). */
+  const typedRows = () => {
+    const parsed = countDraft === null ? null : parseCount(countDraft);
+    setCountDraft(null);
+    Keyboard.dismiss();
+    if (!parsed || 'error' in parsed) return rows;
+    clearRemoved(id);
+    if (parsed.value === setCount(rows)) return rows;
+    return resizeRows(rows, parsed.value, () => undefined).rows;
+  };
+
   const fewer = () => {
+    const rows = typedRows();
     const result = removeOne(rows);
     if (!result) {
       setMessage(setCount(rows) > 1 ? 'A typed half set stays. Type the count to change it.' : 'The fewest is 1 set.');
@@ -131,6 +145,7 @@ export function SetsCard({
   };
 
   const more = () => {
+    const rows = typedRows();
     if (setCount(rows) + 1 > 10) {
       setMessage('The most is 10 sets.');
       return;
@@ -168,12 +183,16 @@ export function SetsCard({
     setMessage('');
   };
 
-  const change = (index: number, patch: Partial<PlannedSet>) => save(rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  /** The sets as saved: two keys typed fast can arrive before the page is drawn again (GYM-390). */
+  const latestRows = () => getTodayWorkout().sets[id] ?? rows;
+
+  const change = (index: number, patch: Partial<PlannedSet>) => save(latestRows().map((row, i) => (i === index ? { ...row, ...patch } : row)));
 
   const checkOff = (index: number) => {
     onBeforeLog();
+    const rows = latestRows();
     const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
-    const next = carry && !rows[index].done ? carryOn(checked, index, carry === 'weight') : checked;
+    const next = carry && !rows[index].done ? carryOn(checked, index, carry === 'weight', units) : checked;
     save(next);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
@@ -236,12 +255,19 @@ export function SetsCard({
           testID="sets-count"
           value={countDraft ?? countText(rows)}
           onChangeText={setCountDraft}
-          onFocus={() => setCountDraft(countText(rows))}
+          ref={countBox}
+          onFocus={() => {
+            setCountDraft(countText(rows));
+            selectOnEnter(countBox);
+          }}
           onBlur={commitCount}
           onSubmitEditing={commitCount}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus
+          selectTextOnFocus={selectOnFocus}
+          {...{ [tapAgain]: () => {
+            if (countDraft === null || countDraft === countText(rows)) selectAgain(countBox);
+          } }}
           style={styles.countBox}
         />
         <StepButton round sign="+" label="One more set" testID="sets-more" onPress={more} />
@@ -488,18 +514,21 @@ function NumberLine({
     setDraft(typed);
     const parsed = parse(typed);
     const next = parsed && 'value' in parsed ? parsed.value : before.current;
-    if (next !== value) onValue(next);
+    // Also when it equals the number on the page, which can still be the one before the last key.
+    onValue(next);
   };
+  const box = useRef<React.ComponentRef<typeof TextInput>>(null);
   const enter = () => {
     before.current = value;
+    selectOnEnter(box);
     onMessage('');
-    setDraft(String(value));
     onEnter();
   };
-  // Plus and minus go on from the saved number, also while the box is still being typed in.
+  // Plus and minus go on from the saved number, and one tap also closes the keyboard (Ryan, 2026-12-26, GYM-391).
   const step = (direction: 1 | -1) => {
     setDraft(null);
     onStep(direction);
+    Keyboard.dismiss();
   };
   const commit = () => {
     if (draft === null) return;
@@ -510,7 +539,8 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
-    onValue(parsed.value);
+    // Already saved while typing. Saving it again here could undo a plus pressed just before.
+    if (parsed.value !== value) onValue(parsed.value);
   };
   return (
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
@@ -520,6 +550,7 @@ function NumberLine({
         <TextInput
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
+          ref={box}
           value={draft ?? String(value)}
           autoFocus={autoFocus}
           onChangeText={typeNumber}
@@ -528,7 +559,10 @@ function NumberLine({
           onSubmitEditing={commit}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus
+          selectTextOnFocus={selectOnFocus}
+          {...{ [tapAgain]: () => {
+            if (draft === null) selectAgain(box);
+          } }}
           style={styles.numberBox}
         />
         <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => step(1)} />

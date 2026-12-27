@@ -155,6 +155,7 @@ export function WorkoutScreen() {
   const { width } = useWindowDimensions();
   // Scrolls the open set, with its buttons, up above Android's keyboard (GYM-375). Android itself only brings the box
   // being typed in into view.
+  const frame = useRef<React.ComponentRef<typeof View>>(null);
   const reveal = (row: React.ComponentRef<typeof View>) => {
     const keyboard = Keyboard.metrics();
     if (!keyboard) return;
@@ -165,6 +166,7 @@ export function WorkoutScreen() {
   };
   const swipe = useExerciseSwipe({
     page: content,
+    frame,
     index: viewing ? -1 : index,
     count: picks.length,
     width,
@@ -524,7 +526,7 @@ export function WorkoutScreen() {
   }
 
   return (
-    <View style={styles.root} testID={`screen-${screens.workout.number}`}>
+    <View ref={frame} style={styles.root} testID={`screen-${screens.workout.number}`}>
       <ScrollView
         ref={scroll}
         // One tap on a button works while the keyboard is up; a tap beside it closes the keyboard (GYM-375).

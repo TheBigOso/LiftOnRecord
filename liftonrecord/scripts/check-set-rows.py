@@ -75,12 +75,20 @@ async def run(size, reps, shots):
             await tap('set-1'); await pg.keyboard.type('115', delay=40)
             await seen('set-reps-1').first.click(); await pg.wait_for_timeout(100); await pg.keyboard.type('20', delay=40)
             await tap('set-done-1')
-            ok([await numbers(n) for n in (1, 2, 3, 4)] == ['115 lb × 20', '115 lb × 20', '100 lb × 10', '115 lb × 20'], f'{size} after set 1: {[await numbers(n) for n in (1, 2, 3, 4)]}')
+            ok([await numbers(n) for n in (1, 2, 3, 4)] == ['115 lb × 20', '120 lb × 20', '100 lb × 10', '120 lb × 20'], f'{size} after set 1: {[await numbers(n) for n in (1, 2, 3, 4)]}')
             ok(await is_open(2) and not await is_open(1) and await cursor() == 'set-weight-2', f'{size} Set 1 done: set 2 open {await is_open(2)}, the cursor in {await cursor()} (GYM-388)')
             await shot('3-filled-in')
             await tap('set-weight-more-2'); await tap('set-done-2'); await tap('set-done-3')
             done = [await numbers(n) for n in (1, 2, 3)]
-            ok(done == ['115 lb × 20', '120 lb × 20', '100 lb × 10'], f'{size} the done sets read {done}')
+            ok(done == ['115 lb × 20', '125 lb × 20', '100 lb × 10'], f'{size} the done sets read {done}')
+
+            # Fast typing lands in full, and one tap on plus right after it adds a rep and keeps the weight (GYM-390, GYM-391)
+            await tap('set-weight-4'); reps = int((await numbers(4)).split('× ')[1])
+            await pg.keyboard.type('230'); await tap('set-reps-more-4')
+            ok(await numbers(4) == f'230 lb × {reps + 1}' and await cursor() != 'set-weight-4', f'{size} 230 and plus: {await numbers(4)}, cursor {await cursor()}')
+            await seen('sets-count').first.click(); await pg.wait_for_timeout(100); await pg.keyboard.type('6'); await tap('sets-fewer')
+            ok(await seen('sets-count').first.input_value() == '5', f'{size} 6 typed and minus: {await seen("sets-count").first.input_value()} sets')
+            await tap('sets-fewer')
 
             # Add a set, under the last one (GYM-383)
             await tap('sets-add-below')

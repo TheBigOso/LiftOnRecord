@@ -5894,17 +5894,17 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Build**
 - Asked for by Ryan on 2026-12-26 (chat): "It should remember my lift weights and number of reps"
 - The next time an exercise is done, each set starts with the weight and reps of that same set last time. The workouts finished on the phone were kept, but the Workout page never read them.
-- In an exercise with no last time, finishing a set gives its weight and reps to the sets after it that have not been filled in. A style with different reps per set, like a pyramid, keeps its own reps.
+- In an exercise with no last time, finishing a set gives its weight plus 5 lb and its reps (GYM-392) to the sets after it that have not been filled in. A style with different reps per set, like a pyramid, keeps its own reps.
 - Only sets that were checked off count (GYM-257). "Use what I did last time" in the gear still switches it off (GYM-89).
 - `src/workout/store.ts`, `src/workout/sets.ts`, `src/state/today-workout.ts`.
 **Testing**
 - Three sets at different weights come back in a new workout, also after closing the app.
-- Set 1 done at 115 lb x 20 fills sets 2 to 4; changing set 2 to 130 fills 3 and 4; a set typed by hand is not changed.
+- What a set just done fills in is tested under GYM-392; a set typed by hand is not changed.
 - With "Use what I did last time" off, the standard is used.
 - One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
 **Function review** (each is checked before release, per GYM-80)
 - Three sets at different weights come back in a new workout, also after closing the app.
-- Set 1 done at 115 lb x 20 fills sets 2 to 4; changing set 2 to 130 fills 3 and 4; a set typed by hand is not changed.
+- What a set just done fills in is tested under GYM-392; a set typed by hand is not changed.
 - With "Use what I did last time" off, the standard is used.
 **Acceptance**
 - [ ] When I do an exercise again, are my weights and reps from last time there, set by set?
@@ -6117,3 +6117,70 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-388.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-388.2 Function review: go through each function review line and record the result.
+
+## GYM-390 Workout page: every digit typed in Weight or Reps counts
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket When I click on a weight or number of reps sometimes it doesn't respond example I typed in 230 and I got 30 on display" (with a picture of the Weight box, its number selected and the keyboard up).
+- Typing in the Weight, Reps or Number of sets box replaces the old number, and every digit lands, also when it is typed fast or right after the tap.
+- Cause: React Native's selectTextOnFocus on Android selects the whole box once more at its next layout. When that comes after the first key, the second key replaces the first.
+- `src/workout/sets-card.tsx`, `src/workout/select-number.ts`.
+**Testing**
+- On an Android emulator: type 230 into Weight many times, fast and slow, right after the tap and later. It reads 230 every time. The same for Reps.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- On an Android emulator: type 230 into Weight many times, fast and slow, right after the tap and later. It reads 230 every time. The same for Reps.
+**Acceptance**
+- [ ] Does the number I type always show in full?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-390.1 has passed.
+**Skill tasks**
+- [ ] GYM-390.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-390.2 Function review: go through each function review line and record the result.
+
+## GYM-391 Workout page: one tap on plus or minus works while the keyboard is up
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket after changing the weight I want to increase the reps by 1 but I need to click on the + button twice once to close the keyboard another to add a rep. It should just add a rep and close the keyboard".
+- With the keyboard up, one tap on plus or minus changes the number, closes the keyboard and keeps what was just typed. It goes for Weight, Reps and Number of sets.
+- `src/workout/sets-card.tsx`.
+**Testing**
+- On an Android emulator: type a weight, then tap the Reps plus once. The reps go up by 1, the weight stays as typed and the keyboard closes. The same for minus and for the Weight buttons.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- On an Android emulator: type a weight, then tap the Reps plus once. The reps go up by 1, the weight stays as typed and the keyboard closes. The same for minus and for the Weight buttons.
+**Acceptance**
+- [ ] Does one tap on plus add a rep and close the keyboard?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-391.1 has passed.
+**Skill tasks**
+- [ ] GYM-391.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-391.2 Function review: go through each function review line and record the result.
+
+## GYM-392 Workout page: with no history, the next set starts 5 lb up with the same reps
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** screen 5, Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I have filled out a weight set and don't have a previous data on the excerise it should take the weight of the first set and add 5 and it should copy the number or reps from the previous rep unless they have data set on the workout then that would take it's place" (with a picture of set 4 at 0 lb after sets at 40, 55 and 55).
+- In an exercise with no last time, finishing a set fills in the sets after it: its weight plus 5 lb, and the same reps. Set 1 at 40 makes set 2 45; set 2 done at 55 makes set 3 60. Our reading: "the first set" is the set just done.
+- When the exercise has been done before, each set starts from last time instead (GYM-376). A set typed by hand is not changed. In kilograms the step is the one plus and minus use. An exercise done without weight stays without weight. These are our choices. A style with its own reps on each set, like a pyramid, keeps its reps.
+- `src/workout/sets.ts`, `src/workout/sets-card.tsx`.
+**Testing**
+- Set 1 done at 115 lb x 20 fills sets 2 to 4 with 120 x 20. Set 2 done at 130 fills sets 3 and 4 with 135. A set typed by hand stays.
+- An exercise with a last time starts from last time, set by set.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Set 1 done at 115 lb x 20 fills sets 2 to 4 with 120 x 20. Set 2 done at 130 fills sets 3 and 4 with 135. A set typed by hand stays.
+- An exercise with a last time starts from last time, set by set.
+**Acceptance**
+- [ ] Does the next set start 5 lb up with the same reps?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-392.1 has passed.
+**Skill tasks**
+- [ ] GYM-392.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-392.2 Function review: go through each function review line and record the result.

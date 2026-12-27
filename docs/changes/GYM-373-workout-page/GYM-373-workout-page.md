@@ -1,19 +1,21 @@
-# GYM-373 to GYM-384 and GYM-388: the Workout page after Ryan's notes from build 1.3
+# GYM-373 to GYM-384 and GYM-388, GYM-390 to GYM-392: the Workout page after Ryan's notes from build 1.3
 
-**Tickets:** GYM-373 to GYM-384 and GYM-388 (issues 1107 to 1118 and 1122) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-373-workout-page-december-26`
+**Tickets:** GYM-373 to GYM-384 GYM-388 and GYM-390 to GYM-392 (issues 1107 to 1118, 1122, 1124 to 1126) · **Skill lane:** `skill:expo-app` · **Branch:** `claude/gym-373-workout-page-december-26`
 **Date:** 2026-12-26
 
 ## What changed
 - **GYM-373** The orange button after the last set says Add workout and opens the exercise list for the same workout.
 - **GYM-374** Finish workout shows on the last exercise only.
 - **GYM-375** The open set and its button move above the Android keyboard.
-- **GYM-376** Each set starts with its own weight and reps from last time. With no last time, a set just done fills in the ones after it.
+- **GYM-376** Each set starts with its own weight and reps from last time. With no last time, a set just done fills in the ones after it: 5 lb up, the same reps (**GYM-392**).
 - **GYM-377, GYM-382** Tapping away closes the open set, so the Close set button is hidden.
 - **GYM-378** Tapping a set puts the cursor in its weight with the keyboard up.
 - **GYM-379, GYM-380** Tapping the 3D model plays or pauses it, with a switch in Workout settings.
 - **GYM-381** Shorter, quicker and slightly slanted swipes move to the next exercise.
 - **GYM-383** Add a set, under the last set.
 - **GYM-388** One tap on Set done finishes the set and opens the next one with the keyboard up in its weight.
+- **GYM-390** Every digit typed counts. On Android a box selected its number a second time after the first key.
+- **GYM-391** One tap on plus or minus works with the keyboard up, and closes it.
 - **GYM-384** The count of sets says "Number of sets" and has its own look.
 
 ## Pictures (phone)

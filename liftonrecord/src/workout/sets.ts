@@ -71,11 +71,13 @@ export function lastFinished(finished: FinishedWorkout[], id: string): LastTime 
 }
 
 /**
- * With no last time to start from, the set just done fills in the sets after it (GYM-376): those still at no weight,
- * and those still holding the numbers of the set before it. Other sets were typed by hand and stay. `keepReps` is for
- * a style with its own reps on each set, like a pyramid: only the weight goes on.
+ * With no last time to start from, the set just done fills in the sets after it: its weight plus one step (5 lb) and
+ * the same reps (Ryan, 2026-12-26, GYM-376 and GYM-392). Only sets still at no weight, or still holding what the set
+ * before it filled in; other sets were typed by hand and stay. An exercise done with no weight stays at no weight.
+ * `keepReps` is for a style with its own reps on each set, like a pyramid: only the weight goes on.
  */
-export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean): PlannedSet[] {
+export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean, units: 'lb' | 'kg'): PlannedSet[] {
+  const onward = (weight: number) => (weight > 0 ? stepWeight(weight, units, 1) : 0);
   const done = rows[index];
   const before = rows[index - 1];
   // A loaded workout can also ask for different reps on each set.
@@ -83,9 +85,9 @@ export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean): P
   const ownReps = keepReps || rest.some((row) => row.weight === 0 && row.reps !== rest[0].reps);
   return rows.map((row, i) => {
     if (i <= index || row.done) return row;
-    const same = before && row.weight === before.weight && (ownReps || row.reps === before.reps);
+    const same = before && row.weight === onward(before.weight) && (ownReps || row.reps === before.reps);
     if (row.weight !== 0 && !same) return row;
-    return { ...row, weight: done.weight, reps: ownReps ? row.reps : done.reps };
+    return { ...row, weight: onward(done.weight), reps: ownReps ? row.reps : done.reps };
   });
 }
 

@@ -43,7 +43,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Steps: 5 lb or 2.5 kg, and 1 rep. Limits: 9,999 lb, 4,500 kg, 999 reps, 10 standard sets (GYM-137, GYM-138).
 - One decimal digit can be typed; it is a hidden feature with no hint. Sets are whole or end in .5, and the last row is then a "half set" (GYM-138).
 - The standard starts at 4 sets of 10. Six styles: Straight sets, Pyramid 10-8-6-4-2, Reverse pyramid, 5x5, Drop sets, Supersets (GYM-180).
-- Last time's numbers are remembered per set, from checked-off sets only (GYM-89, GYM-257, GYM-376). With no last time, a set just done fills in the ones after it (GYM-376). Each set shows a suggested weight (GYM-282).
+- Last time's numbers are remembered per set, from checked-off sets only (GYM-89, GYM-257, GYM-376). With no last time, a set just done fills in the ones after it, 5 lb up with the same reps (GYM-392). Each set shows a suggested weight (GYM-282).
 - Set checks start unchecked; checking the first one starts the workout (GYM-88).
 
 ## Exercise page

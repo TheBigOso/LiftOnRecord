@@ -26,6 +26,7 @@ export const hasOwnDrag: { onTouchStart?: () => void } =
 
 export function useExerciseSwipe({
   page,
+  frame,
   index,
   count,
   width,
@@ -33,6 +34,8 @@ export function useExerciseSwipe({
 }: {
   /** The part of the page that moves. */
   page: RefObject<React.ComponentRef<typeof View> | null>;
+  /** The box the page scrolls in, at the same place as the scroll view. */
+  frame: RefObject<React.ComponentRef<typeof View> | null>;
   /** The exercise on screen among today's picks; -1 when it is not one of them, and then nothing swipes. */
   index: number;
   count: number;
@@ -106,7 +109,9 @@ export function useExerciseSwipe({
   );
 
   // When Android's scrolling takes the finger, the touch is cancelled at the spot where that happened. The responder is
-  // often not asked before that, and never told the spot.
+  // often not asked before that, and never told the spot. Android counts that spot from the corner of the scroll view
+  // and every other touch from the corner of the app, so the corner of the scroll view is added.
+  const corner = useRef({ x: 0, y: 0 });
   const touch = useRef<{ x: number; y: number } | null>(null);
   const touches: { onTouchStart?: (e: GestureResponderEvent) => void; onTouchCancel?: (e: GestureResponderEvent) => void } =
     Platform.OS === 'web'
@@ -115,11 +120,12 @@ export function useExerciseSwipe({
           onTouchStart: (e: GestureResponderEvent) => {
             touch.current = ownTouch || e.nativeEvent.touches.length > 1 ? null : { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
             ownTouch = false;
+            if (Platform.OS === 'android') frame.current?.measureInWindow((left, top) => (corner.current = { x: left, y: top }));
           },
           onTouchCancel: (e: GestureResponderEvent) => {
             const from = touch.current;
             touch.current = null;
-            if (from) latest.current.taken(e.nativeEvent.pageX - from.x, e.nativeEvent.pageY - from.y);
+            if (from) latest.current.taken(e.nativeEvent.pageX + corner.current.x - from.x, e.nativeEvent.pageY + corner.current.y - from.y);
           },
         };
 
