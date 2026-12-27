@@ -32,6 +32,9 @@ function load(): Exercise[] {
       .sort((a, b) => a.name.localeCompare(b.name));
     byId = new Map(all.map((exercise) => [exercise.id, exercise]));
     oldNames = new Map(names.filter(([id, name]) => byId!.get(id) && byId!.get(id)!.name !== name).map(([id, name]) => [name.toLowerCase(), byId!.get(id)!]));
+    for (const [copy, shown] of Object.entries(hiddenCopies)) {
+      if (byId.get(copy) && byId.get(shown)) oldNames.set(byId.get(copy)!.name.toLowerCase(), byId.get(shown)!);
+    }
     for (const [id, old] of Object.entries(oldSpellings)) {
       const exercise = byId.get(hiddenCopies[id] ?? id);
       if (exercise) oldNames.set(old.toLowerCase(), exercise);

@@ -696,3 +696,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (voice, then a tap: misspelled exercise names)
 - Ryan, by voice: "there's some misspelled words like dumbbell", "look through all of them and make sure that the spelling is correct and accurate". All 2,871 names were read and 28 were wrong. Asked whether to fix them, he tapped "Fix all, hide the double": the 28 are corrected with ids unchanged, and the misspelled copy of Dumbbell Reverse grip Biceps Curl is hidden from the lists. (GYM-399, issue 1134)
+
+## 2026-12-27 (a card, answered by voice: doubled exercises)
+- Asked what to do with two exercises that are in the library twice and two that share the name Frog Crunch, Ryan said by voice: "Okay. Whatever your recommendation is." The recommendation was: keep Dumbbell One Arm Lunge and Side Lying External Rotation and hide their copies (Dumbbell Contralateral Forward Lunge, Bodyweight Side Lying Shoulder External Rotation), and rename the second Frog Crunch to Frog Tuck Crunch. Ids stay and nothing is deleted. (GYM-39, issues 989 and 993)

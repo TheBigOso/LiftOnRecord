@@ -7,9 +7,12 @@
     "id": "dumbbell-one-arm-lunge",
     "name": "Dumbbell One Arm Lunge",
     "aliases": [
+      "Dumbbell Contralateral Forward Lunge",
       "Single-dumbbell forward lunge",
       "Contralateral-load dumbbell lunge",
-      "One-arm loaded lunge"
+      "One-arm loaded lunge",
+      "Offset-load forward lunge",
+      "Opposite-hand dumbbell forward lunge"
     ],
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
@@ -18,7 +21,7 @@
       "Hips (glutes)"
     ],
     "equipment": [
-      "Dumbbell (pair)"
+      "Dumbbell"
     ],
     "difficulty": "Intermediate",
     "mechanics": "Compound (hip, knee and ankle)",

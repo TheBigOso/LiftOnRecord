@@ -13,7 +13,7 @@ const B = require('./families/b7-30');
 const ID = 'side-lying-external-rotation';
 
 const meta = B.meta({
-  id: ID, name: 'Side Lying External Rotation', aliases: ['Side-lying shoulder external rotation (no weight)', 'Side-lying ER', 'Lying rotator cuff external rotation'],
+  id: ID, name: 'Side Lying External Rotation', aliases: ['Bodyweight Side Lying Shoulder External Rotation', 'Side-lying shoulder external rotation (no weight)', 'Side-lying ER', 'Lying rotator cuff external rotation'],
   bodyPart: 'Shoulders (rotator cuff)', secondary: ['Shoulders (rear deltoid)'], equipment: ['Body weight', 'Mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (shoulder external rotation)', plane: 'Transverse', laterality: 'Unilateral (authored on the right)', side: 'right',
   muscles: { target: ['infraspinatus_r'], synergist: ['post_deltoid_r'], stabilizer: ['rhomboids_midtrap_r', 'lat_deltoid_r', 'obliques*', 'core'] },

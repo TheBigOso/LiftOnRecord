@@ -7,8 +7,8 @@
 const D9 = require('./families/b7-09');
 const meta = D9.mkMeta('dumbbell-lunge', {
   id: 'dumbbell-one-arm-lunge', name: 'Dumbbell One Arm Lunge', url: '',
-  aliases: ['Single-dumbbell forward lunge', 'Contralateral-load dumbbell lunge', 'One-arm loaded lunge'],
-  exercise: { laterality: 'Unilateral, one-sided load (right leg steps, dumbbell in the left hand; switch sides)', secondaryBodyParts: ['Waist (obliques: resist the side lean)', 'Hips (glutes)'],
+  aliases: ['Dumbbell Contralateral Forward Lunge', 'Single-dumbbell forward lunge', 'Contralateral-load dumbbell lunge', 'One-arm loaded lunge', 'Offset-load forward lunge', 'Opposite-hand dumbbell forward lunge'],
+  exercise: { equipment: ['Dumbbell'], laterality: 'Unilateral, one-sided load (right leg steps, dumbbell in the left hand; switch sides)', secondaryBodyParts: ['Waist (obliques: resist the side lean)', 'Hips (glutes)'],
     muscles: { target: ['quads_r', 'quads_l', 'glute_max_r', 'glute_max_l'], synergist: ['adductors_r', 'adductors_l', 'hamstrings_r', 'hamstrings_l', 'calves_r', 'calves_l'], stabilizer: ['glute_med_r', 'glute_med_l', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_l', 'upper_traps_l'] } },
   cues: ['Stand tall, feet hip width, one dumbbell in the left hand at the side, palm facing in; the right arm relaxed.',
     'Take a long step forward with the right foot and land heel first; the dumbbell hangs straight down, shoulders level.',
