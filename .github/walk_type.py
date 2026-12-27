@@ -169,7 +169,7 @@ def type_events(text, gap): adb('shell', 'input text ' + text if not gap else ';
 for box, name in (('set-weight-1', 'weight'), ('set-reps-1', 'reps')):
     want_text, reset = ('230', '0') if name == 'weight' else ('12', '5')
     got = {}
-    for how, typed, gap, wait in [(h, t, g, w) for w in (0, .3, 1.2) for h, t, g in (('keys', type_keys, 0), ('fast', type_events, 0), ('slow', type_events, .15), ('fast', type_events, 0))]:
+    for how, typed, gap, wait in [(h, t, g, w) for w in (0, .3, 1.2) for h, t, g in (('keys', type_keys, 0), ('fast', type_events, 0), ('slow', type_events, .15), ('mid', type_events, .05), ('slow', type_events, .3))]:
         close(); m = middle(box)
         if not m: print('no box'); continue
         x, y = m
