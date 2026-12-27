@@ -76,7 +76,7 @@ export function SetsCard({
   onChecked?: (setNumber: number) => void;
   /** Opens a set's editor from outside, for example the pinned logger's set line (GYM-250). */
   openRequest?: { index: number; stamp: number };
-  /** The open set, when one of its boxes is tapped, so the page can bring all of it above the keyboard (GYM-360). */
+  /** The open set, when one of its boxes is tapped, so the page can bring all of it above the keyboard (GYM-360). Null for the count of sets. */
   onTyping?: (set: SetView | null) => void;
   /** The suggested weight and reps for each set (GYM-282). */
   suggested?: Suggestion[];
@@ -194,7 +194,11 @@ export function SetsCard({
           testID="sets-count"
           value={countDraft ?? countText(rows)}
           onChangeText={setCountDraft}
-          onFocus={() => setCountDraft(countText(rows))}
+          onFocus={() => {
+            setCountDraft(countText(rows));
+            // Not one of a set's boxes: a typed count is only used once the box is left (see workout-screen.tsx).
+            onTyping?.(null);
+          }}
           onBlur={commitCount}
           onSubmitEditing={commitCount}
           inputMode="decimal"
