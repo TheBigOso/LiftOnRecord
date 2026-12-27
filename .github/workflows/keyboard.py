@@ -139,6 +139,16 @@ close_keyboard(); tap('standard-done')
 tap('finish-workout'); time.sleep(5)
 tap('stats-save-name', scroll=True); check('stats-save-name', 'workout name')
 sh('shell', 'for c in C h e s t D a y; do input text $c; sleep 0.2; done'); time.sleep(3);  # a person's pace: faster loses letters, before GYM-360 too
- shot('name-typed'); raw = sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml') + sh('shell', 'cat', '/sdcard/u.xml'); print('name box:', re.findall(r'<node [^>]*stats-save-name[^>]*>', raw)); ok('ChestDay' in raw, 'the workout name takes what is typed')
+shot('name-typed'); raw = sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml') + sh('shell', 'cat', '/sdcard/u.xml'); print('name box:', re.findall(r'<node [^>]*stats-save-name[^>]*>', raw)); ok('ChestDay' in raw, 'the workout name takes what is typed')
 close_keyboard(); ok(box('bottom-bar') is not None and box('stats-reopen') is not None, 'the bottom buttons are back when the keyboard is down')
+# Profile, with each box as low on the screen as it goes, where the keyboard used to cover it
+tap('profile-button'); time.sleep(3)
+for want, name in (('weight-box', 'Profile body weight'), ('birth-year', 'Profile birth year')):
+    find(want, scroll=True, tries=14)
+    for _ in range(6):
+        b = box(want)
+        if b is None or b[3] > 1900: break
+        sh('shell', 'input', 'swipe', '22', '800', '22', '1050', '500'); time.sleep(1.5)
+    if box(want) is None: sh('shell', 'input', 'swipe', '22', '1050', '22', '850', '500'); time.sleep(1.5)
+    print(name, 'starts at', box(want)); tap(want); check(want, name); close_keyboard()
 print('FAILED: ' + '; '.join(bad) if bad else 'ALL PASSED'); sys.exit(1 if bad else 0)
