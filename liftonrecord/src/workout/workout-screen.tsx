@@ -37,7 +37,7 @@ import { setsMostlyOut, type SetsPlace } from './log-bar-rules';
 import { RecordMessageBox } from './record-message';
 import { SaveOffline } from './save-offline';
 import { noteSetChecked } from './records';
-import { SetsCard } from './sets-card';
+import { SetsCard, type SetView } from './sets-card';
 import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
@@ -77,6 +77,42 @@ export function WorkoutScreen() {
   const geo = useRef<SetsPlace>({ scrollY: 0, view: 0, contentY: 0, chips: 0, setsY: 0, setsHeight: 0 });
   const [setsOut, setSetsOut] = useState(false);
   const measure = (change: Partial<SetsPlace>) => setSetsOut(setsMostlyOut(Object.assign(geo.current, change)));
+  // Typing in a set on Android (GYM-360): all of that set, with its Set done button, comes up above the keyboard. The
+  // app's frame has already made the page shorter; this moves the set into what is left. Asked for when a box is
+  // tapped, and again when the page has its new height, because the keyboard comes up after the tap.
+  const typingIn = useRef<SetView | null>(null);
+  // On Android one tap on "Set 1 done" is enough while a set's weight or reps are being typed: those count digit by
+  // digit. The count of sets is only used when its box is left, so there the first tap still just closes the keyboard.
+  // Let through, plus or minus would be undone by the old count a moment later, and Next would lose a typed one.
+  const [typingSet, setTypingSet] = useState(false);
+  useEffect(() => {
+    if (!keyboardOpen) typingIn.current = null;
+  }, [keyboardOpen]);
+  const typingLater = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(typingLater.current), []);
+  const showTypingSet = () => {
+    if (Platform.OS !== 'android') return;
+    requestAnimationFrame(moveTypingSet);
+    // And once more when the keyboard is still: some come up in two steps (see typing-scroll-view.tsx).
+    clearTimeout(typingLater.current);
+    typingLater.current = setTimeout(moveTypingSet, 350);
+  };
+  const moveTypingSet = () => {
+      const host = content.current;
+      if (!typingIn.current || !host) return;
+      typingIn.current.measureLayout(
+        host,
+        (_x: number, y: number, _width: number, height: number) => {
+          const { scrollY, view, contentY } = geo.current;
+          const top = contentY + y - spacing.sm;
+          const bottom = contentY + y + height + spacing.sm;
+          // A set taller than the room left shows its lower part: the boxes and the buttons are there.
+          if (bottom > scrollY + view) scroll.current?.scrollTo({ y: bottom - view, animated: true });
+          else if (top < scrollY && bottom - top <= view) scroll.current?.scrollTo({ y: Math.max(0, top), animated: true });
+        },
+        () => {}
+      );
+  };
   const [openRequest, setOpenRequest] = useState<{ index: number; stamp: number } | undefined>(undefined);
   const howRef = useRef<React.ComponentRef<typeof View>>(null);
   const setsRef = useRef<React.ComponentRef<typeof View>>(null);
@@ -380,6 +416,11 @@ export function WorkoutScreen() {
             setSheet('coach');
           }}
           onChecked={(setNumber) => noteSetChecked(current, setNumber)}
+          onTyping={(set) => {
+            typingIn.current = set;
+            setTypingSet(set !== null);
+            showTypingSet();
+          }}
           openRequest={openRequest}
           suggested={suggested}
         />
@@ -505,7 +546,11 @@ export function WorkoutScreen() {
         ref={scroll}
         scrollEventThrottle={32}
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
-        onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
+        onLayout={(e) => {
+          measure({ view: e.nativeEvent.layout.height });
+          showTypingSet();
+        }}
+        keyboardShouldPersistTaps={Platform.OS === 'android' && typingSet ? 'handled' : 'never'}
         contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
         <Animated.View
           ref={content}

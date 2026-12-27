@@ -22,6 +22,7 @@ import { SearchBox } from '@/home/search-box';
 import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
+import { useKeyboardSpace } from '@/hooks/use-keyboard-open';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
 import { hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
@@ -49,6 +50,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const [underMenuPart, setUnderMenuPart] = useState<string | undefined>(undefined);
   useTrailKeeper();
   usePhoneBack();
+  // Android's keyboard lies over the app, so every page ends above it while it is up (GYM-360).
+  const keyboardSpace = useKeyboardSpace();
+  const aboveKeyboard = keyboardSpace > 0 && { paddingBottom: keyboardSpace };
 
   // On the web the server does not know the window width or who is signed in,
   // so the frame is drawn only once the page is running in the browser.
@@ -86,13 +90,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const covered = showFrame && (mode === 'sheet' || coveredByScreen);
 
   if (!showFrame) {
-    return <View style={styles.root}>{children}</View>;
+    return <View style={[styles.root, aboveKeyboard]}>{children}</View>;
   }
 
   const frameProps = { screen: shown, part: shownPart, size, covered: covered || isMenu };
 
   return (
-    <View style={[styles.root, size !== 'phone' && styles.rootWide]}>
+    <View style={[styles.root, size !== 'phone' && styles.rootWide, aboveKeyboard]}>
       {size === 'desktop' && <SideMenu {...frameProps} />}
       {size === 'tablet' && <Rail {...frameProps} />}
       <View style={styles.main}>
@@ -101,10 +105,13 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </Coverable>
         {/* Between the page and the bottom bar, so it never lies over a page's own bottom bar (GYM-92). */}
-        <Coverable covered={covered || isMenu}>
-          <ResumeBar />
-        </Coverable>
-        {size === 'phone' && <BottomBar {...frameProps} />}
+        {/* Neither bar while typing: they would sit on the keyboard and take the room the page needs (GYM-360). */}
+        {keyboardSpace === 0 && (
+          <Coverable covered={covered || isMenu}>
+            <ResumeBar />
+          </Coverable>
+        )}
+        {size === 'phone' && keyboardSpace === 0 && <BottomBar {...frameProps} />}
       </View>
       {isMenu && <MenuOverlay screen={shown} part={shownPart} />}
     </View>

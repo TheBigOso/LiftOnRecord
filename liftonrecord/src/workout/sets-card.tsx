@@ -32,6 +32,9 @@ import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
+/** The box around one set. */
+export type SetView = React.ComponentRef<typeof View>;
+
 function rowName(rows: PlannedSet[], index: number) {
   return rows[index]?.half ? `Set ${index + 1}, half set` : `Set ${index + 1}`;
 }
@@ -51,6 +54,7 @@ export function SetsCard({
   inProgress,
   onChecked,
   openRequest,
+  onTyping,
   suggested,
 }: {
   id: string;
@@ -72,6 +76,8 @@ export function SetsCard({
   onChecked?: (setNumber: number) => void;
   /** Opens a set's editor from outside, for example the pinned logger's set line (GYM-250). */
   openRequest?: { index: number; stamp: number };
+  /** The open set, when one of its boxes is tapped, so the page can bring all of it above the keyboard (GYM-360). Null for the count of sets. */
+  onTyping?: (set: SetView | null) => void;
   /** The suggested weight and reps for each set (GYM-282). */
   suggested?: Suggestion[];
 }) {
@@ -188,7 +194,11 @@ export function SetsCard({
           testID="sets-count"
           value={countDraft ?? countText(rows)}
           onChangeText={setCountDraft}
-          onFocus={() => setCountDraft(countText(rows))}
+          onFocus={() => {
+            setCountDraft(countText(rows));
+            // Not one of a set's boxes: a typed count is only used once the box is left (see workout-screen.tsx).
+            onTyping?.(null);
+          }}
           onBlur={commitCount}
           onSubmitEditing={commitCount}
           inputMode="decimal"
@@ -222,6 +232,7 @@ export function SetsCard({
             onChange={(patch) => change(index, patch)}
             onDone={() => checkOff(index)}
             onMessage={setMessage}
+            onTyping={onTyping}
           />
         ))}
       </View>
@@ -254,6 +265,7 @@ function SetRow({
   onChange,
   onDone,
   onMessage,
+  onTyping,
 }: {
   index: number;
   row: PlannedSet;
@@ -267,13 +279,16 @@ function SetRow({
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
   onMessage: (text: string) => void;
+  onTyping?: (set: SetView | null) => void;
 }) {
+  const rowView = useRef<SetView>(null);
+  const typing = () => onTyping?.(rowView.current);
   const label = rowName(rows, index);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
   return (
-    <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
+    <View ref={rowView} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
@@ -337,6 +352,7 @@ function SetRow({
               parse={(typed) => parseWeight(typed, units)}
               onValue={(weight) => onChange({ weight })}
               onMessage={onMessage}
+              onEnter={typing}
               lessLabel="Less weight"
               moreLabel="More weight"
             />
@@ -349,6 +365,7 @@ function SetRow({
               parse={parseReps}
               onValue={(reps) => onChange({ reps })}
               onMessage={onMessage}
+              onEnter={typing}
               lessLabel="Less reps"
               moreLabel="More reps"
             />
@@ -372,6 +389,7 @@ function NumberLine({
   parse,
   onValue,
   onMessage,
+  onEnter,
   lessLabel,
   moreLabel,
 }: {
@@ -383,6 +401,8 @@ function NumberLine({
   parse: (typed: string) => { value: number } | { error: string } | null;
   onValue: (value: number) => void;
   onMessage: (text: string) => void;
+  /** The box was tapped. */
+  onEnter: () => void;
   lessLabel: string;
   moreLabel: string;
 }) {
@@ -405,6 +425,7 @@ function NumberLine({
     before.current = value;
     onMessage('');
     setDraft(String(value));
+    onEnter();
   };
   // Plus and minus go on from the saved number, also while the box is still being typed in.
   const step = (direction: 1 | -1) => {

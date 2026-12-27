@@ -7,11 +7,13 @@
  */
 
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TypingScrollView } from '@/components/typing-scroll-view';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
+import { useKeyboardSpace } from '@/hooks/use-keyboard-open';
 import { useRestoreFocus } from '@/hooks/use-restore-focus';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { open } from '@/shell/navigate';
@@ -32,6 +34,8 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
   const session = useSession();
   const size = useScreenSize();
   const insets = useSafeAreaInsets();
+  // This panel is a window of its own, so the app's frame cannot make room for the keyboard here (GYM-360).
+  const keyboardSpace = useKeyboardSpace();
   const { height } = useWindowDimensions();
   const [message, setMessage] = useState('');
   const [done, setDone] = useState('');
@@ -55,13 +59,13 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
 
   return (
     <Modal visible={shown} transparent animationType="none" onRequestClose={close}>
-      <View style={[styles.scrim, size !== 'phone' && styles.scrimWide]}>
+      <View style={[styles.scrim, size !== 'phone' && [styles.scrimWide, keyboardSpace > 0 && { paddingBottom: keyboardSpace }]]}>
         <View
           accessibilityViewIsModal
           aria-modal
           role="dialog"
           aria-label="Standard sets and reps"
-          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48, 700) }]]}
+          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: keyboardSpace || insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48 - keyboardSpace, 700) }]]}
           testID="standard-panel">
           <View style={styles.header}>
             <Text accessibilityRole="header" style={[type.title, styles.title]}>
@@ -69,7 +73,7 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
             </Text>
             <Button label="Done" variant="primary" testID="standard-done" style={styles.done} onPress={close} />
           </View>
-          <ScrollView style={size === 'phone' ? styles.scroll : styles.scrollWide} contentContainerStyle={styles.body}>
+          <TypingScrollView style={size === 'phone' ? styles.scroll : styles.scrollWide} contentContainerStyle={styles.body}>
             <Switch label="Use what I did last time" on={workout.useLastTime} onChange={(next) => flip('useLastTime', next)} testID="use-last-time" />
             <Text style={type.small}>An exercise done before starts with last time&apos;s sets, reps and weight.</Text>
             <Switch label="Use my standard" on={workout.useStandard} onChange={(next) => flip('useStandard', next)} testID="use-standard" />
@@ -168,7 +172,7 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
               </Text>{' '}
               to change the standard reps.
             </Text>
-          </ScrollView>
+          </TypingScrollView>
         </View>
       </View>
     </Modal>
