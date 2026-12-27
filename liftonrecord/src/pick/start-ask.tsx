@@ -1,6 +1,6 @@
 /**
  * "You have a workout going. Add these to it, or start a new one?" (Ryan, 2026-12-08).
- * Shown by every button that would start a workout from new picks while one is running: Let's go to the workout,
+ * Shown by every button that would start a workout from new picks while one is running: Add exercise,
  * Use this workout, and Start workout on Your workout.
  */
 
@@ -10,7 +10,15 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/button';
 import { colors, spacing, type } from '@/constants/theme';
 
-export function StartAsk({ onAdd, onNew, onCancel }: { onAdd: () => void; onNew: () => void; onCancel: () => void }) {
+type StartAskProps = {
+  onAdd: () => void;
+  onNew: () => void;
+  onCancel: () => void;
+  /** Off on Pick exercises, where unchecking what was just picked is the cancel (GYM-386). Escape still works. */
+  cancelButton?: boolean;
+};
+
+export function StartAsk({ onAdd, onNew, onCancel, cancelButton = true }: StartAskProps) {
   // Escape cancels, the same as the Cancel button (validation, GYM-90).
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
@@ -26,7 +34,7 @@ export function StartAsk({ onAdd, onNew, onCancel }: { onAdd: () => void; onNew:
       <View style={styles.row}>
         <Button label="Add to my workout" variant="primary" testID="start-ask-add" style={styles.button} onPress={onAdd} />
         <Button label="Start new" variant="secondary" testID="start-ask-new" style={styles.button} onPress={onNew} />
-        <Button label="Cancel" variant="quiet" testID="start-ask-cancel" style={styles.button} onPress={onCancel} />
+        {cancelButton ? <Button label="Cancel" variant="quiet" testID="start-ask-cancel" style={styles.button} onPress={onCancel} /> : null}
       </View>
     </View>
   );

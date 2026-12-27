@@ -5903,3 +5903,95 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-370.2 Function review: go through each function review line and record the result.
+
+## GYM-385 Pick exercises: the button says Add exercise, not Let's go
+**Issue:** #1119
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket it should say add excerise instead of let's go"
+- How to build it: the button in `ExerciseBar` (src/pick/exercise-step.tsx) says "Add exercise" in both sizes. Only the words change.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the words in both sizes, off with nothing picked, what it opens. `scripts/check-pick.py`.
+- Edge cases: the smallest phone (320 wide).
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The button names what it does.
+**Acceptance**
+- [ ] Does it say Add exercise everywhere it said Let's go?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-385.1 has passed.
+**Skill tasks**
+- [ ] GYM-385.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-385.2 Function review: go through each function review line and record the result.
+
+## GYM-386 Pick exercises: unchecking what you just picked takes you back to your workout, nothing added
+**Issue:** #1120
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket canceling should just be me unchecking an excerise at that point you should be a able to return to the current workout without addinf anything"
+- How to build it: `picksBefore` in the session remembers what was picked before the first change during a workout, and `newPicks` (src/pick/new-picks.ts) tells the new ones apart. With none new, the button says "Back to workout" (our words) and goes there with no question. The question has no Cancel button on this page; Escape still closes it.
+- The "add these or start a new one" question itself stays (Ryan, 2026-12-08 and 2026-12-21).
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: pick, uncheck, go back; with the question open and closed. `scripts/check-straight-to-workout.py` and `src/pick/new-picks.test.ts`.
+- Edge cases: unchecking one of the workout's own exercises; the app closed in the middle of picking (the picks then count as the workout's own).
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The workout's exercises, finished sets and open exercise are the same after unchecking.
+**Acceptance**
+- [ ] After unchecking, am I back in my workout with nothing added?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-386.1 has passed.
+**Skill tasks**
+- [ ] GYM-386.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-386.2 Function review: go through each function review line and record the result.
+
+## GYM-387 Bug: adding an exercise to a workout opens the exercise you left off on, not the new one
+**Issue:** #1121
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I add an new excerise it should bring me to that workout it currently me brought me to they place I left off last"
+- How to build it: `addToWorkout` (src/pick/your-workout/actions.ts) is given what was added and opens the first of them. Give me a workout uses the same function.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: add one, add several, add nothing. `scripts/check-straight-to-workout.py`.
+- Edge cases: adding through Give me a workout.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The Workout page opens on the new exercise, and on the one left off with nothing added.
+**Acceptance**
+- [ ] Does the exercise I just added open?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-387.1 has passed.
+**Skill tasks**
+- [ ] GYM-387.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-387.2 Function review: go through each function review line and record the result.
+
+## GYM-389 Pick exercises: open an exercise in more detail, then return to the same search
+**Issue:** #1123
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise"
+- **Not started: it waits for Ryan's go on the estimate.**
+- There now: "How to do it" opens the Workout page to look at the exercise (3D model, Why it works, Your stats). Coming back, the typed search and the place in the list are lost. On an exercise already in the workout it switches the workout to that exercise.
+- New: a button on each row for the details, and closing it keeps the typed words, filters, picks and place in the list.
+- Not ready: the how-to steps are the same three sample steps for every exercise (`sampleSteps`, src/workout/stand-in.ts); studies and articles cover only a few exercises; videos (GYM-332) are hidden at Ryan's request and are his to bring back.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: open and close from the list and from a search; pick from the details; my stats with and without history.
+- Edge cases: an exercise with no model, no studies, no history; one already in the workout.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Closing returns to exactly the same list.
+**Acceptance**
+- [ ] Can I look at an exercise and come back to my search as I left it?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-389.1 has passed.
+**Skill tasks**
+- [ ] GYM-389.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-389.2 Function review: go through each function review line and record the result.

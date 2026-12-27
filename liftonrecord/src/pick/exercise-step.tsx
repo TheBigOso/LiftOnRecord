@@ -30,7 +30,7 @@ import { GroupFilter } from '@/search-all/group-filter';
 import { Dropdown } from './dropdown';
 import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
-import { clearPicks, togglePick, toggleStarred } from './picks';
+import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
@@ -295,8 +295,9 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 }
 
 /**
- * The bar at the bottom of the exercise step: how many are picked, Clear, and Let's go to the workout, which starts
- * the workout with these picks (GYM-327). With a workout already going it asks first: add these to it, or start new.
+ * The bar at the bottom of the exercise step: how many are picked, Clear, and Add exercise (GYM-385), which starts
+ * the workout with these picks (GYM-327). With a workout already going and something new picked it asks first: add these
+ * to it, or start new. With nothing new picked it says Back to workout and goes there, so unchecking is the cancel (GYM-386).
  * While someone is searching it is one slim row without Clear, so it does not cover the results (GYM-329).
  */
 export function ExerciseBar({ slim }: { slim: boolean }) {
@@ -305,9 +306,15 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
   const count = picks.length;
   const [asking, setAsking] = useState(false);
   const cancelAsk = useCallback(() => setAsking(false), []);
+  const added = picksToAdd(session);
+  const goingBack = session.workoutInProgress && added.length === 0;
+  // Unchecking the last new pick puts the question away for good.
+  if (asking && goingBack) setAsking(false);
+  const label = goingBack ? 'Back to workout' : 'Add exercise';
   const go = () => {
     if (count === 0) return;
     if (yourWorkoutPage()) setSession({ pickStep: 'workout' });
+    else if (goingBack) addToWorkout(picks, session.history, []);
     else if (session.workoutInProgress) setAsking(true);
     else startWorkout(picks, session.history);
   };
@@ -321,13 +328,14 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
         <StartAsk
           onAdd={() => {
             setAsking(false);
-            addToWorkout(picks, session.history);
+            addToWorkout(picks, session.history, added);
           }}
           onNew={() => {
             setAsking(false);
             startNewWorkout(session);
           }}
           onCancel={cancelAsk}
+          cancelButton={false}
         />
       ) : null}
       <View style={slim ? styles.barSlimRow : styles.barFull}>
@@ -339,13 +347,13 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Let’s go to the workout"
+          accessibilityLabel={label}
           accessibilityState={{ disabled: count === 0 }}
           disabled={count === 0}
           testID="lets-go"
           onPress={go}
           style={({ pressed }) => [styles.go, slim && styles.goSlim, count === 0 && styles.goOff, pressed && count > 0 && styles.pressed]}>
-          <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>{slim ? 'Let’s go' : 'Let’s go to the workout'}</Text>
+          <Text style={[styles.goText, count === 0 && { color: colors.textMuted }]}>{label}</Text>
         </Pressable>
       </View>
     </View>

@@ -55,6 +55,11 @@ export type Session = {
   pickedToday: Record<string, number>;
   /** The exercises picked today, in the order picked (GYM-44, GYM-83). `pickedToday` is kept in step with it. */
   pickedExercises: string[];
+  /**
+   * What was picked before the first change by hand during a workout, so the new picks can be told from the workout's
+   * own (GYM-386). Null until then, and again once the Workout page has been open.
+   */
+  picksBefore: string[] | null;
   /** Home's two questions and its short message live here so a resized window does not lose them. */
   addExercisesAsk: boolean;
   resumeOrStopAsk: boolean;
@@ -158,6 +163,7 @@ function startingSession(): Session {
     starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
     pickedToday: {},
     pickedExercises: [],
+    picksBefore: null,
     addExercisesAsk: false,
     resumeOrStopAsk: false,
     todayMessage: '',
@@ -305,6 +311,7 @@ if (fromServer && live) {
         groupsFromPicks: [],
         pickedToday: {},
         pickedExercises: [],
+        picksBefore: null,
         unfinishedEarlier: false,
         lastScreen: '',
         trail: [],

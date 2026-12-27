@@ -169,6 +169,7 @@ async def run(size, reps):
             ok(len(r) == 40, f'{size} first page rows {len(r)}')
             ok(await inner(pg, 'picked-count') == '0 exercises picked', f'{size} count {await inner(pg,"picked-count")!r}')
             ok(await off(pg, 'lets-go'), f'{size} Lets go enabled with nothing picked')
+            ok(await inner(pg, 'lets-go') == 'Add exercise', f'{size} button says {await inner(pg, "lets-go")!r} (GYM-385)')
             try: await (await pg.query_selector('[data-testid="screen-4"] [data-testid="lets-go"]')).click(force=True, timeout=1500)
             except Exception: pass
             ok(await shown(pg, 'exercise-bar') and not await shown(pg, 'pick-workout-step', 300), f'{size} Lets go worked with nothing picked')
