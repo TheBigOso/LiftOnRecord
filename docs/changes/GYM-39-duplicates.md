@@ -25,6 +25,13 @@ Each doubled pair has the same poses and the same timing, so people saw one exer
 | ![](media/GYM-39-duplicates/before-lunge-phone.png) | ![](media/GYM-39-duplicates/after-lunge-phone.png) |
 | ![](media/GYM-39-duplicates/before-side-lying-phone.png) | ![](media/GYM-39-duplicates/after-side-lying-phone.png) |
 
+Tablet and desktop, after:
+
+![](media/GYM-39-duplicates/after-frog-crunch-tablet.png)
+![](media/GYM-39-duplicates/after-frog-crunch-desktop.png)
+![](media/GYM-39-duplicates/saved-workout-tablet.png)
+![](media/GYM-39-duplicates/saved-workout-desktop.png)
+
 A workout saved before the change, opened after it:
 
 ![](media/GYM-39-duplicates/saved-workout-phone.png)
@@ -37,7 +44,9 @@ None. Nothing that moves changed.
 - Web test build, phone size, one run: the hidden copies are gone from search, their names find the exercise that stays, and both Frog exercises show with their own names.
 - A workout holding both copies and the second Frog Crunch was started, finished and saved on the build before this change. On the new build the unfinished one carries on, and the finished and saved ones open, with no errors.
 - `check-saved-search.py` at phone size: 120 of 124 pass. The other 4 are about the AI coach row, which is hidden in the app; the same 4 fail without this change.
-- Not tested: tablet and desktop size, the 10 runs, an independent check, a real phone.
+- Before the merge, at phone, tablet and desktop size: our own check of search and of workouts made on the old build ran 10 times a size (900 checks, 0 failed), and `check-saved-search.py` ran 10 times a size with only the 4 AI coach failures.
+- Independent check: PASS, `docs/validation/GYM-39-duplicates.md`. After it, two nicknames of the hidden lunge were added to Dumbbell One Arm Lunge so search finds them again, and the spelling test was made stricter: it names the hidden copies and compares the motion of each pair with different names. The checks above ran after that.
+- Not tested: a real phone.
 
 ## Code diff in plain words
 Two more lines in the list of hidden copies (`liftonrecord/src/exercises/spelling.ts`), the hidden names as other names of the exercises that stay, and one new name. A workout a friend shared under a hidden name finds the one that stays. The spelling test used to ask that a copy has the same name as the exercise shown; it now also accepts one of that exercise's other names, and checks that the two Frog names differ.
@@ -51,6 +60,7 @@ Two more lines in the list of hidden copies (`liftonrecord/src/exercises/spellin
 
 ## Not done / follow-ups
 - A past workout keeps the hidden copy's name, and its numbers don't count toward the exercise that stays.
+- A star on a hidden copy no longer shows in the pick lists; the exercise that stays has to be starred again.
 - The live catalog changes only when the seed is run against the server. The hidden copies are still in it.
 
 ## How to undo

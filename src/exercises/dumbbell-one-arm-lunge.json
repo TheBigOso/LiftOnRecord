@@ -10,7 +10,9 @@
       "Dumbbell Contralateral Forward Lunge",
       "Single-dumbbell forward lunge",
       "Contralateral-load dumbbell lunge",
-      "One-arm loaded lunge"
+      "One-arm loaded lunge",
+      "Offset-load forward lunge",
+      "Opposite-hand dumbbell forward lunge"
     ],
     "type": "Strength",
     "bodyPart": "Thighs (quadriceps)",
