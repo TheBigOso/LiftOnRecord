@@ -138,6 +138,7 @@ if v: tap(v); check(v, 'gear panel reps')
 close_keyboard(); tap('standard-done')
 tap('finish-workout'); time.sleep(5)
 tap('stats-save-name', scroll=True); check('stats-save-name', 'workout name')
+d = box('stats-save'); top = keyboard_top(); print('save button', d); ok(bool(top and d and d[3] <= top and d[3] - d[1] > 80), 'workout name: Save as a workout is above the keyboard too')
 sh('shell', 'for c in C h e s t D a y; do input text $c; sleep 0.2; done'); time.sleep(3);  # a person's pace: faster loses letters, before GYM-360 too
 shot('name-typed'); raw = sh('shell', 'uiautomator', 'dump', '/sdcard/u.xml') + sh('shell', 'cat', '/sdcard/u.xml'); print('name box:', re.findall(r'<node [^>]*stats-save-name[^>]*>', raw)); ok('ChestDay' in raw, 'the workout name takes what is typed')
 close_keyboard(); ok(box('bottom-bar') is not None and box('stats-reopen') is not None, 'the bottom buttons are back when the keyboard is down')
