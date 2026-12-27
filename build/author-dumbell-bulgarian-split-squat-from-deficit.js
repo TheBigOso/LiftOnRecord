@@ -1,4 +1,4 @@
-// Dumbell Bulgarian Split Squat from Deficit: the authored dumbbell Bulgarian
+// Dumbbell Bulgarian Split Squat from Deficit: the authored dumbbell Bulgarian
 // split squat (author-dumbbell-bulgarian-split-squat.js) with the front foot standing on a 10 cm step, so the hips can drop
 // lower than the front foot for a longer range. The top of the left foot (laces) rests on a flat 45 cm bench behind, a
 // dumbbell hangs in each hand at the sides; the pelvis drops until the front thigh is a little below parallel, then rises.
@@ -10,7 +10,7 @@ const B = require('./families/b3-legs');
 const M = require('./families/b7-32');
 const DEF = 10;
 const meta = M.meta({
-  id: 'dumbell-bulgarian-split-squat-from-deficit', name: 'Dumbell Bulgarian Split Squat from Deficit', url: '',
+  id: 'dumbell-bulgarian-split-squat-from-deficit', name: 'Dumbbell Bulgarian Split Squat from Deficit', url: '',
   aliases: ['Deficit Bulgarian split squat', 'Dumbbell rear-foot-elevated split squat from a step'], bodyPart: 'Thighs (quadriceps)', secondary: ['Hips (glutes)', 'Forearms (grip)'], equipment: ['Dumbbells', 'Flat bench', 'Step or plate (10 cm)'],
   difficulty: 'Intermediate',
   muscles: { target: ['quads_r', 'glute_max_r'], synergist: ['adductors_r', 'hamstrings_r', 'calves_r'], stabilizer: ['glute_med_r', 'core', 'spinal_extensors_r', 'spinal_extensors_l', 'forearm_flexors_r', 'forearm_flexors_l', 'upper_traps_r', 'upper_traps_l'], lengthened: ['hip_flexors_l', 'quads_l'] },
@@ -108,6 +108,6 @@ set('Rear knee', 'setup', `≈${Math.round(H.kneeOf(Wt, 'l'))}°`); set('Rear kn
 const lean = (w) => V.angle(V.sub(w.neck_c7.p, w.pelvis.p), [0, 1, 0]);
 set('Trunk inclination', 'setup', `≈${Math.round(lean(Wt))}°`); set('Trunk inclination', 'peak', `≈${Math.round(lean(Wb))}° forward`);
 set('Tempo', 'setup', 'Hold 0.8 s'); set('Tempo', 'peak', '1.8 s down, 0.3 s pause, 1.1 s up, 1.0 s reset');
-console.log(`Dumbell Bulgarian Split Squat from Deficit: rear ankle ${REAR}, root top [${XT},${YT}] bottom [${XB},${YB}], wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)} shinOverPad ${r1(shinOverPad)} rearKneeMinY ${r1(kneeY)} hipL ${poses.top.ch.hip_l.flex}..${poses.bottom.ch.hip_l.flex} dorsiL ${r1(H.dorsiOf(Wt, 'l'))}..${r1(H.dorsiOf(Wb, 'l'))}`);
+console.log(`Dumbbell Bulgarian Split Squat from Deficit: rear ankle ${REAR}, root top [${XT},${YT}] bottom [${XB},${YB}], wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}\n  ${JSON.stringify(db)} shinOverPad ${r1(shinOverPad)} rearKneeMinY ${r1(kneeY)} hipL ${poses.top.ch.hip_l.flex}..${poses.bottom.ch.hip_l.flex} dorsiL ${r1(H.dorsiOf(Wt, 'l'))}..${r1(H.dorsiOf(Wb, 'l'))}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }
 if (db.dbFloor < 0 || db.dbClear < -0.5 || db.dbBox < 0) { console.error('FAIL: dumbbell passes through the legs, the bench or the floor'); process.exitCode = 1; }

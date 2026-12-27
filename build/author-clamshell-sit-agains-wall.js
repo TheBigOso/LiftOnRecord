@@ -1,4 +1,4 @@
-// Clamshell Sit agains Wall:
+// Clamshell Sit against Wall:
 // sitting on the floor with the back upright against a wall, knees bent and together,
 // feet flat and together in front, hands clasped in front of the chest. Keeping the feet together on the floor (they roll
 // onto their outer edges), open both knees out to the sides like a clamshell (hip abduction and external rotation), pause,
@@ -11,7 +11,7 @@ const B = require('./families/b7-30');
 const ID = 'clamshell-sit-agains-wall';
 
 const meta = B.meta({
-  id: ID, name: 'Clamshell Sit agains Wall', aliases: ['Seated clamshell against the wall', 'Wall-sit clamshell (floor)', 'Seated knee opening against a wall'],
+  id: ID, name: 'Clamshell Sit against Wall', aliases: ['Seated clamshell against the wall', 'Wall-sit clamshell (floor)', 'Seated knee opening against a wall'],
   bodyPart: 'Hips (glute medius, hip rotators)', secondary: ['Hips (glutes)'], equipment: ['Body weight', 'Wall', 'Mat'],
   difficulty: 'Beginner', mechanics: 'Isolation (hip abduction with external rotation)', plane: 'Frontal', laterality: 'Bilateral, symmetric',
   muscles: { target: ['glute_med*'], synergist: ['glute_max*'], stabilizer: ['core', 'spinal_extensors*'], lengthened: ['adductors*'] },

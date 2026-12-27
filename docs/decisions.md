@@ -693,3 +693,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-26 (chat: the Android download)
 - Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
 - After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
+
+## 2026-12-27 (voice, then a tap: misspelled exercise names)
+- Ryan, by voice: "there's some misspelled words like dumbbell", "look through all of them and make sure that the spelling is correct and accurate". All 2,871 names were read and 28 were wrong. Asked whether to fix them, he tapped "Fix all, hide the double": the 28 are corrected with ids unchanged, and the misspelled copy of Dumbbell Reverse grip Biceps Curl is hidden from the lists. (GYM-399, issue 1134)

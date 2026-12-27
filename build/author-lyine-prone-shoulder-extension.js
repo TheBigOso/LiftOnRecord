@@ -1,4 +1,4 @@
-// Lyine Prone Shoulder Extension:
+// Lying Prone Shoulder Extension:
 // lying prone shoulder extension. Prone on a mat, forehead just off the mat, legs long, arms
 // straight by the sides with the palms facing the thighs. Set the shoulder blades back and down and lift both straight
 // arms toward the ceiling (shoulder extension: posterior deltoids, lats, triceps long head), hold 2 s, lower. Chest,
@@ -10,7 +10,7 @@ const F = require('./families/b7-23');
 const P = require('./families/prone');
 const M = require('./families/b8-26');
 const m = M.metaFrom('prone-y-raise', {
-  id: 'lyine-prone-shoulder-extension', name: 'Lyine Prone Shoulder Extension', url: '',
+  id: 'lyine-prone-shoulder-extension', name: 'Lying Prone Shoulder Extension', url: '',
   guides: [{ id: 'handPath', kind: 'path', joint: 'wrist_r', from: 1, to: 2, label: 'Arms lift toward the ceiling' }],
   aliases: ['Lying prone shoulder extension', 'Prone arm lift (arms by the sides)', 'Prone straight-arm extension'],
   bodyPart: 'Shoulders (rear deltoids)', secondary: ['Back (lats, lower and middle trapezius)', 'Upper arms (triceps long head)'],

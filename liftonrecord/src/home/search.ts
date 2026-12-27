@@ -5,6 +5,7 @@
  * The server catalog (GYM-18, GYM-54) replaces it.
  */
 
+import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 
 import { muscleGroups } from './groups';
@@ -31,10 +32,10 @@ function words(text: string): string[] {
 function load() {
   if (!index) {
     const entries = require('@/data/exercise-index.json') as Entry[];
-    index = entries.map(([id, name, aliases]) => {
+    index = entries.filter(([id]) => !hiddenCopies[id]).map(([id, name, aliases]) => {
       const shown = nextDisplayName(id) ?? name;
       const entry: Entry = [id, shown, shown === name ? aliases : [name, ...aliases]];
-      return { entry, text: ` ${words([entry[1], ...entry[2]].join(' ')).join(' ')}` };
+      return { entry, text: ` ${words([entry[1], ...entry[2], oldSpellings[id] ?? ''].join(' ')).join(' ')}` };
     });
   }
   return index;

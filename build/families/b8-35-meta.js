@@ -109,7 +109,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 30 } },
   },
   {
-    id: 'band-alternate-low-row-wtih-twist', name: 'Band Alternate Low Row wtih Twist', url: GV(8347, 'band-alternate-low-row-wtih-twist', 'animated-gifs'), alt: true,
+    id: 'band-alternate-low-row-wtih-twist', name: 'Band Alternate Low Row with Twist', url: GV(8347, 'band-alternate-low-row-wtih-twist', 'animated-gifs'), alt: true,
     aliases: ['Band alternate low row with twist', 'Band alternating low row with rotation', 'Rotational band low row, alternating'],
     bodyPart: 'Back (lats, mid back)', secondary: ['Rear of the shoulder', 'Biceps', 'Obliques'], equipment: ['Resistance band (two)', 'Rack (band anchor)'],
     mechanics: 'Compound (shoulder, elbow and trunk rotation)', plane: 'Multiplanar', difficulty: 'Intermediate',

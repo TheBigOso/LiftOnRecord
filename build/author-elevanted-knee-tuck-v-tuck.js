@@ -1,4 +1,4 @@
-// Elevanted Knee Tuck V Tuck.
+// Elevated Knee Tuck V Tuck.
 // 
 // Sitting on the end of a flat bench (box prop), hands on the bench edges just behind the hips (planted contacts), trunk
 // leaned back; the legs start long and raised in a V. Draw the knees in to the chest while the chest comes up a little to
@@ -41,5 +41,5 @@ set('Trunk lean', `${d(C.trunkFromFloor(Wv))} from the floor, hands on the bench
 set('Hip flexion', `${d(poses.v.ch.hip_r.flex)} in the V`, `${d(pk)} at the tuck`);
 set('Knees', `${d(C.kneeOf(Wv, 'r'))} (straight) in the V`, `${d(C.kneeOf(Wt, 'r'))} at the tuck`);
 set('Tempo', 'Set 0.6 s', '0.8 s tuck, 0.25 s squeeze, 0.9 s extend, 0.45 s hold');
-F.finish('Elevanted Knee Tuck V Tuck', ex, rep, [rep.feet[0] < 2 && 'feet near the floor', wristErr > 1 && `hands off the bench (${wristErr.toFixed(1)})`, (rep.seat[0] < -0.8 || rep.seat[1] > 1.5) && `seat not on the bench ${rep.seat}`]);
+F.finish('Elevated Knee Tuck V Tuck', ex, rep, [rep.feet[0] < 2 && 'feet near the floor', wristErr > 1 && `hands off the bench (${wristErr.toFixed(1)})`, (rep.seat[0] < -0.8 || rep.seat[1] > 1.5) && `seat not on the bench ${rep.seat}`]);
 console.log('  wristErr', wristErr.toFixed(2), 'bench', JSON.stringify(ex.props[0]));

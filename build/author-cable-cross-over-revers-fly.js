@@ -1,4 +1,4 @@
-// Cable Cross over Revers Fly:
+// Cable Cross over Reverse Fly:
 // standing tall between two cable towers (a crossover) with the pulleys at
 // shoulder height in front, feet hip width, knees soft (planted leg contacts). The right hand holds the cable from the
 // left pulley and the left hand the cable from the right pulley (D-handles, thumbs up), so the cables cross in front of
@@ -60,4 +60,4 @@ set('Shoulder elevation', 'setup', `${d(B.armTrunk(Ws))} from the trunk`); set('
 set('Elbow flexion', 'setup', `${d(elb[0])}-${d(elb[1]).slice(1)} over the loop`); set('Elbow flexion', 'peak', 'Unchanged');
 set('Trunk', 'setup', `${d(B.trunkDeg(Ws))} from upright, standing tall, knees soft`); set('Trunk', 'peak', 'Unchanged');
 set('Tempo', 'setup', 'Pause 0.5 s with the hands in front'); set('Tempo', 'peak', '1.2 s out, 0.4 s hold, 2 s back');
-console.log(`Cable Cross over Revers Fly: wrote ${L.write(ex)}\n  keys ${JSON.stringify(err)}\n  phi ${PHI0.toFixed(1)}-${PHI1} anchors ${A_L} / ${A_R}\n  R ${JSON.stringify(repR)}\n  L line ${JSON.stringify(repL.line)} cross ${cross.toFixed(2)} elbow ${elb.map(r1)}`);
+console.log(`Cable Cross over Reverse Fly: wrote ${L.write(ex)}\n  keys ${JSON.stringify(err)}\n  phi ${PHI0.toFixed(1)}-${PHI1} anchors ${A_L} / ${A_R}\n  R ${JSON.stringify(repR)}\n  L line ${JSON.stringify(repL.line)} cross ${cross.toFixed(2)} elbow ${elb.map(r1)}`);

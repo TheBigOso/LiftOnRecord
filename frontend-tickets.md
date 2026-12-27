@@ -5817,3 +5817,76 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-370.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-399 Fix the 28 misspelled exercise names
+**Layer:** 0 (library)
+**Skills:** `skill:gym-domain`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 4a Search all exercises, 5 Exercise, 6 Stats
+**Build**
+- Asked for by Ryan on 2026-12-27 (voice): make a ticket to check the workout list and make sure all the words are spelled correctly. "There's some misspelled words like dumbbell." "Look through all of them and make sure that the spelling is correct and accurate."
+- Checked on 2026-12-27, main 3f7cf90: all 2,871 exercise names, and the reviewed names the app shows for the top 250. 28 names are wrong. 27 of them show wrong in the app. The Cable Revers Fly one is already right in the app and only wrong in the library.
+
+| Now | Correct | Id (does not change) |
+|---|---|---|
+| 45 degrees Bycicle Twisting Crunch | 45 degrees Bicycle Twisting Crunch | `45-degrees-bycicle-twisting-crunch` |
+| Band Alternate Low Row wtih Twist | Band Alternate Low Row with Twist | `band-alternate-low-row-wtih-twist` |
+| Barbell Side Bent (version 2) | Barbell Side Bend (version 2) | `barbell-side-bent-version-2` |
+| Cable Cross over Revers Fly | Cable Cross over Reverse Fly | `cable-cross-over-revers-fly` |
+| Chin-up (izometric and negative) | Chin-up (isometric and negative) | `chin-up-izometric-and-negative` |
+| Clamshell Sit agains Wall | Clamshell Sit against Wall | `clamshell-sit-agains-wall` |
+| Dumbbell Gobelt Curtsey Lunge | Dumbbell Goblet Curtsey Lunge | `dumbbell-gobelt-curtsey-lunge` |
+| Dumbbell Goblet Split Squat Front Foot Elevanted | Dumbbell Goblet Split Squat Front Foot Elevated | `dumbbell-goblet-split-squat-front-foot-elevanted` |
+| Dumbbell Learning Front Raise | Dumbbell Leaning Front Raise | `dumbbell-learning-front-raise` |
+| Dumbbell Over Bench Revers Wrist Curl | Dumbbell Over Bench Reverse Wrist Curl | `dumbbell-over-bench-revers-wrist-curl` |
+| Dumbbell Revers grip Biceps Curl | Dumbbell Reverse grip Biceps Curl | `dumbbell-revers-grip-biceps-curl` |
+| Dumbell Bulgarian Split Squat from Deficit | Dumbbell Bulgarian Split Squat from Deficit | `dumbell-bulgarian-split-squat-from-deficit` |
+| Dumbell Contralateral Glute Dominant Bulgarian Split Squat | Dumbbell Contralateral Glute Dominant Bulgarian Split Squat | `dumbell-contralateral-glute-dominant-bulgarian-split-squat` |
+| Elevanted Knee Tuck V Tuck | Elevated Knee Tuck V Tuck | `elevanted-knee-tuck-v-tuck` |
+| Elevanted Pike Push-up from deficit with parallettes | Elevated Pike Push-up from deficit with parallettes | `elevanted-pike-push-up-from-deficit-with-parallettes` |
+| Hawaian Squat | Hawaiian Squat | `hawaian-squat` |
+| Kettlebell Elevanted Goblet Squat | Kettlebell Elevated Goblet Squat | `kettlebell-elevanted-goblet-squat` |
+| Machine Elevanted Squat | Machine Elevated Squat | `lever-elevanted-squat` |
+| Machine Graviton Assisted Dip | Machine Gravitron Assisted Dip | `lever-graviton-assisted-dip` |
+| Machine Stagged Stance Hip Thrust (plate loaded) | Machine Staggered Stance Hip Thrust (plate loaded) | `lever-stagged-stance-hip-thrust-plate-loaded` |
+| Machine VMX Multy Mode Rope Lat Pulldown | Machine VMX Multi Mode Rope Lat Pulldown | `lever-vmx-multy-mode-rope-lat-pulldown` |
+| Lyine Prone Shoulder Extension | Lying Prone Shoulder Extension | `lyine-prone-shoulder-extension` |
+| Resistance Band Standing 90 degrees Shoulder Extrernal Rotation | Resistance Band Standing 90 degrees Shoulder External Rotation | `resistance-band-standing-90-degrees-shoulder-extrernal-rotation` |
+| Resitance Band Standing Serratus Push | Resistance Band Standing Serratus Push | `resitance-band-standing-serratus-push` |
+| Seating Alternate Leg Abduction and Extension | Seated Alternate Leg Abduction and Extension | `seating-alternate-leg-abduction-and-extension` |
+| Siting Floor Leg Raise | Sitting Floor Leg Raise | `siting-floor-leg-raise` |
+| Smith Rear Lunge from Deficite | Smith Rear Lunge from Deficit | `smith-rear-lunge-from-deficite` |
+| Sumo Squat m | Sumo Squat | `sumo-squat-m` |
+
+- The last word in "Sumo Squat m" is a leftover letter. "Learning", "Seating" and "Side Bent" are real words, but the wrong ones: the other names stored for the same exercises say leaning, seated and side bend.
+- One more in the search words, not shown as a name: "Dumbbell Hammer Srtict Curl (catalog spelling)" for `dumbbell-hammer-srtict-curl`. It can stay, it only helps search.
+- How to build it: the same way as "Lever" became "Machine" (GYM-367, PR 1098). Change the name in each `build/author-*.js` (or its shared spec file), run those scripts again, then remake `liftonrecord/src/data/exercise-index.json` and `supabase/scripts/catalog/seed.sql`. Ids and file names keep the old spelling, so saved workouts, history and models still match. Keep the old spelling as a search word.
+- `CLAUDE.md` says never rename library exercises. Ryan's go on this ticket makes spelling fixes a second exception; note it there.
+- The live server catalog only changes when the seed is run against it. That is a separate step.
+- Open point: "Dumbbell Revers grip Biceps Curl" is the same exercise as "Dumbbell Reverse grip Biceps Curl", which is already in the list (both are an overhand curl with two dumbbells). Fixing the spelling makes two identical names. Suggested: hide the misspelled copy. Ryan, 2026-12-27 (tap): "Fix all, hide the double".
+- Seen, not part of this ticket, because these are not misspellings: "Curtsey" and "Curtsy" are both used; capital letters are uneven ("Close grip" and "Close Grip"); some wording is clumsy ("with Legs Floor Off"). Other names that appear twice or nearly twice: Cable Lying Close Grip Curl, Dumbbell Incline Twisted Fly and Flyes, Sled 45 degrees and 45° Narrow Stance Leg Press, Frog Crunch (see #993).
+
+**Testing**
+- Run the word check over all names again: none of the wrong spellings is left in a shown name.
+- Compare each changed record with the one before: only the name differs.
+- Search for "dumbbell bulgarian" and "hawaiian": the fixed names come up. The old spelling still finds them.
+- A workout saved or finished before the change opens and shows the corrected name.
+- The top 50 and top 250 tests and `npm run validate` pass.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+
+**Function review** (each is checked before release, per GYM-80)
+- Pick exercises and Home search show the corrected names.
+- Saved workouts, recent workouts and Stats show the corrected names.
+
+**Acceptance**
+- [ ] Is every exercise name in the list spelled correctly?
+- [ ] Do my old workouts still open, with the corrected names?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-399.1 has passed.
+
+**Skill tasks**
+- [ ] GYM-399.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-399.2 Function review: go through each function review line and record the result.
+
+---

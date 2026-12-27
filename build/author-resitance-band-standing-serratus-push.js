@@ -1,4 +1,4 @@
-// Resitance Band Standing Serratus Push:
+// Resistance Band Standing Serratus Push:
 // standing tall, feet about hip
 // width, knees soft, facing away from a power rack. A band is tied round each rack upright behind at shoulder height and
 // one end is held in each hand, arms straight out in front at shoulder height, palms facing in. Keeping the elbows
@@ -23,7 +23,7 @@ const P = X.phased([
   ['reset', 'Reset', 0.3, 'natural', 0.25, 'Reset and repeat.'],
 ], muscles, { serratus: 0.8, pec: 0.35, ant_deltoid: 0.35 });
 const meta = X.mkMeta('band-horizontal-pallof-press', {
-  id: 'resitance-band-standing-serratus-push', name: 'Resitance Band Standing Serratus Push', url: X.GV(20478, 'resitance-band-standing-serratus-push-female'),
+  id: 'resitance-band-standing-serratus-push', name: 'Resistance Band Standing Serratus Push', url: X.GV(20478, 'resitance-band-standing-serratus-push-female'),
   aliases: ['Band standing serratus punch', 'Resistance band serratus push', 'Band scapular protraction', 'Standing band push-up plus'],
   exercise: { muscles, bodyPart: 'Chest (serratus anterior)', secondaryBodyParts: ['Shoulders'], equipment: ['Resistance bands (two)', 'Power rack (band anchors)'], mechanics: 'Isolation (shoulder-blade protraction with straight arms)', plane: 'Transverse', laterality: 'Bilateral, symmetric', authoredSide: 'bilateral', difficulty: 'Beginner' },
   cues: P.cues, timeline: P.timeline, activation: P.activation,
@@ -84,4 +84,4 @@ X.measureRange(ex, meta, { pad: 4 });
 const rep = X.check(ex, { planted: ['leg_r', 'leg_l'], bands: true });
 rep.armErr = +worst.toFixed(2);
 if (worst > 1.5) rep.bad.push(`arm off the band handle by ${worst} cm`);
-X.finish(ex, rep, 'Resitance Band Standing Serratus Push');
+X.finish(ex, rep, 'Resistance Band Standing Serratus Push');

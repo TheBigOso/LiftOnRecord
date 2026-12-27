@@ -1,4 +1,4 @@
-// Dumbbell Revers grip Biceps Curl:
+// Dumbbell Reverse grip Biceps Curl:
 // standing, a dumbbell in each hand with an overhand (pronated) grip, palms facing back against the front of the thighs.
 // Both arms curl together, knuckles leading and elbows by the sides, to about 125 degrees; short pause, slow 2.4 s lower.
 // Bilateral. Built like author-dumbbell-biceps-curl.js (b3-curls standing) with the forearms pronated (pron channel about
@@ -20,6 +20,6 @@ const ex = C.assemble(meta, { contacts, poses, keyframes });
 const rep = C.loopCheck(ex), Wb = L.fk(poses.bottom, contacts), Wt = L.fk(poses.squeeze, contacts);
 C.fillCurlKin(ex, Wb, Wt, poses.bottom, poses.squeeze, 'r', ['Arms straight 0.6 s', '1.2 s up, 0.3 s pause, 2.4 s down, 0.9 s at the bottom']);
 C.setKin(ex, 'Forearm rotation', 'setup', `${poses.bottom.ch.wrist_r.pron}° (pronated: palm facing back)`); C.setKin(ex, 'Forearm rotation', 'peak', `${poses.squeeze.ch.wrist_r.pron}° (pronated: knuckles up)`);
-console.log(`Dumbbell Revers grip Biceps Curl: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
+console.log(`Dumbbell Reverse grip Biceps Curl: wrote ${L.write(ex)}\n  ${JSON.stringify(rep)}`);
 if (rep.slide > 0.05) { console.error('FAIL: planted foot slides'); process.exitCode = 1; }
 if (rep.body.d < 0 || rep.dbFloor < 0) { console.error('FAIL: dumbbell passes into the body or the floor'); process.exitCode = 1; }

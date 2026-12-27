@@ -5,6 +5,7 @@
  * The server catalog (GYM-18, GYM-54) replaces both.
  */
 
+import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 import { muscleGroups } from '@/home/groups';
 
@@ -18,7 +19,7 @@ export const comingSoonNames: readonly string[] = ['Cardio', 'Stretching'];
 
 let all: Exercise[] | null = null;
 let byId: Map<string, Exercise> | null = null;
-/** Library names that the top 250 list shows differently, lower case, to the exercise (a shared workout may use either). */
+/** Library names that the top 250 list shows differently and old spellings, lower case, to the exercise (a shared workout may use either). */
 let oldNames: Map<string, Exercise> | null = null;
 
 function load(): Exercise[] {
@@ -31,6 +32,10 @@ function load(): Exercise[] {
       .sort((a, b) => a.name.localeCompare(b.name));
     byId = new Map(all.map((exercise) => [exercise.id, exercise]));
     oldNames = new Map(names.filter(([id, name]) => byId!.get(id) && byId!.get(id)!.name !== name).map(([id, name]) => [name.toLowerCase(), byId!.get(id)!]));
+    for (const [id, old] of Object.entries(oldSpellings)) {
+      const exercise = byId.get(hiddenCopies[id] ?? id);
+      if (exercise) oldNames.set(old.toLowerCase(), exercise);
+    }
   }
   return all;
 }
@@ -40,13 +45,13 @@ export function exerciseById(id: string): Exercise | undefined {
   return byId!.get(id);
 }
 
-/** Every exercise in the given muscle groups, A to Z. */
+/** Every exercise in the given muscle groups, A to Z, without the hidden copies (GYM-399). */
 export function exercisesIn(groups: readonly string[]): Exercise[] {
-  return load().filter((exercise) => groups.includes(exercise.group));
+  return load().filter((exercise) => groups.includes(exercise.group) && !hiddenCopies[exercise.id]);
 }
 
 /** The exercise with this exact name, case ignored (a friend's shared workout names its exercises). */
 export function exerciseByName(name: string): Exercise | undefined {
   const wanted = name.trim().toLowerCase();
-  return load().find((exercise) => exercise.name.toLowerCase() === wanted) ?? oldNames!.get(wanted);
+  return load().find((exercise) => exercise.name.toLowerCase() === wanted && !hiddenCopies[exercise.id]) ?? oldNames!.get(wanted);
 }

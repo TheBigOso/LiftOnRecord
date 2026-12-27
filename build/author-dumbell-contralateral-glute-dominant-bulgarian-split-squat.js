@@ -1,4 +1,4 @@
-// Dumbell Contralateral Glute Dominant Bulgarian Split Squat:
+// Dumbbell Contralateral Glute Dominant Bulgarian Split Squat:
 // rear (left) foot laces down on a flat bench, right foot a long step ahead. One dumbbell in
 // the LEFT hand (opposite the front leg) hanging at arm's length, the right arm hanging free. Lean the chest forward with
 // a flat back and lower until the front thigh is about parallel, hips back; drive up through the front heel. Authored
@@ -10,7 +10,7 @@ const H = require('./families/hips');
 const B = require('./families/b3-legs');
 const X = require('./families/b8-19');
 const meta = X.meta({
-  id: 'dumbell-contralateral-glute-dominant-bulgarian-split-squat', name: 'Dumbell Contralateral Glute Dominant Bulgarian Split Squat', url: '',
+  id: 'dumbell-contralateral-glute-dominant-bulgarian-split-squat', name: 'Dumbbell Contralateral Glute Dominant Bulgarian Split Squat', url: '',
   aliases: ['Contralateral-loaded Bulgarian split squat, forward lean', 'Offset dumbbell rear-foot-elevated split squat (glute bias)', 'Single dumbbell Bulgarian split squat, opposite hand'],
   bodyPart: 'Hips (glutes)', secondary: ['Thighs (quadriceps, hamstrings)', 'Core (anti-lean)', 'Forearms (grip)'], equipment: ['Dumbbell (one)', 'Flat bench'],
   difficulty: 'Intermediate', mechanics: 'Compound (hip, knee and ankle, single leg)', plane: 'Sagittal', laterality: 'Unilateral', side: 'right',

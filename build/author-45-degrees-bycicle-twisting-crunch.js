@@ -1,4 +1,4 @@
-// 45 degrees Bycicle Twisting Crunch. Bilateral,
+// 45 degrees Bicycle Twisting Crunch. Bilateral,
 // alternating: sit on the mat and lean the trunk back to about 45 degrees, balancing on the buttocks, fingertips behind the
 // head with the elbows wide, both feet off the floor. Pedal the legs while the trunk turns: right elbow toward the left
 // knee as the right leg extends long and low, then the left elbow toward the right knee. The trunk stays at about 45
@@ -70,5 +70,5 @@ C.setKin(ex, 'Trunk rotation', 'Square, facing the knees', `${C.deg(-rotSum)} to
 C.setKin(ex, 'Bent leg', `Both knees bent ${C.deg(CA.kneeOf(Ws, 'r'))}, feet off the floor`, `Hip ${C.deg(ah.hip_l.flex)}, knee ${C.deg(CA.kneeOf(Wa, 'l'))}`);
 C.setKin(ex, 'Straight leg', '–', `Knee ${C.deg(CA.kneeOf(Wa, 'r'))}, leg ${C.deg(legDeg(Wa, 'r'))} above the floor; heel ${r1(Math.min(C.bottomOf(Wa, 'foot_r'), C.bottomOf(Wa, 'calf_r')))} cm off the mat`);
 C.setKin(ex, 'Tempo', 'Set 0.6 s', 'About 1.2 s per twist with a short pause, 4 twists per 6.4 s loop');
-C.finish(ex, rep, '45 degrees Bycicle Twisting Crunch');
+C.finish(ex, rep, '45 degrees Bicycle Twisting Crunch');
 if (sitMax > 0.6 || heelMin < 1 || trunk[0] < 38 || trunk[1] > 52) { console.error('FAIL 45-degree bicycle: seat/heel/trunk', sitMax, heelMin, trunk); process.exitCode = 1; }

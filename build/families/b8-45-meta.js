@@ -21,7 +21,7 @@ const CURL_M = { target: ['biceps*'], synergist: ['forearm_extensors*'], stabili
 const REV_M = { target: ['forearm_extensors*', 'biceps*'], synergist: [], stabilizer: ['forearm_flexors*', 'ant_deltoid*', 'core'] };
 const SPECS = {
   'dumbbell-revers-grip-biceps-curl': ['dumbbell-biceps-curl', {
-    url: A(1883, 'dumbbell-revers-grip-biceps-curl'), name: 'Dumbbell Revers grip Biceps Curl',
+    url: A(1883, 'dumbbell-revers-grip-biceps-curl'), name: 'Dumbbell Reverse grip Biceps Curl',
     aliases: ['Dumbbell reverse curl', 'Overhand dumbbell curl', 'Pronated-grip dumbbell curl'], bodyPart: 'Forearms (brachioradialis) and upper arms', secondaryBodyParts: ['Upper arms (biceps, brachialis)'],
     muscles: REV_M,
     cues: ['Stand tall, feet hip width, a dumbbell in each hand with an overhand grip: palms facing back against the front of the thighs.',
