@@ -1,0 +1,77 @@
+# Test only, never merged: builds the app of GYM-398 and tilts the 3D model on an emulator.
+name: Android tilt the 3D model
+on:
+  push:
+    branches: ['claude/try-tilt-dec-27']
+permissions:
+  contents: read
+concurrency:
+  group: try-tilt-dec-27
+  cancel-in-progress: true
+jobs:
+  back:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: after, ref: 'claude/gym-398-tilt-model' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/checkout@v4
+        with: { path: app, ref: '${{ matrix.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - working-directory: app/liftonrecord
+        run: |
+          npm ci --no-audit --no-fund
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.package='com.liftonrecord.trial';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          CI=1 npx expo prebuild --platform android --no-install
+      - working-directory: app/liftonrecord/android
+        run: |
+          ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=x86_64
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/app.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'emulator-app-${{ matrix.name }}', path: app.apk, retention-days: 1, compression-level: 0 }
+  walk:
+    needs: back
+    name: walk ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { n: [1, 2], name: [after] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/download-artifact@v4
+        with: { name: emulator-app-after }
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          pip install -q pillow
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          ram-size: 4096M
+          script: python3 tools/.github/walk_tilt.py app.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'proof-${{ matrix.n }}', path: proof, retention-days: 3 }
+      - name: Print the main screenshots
+        if: always()
+        run: |
+          sudo apt-get install -y -q imagemagick >/dev/null
+          [ "${{ matrix.n }}" = 1 ] || exit 0
+          for f in proof/*.png; do
+            echo "SHOT ${{ matrix.name }}-$(basename "$f" .png) $(convert "$f" -resize 390x -quality 70 jpg:- | base64 -w0)"
+          done
