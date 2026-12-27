@@ -6184,3 +6184,29 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-392.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-392.2 Function review: go through each function review line and record the result.
+
+## GYM-395 Save a finished workout from the day on the calendar
+**Layer:** 1 (Core loop)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** Home, Workouts that day
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "I looked up that says workout after finished and I think we should give the user the ability to press save workout. Make it a ticket and do the work" (with a picture of Workouts that day, Saturday, December 26).
+- On Home, a day with a finished workout opens "Workouts that day". Under the workout there is a button, "Save workout". It keeps the exercises with their sets, reps and weight in Saved workouts, the same as "Save as a workout" on the page after Finish.
+- After the tap it says Saved, and under which name. A workout that is already in Saved workouts says Saved too, also after closing the app. Taking it out of Saved workouts brings the button back. With two workouts on one day each has its own button. The same button is on the day card in Workout history. These are our choices.
+- `src/home/day-workouts.tsx`, `src/home/save-workout.tsx`, `src/stats/actions.ts`.
+**Testing**
+- Tap Save workout on yesterday: it says Saved, and the workout is in Saved workouts on Home with the same exercises, sets, reps and weight.
+- Open the day again: it still says Saved and cannot be saved twice. Remove it from Saved workouts: the button is back.
+- A day with no workout has no button.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+**Function review** (each is checked before release, per GYM-80)
+- Tap Save workout on yesterday: it says Saved, and the workout is in Saved workouts on Home with the same exercises, sets, reps and weight.
+- Open the day again: it still says Saved and cannot be saved twice. Remove it from Saved workouts: the button is back.
+- A day with no workout has no button.
+**Acceptance**
+- [ ] Can I save a workout I already finished from its day on the calendar?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-395.1 has passed.
+**Skill tasks**
+- [ ] GYM-395.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-395.2 Function review: go through each function review line and record the result.

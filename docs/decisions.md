@@ -708,4 +708,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "when I hit set done it should close the keyboard and set and move me to the next set", then "When I close a set it should bring me to the next set with the keyboard up asking what is my desired weight". After the last set the keyboard closes: our reading. (GYM-388)
 - "I typed in 230 and I got 30 on display": every digit counts. (GYM-390)
 - "after changing the weight I want to increase the reps by 1 but I need to click on the + button twice". "It should just add a rep and close the keyboard". (GYM-391)
+- About "Workouts that day" on the calendar: "we should give the user the ability to press save workout". Claude's call: the same button on the day card in Workout history. (GYM-395)
 - "Make all these into tickets", with the GitHub number shown to him, then "Start working on these tickets I'm giving you".

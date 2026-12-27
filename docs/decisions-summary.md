@@ -25,6 +25,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Profile name plus #tag, 1 to 9999, unique together (GYM-66).
 
 ## Home
+- A finished workout can be saved from its day on the calendar, not only right after Finish (GYM-395).
 - Order: week calendar (the last two days, and future days can be planned), muscle groups, today, favorites, recents (GYM-280).
 - Nine muscle groups: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio, Stretching. Several can be picked at once; tapping one only selects it (GYM-86).
 - The app never plans which muscle groups a day is for: no push, pull or leg days (GYM-118). The tag reads "Your goal: muscle size" with Change (GYM-195).

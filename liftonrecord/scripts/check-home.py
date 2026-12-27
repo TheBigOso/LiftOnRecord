@@ -302,6 +302,12 @@ async def run(size, reps):
             ok(await shown(pg, 'day-exercise-barbell-bench-press') and await shown(pg, 'day-exercise-push-up'), f'{size} yesterday is missing its exercises')
             ok('4,937.6 lb' in (await text(pg, 'day-total-0') or ''), f'{size} yesterday total {await text(pg,"day-total-0")!r}')
             ok(not await shown(pg, 'day-saved', 0) and not await shown(pg, 'day-plan', 0), f'{size} a day gone by can be scheduled')
+            # GYM-395 (Ryan, 2026-12-26): a finished workout is saved from its day, once, and it lands in Saved workouts
+            ok(await text(pg, 'day-save-0') == 'Save workout', f'{size} no Save workout on the day: {await text(pg,"day-save-0")!r}')
+            await click(pg, 'day-save-0')
+            ok((await text(pg, 'day-saved-as-0') or '').startswith('✓ Saved as') and not await shown(pg, 'day-save-0', 0), f'{size} after saving: {await text(pg,"day-saved-as-0")!r}')
+            await close_sheet(pg); await click(pg, 'recent-day-0')
+            ok(await shown(pg, 'day-saved-as-0') and not await shown(pg, 'day-save-0', 0), f'{size} the day opened again offers to save twice')
             sheet = await box(pg, 'day-sheet')
             if size == 'phone':
                 ok(sheet and sheet[2] >= w - 2, f'{size} the sheet does not fill the phone: {sheet}')
