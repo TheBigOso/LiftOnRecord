@@ -5978,10 +5978,10 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Storyboard step:** 4 Pick exercises and 5 Workout
 **Build**
 - Asked for by Ryan on 2026-12-26 (chat): "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise"
-- **Not started: it waits for Ryan's go on the estimate.**
-- There now: "How to do it" opens the Workout page to look at the exercise (3D model, Why it works, Your stats). Coming back, the typed search and the place in the list are lost. On an exercise already in the workout it switches the workout to that exercise.
+- Built on 2026-12-26 after Ryan's go (tapped "Build it with videos too"). `src/pick/exercise-details.tsx`, a sheet over the list (`src/shell/over-sheet.tsx`), so the list stays as it was. Details replaces the row's "How to do it".
+- Before: "How to do it" opened the Workout page to look at the exercise (3D model, Why it works, Your stats). Coming back, the typed search and the place in the list are lost. On an exercise already in the workout it switches the workout to that exercise.
 - New: a button on each row for the details, and closing it keeps the typed words, filters, picks and place in the list.
-- Not ready: the how-to steps are the same three sample steps for every exercise (`sampleSteps`, src/workout/stand-in.ts); studies and articles cover only a few exercises; videos (GYM-332) are hidden at Ryan's request and are his to bring back.
+- Still missing content: the how-to steps are the same three sample steps for every exercise (`sampleSteps`, src/workout/stand-in.ts); studies and articles cover only a few exercises; only 14 exercises have videos, and nobody has watched them yet (GYM-40, GYM-56). Watch it done stays hidden on the Workout page (GYM-332).
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
 - Every function tested 10 times: open and close from the list and from a search; pick from the details; my stats with and without history.
 - Edge cases: an exercise with no model, no studies, no history; one already in the workout.

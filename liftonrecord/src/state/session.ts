@@ -224,6 +224,9 @@ function startingSession(): Session {
     // ?exercises=id,id picks those library exercises for today, in that order (proof pictures, GYM-56).
     const exercises = query.get('exercises');
     if (exercises) session.pickedExercises = exercises.split(',').filter(Boolean);
+    // ?opened=id looks at that exercise on the Workout page without picking it (check scripts, GYM-389).
+    const opened = query.get('opened');
+    if (opened) session.openedExercise = opened;
     if (query.get('history') === '0') {
       session.history = [];
       session.starredExercises = [];

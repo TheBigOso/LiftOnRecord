@@ -119,13 +119,14 @@ async def check_one(pg, size, row, top_count, errs, shots):
     pic = f'{root} [data-testid="ex-picture-{slug}"]'
     await wait_for(pg, 's => { const b = document.querySelector(s); const i = b && b.querySelector("img"); return !!i && i.complete && i.naturalWidth > 0; }', pic, 5000)
     ok(await image_loaded(pg, pic), f'{size} {slug}: list row picture not loaded')
-    how = await visible(pg, f'{root} [data-testid="ex-how-{slug}"]')
-    if not ok(how, f'{size} {slug}: no How to do it button'):
+    how = await visible(pg, f'{root} [data-testid="ex-details-{slug}"]')
+    if not ok(how, f'{size} {slug}: no Details button'):
         result['ok'] = False
         return result
     await how.scroll_into_view_if_needed()
-    await how.click()
-    ok(await wait_for(pg, '() => location.pathname === "/workout"', None, 5000), f'{size} {slug}: How to do it did not open the exercise page')
+    # The Workout page, looking at this exercise (GYM-389: Details opens over the list instead).
+    await pg.goto(BASE + f'/workout?opened={slug}&noAds=1', wait_until='networkidle')
+    ok(await wait_for(pg, '() => location.pathname === "/workout"', None, 5000), f'{size} {slug}: the exercise page did not open')
     page = '[data-testid="screen-5"]'
     head = f'{page} [data-testid="exercise-picture"]'
     await wait_for(pg, 's => { const b = document.querySelector(s); const i = b && b.querySelector("img"); return !!i && i.complete && i.naturalWidth > 0; }', head, 5000)

@@ -246,11 +246,11 @@ async def run(size, reps):
             ok(await shown(pg, 'coming-soon') and len(await rows(pg)) == 0 and await off(pg, 'lets-go'), f'{size} Cardio only')
             await go(pg, '/pick-exercises', '?selected=Core,Stretching&step=exercises&noAds=1')
             ok(await shown(pg, 'coming-soon') and len(await rows(pg)) > 0, f'{size} Core and Stretching')
-            # how to do it opens the workout screen without picking
+            # Details opens over the list without picking (GYM-389); check-exercise-details.py looks inside it
             hid = (await rows(pg))[0]['id']
-            await tap(pg, f'ex-how-{hid}')
-            ok(await on(pg, '/workout'), f'{size} How to do it went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(500)
+            await tap(pg, f'ex-details-{hid}')
+            ok(await pg.locator('[data-testid="exercise-details"]').is_visible() and await on(pg, '/pick-exercises'), f'{size} Details did not open over the list: {await path(pg)}')
+            await pg.click('[data-testid="details-close"]'); await pg.wait_for_timeout(500)
             # picks stay after leaving and coming back
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&noAds=1')
             pid = (await rows(pg))[0]['id']; await tap(pg, f'ex-pick-{pid}')

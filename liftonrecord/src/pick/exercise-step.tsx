@@ -7,11 +7,11 @@
 
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { DayRow } from '@/components/day-row';
-import { Star } from '@/components/icon';
+import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
@@ -28,6 +28,7 @@ import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
 import { GroupFilter } from '@/search-all/group-filter';
 
 import { Dropdown } from './dropdown';
+import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
 import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
@@ -51,12 +52,8 @@ const listedGroups = muscleGroups.filter((name) => !comingSoonNames.includes(nam
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
 
-function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolean; starred: boolean }) {
+function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
   const session = useSession();
-  const goToWorkout = () => {
-    setSession({ openedExercise: exercise.id });
-    open(screens.workout.path);
-  };
   const toggle = () => togglePick(session.pickedExercises, exercise.id);
   const picture = pictureFor(exercise.id);
   return (
@@ -108,11 +105,12 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`How to do ${exercise.name}`}
-          testID={`ex-how-${exercise.id}`}
-          onPress={goToWorkout}
+          accessibilityLabel={`Details of ${exercise.name}`}
+          testID={`ex-details-${exercise.id}`}
+          onPress={() => onDetails(exercise)}
           style={({ pressed }) => [styles.how, pressed && styles.pressed]}>
-          <Text style={styles.howText}>How to do it</Text>
+          <Icon name="expand" size={18} color={colors.accent} />
+          <Text style={styles.howText}>Details</Text>
         </Pressable>
       </View>
     </View>
@@ -154,6 +152,13 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   useEffect(() => () => onFind(''), [onFind]);
   const [shown, setShown] = useState(pageSize);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // The exercise open in more detail over the list (GYM-389).
+  const [details, setDetails] = useState<Exercise | null>(null);
+  const openDetails = useCallback((exercise: Exercise) => {
+    Keyboard.dismiss();
+    setDetails(exercise);
+  }, []);
+  const closeDetails = useCallback(() => setDetails(null), []);
   const phone = useScreenSize() === 'phone';
   const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
   const checked = ownChecks ?? (finding ? [] : listable);
@@ -270,6 +275,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
               exercise={exercise}
               picked={session.pickedExercises.includes(exercise.id)}
               starred={session.starredExercises.includes(exercise.id)}
+              onDetails={openDetails}
             />
           ))}
           {filtered.length > shown ? (
@@ -282,6 +288,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
           ) : null}
         </View>
       )}
+      {details ? <ExerciseDetails exercise={details} onClose={closeDetails} /> : null}
       {/* Test builds only: the Workout page with these picks, not started. It sat on Your workout before GYM-327. */}
       {testBuild && !yourWorkoutPage() ? (
         <PlaceholderButton
@@ -400,7 +407,7 @@ const styles = StyleSheet.create({
   name: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
   side: { alignItems: 'center', justifyContent: 'center', paddingRight: spacing.xs },
   star: { width: touchTarget + 4, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  how: { minHeight: touchTarget, minWidth: touchTarget + 4, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xs },
+  how: { flexDirection: 'row', gap: spacing.xs, minHeight: touchTarget, minWidth: touchTarget + 4, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xs },
   howText: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.accent, textAlign: 'center' },
   pressed: { opacity: 0.7 },
   bar: {
