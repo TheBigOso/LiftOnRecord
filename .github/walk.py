@@ -26,7 +26,7 @@ def shot(name):
     path = f'proof/{n:02d}-{name}.png'
     open(path, 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
     # A small copy goes into the log, so it can be looked at without the download.
-    if re.search('play|failed|missing|home|recent|model|finish', name):
+    if re.search('play|day|failed|missing|home|recent|model|finish', name):
         from PIL import Image
         small = io.BytesIO(); im = Image.open(path).convert('RGB'); im.resize((360, im.height * 360 // im.width)).save(small, 'JPEG', quality=60)
         print(f'SHOT {n:02d}-{name} ' + base64.b64encode(small.getvalue()).decode(), flush=True)
@@ -99,6 +99,10 @@ def launch(again=True):
         print('on screen', texts(), '| dump says', adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')[:200])
         finish(1, 'the app died at start-up' if not start_pid else 'the app runs but Home was not found')
 
+def hide_keys():
+    """Set done opens the next set with the keyboard up (GYM-388): put it away before scrolling."""
+    if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')
     for _ in range(times): adb('shell', 'input', 'swipe', '100', y[0], '100', y[1], '300'); time.sleep(0.7)
@@ -134,6 +138,7 @@ def walk(label, picks):
             # The open set can have its Done button below the screen: a tap on its row would close it.
             if not find(f'set-done-{s}|set-editor-{s}|set-weight-{s}'): tap(f'set-{s}', scrolls=5, wait=1.5, low=1900)
             tap(f'set-done-{s}', scrolls=5, wait=2, low=1850)
+        hide_keys()
         print('sets', [a.get('text') for a in nodes() if a.get('resource-id') in ('sets-summary', 'logbar-all-done')])
         for i in range(12):
             if find('model-player|model-drag'): break
@@ -168,7 +173,13 @@ def tour():
     tap('next-pick', scrolls=0)
     tap('Clear', scrolls=0, must=False)
     seen = 0
-    for _ in range(6):
+    # The corrected models and the one Ryan is asked to look at for the red muscles.
+    for name in ('barbell-bench-press', 'one-arm-dumbbell-row', 'landmine-180'):
+        tap('find-exercise', scrolls=0, wait=2); adb('shell', 'input', 'text', name.replace('-', '%s')); time.sleep(2); hide_keys()
+        tap('ex-pick-' + name, scrolls=6, wait=1.5, low=1900); seen += 1
+        scroll(6, up=True); tap('find-clear', scrolls=0, must=False, wait=1); hide_keys()
+    if find('filters-area'): tap('filters-toggle', scrolls=0, must=False, wait=1)
+    for _ in range(3):
         for _ in range(6): scroll(1)
         tap('show-more', scrolls=2, must=False, wait=1, low=1750)
         for a in nodes():
@@ -220,6 +231,12 @@ if mode == 'update':
     saved('updated', 1)
     walk('new', picks=True)
     saved('new', 2)
+    # Save workout from the day on Home, on a day with two workouts (GYM-395)
+    tap('recent-day-1', scrolls=6, wait=3)
+    tap('day-save-0', scrolls=6, must=False); shot('home-day-saved')
+    said = [bool(find('day-saved-as-0')), texts()]
+    print('day saved', said)
+    if not said[0]: finish(4, 'Save workout did not say Saved')
 else:
     launch(); tour()
 finish(0, mode + ' finished without a crash')

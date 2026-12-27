@@ -118,7 +118,10 @@ export async function loadNewModel(id: string): Promise<{ scene: any; animations
     byName[o.name] = o;
     if (o.isMesh && o.material.metalness > 0.35) o.material.metalness = 0.35;
   });
-  const mask = new three.DataTexture(maskBytes, MASK, MASK, three.RedFormat);
+  // Four channels, not one: on Ryan's Pixel the one-channel picture seems to read as empty, so no muscle turned red (#1128).
+  const pixels = new Uint32Array(maskBytes.length);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = maskBytes[i] * 0x01010101;
+  const mask = new three.DataTexture(new Uint8Array(pixels.buffer), MASK, MASK, three.RGBAFormat);
   mask.magFilter = three.LinearFilter;
   mask.minFilter = three.LinearFilter;
   mask.needsUpdate = true;

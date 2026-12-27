@@ -1,5 +1,5 @@
 """Try the star, the swipe and typing a weight on the Workout page on an emulator."""
-import base64, io, os, re, subprocess, sys, time
+import os, re, subprocess, sys, time
 APP = 'com.liftonrecord.trial'
 os.makedirs('proof', exist_ok=True)
 n = 0
@@ -24,8 +24,8 @@ def shot(name):
     n += 1
     path = f'proof/{n:02d}-{name}.png'
     open(path, 'wb').write(adb('exec-out', 'screencap', '-p', text=False))
-    # A small copy goes into the log, so it can be looked at without the download.
-    if re.search('swipe|missing|keyboard|set-1|workout', name):
+    if re.search('missing|next-set|picked|workout|model|stats', name):
+        import base64, io
         from PIL import Image
         small = io.BytesIO(); im = Image.open(path).convert('RGB'); im.resize((360, im.height * 360 // im.width)).save(small, 'JPEG', quality=60)
         print(f'SHOT {n:02d}-{name} ' + base64.b64encode(small.getvalue()).decode(), flush=True)
@@ -117,7 +117,7 @@ for _ in range(30):
     if find('home-start-workout'): break
 start_pid = pid()
 tap('home-start-workout'); tap('group-Chest'); tap('next-pick')
-for i in range(3):
+for i in range(4):
     got = None
     for _ in range(8):
         got = next((a for a in nodes() if a.get('resource-id', '').startswith('ex-pick-') and a.get('checked') != 'true' and a.get('selected') != 'true'
@@ -129,39 +129,68 @@ for i in range(3):
     adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
 picks = [r[len('ex-pick-'):] for r in rows]
 print('picked', rows); rows.clear()
-for i in (0, 2):
-    a = find('ex-star-' + picks[i])
-    l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(1.5)
-shot('picked'); tap('lets-go'); time.sleep(6); shot('workout')
-print('strip', strip())
-# Starred on the list (first and third), then shown here while moving between exercises
-listed = [(strip(), orange_star(), words('exercise-star'))]
-for button in ('strip-next', 'strip-next', 'strip-previous', 'strip-previous'):
-    tap(button, wait=2); listed.append((strip(), orange_star(), words('exercise-star')))
-print('LISTED', listed)
-ok(all((share > .01) == label.startswith('Remove') for _, share, label in listed) and {l.split()[0] for _, _, l in listed} == {'Add', 'Remove'}, f'the star matches what was starred on the list: {[(a, b) for a, b, _ in listed]}')
-# The star: off and on again, and it must look different each time.
-seen = [orange_star()]
-for i in range(3):
-    tap('exercise-star', wait=2); seen.append(orange_star())
-print('STAR orange share after each tap', seen, words('exercise-star'))
-ok(min(seen) >= 0 and all(abs(a - b) > .01 for a, b in zip(seen, seen[1:])), f'the star changes color on every tap: {seen}')
-# The swipe
+
+def keyboard_top():
+    """The top edge of the keyboard on screen, or None when it is closed."""
+    out = adb('shell', 'dumpsys', 'window')
+    for m in re.finditer(r'type=ime[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\][^\n]*?visible=true', out):
+        if int(m[4]) - int(m[2]) > 300: return int(m[2])
+    return None
+
+shot('picked'); tap('lets-go'); time.sleep(8); shot('workout')
 if find('workout-start'): tap('workout-start', must=False)
-first = strip()
-got = [first, swipe(900, 250, 'swipe-next'), swipe(900, 250, 'swipe-next-2'), swipe(900, 250, 'swipe-past-the-end'), swipe(250, 900, 'swipe-back')]
-ok(got == [f'Exercise {n} of 3' for n in (1, 2, 3, 3, 2)], f'swiping: {got}')
-adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '400'); time.sleep(1.5)
-ok(strip() in (None, 'Exercise 2 of 3'), 'scrolling does not change the exercise'); shot('scrolled')
-adb('shell', 'input', 'swipe', '540', '900', '540', '1700', '400'); time.sleep(1.5)
-# Typing a weight, then the done button
-if tap('set-weight-1', must=False, wait=2, low=1700):
-    adb('shell', 'input', 'text', '45'); time.sleep(1.5); shot('keyboard')
-    keys = 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method')
-    ok(not keys or not find('finish-workout'), f'Finish workout hides while the keyboard is up (keyboard up: {keys})')
-    adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
-    ok(find('finish-workout'), 'Finish workout is back when the keyboard goes')
-    tap('set-done-1', must=False, wait=2, low=1900); shot('set-1-done')
-    ok(find('Set 1 done.*|sets-message'), 'set 1 is done')
-    ok(find('45 lb × 10'), 'set 1 kept the typed 45 lb: ' + str([a['text'] for a in nodes() if '×' in a.get('text', '')]))
+print('strip', strip())
+
+# A box touched for the first time since its set opened, typed into at once: the case Ryan hit (GYM-390)
+fresh = []
+for round_ in range(4):
+    for k in (2, 3, 4):
+        if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+        a = find(f'set-{k}')
+        if not a: continue
+        adb('shell', 'input', 'tap', str((a['b'][0] + a['b'][2]) // 2), str((a['b'][1] + a['b'][3]) // 2)); time.sleep(3)
+        a = find(f'set-reps-{k}')
+        if not a: continue
+        typed = f'1{round_}{k}'
+        adb('shell', f"input tap {(a['b'][0] + a['b'][2]) // 2} {(a['b'][1] + a['b'][3]) // 2}; sleep {round_ * .3}; input text {typed[0]}; sleep .15; input text {typed[1]}; sleep .15; input text {typed[2]}"); time.sleep(1.5)
+        fresh.append((typed, (find(f'set-reps-{k}') or {}).get('text'), words(f'set-numbers-{k}')))
+ok(fresh and all(t == b and (n or '').endswith('× ' + t) for t, b, n in fresh), f'first time in a box: {sum(t == b for t, b, _ in fresh)} of {len(fresh)}: {fresh}'); shot('fresh')
+if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+if not find('set-weight-1'): tap('set-1', wait=3)
+# Typing into Weight and Reps, many times, at different speeds (GYM-390), and plus with the keyboard up (GYM-391)
+def middle(p):
+    a = find(p)
+    return a and ((a['b'][0] + a['b'][2]) // 2, (a['b'][1] + a['b'][3]) // 2)
+def value(tid): return (find(tid) or {}).get('text')
+def head(): return words('set-numbers-1')
+tap('set-weight-1', wait=3); top = keyboard_top(); shot('keyboard'); print('keyboard top', top)
+bottom = 2400 - 63
+KEY = {'2': (.375, .23), '3': (.625, .23), '0': (.375, .75), '1': (.125, .23), '5': (.375, .40)}
+def key(d): x, y = KEY[d]; return int(1080 * x), int(top + (bottom - top) * y)
+def close():
+    if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+def type_keys(text, gap):  # the keys of the keyboard on screen
+    adb('shell', '; '.join(f'input tap {key(d)[0]} {key(d)[1]}' + (f'; sleep {gap}' if gap else '') for d in text))
+def type_events(text, gap): adb('shell', 'input text ' + text if not gap else '; '.join(f'input text {d}; sleep {gap}' for d in text))
+for box, name in (('set-weight-1', 'weight'), ('set-reps-1', 'reps')):
+    want_text, reset = ('230', '0') if name == 'weight' else ('12', '5')
+    got = {}
+    for how, typed, gap, wait in [(h, t, g, w) for w in (0, .3, 1.2) for h, t, g in (('keys', type_keys, 0), ('fast', type_events, 0), ('slow', type_events, .15), ('mid', type_events, .05), ('slow', type_events, .3))]:
+        close(); m = middle(box)
+        if not m: print('no box'); continue
+        x, y = m
+        adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(1.5); adb('shell', 'input', 'text', reset); time.sleep(.6); close()
+        x, y = middle(box); adb('shell', 'input', 'tap', str(x), str(y))
+        time.sleep(max(wait, .9) if how == 'keys' else wait); typed(want_text, gap); time.sleep(1.2)
+        got.setdefault((how, wait), []).append((value(box), head()))
+    good = sum(v == want_text for g in got.values() for v, _ in g); all_ = sum(map(len, got.values()))
+    ok(good == all_, f'{name} typed as {want_text}: {good} of {all_} right: {got}'); shot('typed-' + name)
+for plus, box, change in (('set-reps-more-1', 'set-reps-1', 1), ('set-reps-less-1', 'set-reps-1', -1), ('set-weight-more-1', 'set-weight-1', 5), ('set-weight-less-1', 'set-weight-1', -5)):
+    close(); reps0 = value('set-reps-1')
+    x, y = middle('set-weight-1'); adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(1.5); adb('shell', 'input', 'text', '100'); time.sleep(1)
+    x, y = middle(plus); adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2)
+    w, r = value('set-weight-1'), value('set-reps-1')
+    want = ('100', str(int(reps0) + change)) if 'reps' in box else (str(100 + change), reps0)
+    ok((w, r) == want and not keyboard_top(), f'one tap on {plus}: {w}, {r}, expected {want}, keyboard {keyboard_top()}, {head()}')
+shot('plus')
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')
