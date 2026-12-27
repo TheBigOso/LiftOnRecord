@@ -693,3 +693,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-26 (chat: the Android download)
 - Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
 - After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
+- Merged PR 1104 after a tap on "Approve: merge it". He had not tried it on his phone yet at that point.
+- Ryan, with a picture from his phone of the Workout page: "When you select the lower set the button and sets get covered". He tapped "Approve: fix every page" (GYM-360). His picture also shows the Workout page open on his phone after the crash fix (GYM-370).

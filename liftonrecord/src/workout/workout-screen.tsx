@@ -81,6 +81,10 @@ export function WorkoutScreen() {
   // app's frame has already made the page shorter; this moves the set into what is left. Asked for when a box is
   // tapped, and again when the page has its new height, because the keyboard comes up after the tap.
   const typingIn = useRef<SetView | null>(null);
+  // On Android one tap on "Set 1 done" is enough while a set's weight or reps are being typed: those count digit by
+  // digit. The count of sets is only used when its box is left, so there the first tap still just closes the keyboard.
+  // Let through, plus or minus would be undone by the old count a moment later, and Next would lose a typed one.
+  const [typingSet, setTypingSet] = useState(false);
   useEffect(() => {
     if (!keyboardOpen) typingIn.current = null;
   }, [keyboardOpen]);
@@ -414,6 +418,7 @@ export function WorkoutScreen() {
           onChecked={(setNumber) => noteSetChecked(current, setNumber)}
           onTyping={(set) => {
             typingIn.current = set;
+            setTypingSet(set !== null);
             showTypingSet();
           }}
           openRequest={openRequest}
@@ -545,8 +550,7 @@ export function WorkoutScreen() {
           measure({ view: e.nativeEvent.layout.height });
           showTypingSet();
         }}
-        // On Android one tap on "Set 1 done" is enough while the keyboard is up. Without this the first tap only closed it.
-        keyboardShouldPersistTaps={Platform.OS === 'android' ? 'handled' : 'never'}
+        keyboardShouldPersistTaps={Platform.OS === 'android' && typingSet ? 'handled' : 'never'}
         contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
         <Animated.View
           ref={content}

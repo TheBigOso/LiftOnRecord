@@ -59,13 +59,13 @@ export function StandardPanel({ visible, onClose }: { visible?: boolean; onClose
 
   return (
     <Modal visible={shown} transparent animationType="none" onRequestClose={close}>
-      <View style={[styles.scrim, size !== 'phone' && styles.scrimWide]}>
+      <View style={[styles.scrim, size !== 'phone' && [styles.scrimWide, keyboardSpace > 0 && { paddingBottom: keyboardSpace }]]}>
         <View
           accessibilityViewIsModal
           aria-modal
           role="dialog"
           aria-label="Standard sets and reps"
-          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: keyboardSpace || insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48, 700) }]]}
+          style={[styles.sheet, size === 'phone' ? [styles.sheetPhone, { paddingTop: insets.top, paddingBottom: keyboardSpace || insets.bottom }] : [styles.sheetWide, { maxHeight: Math.min(height - 48 - keyboardSpace, 700) }]]}
           testID="standard-panel">
           <View style={styles.header}>
             <Text accessibilityRole="header" style={[type.title, styles.title]}>
