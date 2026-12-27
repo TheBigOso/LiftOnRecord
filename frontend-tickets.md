@@ -5817,3 +5817,39 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-370.2 Function review: go through each function review line and record the result.
+
+## GYM-397 After Finish: say the workout is saved on the phone, not in the cloud
+**Layer:** 2 (Core)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** Stats after Finish (screen 6)
+**Issue:** 1132
+
+**Build**
+- Asked for by Ryan on 2026-12-27 (chat): "A message needs to Tell the user after finishing a workout. That the data is saved on the phone and not on the cloud", then "Make it a ticket".
+- On the page after Finish workout, a message shows near the top: "Saved on this phone only. This workout is not in the cloud. If you uninstall the app, you can lose it." On the web it says "in this browser" in place of "on this phone", and the last line is about clearing the browser's data.
+- It shows after every finished workout and stays on the page. It is not a pop-up, so there is nothing to tap away. The wording, the place and showing it every time are Claude's choices, not Ryan's words.
+- It must stay true: it shows only while workouts are kept on the phone. In a build where online saving is on (#889, not being built now), it does not show.
+- It does not show when nothing was checked off, because nothing is saved then. It does not show on Stats opened another way.
+- Where: `liftonrecord/src/stats/stats-screen.tsx` (the `fromFinish` part), with the online switch read the same way as in the other server areas (`EXPO_PUBLIC_USE_SERVER`).
+
+**Testing**
+- Finish a workout: the message shows without scrolling, and does not cover Reopen workout, Done or the "sets unfinished" bar.
+- Finish a second workout the same day: it shows again.
+- Finish with no set checked off: no message. Open Stats from the Menu: no message.
+- A build with online saving on: no message.
+- A screen reader reads it.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge.
+
+**Function review** (each is checked before release, per GYM-80)
+- After Finish, the message says the workout is on the phone and not in the cloud.
+- It is absent when nothing was saved, on Stats opened another way, and when online saving is on.
+
+**Acceptance**
+- [ ] After finishing a workout, am I told it is saved on my phone and not in the cloud?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-397.1 has passed.
+
+**Skill tasks**
+- [ ] GYM-397.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-397.2 Function review: go through each function review line and record the result.
+---

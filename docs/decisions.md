@@ -693,3 +693,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-26 (chat: the Android download)
 - Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
 - After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
+
+## 2026-12-27 (chat: after Finish, say where the workout is saved)
+- Ryan: "A message needs to Tell the user after finishing a workout. That the data is saved on the phone and not on the cloud", then "Make it a ticket". (GYM-397, issue 1132)
+- Claude's call: the wording, that it stays on the page instead of popping up, and that it shows after every finished workout.
