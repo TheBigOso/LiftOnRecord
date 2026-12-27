@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { cameraYaw, DEGREES_PER_BOX_WIDTH, DRAG_START, isSidewaysDrag, nearestView, turnAfterDrag, turnText, wrapTurn } from './turn';
+import { cameraYaw, DEGREES_PER_BOX_WIDTH, DRAG_START, isDrag, nearestView, TILT_LIMITS, tiltAfterDrag, tiltText, turnAfterDrag, turnText, wrapTurn } from './turn';
 
 test('wrapTurn keeps every angle above -180 and up to 180', () => {
   assert.equal(wrapTurn(0), 0);
@@ -36,14 +36,10 @@ test('wrapTurn never gives -0 or NaN', () => {
 });
 
 test('only a sideways move bigger than the start distance is a turn; up and down scrolls the page', () => {
-  assert.equal(isSidewaysDrag(0, 0), false);
-  assert.equal(isSidewaysDrag(DRAG_START - 1, 0), false, 'a tiny move is a tap');
-  assert.equal(isSidewaysDrag(DRAG_START, 0), true);
-  assert.equal(isSidewaysDrag(-DRAG_START, 0), true, 'left drags turn too');
-  assert.equal(isSidewaysDrag(20, 30), false, 'mostly up and down scrolls');
-  assert.equal(isSidewaysDrag(30, -20), true);
-  assert.equal(isSidewaysDrag(20, 20), false, 'a perfect diagonal is left to the page');
-  assert.equal(isSidewaysDrag(0, 200), false);
+  assert.equal(isDrag(0, 0), false);
+  assert.equal(isDrag(DRAG_START - 1, 0), false, 'a tiny move is a tap');
+  assert.equal(isDrag(0, DRAG_START - 1), false, 'a tiny move is a tap');
+  for (const [dx, dy] of [[DRAG_START, 0], [-DRAG_START, 0], [0, DRAG_START], [0, -DRAG_START], [20, 20]]) assert.equal(isDrag(dx, dy), true);
 });
 
 test('a drag across the whole box turns the model once around, both ways', () => {
@@ -100,4 +96,25 @@ test('the see-through parts follow the library view nearest to where the camera 
   assert.equal(nearestView(cameraYaw(20, -180), views, order), 'back', 'turned round to the back');
   assert.equal(nearestView(-150, views, order), 'back', 'the short way round across 180');
   assert.equal(nearestView(55, views, order), 'front', 'a tie goes to the first');
+});
+
+test('dragging up or down tilts the model between the limits (GYM-398)', () => {
+  const width = 360;
+  assert.equal(tiltAfterDrag(0, 0, width, 8), 0, 'no move keeps the view');
+  assert.equal(tiltAfterDrag(0, 60, width, 8), 30, 'down looks from above');
+  assert.equal(tiltAfterDrag(0, -40, width, 8), -20, 'up looks from below');
+  assert.equal(tiltAfterDrag(30, -60, width, 8), 0, 'and back');
+  for (const pitch of [0, 8, 20, 60]) {
+    assert.equal(pitch + tiltAfterDrag(0, 5000, width, pitch), TILT_LIMITS.high, 'never past the top');
+    assert.equal(pitch + tiltAfterDrag(0, -5000, width, pitch), TILT_LIMITS.low, 'never far under');
+  }
+  assert.ok(Number.isFinite(tiltAfterDrag(0, 10, 0, 8)));
+});
+
+test('the status line says the tilt (GYM-398)', () => {
+  assert.equal(tiltText(0, 8), '');
+  assert.equal(tiltText(0.3, 8), '');
+  assert.equal(tiltText(37, 8), 'seen 45° from above');
+  assert.equal(tiltText(-23, 8), 'seen 15° from below');
+  assert.equal(tiltText(-8, 8), 'seen straight on');
 });
