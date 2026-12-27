@@ -5,6 +5,9 @@
 
 import type { MuscleGroup } from './groups';
 
+/** The Select all tile's picture: the same body with every area in orange (GYM-396). */
+export const everyGroupPicture: number = require('@/assets/groups/all.svg');
+
 export const groupPictures: Record<MuscleGroup, number> = {
   Chest: require('@/assets/groups/chest.svg'),
   Back: require('@/assets/groups/back.svg'),

@@ -1,4 +1,4 @@
-"""Draws the nine muscle group pictures (GYM-236) as small SVG files in assets/groups/<group>.svg.
+"""Draws the nine muscle group pictures (GYM-236) and the Select all one (GYM-396) as small SVG files in assets/groups/<group>.svg.
 
 Original drawings made for this app: a plain, rounded body outline (front or back view, whichever shows the group)
 in grey, with the group's area in the app's orange (#FF7A1A). Cardio is a running figure with a heart, Stretching a
@@ -119,6 +119,8 @@ PICTURES = {
     'Core': standing({'core'}),
     'Cardio': running(),
     'Stretching': stretching(),
+    # The Select all tile (GYM-396)
+    'All': standing({'chest', 'shoulders', 'upperarms', 'forearms', 'core', 'hips', 'thighs', 'calves'}),
 }
 
 

@@ -78,6 +78,20 @@ export function planSummary(picked: Record<string, number>): string {
   return `${joinGroups(groups)}: ${count} ${count === 1 ? 'exercise' : 'exercises'}`;
 }
 
+/** The Select all tile (GYM-396): picks every muscle group, or takes them all off when all are picked. */
+export function toggledAll(selected: string[]): string[] {
+  return allPicked(selected) ? [] : [...selected, ...muscleGroups.filter((group) => !selected.includes(group))];
+}
+
+export function allPicked(selected: string[]): boolean {
+  return muscleGroups.every((group) => selected.includes(group));
+}
+
+/** The day in one line: "Chest and Back", or "All muscle groups" instead of nine names (GYM-396). */
+export function dayLine(selected: string[]): string {
+  return allPicked(selected) ? 'All muscle groups' : joinGroups(selected);
+}
+
 /** "Legs", "Legs and Glutes", "Chest, Back and Legs". */
 export function joinGroups(groups: string[]): string {
   if (groups.length <= 1) return groups.join('');

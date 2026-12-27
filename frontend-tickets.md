@@ -5995,3 +5995,25 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-389.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-389.2 Function review: go through each function review line and record the result.
+
+## GYM-396 Muscle groups: a Select all tile
+**Issue:** #1131
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 14 Muscle group and 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-27 (chat): "One of the muscle group tiles needs to be in select all"
+- How to build it: `src/home/muscle-groups.tsx` shows a Select all tile before the nine groups, on both pages that use it. One tap picks all nine (`toggledAll`, src/home/groups.ts); with all picked, a tap takes them all off. The day then reads "All muscle groups" (`dayLine`). Its picture is drawn by `scripts/make-group-pictures.py`. First place, and no star on it, are our choices.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: select all, take one off, take all off, Next. `scripts/check-pick-muscles.py` and `src/home/day-after-picks.test.ts`.
+- Edge cases: some groups already picked; an exercise already picked.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Select all is ticked only while every group is.
+**Acceptance**
+- [ ] Does one tap pick every muscle group, and another take them off?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-396.1 has passed.
+**Skill tasks**
+- [ ] GYM-396.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-396.2 Function review: go through each function review line and record the result.

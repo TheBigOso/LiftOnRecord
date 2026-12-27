@@ -37,6 +37,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - The search box on Pick exercises is always in sight; tapping it also opens the filters, and a button at its end closes them (GYM-371). Unchecking a muscle takes it off the day, and with none picked every exercise is listed (GYM-372).
 - The button there says "Add exercise" (GYM-385). During a workout, unchecking what was just picked is the cancel and the button says "Back to workout" (GYM-386); adding opens the exercise just added (GYM-387).
 - Details on each exercise of the list (in place of "How to do it") opens the 3D model, how to do it, articles, videos and my stats over the list; closing returns to the same place (GYM-389).
+- The muscle group tiles start with Select all; with every group picked the app says "All muscle groups" (GYM-396).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
 - A saved workout replaces today's picks after asking (GYM-125), then opens Your workout (GYM-126).

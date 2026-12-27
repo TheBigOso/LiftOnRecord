@@ -4,6 +4,7 @@ into the day (GYM-348), in a real browser.
   1 Today's muscles start checked. Checking another adds its exercises to the list and does not change the day.
   2 Picking one of them makes the day both, in the top row and on the Muscle groups step; taking it off undoes that.
   3 Unchecking takes a muscle off the day unless it has a pick; nothing checked is every exercise (GYM-372); closing the filters, and a search with the checks untouched and changed.
+  5 Select all picks every muscle group, and takes them off again (GYM-396).
   4 The finished workout is recorded under both muscles, and Home shows it.
 
 Build a TEST build and serve it first (see check-your-workout.py), then once per size:
@@ -32,6 +33,28 @@ async def listed(pg):
     return set(await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.getAttribute('aria-label').split('. ').pop().split(',')[0])"""))
 def row(group): return f'{P}[data-testid^="ex-pick-"][aria-label*=". {group},"]'
 async def day(pg): return (await pg.inner_text(T('today-bar-line'))).strip()
+
+async def select_all(pg, size):
+    """5 The Select all tile (GYM-396) on Pick exercises and on the Muscle group page."""
+    for path, n in (('/pick-exercises', '4'), ('/muscle-group', '14')):
+        await pg.goto(BASE + path + '?noAds=1&selected=Legs', wait_until='networkidle'); await pg.wait_for_timeout(500)
+        S = lambda t: f'[data-testid="screen-{n}"] [data-testid="{t}"]'
+        on = lambda: pg.evaluate("n=>[...document.querySelectorAll(`[data-testid=\"screen-${n}\"] [data-testid^=\"group-\"]`)].filter(e=>e.getAttribute('aria-checked')==='true').length", n)
+        async def press(t): await pg.click(S(t)); await pg.wait_for_timeout(200)
+        ok(await on() == 1 and await pg.get_attribute(S('select-all-groups'), 'aria-checked') == 'false', f'{size} {path} Select all is on at the start')
+        await shot(pg, f'all-{n}-before', size)
+        await press('select-all-groups')
+        ok(await on() == 9 and await pg.get_attribute(S('select-all-groups'), 'aria-checked') == 'true', f'{size} {path} Select all picked {await on()}')
+        ok(await pg.inner_text(S('groups-count')) == '9 muscle groups picked' and await pg.inner_text(S('groups-list')) == 'All muscle groups', f'{size} {path} the bar does not say all')
+        await shot(pg, f'all-{n}-on', size)
+        await press('group-Chest')
+        ok(await on() == 8 and await pg.get_attribute(S('select-all-groups'), 'aria-checked') == 'false', f'{size} {path} taking one off left Select all on')
+        await press('select-all-groups'); await press('select-all-groups')
+        ok(await on() == 0, f'{size} {path} a second tap left {await on()} on')
+        await press('select-all-groups'); await press('next-pick'); await pg.wait_for_timeout(500)
+        ok(await day(pg) == 'All muscle groups', f'{size} {path} the exercise list says {await day(pg)!r}')
+        ok(len(await listed(pg)) == 7 if n == '14' else True, f'{size} {path} the list does not have all seven groups')
+        await shot(pg, f'all-{n}-next', size)
 
 async def one(pg, size):
     await pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises&selected=Shoulders', wait_until='networkidle'); await pg.wait_for_timeout(500)
@@ -111,7 +134,7 @@ async def run(size, reps):
         for _ in range(reps):
             pg = await (await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2 if SHOTS else 1)).new_page(); pg.set_default_timeout(6000)
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-            await one(pg, size); ok(not errs, f'{size} page errors {errs[:3]}')
+            await one(pg, size); await select_all(pg, size); ok(not errs, f'{size} page errors {errs[:3]}')
         await b.close()
     print(json.dumps({'size': size, 'reps': reps, 'checks': checks, 'fails': fails}, indent=1))
 asyncio.run(run(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1))

@@ -706,3 +706,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Unchecking is the cancel while adding to a workout. Ryan: "Ticket canceling should just be me unchecking an excerise at that point you should be a able to return to the current workout without addinf anything" "Back to workout" on the button is our wording. (GYM-386, #1120)
 - Adding an exercise opens it. Ryan: "When I add an new excerise it should bring me to that workout it currently me brought me to they place I left off last" (GYM-387, #1121)
 - Exercise details open from the list and close back to the same search. On the card Ryan chose "Build it with videos too"; the videos show here only, and stay hidden on the Workout page. Ryan: "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise" (GYM-389, #1123)
+
+## 2026-12-27 (chat: muscle group tiles)
+- A Select all tile with the muscle group tiles. Ryan: "One of the muscle group tiles needs to be in select all" (GYM-396, #1131)

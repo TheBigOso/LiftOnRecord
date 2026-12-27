@@ -13,6 +13,8 @@ import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
+import { allPicked } from './groups';
+
 /**
  * On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead.
  * With no muscle group picked, Next lists every exercise (GYM-372).
@@ -45,7 +47,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
           </Text>
           {count > 0 ? (
             <Text numberOfLines={1} style={type.label} testID="groups-list">
-              {session.selectedGroups.join(', ')}
+              {allPicked(session.selectedGroups) ? 'All muscle groups' : session.selectedGroups.join(', ')}
             </Text>
           ) : (
             <Text style={type.label} testID="groups-none">
