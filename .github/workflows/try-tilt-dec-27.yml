@@ -45,7 +45,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { n: [1, 2], name: [after] }
+      matrix: { n: [1, 2, 3], name: [after] }
     steps:
       - uses: actions/checkout@v4
         with: { path: tools }
@@ -63,7 +63,7 @@ jobs:
           target: google_apis
           profile: pixel_7
           ram-size: 4096M
-          script: python3 tools/.github/walk_tilt.py app.apk
+          script: python3 tools/.github/${{ matrix.n == 3 && 'walk_dec26' || 'walk_tilt' }}.py app.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'proof-${{ matrix.n }}', path: proof, retention-days: 3 }

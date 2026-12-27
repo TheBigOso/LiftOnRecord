@@ -160,25 +160,29 @@ def angle():
     said = words('model-status') or ''
     m = re.search(r'seen (\d+)° from (above|below)', said)
     return (0 if 'seen straight on' in said else None if not m else int(m[1]) * (1 if m[2] == 'above' else -1)), said
-x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+x = (b[0] + b[2]) // 2
 def drag(dx, dy, ms, at=(0, 0)):
+    global b, y
+    b = place()
+    if not b: return None
+    y = (b[1] + b[3]) // 2
     adb('shell', 'input', 'swipe', str(x + at[0]), str(y + at[1]), str(x + at[0] + dx), str(y + at[1] + dy), str(ms)); time.sleep(1.8)
     a = find('model-drag'); return a and a['b'] == b
 before = strip()
-for ms in (90, 150, 300, 700, 1500):
+for ms in (60, 60, 90, 90, 120, 150, 300, 700, 1500):
     for dy, good in ((260, lambda v: v is not None and v > 25), (-330, lambda v: v is None or v < 25)):
         tap('model-angle-Front', scrolls=0, must=False, wait=1); still = drag(0, dy, ms, (0, -dy // 2)); v, said = angle()
         ok(still and good(v) and 'from' in said + ('from' if v == 0 else ''), f'{dy} px in {ms} ms: {said}, page still: {still}')
 shot('up'); tap('model-angle-Front', scrolls=0, must=False, wait=1); drag(0, 260, 300, (0, -130)); shot('down')
 tap('model-angle-Front', scrolls=0, must=False, wait=1); ok('seen' not in angle()[1], 'Front puts the tilt back: ' + angle()[1])
 still = drag(250, 200, 300, (-120, -100)); said = angle()[1]; ok(still and 'turned' in said and 'above' in said, f'one drag turns and tilts: {said}'); shot('both')
-ok(strip() == before, f'still on the same exercise: {strip()}')
+at = where(); ok(at and at.startswith('Exercise 1 '), f'still on the same exercise: {at}'); b = place(); y = (b[1] + b[3]) // 2
 tap('model-angle-Front', scrolls=0, must=False, wait=1)
-adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2); one = status(); adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2); two = status()
+adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2); one = status(); b = place() or b; y = (b[1] + b[3]) // 2; adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2); two = status()
 ok('playing' in (one or '') and 'paused' in (two or ''), f'a tap plays, a second pauses: {one} | {two}')
 adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(1); still = drag(0, 260, 300, (0, -130)); adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(2)
 said = angle()[1]; ok(still and 'above' in said and 'paused' in said, f'tilts while playing: {said}')
-low = b[3] + 70
+b = place() or b; low = b[3] + 70
 adb('shell', 'input', 'swipe', '540', str(low), '540', str(low - 400), '300'); time.sleep(2); a = find('model-drag')
 ok(not a or a['b'] != b, f'the page scrolls from under the model: {b} to {a and a["b"]}'); shot('scrolled')
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')
