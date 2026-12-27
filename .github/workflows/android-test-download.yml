@@ -18,14 +18,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4]
+        n: [1, 2, 3, 4, 5]
     defaults:
       run:
         working-directory: liftonrecord
     steps:
       - uses: actions/checkout@v4
       - id: tree
-        run: echo "key=apk-x86-$([ ${{ matrix.n }} -ge 3 ] && echo d9dd041f2408293b6a6847bacde679979cac5c42 || git rev-parse HEAD:liftonrecord)" >> "$GITHUB_OUTPUT"
+        run: echo "key=apk-x86-$(git rev-parse HEAD:liftonrecord)" >> "$GITHUB_OUTPUT"
       - id: old
         uses: actions/cache/restore@v4
         with:
@@ -78,12 +78,12 @@ jobs:
             pip install --break-system-packages -q pillow
             bash .github/workflows/walk10.sh ${{ matrix.n }}
       - uses: actions/setup-java@v4
-        if: false
+        if: matrix.n == 1
         with:
           distribution: temurin
           java-version: 17
       - name: Build it for phones, only after the walk passed
-        if: false
+        if: matrix.n == 1
         run: |
           [ -d node_modules ] || npm ci
           node -e "
@@ -94,7 +94,7 @@ jobs:
           (cd android && ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a)
           mkdir -p ../phone && cp android/app/build/outputs/apk/release/app-release.apk ../phone/LiftOnRecord-test.apk
       - uses: actions/upload-artifact@v4
-        if: false
+        if: matrix.n == 1
         with:
           name: LiftOnRecord-test
           path: phone/LiftOnRecord-test.apk
