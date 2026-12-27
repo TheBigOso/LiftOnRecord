@@ -1,0 +1,48 @@
+# Test only, never merged: builds the app of GYM-373 to GYM-384 and tries the swipes, the keyboard and the 3D model on an emulator.
+name: Android typing, December 26
+on:
+  push:
+    branches: ['claude/try-type-dec-26']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: try-type-dec-26
+  cancel-in-progress: true
+jobs:
+  walk:
+    name: walk ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { n: [1, 2], name: [after] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools }
+      - uses: actions/download-artifact@v4
+        with: { name: emulator-app-after, run-id: '52028313839', github-token: '${{ github.token }}' }
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          pip install -q pillow
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          ram-size: 4096M
+          script: python3 tools/.github/walk_type.py app.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'proof-${{ matrix.n }}', path: proof, retention-days: 3 }
+      - name: Print the main screenshots
+        if: always()
+        run: |
+          sudo apt-get install -y -q imagemagick >/dev/null
+          [ "${{ matrix.n }}" = 1 ] || exit 0
+          for f in proof/*.png; do
+            echo "SHOT ${{ matrix.name }}-$(basename "$f" .png) $(convert "$f" -resize 390x -quality 70 jpg:- | base64 -w0)"
+          done
