@@ -52,7 +52,6 @@ Two more lines in the list of hidden copies (`liftonrecord/src/exercises/spellin
 ## Not done / follow-ups
 - A past workout keeps the hidden copy's name, and its numbers don't count toward the exercise that stays.
 - The live catalog changes only when the seed is run against the server. The hidden copies are still in it.
-- Issues 989 and 993 also ask for studies and videos; that part is not in this change.
 
 ## How to undo
 Revert the pull request.
