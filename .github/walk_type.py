@@ -135,6 +135,22 @@ shot('picked'); tap('lets-go'); time.sleep(8); shot('workout')
 if find('workout-start'): tap('workout-start', must=False)
 print('strip', strip())
 
+# A box touched for the first time since its set opened, typed into at once: the case Ryan hit (GYM-390)
+fresh = []
+for round_ in range(4):
+    for k in (2, 3, 4):
+        if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+        a = find(f'set-{k}')
+        if not a: continue
+        adb('shell', 'input', 'tap', str((a['b'][0] + a['b'][2]) // 2), str((a['b'][1] + a['b'][3]) // 2)); time.sleep(3)
+        a = find(f'set-reps-{k}')
+        if not a: continue
+        typed = f'1{round_}{k}'
+        adb('shell', f"input tap {(a['b'][0] + a['b'][2]) // 2} {(a['b'][1] + a['b'][3]) // 2}; sleep {round_ * .3}; input text {typed[0]}; sleep .15; input text {typed[1]}; sleep .15; input text {typed[2]}"); time.sleep(1.5)
+        fresh.append((typed, (find(f'set-reps-{k}') or {}).get('text'), words(f'set-numbers-{k}')))
+ok(fresh and all(t == b and (n or '').endswith('× ' + t) for t, b, n in fresh), f'first time in a box: {sum(t == b for t, b, _ in fresh)} of {len(fresh)}: {fresh}'); shot('fresh')
+if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+if not find('set-weight-1'): tap('set-1', wait=3)
 # Typing into Weight and Reps, many times, at different speeds (GYM-390), and plus with the keyboard up (GYM-391)
 def middle(p):
     a = find(p)
