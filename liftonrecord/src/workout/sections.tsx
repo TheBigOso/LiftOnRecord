@@ -59,7 +59,8 @@ export function YourStats({
   units: 'lb' | 'kg';
   rows: PlannedSet[];
   onLayout?: Layout;
-  onAllStats: () => void;
+  /** Left out where leaving the page would lose the person's place (GYM-389): the link is not shown then. */
+  onAllStats?: () => void;
   onGoPro: () => void;
 }) {
   const session = useSession();
@@ -132,7 +133,7 @@ export function YourStats({
           <Text style={type.small}>{bars[bars.length - 1].label}</Text>
         </View>
       ) : null}
-      <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} />
+      {onAllStats ? <LinkButton label="All your stats" testID="all-stats" onPress={onAllStats} /> : null}
     </Section>
   );
 }

@@ -10,15 +10,15 @@
 
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
+import { spacing } from '@/constants/theme';
 import { MuscleGroups } from '@/home/muscle-groups';
 import { NextBar } from '@/home/next-bar';
 import { NotTrainedCard } from '@/home/not-trained-card';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { screens } from '@/shell/routes';
-import { getSession, setSession, useSession } from '@/state/session';
+import { getSession, setSession } from '@/state/session';
 
 /** Room under the content for the Next bar that floats over the bottom of the page. */
 const nextBarRoom = 192;
@@ -28,11 +28,7 @@ const fiveColumnsFrom = 640;
 export function MuscleGroupScreen() {
   const size = useScreenSize();
   const wide = size !== 'phone';
-  const session = useSession();
   const [width, setWidth] = useState(0);
-  // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
-  const [asked, setAsked] = useState(false);
-  const message = asked && session.selectedGroups.length === 0 ? 'Pick a muscle group first.' : '';
 
   // Whatever this page opens on Pick exercises (Next, or a group under Not trained lately), Back there returns here.
   useFocusEffect(
@@ -40,12 +36,6 @@ export function MuscleGroupScreen() {
       if (getSession().exercisesFrom !== 'muscle-group') setSession({ exercisesFrom: 'muscle-group' });
     }, [])
   );
-
-  const canOpen = () => {
-    const picked = getSession().selectedGroups.length > 0;
-    setAsked(!picked);
-    return picked;
-  };
 
   return (
     <View
@@ -55,16 +45,11 @@ export function MuscleGroupScreen() {
       <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
           <MuscleGroups maxColumns={wide ? (width >= fiveColumnsFrom ? 5 : 3) : 2} />
-          {message ? (
-            <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.message} testID="muscle-group-message">
-              {message}
-            </Text>
-          ) : null}
           <NotTrainedCard />
         </View>
       </ScrollView>
       <View style={[styles.barSlot, wide && styles.barSlotWide]} pointerEvents="box-none">
-        <NextBar canOpen={canOpen} />
+        <NextBar />
       </View>
     </View>
   );
@@ -75,15 +60,6 @@ const styles = StyleSheet.create({
   body: { padding: spacing.lg, paddingBottom: nextBarRoom },
   bodyWide: { padding: spacing.xl, paddingBottom: nextBarRoom },
   stack: { gap: spacing.xl },
-  message: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: textSize.body,
-    color: colors.accentText,
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
   barSlot: { position: 'absolute', left: spacing.lg, right: spacing.lg, bottom: spacing.lg },
   barSlotWide: { left: spacing.xl, right: spacing.xl, bottom: spacing.xl },
 });

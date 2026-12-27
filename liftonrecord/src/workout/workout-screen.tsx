@@ -111,7 +111,8 @@ export function WorkoutScreen() {
   useFocusEffect(
     useCallback(
       () => () => {
-        setSession({ openedExercise: '' });
+        // What is picked from here on is new to this workout (GYM-386).
+        setSession({ openedExercise: '', picksBefore: null });
         setHowOpen(false);
       },
       []

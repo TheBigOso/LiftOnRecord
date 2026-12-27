@@ -71,9 +71,9 @@ SCREENS = [
     ('Profile', '/profile', '?noAds=1', '9', []),
     ('Progress photos', '/progress-photos', '?noAds=1&plan=pro', '9a', []),
     ('AI coach', '/ai-coach', '?noAds=1', '10', []),
-    # The Muscle group page (GYM-308), and its "Pick a muscle group first." message (Next with nothing picked).
+    # The Muscle group page (GYM-308), and every exercise listed (Next with nothing picked, GYM-372).
     ('Muscle group', '/muscle-group', '?noAds=1', '14', []),
-    ('Muscle group, pick a group first', '/muscle-group', '?noAds=1', '14', ['next-pick']),
+    ('Pick exercises, every exercise', '/pick-exercises', '?noAds=1&step=exercises', '4', ['filters-toggle']),
     ('Workout settings', '/workout-settings', '?noAds=1', '11', []),
     ('Developer panel', '/developer', '?noAds=1&developer=1', '12', []),
     ('Menu', '/menu', '?noAds=1', '13', []),

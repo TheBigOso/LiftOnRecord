@@ -690,6 +690,22 @@ Steve (the project manager) checks every change against this file. Newest entry 
   - "Finish: see your stats" waits until every set is checked: good (GYM-356).
   - The mockups are updated to the new Workout page before the merge.
 
+## 2026-12-23 (voice, trying build 1.1 on the Pixel: Pick exercises)
+- The Muscle group filter is a drop-down of checkboxes with today's muscles checked. Ryan: "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise." (GYM-347)
+- Picking an exercise adds its muscle to the day. Ryan: "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day." Our choice: taking off the last chest exercise takes Chest off again, unless it was chosen by hand. (GYM-348)
+
+## 2026-12-26 (chat with a screenshot from the Pixel: Pick exercises)
+- The Search and filters bar becomes the search box itself. Ryan: "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like." "alsobexplains" is read as "also expands". The button is a + while closed and a minus while open (our choice). (GYM-371, #1105)
+- Muscles can be taken off the day on the page, and no muscle picked means every exercise. Ryan: "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything." This replaces "Pick a muscle group first." (GYM-308). (GYM-372, #1106)
+- Ryan wants tickets named by their GitHub issue number: "should show the git ticket number".
+
 ## 2026-12-26 (chat: the Android download)
 - Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
 - After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
+- The button on Pick exercises says "Add exercise". Ryan: "Ticket it should say add excerise instead of let's go" (GYM-385, #1119)
+- Unchecking is the cancel while adding to a workout. Ryan: "Ticket canceling should just be me unchecking an excerise at that point you should be a able to return to the current workout without addinf anything" "Back to workout" on the button is our wording. (GYM-386, #1120)
+- Adding an exercise opens it. Ryan: "When I add an new excerise it should bring me to that workout it currently me brought me to they place I left off last" (GYM-387, #1121)
+- Exercise details open from the list and close back to the same search. On the card Ryan chose "Build it with videos too"; the videos show here only, and stay hidden on the Workout page. Ryan: "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise" (GYM-389, #1123)
+
+## 2026-12-27 (chat: muscle group tiles)
+- A Select all tile with the muscle group tiles. Ryan: "One of the muscle group tiles needs to be in select all" (GYM-396, #1131)

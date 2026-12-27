@@ -80,15 +80,8 @@ async def wait_state(pg, wanted, ms=30000):
 
 
 async def open_exercise(pg, slug):
-    """Opens the exercise page the way a person does: its group on Pick exercises, then How to do it."""
-    group = TOP[slug]['group']
-    await pg.goto(BASE + f'/pick-exercises?selected={group}&step=exercises&noAds=1', wait_until='networkidle')
-    await pg.wait_for_timeout(500)
-    how = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{slug}"]')
-    if not ok(how, f'no How to do it for {slug}'):
-        return False
-    await how.scroll_into_view_if_needed()
-    await how.click()
+    """Opens the Workout page looking at this exercise, without picking it (GYM-389)."""
+    await pg.goto(BASE + f'/workout?opened={slug}&noAds=1', wait_until='networkidle')
     for _ in range(50):
         if await pg.evaluate('location.pathname') == '/workout':
             return True
