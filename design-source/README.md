@@ -7,6 +7,7 @@ The files that build the Lift On Record mockup and the wire diagram. Both are pu
 Builds the screens of the mockup canvas (Claude Design artifact 5ead2541-aa7e-4f95-a62f-55451cd7d3ec).
 
 - `gen/screens.py`: every screen.
+- `gen/workout_now.py`: the Workout page as it is in the app (2026-12-26). The one in `screens.py` is the earlier design, kept on the canvas page "Earlier design" for the parts that are hidden for now.
 - `gen/base.py`: shared styles, sidebar, resume bar.
 - `gen/build.py`: renders each screen with Playwright and writes the `.dc.html` files and `heights.json`.
 - `relayout.py`: lays the canvas out again after screens change height.

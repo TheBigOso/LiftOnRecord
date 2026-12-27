@@ -57,6 +57,11 @@ export type Session = {
   pickedExercises: string[];
   /** The exercises of the saved workout last loaded, in its order: the exercise list shows them first (GYM-362). */
   loadedExercises: string[];
+  /**
+   * What was picked before the first change by hand during a workout, so the new picks can be told from the workout's
+   * own (GYM-386). Null until then, and again once the Workout page has been open.
+   */
+  picksBefore: string[] | null;
   /** Home's two questions and its short message live here so a resized window does not lose them. */
   addExercisesAsk: boolean;
   resumeOrStopAsk: boolean;
@@ -161,6 +166,7 @@ function startingSession(): Session {
     pickedToday: {},
     pickedExercises: [],
     loadedExercises: [],
+    picksBefore: null,
     addExercisesAsk: false,
     resumeOrStopAsk: false,
     todayMessage: '',
@@ -221,6 +227,9 @@ function startingSession(): Session {
     // ?exercises=id,id picks those library exercises for today, in that order (proof pictures, GYM-56).
     const exercises = query.get('exercises');
     if (exercises) session.pickedExercises = exercises.split(',').filter(Boolean);
+    // ?opened=id looks at that exercise on the Workout page without picking it (check scripts, GYM-389).
+    const opened = query.get('opened');
+    if (opened) session.openedExercise = opened;
     if (query.get('history') === '0') {
       session.history = [];
       session.starredExercises = [];
@@ -309,6 +318,7 @@ if (fromServer && live) {
         pickedToday: {},
         pickedExercises: [],
         loadedExercises: [],
+        picksBefore: null,
         unfinishedEarlier: false,
         lastScreen: '',
         trail: [],

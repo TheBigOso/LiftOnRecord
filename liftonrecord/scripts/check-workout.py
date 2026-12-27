@@ -500,18 +500,18 @@ async def run(size, reps):
             ok(f'{ids[0]}:1/1' in saved.split(), f'{size} swapped-out checked set not in the finished workout: {saved!r}')
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
 
-            # 16 an exercise opened from How to do it, not picked: view only, Add it
+            # 16 an exercise opened to look at (Home search), not picked: view only, Add it
             await go(pg, '/pick-exercises', '?selected=Back&step=exercises&noAds=1')
-            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
-            el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click()
+            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-pick-"]');return e&&e.dataset.testid.slice(8)}""")
+            await go(pg, '/workout', f'?opened={hid}&noAds=1')
             ok(await on(pg, '/workout'), f'{size} How to do it went to {await path(pg)}')
             ok(await shown(pg, 'view-card') and await shown(pg, 'strip-viewing'), f'{size} not a view-only page')
             ok(not await shown(pg, 'sets-card', 200), f'{size} sets card on a view-only page')
             await tap(pg, 'view-add'); ok(await text(pg, 'strip-count') == 'Exercise 1 of 1' and await shown(pg, 'sets-card'), f'{size} Add it to today did not add')
             # Pro sees the stats
             await go(pg, '/pick-exercises', '?selected=Chest&step=exercises&noAds=1&plan=pro')
-            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
-            el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click(); await on(pg, '/workout')
+            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-pick-"]');return e&&e.dataset.testid.slice(8)}""")
+            await go(pg, '/workout', f'?opened={hid}&noAds=1&plan=pro'); await on(pg, '/workout')
             ok(await shown(pg, 'stats-numbers') and not await shown(pg, 'stats-locked', 200), f'{size} Pro stats')
             # GYM-61, GYM-65.5: the shared eleven-stop slider opens on 7 days (GYM-358); a tap moves it
             ok(await attr(pg, 'range-slider', 'aria-valuetext') == 'Last 7 days', f'{size} Your stats does not open on 7 days')

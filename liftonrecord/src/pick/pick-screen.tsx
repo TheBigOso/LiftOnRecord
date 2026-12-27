@@ -6,7 +6,7 @@
 
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
@@ -46,9 +46,6 @@ export function PickScreen() {
   // What is typed in the exercise step's search box (GYM-329). The bar at the bottom slims down while it has text.
   const [find, setFind] = useState('');
   const savedAsking = useSaved().asking;
-  // The "pick a group first" message shows only while the picks are still the empty set it was raised for.
-  const [asked, setAsked] = useState(false);
-  const message = asked && session.selectedGroups.length === 0 ? 'Pick a muscle group first.' : '';
   // Leaving Pick exercises puts it back on the first step and empties the search box for the next visit. The step it was
   // left on is kept, so Back from the screen it opened (How to do it, Start workout, Search all) returns there (GYM-248).
   useFocusEffect(
@@ -66,19 +63,16 @@ export function PickScreen() {
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   useEffect(() => scroller.current?.scrollTo({ y: 0, animated: false }), [pickStep]);
 
-  const next = () => {
-    // With exercises already picked (by the coach, say) the exercise step opens without a muscle group too.
-    if (session.selectedGroups.length === 0 && session.pickedExercises.length === 0) {
-      setAsked(true);
-      return;
-    }
-    setAsked(false);
-    setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
-  };
+  // With no muscle group picked the exercise step lists every exercise (Ryan, 2026-12-26, GYM-372).
+  const next = () => setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
 
   return (
     <View style={styles.root} testID={`screen-${screens.pickExercises.number}`}>
-      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView
+        ref={scroller}
+        contentContainerStyle={[styles.body, wide && styles.bodyWide]}
+        // With the keyboard up, the first tap on a filter or a result counts (GYM-371).
+        keyboardShouldPersistTaps="handled">
         <View style={styles.stack}>
           {/* The Groups and Exercises line is gone (Ryan, 2026-12-22, GYM-341). The three-step one comes back with Your workout. */}
           {yourWorkoutPage() ? <StepSwitch /> : null}
@@ -90,11 +84,6 @@ export function PickScreen() {
               <SavedWorkouts />
               <WorkoutIdeas />
               <MuscleGroups maxColumns={wide ? 3 : 2} />
-              {message ? (
-                <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.message} testID="pick-message">
-                  {message}
-                </Text>
-              ) : null}
             </>
           ) : pickStep === 'exercises' ? (
             <ExerciseStep find={find} onFind={setFind} />
@@ -125,15 +114,6 @@ const styles = StyleSheet.create({
   body: { padding: spacing.lg, paddingBottom: 190 },
   bodyWide: { padding: spacing.xl, paddingBottom: 190 },
   stack: { gap: spacing.xl },
-  message: {
-    fontFamily: fonts.bodySemiBold,
-    fontSize: textSize.body,
-    color: '#FFA35C',
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
   barSlot: { position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md },
   barSlotWide: { left: spacing.xl, right: spacing.xl, bottom: spacing.xl },
 });

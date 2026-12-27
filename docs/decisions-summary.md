@@ -34,6 +34,9 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 ## Picking exercises
 - Favorites come first everywhere. Today's picks have a thin orange border. The star never covers the name (GYM-131).
 - On Pick exercises, Muscle group is a list of checkboxes with today's muscles checked (GYM-347). Picking an exercise adds its muscle to the day (GYM-348).
+- The search box on Pick exercises is always in sight; tapping it also opens the filters, and a button at its end closes them (GYM-371). Unchecking a muscle takes it off the day, and with none picked every exercise is listed (GYM-372).
+- The button there says "Add exercise" (GYM-385). During a workout, unchecking what was just picked is the cancel and the button says "Back to workout" (GYM-386); adding opens the exercise just added (GYM-387).
+- Details on each exercise of the list (in place of "How to do it") opens the 3D model, how to do it, articles, videos and my stats over the list; closing returns to the same place (GYM-389).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
 - On Home, a saved workout opens in place and shows its exercises and sets. Load workout goes to the Muscle group page with its groups on, then Next shows its exercises, already picked (GYM-362). It replaces today's picks after asking (GYM-125).
@@ -51,7 +54,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 ## Exercise page
 - Order: sets and reps, today's muscles, the 3D model, how to, why it works, your stats (GYM-283, GYM-351). Picked for today is hidden (GYM-357). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
-- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). The big Finish workout button is white and always floats above the bottom bar (GYM-72, GYM-355).
+- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). The big Finish workout button is white and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
 - The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356).
 - Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).

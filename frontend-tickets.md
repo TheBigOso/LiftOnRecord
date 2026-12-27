@@ -156,7 +156,7 @@ Nothing works without these.
 - [ ] CI produces a web build, an iOS build and an Android build on every pull request.
 **Skill tasks** (each becomes its own issue)
 - [ ] GYM-22.1 `skill:expo-app` Create the Expo app (TypeScript, Expo Router) with web export enabled; record the stack choice in README
-- [ ] GYM-22.2 `skill:design` Design tokens from the mockups: colours (black, white, bright orange), Space Grotesk and Inter type scale, spacing, radii
+- [ ] GYM-22.2 `skill:design` Design tokens from the mockups: colours (black, white, bright orange), Barlow Condensed and Barlow type scale, spacing, radii
 - [ ] GYM-22.3 `skill:expo-app` Responsive layout hook with phone, tablet and desktop breakpoints, plus two-pane layout primitive
 - [ ] GYM-22.4 `skill:devops` CI: EAS builds for iOS and Android plus a web build on every pull request
 - [ ] GYM-22.5 `skill:qa` Device test matrix file and a Playwright smoke test on Chrome and Edge
@@ -5792,3 +5792,206 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-368.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-368.2 Function review: go through each function review line and record the result.
+
+## GYM-347 Pick exercises: check several muscle groups in the Muscle group drop-down
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-23 (voice, trying build 1.1 on the Pixel): "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise."
+- How to build it: the checkbox drop-down of Search all exercises (`GroupFilter`) replaces the single choice on the exercise step. Today's muscles start checked; checking another adds its exercises to the list. Checking alone does not change the day (GYM-348 does, on a pick). Cardio and Stretching are left out until they have exercises.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: check, uncheck, All muscle groups, none checked, a search with the checks changed and not changed. `gymbro/scripts/check-pick-muscles.py` covers them.
+- Edge cases: no muscle chosen for the day, Picked only, closing the filters with checks changed.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Muscle group: opens with today's muscles checked, stays open while checking, and the list always matches the checks.
+**Acceptance**
+- [ ] Coming in with Shoulders, is Shoulders checked, and can I check others there?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-347.1 has passed.
+**Skill tasks**
+- [ ] GYM-347.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-347.2 Function review: go through each function review line and record the result.
+
+## GYM-348 Picking an exercise adds its muscle group to the day
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises, 5 Workout and 3 Home
+**Build**
+- Asked for by Ryan on 2026-12-23 (voice, trying build 1.1 on the Pixel): "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day."
+- How to build it: picking or unpicking by hand (`togglePick`, src/pick/picks.ts) updates today's muscle groups with `dayAfterPicks` (src/home/groups.ts), from the list, its search box and Search all exercises. Our choice, not Ryan's words: a muscle that joined this way leaves again when its last exercise is taken off; one chosen by hand stays.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: pick and unpick from the list, from a search and from Search all exercises; Clear; finish and look at Home. `src/home/day-after-picks.test.ts` and `gymbro/scripts/check-pick-muscles.py` cover the rule and the screens.
+- Edge cases: two exercises of the new muscle, a muscle taken off by hand while its exercise is picked, no muscle chosen for the day.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The top row, the checkboxes, Muscle groups and the finished workout all name the same muscles.
+**Acceptance**
+- [ ] On a shoulders day, does picking a chest exercise make it a shoulders and chest day, and is it recorded that way?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-348.1 has passed.
+**Skill tasks**
+- [ ] GYM-348.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-348.2 Function review: go through each function review line and record the result.
+
+## GYM-371 Pick exercises: the bar is a search box, and a + button opens and closes the filters
+**Issue:** #1105
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, with a screenshot from the Pixel): "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like."
+- How to build it: `src/pick/find-box.tsx` is always in sight in place of the Search and filters bar. Tapping it types and opens the filters under it. The button at its end is a + while they are closed and a minus while they are open; closing also puts the keyboard away. This replaces the closed bar of GYM-341.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: tap to type, close, tap again, the + alone, clear, Escape, filters on while closed. `scripts/check-find-box.py` and `scripts/check-pick-top.py` cover them.
+- Edge cases: a real Android keyboard: the first tap on a filter or a result counts, and closing puts it away.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Search bar: one tap types and opens the filters; closing keeps what is typed and set.
+**Acceptance**
+- [ ] Can I type with one tap, and close the filters with one tap?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-371.1 has passed.
+**Skill tasks**
+- [ ] GYM-371.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-371.2 Function review: go through each function review line and record the result.
+
+## GYM-372 Pick exercises: take muscles off the day, and no muscle picked shows every exercise
+**Issue:** #1106
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, with a screenshot from the Pixel): "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything."
+- How to build it: unchecking a muscle takes it off the day (`dayAfterChecks`, src/home/groups.ts) and checking it again puts it back. Nothing checked lists every exercise, and so does Next with no muscle group picked, in place of "Pick a muscle group first." (GYM-308). Our choice, not Ryan's words: a muscle whose exercise is already picked stays in the day.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: uncheck, check again, uncheck all, All muscle groups, Next with none. `src/home/day-after-picks.test.ts`, `scripts/check-pick-muscles.py`, `scripts/check-pick.py` and `scripts/check-nav.py` cover them.
+- Edge cases: a picked exercise of the unchecked muscle, only Cardio picked, a search with nothing checked.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Muscle group: the top row, the checkboxes and the list always agree.
+**Acceptance**
+- [ ] Can I take Chest and Back off, and do I see every exercise with nothing picked?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-372.1 has passed.
+**Skill tasks**
+- [ ] GYM-372.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-372.2 Function review: go through each function review line and record the result.
+
+---
+
+## GYM-370 Bug: the installed Android app closes when the Exercise page opens
+**Layer:** 0 (setup)
+**Skills:** `skill:devops`, `skill:3d-player`, `skill:qa`
+**Storyboard step:** 5 (Exercise)
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat, trying the Android download on his phone): "After I press let's go to the workout, the app shuts down and closes."
+- Cause: an installable Android build runs R8, which removes code it thinks nobody uses. expo-gl, which draws the 3D figure, ships no rules for R8. `GLView`'s constructor and `GLContext.flush()` are only found by name, so they were removed. Expo Go does not run R8, so it never showed there.
+- How to build it: `liftonrecord/plugins/with-3d-view-kept.js` adds one rule to the Android project, `-keep class expo.modules.gl.** { *; }`. `app.json` lists the plugin.
+- Open point: whether a walk on an installable Android build should run before every release. Today it runs only on the branch `claude/android-test-download`.
+**Testing**
+- On an installable (release) build: pick two exercises, Let's go to the workout, and the page stays open.
+- The 3D figure is drawn, and swiping to the next exercise draws the next one.
+- A star, a typed weight with the keyboard closed first, and Finish workout.
+**Function review** (each is checked before release, per GYM-80)
+- The rule is in `android/app/proguard-rules.pro` after `npx expo prebuild`.
+**Acceptance**
+- [ ] Does the Workout page open and stay open on Ryan's phone?
+- [ ] Does the 3D figure play there?
+- [ ] Nothing in this ticket ships to production until GYM-370.1 has passed.
+**Skill tasks**
+- [ ] GYM-370.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-370.2 Function review: go through each function review line and record the result.
+
+## GYM-385 Pick exercises: the button says Add exercise, not Let's go
+**Issue:** #1119
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket it should say add excerise instead of let's go"
+- How to build it: the button in `ExerciseBar` (src/pick/exercise-step.tsx) says "Add exercise" in both sizes. Only the words change.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: the words in both sizes, off with nothing picked, what it opens. `scripts/check-pick.py`.
+- Edge cases: the smallest phone (320 wide).
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The button names what it does.
+**Acceptance**
+- [ ] Does it say Add exercise everywhere it said Let's go?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-385.1 has passed.
+**Skill tasks**
+- [ ] GYM-385.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-385.2 Function review: go through each function review line and record the result.
+
+## GYM-386 Pick exercises: unchecking what you just picked takes you back to your workout, nothing added
+**Issue:** #1120
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "Ticket canceling should just be me unchecking an excerise at that point you should be a able to return to the current workout without addinf anything"
+- How to build it: `picksBefore` in the session remembers what was picked before the first change during a workout, and `newPicks` (src/pick/new-picks.ts) tells the new ones apart. With none new, the button says "Back to workout" (our words) and goes there with no question. The question has no Cancel button on this page; Escape still closes it.
+- The "add these or start a new one" question itself stays (Ryan, 2026-12-08 and 2026-12-21).
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: pick, uncheck, go back; with the question open and closed. `scripts/check-straight-to-workout.py` and `src/pick/new-picks.test.ts`.
+- Edge cases: unchecking one of the workout's own exercises; the app closed in the middle of picking (the picks then count as the workout's own).
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The workout's exercises, finished sets and open exercise are the same after unchecking.
+**Acceptance**
+- [ ] After unchecking, am I back in my workout with nothing added?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-386.1 has passed.
+**Skill tasks**
+- [ ] GYM-386.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-386.2 Function review: go through each function review line and record the result.
+
+## GYM-387 Bug: adding an exercise to a workout opens the exercise you left off on, not the new one
+**Issue:** #1121
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "When I add an new excerise it should bring me to that workout it currently me brought me to they place I left off last"
+- How to build it: `addToWorkout` (src/pick/your-workout/actions.ts) is given what was added and opens the first of them. Give me a workout uses the same function.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: add one, add several, add nothing. `scripts/check-straight-to-workout.py`.
+- Edge cases: adding through Give me a workout.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- The Workout page opens on the new exercise, and on the one left off with nothing added.
+**Acceptance**
+- [ ] Does the exercise I just added open?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-387.1 has passed.
+**Skill tasks**
+- [ ] GYM-387.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-387.2 Function review: go through each function review line and record the result.
+
+## GYM-389 Pick exercises: open an exercise in more detail, then return to the same search
+**Issue:** #1123
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 4 Pick exercises and 5 Workout
+**Build**
+- Asked for by Ryan on 2026-12-26 (chat): "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise"
+- Built on 2026-12-26 after Ryan's go (tapped "Build it with videos too"). `src/pick/exercise-details.tsx`, a sheet over the list (`src/shell/over-sheet.tsx`), so the list stays as it was. Details replaces the row's "How to do it".
+- Before: "How to do it" opened the Workout page to look at the exercise (3D model, Why it works, Your stats). Coming back, the typed search and the place in the list are lost. On an exercise already in the workout it switches the workout to that exercise.
+- New: a button on each row for the details, and closing it keeps the typed words, filters, picks and place in the list.
+- Still missing content: the how-to steps are the same three sample steps for every exercise (`sampleSteps`, src/workout/stand-in.ts); studies and articles cover only a few exercises; only 14 exercises have videos, and nobody has watched them yet (GYM-40, GYM-56). Watch it done stays hidden on the Workout page (GYM-332).
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: open and close from the list and from a search; pick from the details; my stats with and without history.
+- Edge cases: an exercise with no model, no studies, no history; one already in the workout.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- Closing returns to exactly the same list.
+**Acceptance**
+- [ ] Can I look at an exercise and come back to my search as I left it?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-389.1 has passed.
+**Skill tasks**
+- [ ] GYM-389.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-389.2 Function review: go through each function review line and record the result.

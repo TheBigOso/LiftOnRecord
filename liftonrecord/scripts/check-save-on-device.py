@@ -251,12 +251,16 @@ async def run(size, reps, shots):
     w, h = SIZES[size]
     async with async_playwright() as p:
         b = await p.chromium.launch(channel='chrome', args=['--no-sandbox'])
-        ctx = await b.new_context(viewport={'width': w, 'height': h})
-        pg = await ctx.new_page()
         errs = []
-        pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-        pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
+        ctx = None
         for rep in range(reps):
+            # Each repeat is a new device: the one before ends with a workout going, and the app would ask about it (GYM-327).
+            if ctx:
+                await ctx.close()
+            ctx = await b.new_context(viewport={'width': w, 'height': h})
+            pg = await ctx.new_page()
+            pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+            pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:200]))
             # ---- 1 a finished workout, and its day in the Home calendar, survive closing the app -------------
             ids = await pick_and_start(pg, 2)
             await log_set(pg, '135', '8')

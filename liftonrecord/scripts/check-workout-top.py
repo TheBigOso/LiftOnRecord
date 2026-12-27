@@ -62,8 +62,15 @@ async def run(size, reps, shots):
                 return got
 
             async def sets_y(): return (await pg.locator(T('sets-card')).bounding_box())['y'] + 24
-            left = lambda y, mid=None: drag(w * .8, y, w * .3, y + 6, mid)
-            right = lambda y, mid=None: drag(w * .3, y, w * .8, y + 6, mid)
+            async def ends():
+                """Where a swipe starts and stops: across the sets, because on a wide screen the 3D figure is beside them."""
+                if size in ('phone', 'narrow'): return w * .3, w * .8
+                card = await pg.locator(T('sets-card')).bounding_box()
+                return card['x'] + card['width'] * .1, card['x'] + card['width'] * .9
+            async def left(y, mid=None):
+                a, z = await ends(); return await drag(z, y, a, y + 6, mid)
+            async def right(y, mid=None):
+                a, z = await ends(); return await drag(a, y, z, y + 6, mid)
 
             await pg.goto(f'{BASE}/workout?exercises={",".join(IDS)}&selected=Chest,Back&noAds=1', wait_until='networkidle')
             await pg.wait_for_timeout(700)
@@ -89,7 +96,7 @@ async def run(size, reps, shots):
             ok(0 < tug <= 36, f'{size} the tug at the first exercise is {tug}')
             ok(await count() == 'Exercise 1 of 3' and abs(await shift()) < 1, f'{size} swiping back from the first went to {await count()}')
             follow = await left(y, shift)
-            ok(follow < -w * .4, f'{size} the page does not follow the finger: {follow}')
+            a, z = await ends(); ok(follow < -(z - a) * .8, f'{size} the page does not follow the finger: {follow}')
             ok(await count() == 'Exercise 2 of 3' and abs(await shift()) < 1, f'{size} right to left went to {await count()}, page at {await shift()}')
             await left(await sets_y()); ok(await count() == 'Exercise 3 of 3', f'{size} a second swipe went to {await count()}')
             tug = await left(await sets_y(), shift)
@@ -108,7 +115,8 @@ async def run(size, reps, shots):
             ok((await pg.inner_text(T('set-numbers-1'))).startswith('185 lb'), f'{size} the typed weight became {await pg.inner_text(T("set-numbers-1"))}')
             # The mouse, on a computer
             y = await sets_y()
-            await pg.mouse.move(w * .8, y); await pg.mouse.down(); await pg.mouse.move(w * .3, y, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(700)
+            a, z = await ends()
+            await pg.mouse.move(z, y); await pg.mouse.down(); await pg.mouse.move(a, y, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(700)
             ok(await count() == 'Exercise 2 of 3', f'{size} a mouse drag went to {await count()}')
             await pg.click(T('strip-previous')); await pg.wait_for_timeout(300)
             # The 3D figure keeps its own drag
@@ -167,6 +175,10 @@ async def run(size, reps, shots):
 
             # Your stats on an exercise with no history (GYM-358)
             await pg.click(T('strip-previous')); await pg.wait_for_timeout(300)
+            week = await pg.locator('[data-testid="screen-5"] [data-testid="stats-chart-label"]').all_inner_texts()
+            ok(len(week) == 7 and week[6] == 'Today' and not any('reps' in d for d in week), f'{size} 7 days with nothing logged shows {week}')
+            ok(not await shown(T('stats-chart-empty')), f'{size} 7 days with nothing logged shows words, not a blank')
+            await pg.locator(T('your-stats')).scroll_into_view_if_needed(); await shot('3-stats-empty-week')
             for i in (1, 2):
                 await pg.fill(T(f'set-weight-{i}'), str(20 + 5 * i)); await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
             labels = lambda: pg.locator('[data-testid="screen-5"] [data-testid="stats-chart-label"]').all_inner_texts()
@@ -182,6 +194,14 @@ async def run(size, reps, shots):
                 ok(not await shown(T('sets-finish')), f'{size} Finish: see your stats shows before set {i} is done')
                 await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
             ok(await shown(T('sets-finish')), f'{size} no Finish: see your stats with every set done')
+            # It finishes the workout, and Undo on Stats reopens it with its sets (moved here from check-workout.py)
+            await pg.click(T('sets-finish')); await pg.wait_for_timeout(900)
+            ok(pg.url.split('?')[0].endswith('/stats'), f'{size} Finish: see your stats went to {pg.url}')
+            await pg.locator('[data-testid="stats-undo"]').locator('visible=true').first.click(); await pg.wait_for_timeout(900)
+            ok(await shown(T('finish-workout')), f'{size} Undo did not reopen the workout, at {pg.url}')
+            # With sets left it opens at the first exercise that has some; the last exercise still has every set done
+            while await count() != 'Exercise 3 of 3': await pg.click(T('strip-next')); await pg.wait_for_timeout(400)
+            ok(await shown(T('sets-finish')), f'{size} the sets of the last exercise were lost by Finish and Undo')
             # An exercise with history: one bar for every time it was done, more of them on a longer range
             await pg.click(T('strip-next')); await pg.wait_for_timeout(300)
             many = []
@@ -195,6 +215,15 @@ async def run(size, reps, shots):
             ok(pg.url.split('?')[0].endswith('/pick-exercises'), f'{size} Add more exercises went to {pg.url}')
             ok('3' in await pg.locator('[data-testid="picked-count"]').locator('visible=true').first.inner_text(), f'{size} the picks are not kept')
             await shot('5-add-more')
+            # Closed and opened in the middle of a workout, the button still leads to exercises, not to an empty list (GYM-350)
+            await pg.goto(f'{BASE}/workout?save=on&noAds=1&selected=Chest&workout=1&exercises=barbell-bench-press', wait_until='networkidle')
+            await pg.fill(T('set-weight-1'), '95'); await pg.wait_for_timeout(700)
+            await pg.goto(f'{BASE}/workout?save=on&noAds=1', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await count() == 'Exercise 1 of 1', f'{size} the workout is not there after reopening: {await count()}')
+            await back.click(); await pg.wait_for_timeout(700)
+            listed = await pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').locator('visible=true').count()
+            ok(listed > 1, f'{size} Add more exercises lists {listed} exercises after reopening')
+            await shot('6-add-more-reopened')
             ok(await pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'{size} sideways scroll')
             ok(not errs, f'{size} page errors {errs[:3]}')
             await ctx.close()

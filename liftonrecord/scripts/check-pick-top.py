@@ -1,7 +1,7 @@
 """Checks the top of the exercise step of Pick exercises and that nothing starts selected (GYM-341), in a real browser.
 
   1 One row: today's muscles on the left, Change in the middle, Muscles (double arrow) on the right, and no step line.
-  2 Search and filters starts closed; opening shows the filters, closing keeps them on, says how many, and shows results.
+  2 The search bar is in sight and the filters start closed; opening shows the filters, closing keeps them on, says how many, and shows results.
   3 Picked only, Starred only and Search all sit on one line.
   4 Finishing or stopping a workout leaves nothing picked for the next one; Back to the workout brings the picks back.
   5 REAL=http://... (an export WITHOUT EXPO_PUBLIC_TEST_BUILD): no star and no pick at first, on
@@ -49,7 +49,7 @@ async def one(pg, size):
     await shot(pg, 'top-open', size)
     await pg.fill(T('find-exercise'), 'hammer curl'); await pg.click(T('starred-only')); await pg.click(T('starred-only'))
     await pg.click(T('filters-toggle')); await pg.wait_for_timeout(200)
-    ok(await pg.locator(T('filters-area')).count() == 0 and '1 on' in await pg.inner_text(T('filters-toggle')), f'{size} closing does not say 1 on')
+    ok(await pg.locator(T('filters-area')).count() == 0 and await pg.input_value(T('find-exercise')) == 'hammer curl', f'{size} closing lost the search words')
     ok('Hammer Curl' in await pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').first.inner_text(), f'{size} closing lost the search')
     await pg.click(T('today-bar-back')); await pg.wait_for_timeout(300)
     ok(await pg.locator(T('muscle-groups')).count() == 1, f'{size} Muscles did not go back')

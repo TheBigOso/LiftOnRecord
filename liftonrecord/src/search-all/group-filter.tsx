@@ -63,6 +63,7 @@ export function GroupFilter({
   groups = muscleGroups,
   testID = 'sa-group',
   inRow = false,
+  noneIsAll = false,
 }: {
   checked: string[];
   today: string[];
@@ -72,11 +73,14 @@ export function GroupFilter({
   testID?: string;
   /** Beside another filter: shares the line while closed and takes the whole line while open, so the names fit. */
   inRow?: boolean;
+  /** Nothing checked lists every muscle group (GYM-372): All muscle groups shows as checked, and ticking it unchecks the rest. */
+  noneIsAll?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const all = groups.every((group) => checked.includes(group));
+  const none = noneIsAll && checked.length === 0;
+  const all = none || groups.every((group) => checked.includes(group));
   const ordered = [...groups.filter((group) => today.includes(group)), ...groups.filter((group) => !today.includes(group))];
-  const text = groupsText(checked, groups);
+  const text = none ? 'All muscle groups' : groupsText(checked, groups);
   const toggle = (group: string) => onChange(checked.includes(group) ? checked.filter((item) => item !== group) : [...checked, group]);
   return (
     <View style={[styles.wrap, inRow && styles.inRow, inRow && open && styles.inRowOpen]}>
@@ -96,7 +100,7 @@ export function GroupFilter({
       </Pressable>
       {open ? (
         <View style={styles.panel} testID={`${testID}s-options`}>
-          <Check label="All muscle groups" checked={all} testID={`${testID}-all`} onToggle={() => onChange(all ? [] : [...groups])} />
+          <Check label="All muscle groups" checked={all} testID={`${testID}-all`} onToggle={() => onChange(all || noneIsAll ? [] : [...groups])} />
           {ordered.map((group) => (
             <Check
               key={group}
