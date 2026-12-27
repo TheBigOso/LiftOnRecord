@@ -12,4 +12,8 @@ Ryan, 2026-12-27, trying Pixel build 1.4: "On the 3D model I can't pitch up and 
 
 **Checked, phone size, one run each, in a browser:** the angle maths (21 unit tests), and with a finger: tilt down, tilt up, both in one drag, the top limit, tilting while it plays, tap to play, and the page scrolling from beside the model. `check-top50.py` passes for bench press, push-up and deadlift. Its nine Home tile picture checks fail; this change does not touch Home, and they were not run without it.
 
-**Not checked:** tablet, desktop, the 10 runs, independent validation, a real phone, the new red-muscle models. Mockups not updated yet.
+**On a simulated Android phone:** the first version let a quick flick scroll the page, so phones now use a native gesture (react-native-gesture-handler, already in the app; its root view is in `app/_layout.tsx`). After that, 36 of 36 up and down drags tilted the model with the page still, from quick flicks to slow drags. Turning and tilting in one drag, Front, and scrolling from under the model worked in both walks. Tap to play passed in one walk. In the other, and in the December 26 walk, the script could not read the result, most likely because it can't read the screen while the model plays. The rest of the December 26 walk passes (22 of 23), swiping between exercises included.
+
+**For whoever merges:** a player inside a `Modal` (the Details sheet of PR 1091) needs its own `GestureHandlerRootView` there, or it can't be dragged on Android.
+
+**Not checked:** tablet, desktop, the 10 runs, independent validation, a real phone, iPhone, the new red-muscle models (their camera distance ignores the tilt, so look for cropping from above). Mockups not updated yet.

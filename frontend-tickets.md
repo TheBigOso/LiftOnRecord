@@ -6222,6 +6222,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - Limits: from 20 degrees below to 85 degrees above, so the model never flips over. The camera distance is refitted so the athlete stays in the box.
 - Tapping Front, Side or Back puts the tilt back to that view's own angle, the same as it does for turning. The line under the model says the tilt too, for screen readers.
 - **Claude's choice, not Ryan's words:** a finger on the model always moves the model, so an up or down drag tilts it at once. The page scrolls from anywhere beside the model. Ryan can ask for a different gesture once he has tried it. The other two: tilt only after a sideways start, or with two fingers.
+- On phones a native gesture takes the drag, because Android's own scrolling wins a quick flick otherwise.
 - Files: `liftonrecord/src/workout/model-player.tsx`, `turn.ts`, `model-box.tsx`. The camera height is `frame.views[key].pitch`, which nothing changes after loading. Build on the December 26 Workout page branch, which changes the same file (GYM-379, tap to play).
 - Parts that turn see-through when they hide the athlete are worked out per view at its own height angle, so check walls, racks and machines when tilted.
 **Testing**
