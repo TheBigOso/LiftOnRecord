@@ -344,7 +344,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 3, max: 15 } },
   },
   {
-    id: 'elevanted-pike-push-up-from-deficit-with-parallettes', name: 'Elevanted Pike Push-up from deficit with parallettes', url: '',
+    id: 'elevanted-pike-push-up-from-deficit-with-parallettes', name: 'Elevated Pike Push-up from deficit with parallettes', url: '',
     aliases: ['Elevated pike push-up from deficit with parallettes', 'Feet-elevated deficit pike push-up', 'Parallette pike push-up, feet on a box'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Triceps', 'Upper trapezius', 'Serratus anterior', 'Upper chest'], equipment: ['Body weight', 'Parallettes', 'Box'],
     difficulty: 'Advanced', mechanics: 'Compound (vertical push, elbow extension)', plane: 'Sagittal',

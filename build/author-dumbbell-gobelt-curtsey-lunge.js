@@ -1,4 +1,4 @@
-// Dumbbell Gobelt Curtsey Lunge:
+// Dumbbell Goblet Curtsey Lunge:
 // a goblet curtsy lunge. Stand tall holding one dumbbell upright against the chest (both hands
 // cupping the top plate, elbows down; b3-legs gobletArms); step the right foot back and across, landing on its ball behind and past the left heel, hips square
 // to the front; bend both knees until the front (left) knee is about 90 degrees, then drive through the left heel and step
@@ -57,7 +57,7 @@ set('Trunk inclination', 'setup', `≈${Math.round(F.trunkLean(Ws))}°`); set('T
 set('Dumbbell', 'setup', 'Upright at the sternum, hands cupping the top plate'); set('Dumbbell', 'peak', `Stays at the chest (≥${rep.clear.d} cm from the body on the rig shapes)`);
 set('Tempo', 'setup', 'Stand 0.8 s'); set('Tempo', 'peak', 'Step back 0.8 s, 1.0 s down, 0.3 s pause, 0.75 s up, step in 0.8 s');
 const lim = G.limits(ex);
-console.log(`Dumbbell Gobelt Curtsey Lunge: limits ${JSON.stringify(lim)} wrote ${L.write(ex)}\n  ${JSON.stringify(fr)}\n  clear ${JSON.stringify(rep.clear)} dbFloor ${rep.dbFloor} jump ${JSON.stringify(rep.jump)} hipR ${JSON.stringify(poses.bottom.ch.hip_r)}`);
+console.log(`Dumbbell Goblet Curtsey Lunge: limits ${JSON.stringify(lim)} wrote ${L.write(ex)}\n  ${JSON.stringify(fr)}\n  clear ${JSON.stringify(rep.clear)} dbFloor ${rep.dbFloor} jump ${JSON.stringify(rep.jump)} hipR ${JSON.stringify(poses.bottom.ch.hip_r)}`);
 K.gate('dumbbell-gobelt-curtsey-lunge', rep, { maxJump: 6 });
 if (Object.keys(lim).length) { console.error('FAIL: joint limits'); process.exitCode = 1; }
 G.gateMeasure('dumbbell-gobelt-curtsey-lunge', ex, fr.kneeL[1]);

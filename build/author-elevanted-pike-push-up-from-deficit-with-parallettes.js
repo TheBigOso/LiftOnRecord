@@ -1,4 +1,4 @@
-// Elevanted Pike Push-up from deficit with parallettes:
+// Elevated Pike Push-up from deficit with parallettes:
 // the feet on a box (balls of the feet on its top edge, heels up), the hands
 // on two low parallettes a little wider than the shoulders (palms on the bars, planted), hips piked high with straight
 // legs. The elbows bend back toward the feet and the head lowers between the parallettes until it is below hand level

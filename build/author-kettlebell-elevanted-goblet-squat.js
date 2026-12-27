@@ -1,4 +1,4 @@
-// Kettlebell Elevanted Goblet Squat:
+// Kettlebell Elevated Goblet Squat:
 // heel-elevated goblet squat. Both heels on a low board (balls of the
 // feet on the floor), feet a little narrower than shoulder width, toes out; one kettlebell held by the horns against the
 // chest, elbows down. The raised heels let the knees travel forward so the squat sinks deep with an upright trunk: 2 s down
@@ -7,7 +7,7 @@
 const B = require('./families/b8-39');
 const { D, T } = B;
 const meta = D.mkMeta('dumbbell-elevated-heel-goblet-squat', {
-  id: 'kettlebell-elevanted-goblet-squat', name: 'Kettlebell Elevanted Goblet Squat', url: '',
+  id: 'kettlebell-elevanted-goblet-squat', name: 'Kettlebell Elevated Goblet Squat', url: '',
   aliases: ['Kettlebell heel-elevated goblet squat', 'Kettlebell elevated goblet squat', 'Heels-raised kettlebell goblet squat'],
   exercise: { equipment: ['Kettlebell', 'Heel wedge or low board'] },
   labels: ['Stand tall, kettlebell at the chest', 'Lower', 'Bottom: thighs below parallel', 'Drive up', 'Stand, reset'],

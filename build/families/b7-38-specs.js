@@ -321,7 +321,7 @@ module.exports = [
     checks: { plantedContacts: ['leg_r', 'leg_l'] },
   },
   {
-    id: 'siting-floor-leg-raise', name: 'Siting Floor Leg Raise', url: GV(20910, 'siting-floor-leg-raise'),
+    id: 'siting-floor-leg-raise', name: 'Sitting Floor Leg Raise', url: GV(20910, 'siting-floor-leg-raise'),
     aliases: ['Sitting floor leg raise', 'Seated straight-leg raise', 'Seated leg lift (hands behind)'],
     bodyPart: 'Waist (lower abdominals, hip flexors)', secondary: ['Quadriceps (holding the knees straight)'], difficulty: 'Intermediate',
     mechanics: 'Seated straight-leg raise (hip flexion)', plane: 'Sagittal', laterality: 'Bilateral',

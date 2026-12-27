@@ -458,7 +458,7 @@ const SPECS = [
     checks: { plantedContacts: ['leg_r', 'leg_l'], measure: { name: 'kneeFlexion', min: 0, max: 20 } },
   },
   {
-    id: 'resistance-band-standing-90-degrees-shoulder-extrernal-rotation', name: 'Resistance Band Standing 90 degrees Shoulder Extrernal Rotation', url: '', uni: true,
+    id: 'resistance-band-standing-90-degrees-shoulder-extrernal-rotation', name: 'Resistance Band Standing 90 degrees Shoulder External Rotation', url: '', uni: true,
     aliases: ['Band 90/90 external rotation', 'Standing band external rotation at 90 degrees abduction', 'Band throwers external rotation'],
     bodyPart: 'Back', secondary: ['Rotator cuff', 'Rear shoulder'], equipment: ['Resistance band', 'Rack (band anchor)'],
     mechanics: 'Isolation (shoulder)', plane: 'Sagittal', difficulty: 'Intermediate',

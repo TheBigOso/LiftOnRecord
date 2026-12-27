@@ -361,7 +361,7 @@ const SPECS = [
     checks: { plantedContacts: ['arm_r', 'leg_r'] },
   },
   {
-    id: 'elevanted-knee-tuck-v-tuck', name: 'Elevanted Knee Tuck V Tuck', url: GV(17788, 'elevanted-knee-tuck-v-tuck'),
+    id: 'elevanted-knee-tuck-v-tuck', name: 'Elevated Knee Tuck V Tuck', url: GV(17788, 'elevanted-knee-tuck-v-tuck'),
     aliases: ['Elevated knee tuck V tuck', 'Bench seated knee tuck to V', 'Seated bench V tuck'],
     bodyPart: 'Waist (rectus abdominis, hip flexors)', secondary: ['Hips (hip flexors)'], equipment: ['Body weight', 'Flat bench or box'], difficulty: 'Intermediate',
     mechanics: 'Compound (hip and knee flexion with a lean-back hold)', plane: 'Sagittal', laterality: 'Bilateral, symmetric',

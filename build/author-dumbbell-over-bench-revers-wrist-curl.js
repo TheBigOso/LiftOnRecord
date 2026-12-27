@@ -1,4 +1,4 @@
-// Dumbbell Over Bench Revers Wrist Curl:
+// Dumbbell Over Bench Reverse Wrist Curl:
 // kneeling on both knees (toes tucked, planted leg contacts) facing the side of a flat bench set crosswise, trunk
 // leaning forward from the hips, both forearms lying across the pad with the palms down (overhand), a light dumbbell in each
 // hand, wrists just past the far edge. The forearms stay still; only the wrists move: from flexion (hands hanging down past
@@ -6,7 +6,7 @@
 const F = require('./families/b6-05');
 const { derive, GV } = require('./families/b8-18');
 const meta = derive('dumbbell-over-bench-wrist-curl', {
-  id: 'dumbbell-over-bench-revers-wrist-curl', name: 'Dumbbell Over Bench Revers Wrist Curl', url: GV(11588, 'dumbbell-over-bench-revers-wrist-curl'),
+  id: 'dumbbell-over-bench-revers-wrist-curl', name: 'Dumbbell Over Bench Reverse Wrist Curl', url: GV(11588, 'dumbbell-over-bench-revers-wrist-curl'),
   aliases: ['Dumbbell over-bench reverse wrist curl', 'Kneeling palms-down wrist curl over a bench', 'Over-bench dumbbell wrist extension'],
   ex: { muscles: { target: ['forearm_extensors_r', 'forearm_extensors_l'], synergist: [], stabilizer: ['forearm_flexors_r', 'forearm_flexors_l', 'biceps_r', 'biceps_l', 'core'] } },
   cues: {
@@ -28,5 +28,5 @@ F.wristCurl(meta, {
   base: 'kneel', baseOpt: { lean: +(process.env.LEAN ?? 44.5), uaFwd: 12, palm: 'down', over: +(process.env.OVER ?? 5.5), dz: +(process.env.DZ ?? -4) }, channel: 'flex',
   keys: [[0, LOW], [0.5, LOW], [1.0, mid(0.5)], [1.5, HIGH], [1.9, HIGH - 3], [2.75, mid(0.5)], [3.6, LOW], [4.0, LOW]],
   wristRow: 'Wrist extension/flexion', wristText: (lo, hi) => [F.degTxt.flex(hi), `${F.degTxt.flex(lo)} (arc ≈${Math.round(hi - lo)}°)`],
-  tempo: ['Bottom 0.5 s', '1 s up, 0.4 s hold, 1.7 s down, 0.4 s at the bottom'], label: 'Dumbbell Over Bench Revers Wrist Curl',
+  tempo: ['Bottom 0.5 s', '1 s up, 0.4 s hold, 1.7 s down, 0.4 s at the bottom'], label: 'Dumbbell Over Bench Reverse Wrist Curl',
 });

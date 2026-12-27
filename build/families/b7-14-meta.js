@@ -268,7 +268,7 @@ const SPECS = [
     checks: { measure: { name: 'kneeFlexion', min: 60, max: 120 } },
   },
   {
-    id: 'dumbbell-learning-front-raise', name: 'Dumbbell Learning Front Raise', url: '',
+    id: 'dumbbell-learning-front-raise', name: 'Dumbbell Leaning Front Raise', url: '',
     aliases: ['Dumbbell leaning front raise', 'Hinged front raise', 'Incline-trunk front raise'],
     bodyPart: 'Shoulders (anterior deltoid)', secondary: ['Lower trapezius and serratus', 'Upper chest'], equipment: ['Dumbbell'],
     mechanics: 'Isolation (shoulder flexion)', plane: 'Sagittal',

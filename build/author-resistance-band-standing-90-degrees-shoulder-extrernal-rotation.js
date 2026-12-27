@@ -1,4 +1,4 @@
-// Resistance Band Standing 90 degrees Shoulder Extrernal Rotation.
+// Resistance Band Standing 90 degrees Shoulder External Rotation.
 // 
 // Standing tall, feet hip width (planted leg contacts), facing a rack; the band is looped round the upright in line with
 // the right shoulder at about hand height, the right hand holding the other end. The right upper arm is out to the side

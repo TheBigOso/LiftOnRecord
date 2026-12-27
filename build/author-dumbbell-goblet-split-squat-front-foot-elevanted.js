@@ -1,4 +1,4 @@
-// Dumbbell Goblet Split Squat Front Foot Elevanted:
+// Dumbbell Goblet Split Squat Front Foot Elevated:
 // the whole right foot flat on a 15 cm step, the left foot back
 // on its ball on the floor, one dumbbell held upright against the chest (both hands cupping the top plate, elbows down;
 // b3-legs gobletArms). The pelvis drops until the back knee is just above the floor (below the level of the front foot),

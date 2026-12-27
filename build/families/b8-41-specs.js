@@ -210,7 +210,7 @@ add('barbell-palms-up-wrist-curl-over-a-bench', {
 });
 
 add('barbell-standing-twist', {
-  id: 'barbell-side-bent-version-2', name: 'Barbell Side Bent (version 2)', url: '',
+  id: 'barbell-side-bent-version-2', name: 'Barbell Side Bend (version 2)', url: '',
   aliases: ['Barbell side bend', 'Standing barbell side bend (bar on the back)', 'Back-rack barbell lateral bend'],
   bodyPart: 'Waist (obliques)', plane: 'Frontal', mechanics: 'Isolation (trunk lateral flexion)',
   muscles: { target: ['obliques*'], synergist: ['core', 'spinal_extensors*'], stabilizer: ['glute_med*', 'glute_max*', 'upper_traps*', 'rhomboids_midtrap*'] },
