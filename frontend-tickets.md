@@ -6125,7 +6125,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Build**
 - Asked for by Ryan on 2026-12-26 (chat): "Ticket When I click on a weight or number of reps sometimes it doesn't respond example I typed in 230 and I got 30 on display" (with a picture of the Weight box, its number selected and the keyboard up).
 - Typing in the Weight, Reps or Number of sets box replaces the old number, and every digit lands, also when it is typed fast or right after the tap.
-- Cause: React Native's selectTextOnFocus on Android selects the whole box once more at its next layout. When that comes after the first key, the second key replaces the first.
+- Likely cause, from React Native's source: selectTextOnFocus on Android selects the whole box once more at its next layout. When that comes after the first key, the second key replaces the first. Not seen on the emulator in the app before the fix. Also fixed: a number typed very fast could show in the box and not be saved in full, which was seen once.
 - `src/workout/sets-card.tsx`, `src/workout/select-number.ts`.
 **Testing**
 - On an Android emulator: type 230 into Weight many times, fast and slow, right after the tap and later. It reads 230 every time. The same for Reps.

@@ -14,7 +14,7 @@
 - **GYM-381** Shorter, quicker and slightly slanted swipes move to the next exercise.
 - **GYM-383** Add a set, under the last set.
 - **GYM-388** One tap on Set done finishes the set and opens the next one with the keyboard up in its weight.
-- **GYM-390** Every digit typed counts. On Android a box selected its number a second time after the first key.
+- **GYM-390** Every digit typed counts. On Android a box can select its number a second time after the first key; that is the likely cause, and it is off now.
 - **GYM-391** One tap on plus or minus works with the keyboard up, and closes it.
 - **GYM-384** The count of sets says "Number of sets" and has its own look.
 
@@ -34,9 +34,12 @@
 ## How it was tested
 - One run each at phone size in Chrome: set rows (new, `scripts/check-set-rows.py`), workout top, workout, finish, joining, slim, saving on the device, your workout, straight to workout, workout settings, core loop, accessibility, navigation, back and exercise order.
 - Unit tests for the swipe rules and for last time, set by set: `scripts/check-model-turn.py`.
-- Android emulator: still running when this was written.
+- Android 14 emulator, phone size, on the last version: every step of the walk right (23 of 23), and three typing walks right (126 of 126 numbers, typed at different speeds, and 12 of 12 taps on plus and minus with the keyboard up). Two of three walks on the version before that were also 23 of 23; the third stopped reading the screen while the 3D model was playing, so its second half says nothing.
+- Ten short, slanted swipes in each of four walks: 40 of 40. Before the fix, none of them worked.
 
 ## Not done
 - Tablet, desktop, the full 10 runs, the independent validation and Steve's review. They come before the merge.
 - The mockup's source (`design-source/mockup/gen/workout_now.py`) has the new page, but it has not been looked at in the canvas or published there yet.
-- iPhone has not been tried.
+- iPhone and a real Pixel have not been tried.
+- The lost digit itself (GYM-390) never happened on the emulator in the app before the fix, so only Ryan's phone can confirm it.
+- GYM-392 (5 lb up) was tried in the browser and with unit tests, not on the emulator.
