@@ -14,9 +14,10 @@
 
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { TypingScrollView } from '@/components/typing-scroll-view';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { Favorites } from '@/home/exercise-lists';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
@@ -80,6 +81,9 @@ const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
  * screen closes the sheet first (src/shell/sheet-leave.ts). `focusExercise`: Show for starts on that exercise when the
  * workout shown has it.
  */
+/** Save as a workout sits right under the name box, so it comes up with it (GYM-360). */
+const saveButtonRoom = 80;
+
 export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: boolean; focusExercise?: string } = {}) {
   const screenSize = useScreenSize();
   const size = inSheet ? 'phone' : screenSize;
@@ -433,7 +437,11 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
 
   return (
     <View style={styles.root} testID={`screen-${screens.stats.number}`}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide, showDone && (leaderboardOff ? styles.bodyWithDone : styles.bodyWithDoneStacked)]}>
+      <TypingScrollView
+        roomBelow={saveButtonRoom}
+        // On Android one tap on Save as a workout is enough while the keyboard is up (GYM-360).
+        keyboardShouldPersistTaps={Platform.OS === 'android' ? 'handled' : 'never'}
+        contentContainerStyle={[styles.body, wide && styles.bodyWide, showDone && (leaderboardOff ? styles.bodyWithDone : styles.bodyWithDoneStacked)]}>
         <View style={[styles.columns, size === 'desktop' && styles.columnsDesktop]}>
           <View style={[styles.main, size === 'desktop' && isPro && styles.mainDesktop]}>
             {inSheet ? null : (
@@ -466,7 +474,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             </View>
           ) : null}
         </View>
-      </ScrollView>
+      </TypingScrollView>
       {askDontSave && showDone && shown ? (
         <DontSaveSheet
           sets={shown.exercises.reduce((sum, exercise) => sum + exercise.sets.filter((set) => set.done).length, 0)}
