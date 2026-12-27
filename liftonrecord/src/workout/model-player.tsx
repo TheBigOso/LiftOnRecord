@@ -25,6 +25,7 @@ import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, AppState, Keyboard, Platform, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
@@ -37,7 +38,7 @@ import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
 import { tapInside } from './tap-away';
-import { cameraYaw, isDrag, nearestView, tiltAfterDrag, turnAfterDrag, viewKey } from './turn';
+import { cameraYaw, DRAG_START, isDrag, nearestView, tiltAfterDrag, turnAfterDrag, viewKey } from './turn';
 import { hasOwnDrag } from './use-exercise-swipe';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
@@ -269,6 +270,26 @@ function Scene({
   );
 }
 
+type DragAreaProps = { onDrag: (dx: number, dy: number) => void; onEnd: () => void; children: React.ReactElement };
+
+/**
+ * Phones: the drag on the model (GYM-398). A native gesture and not the responder system, because Android's own scrolling
+ * takes a quick up or down flick before JavaScript hears of it. Works under a GestureHandlerRootView only: the one in
+ * app/_layout.tsx, and one inside every Modal that shows the player.
+ */
+function PhoneDrag({ onDrag, onEnd, children }: DragAreaProps) {
+  const pan = usePanGesture({
+    minDistance: DRAG_START,
+    runOnJS: true,
+    disableReanimated: true,
+    onUpdate: (event) => onDrag(event.translationX, event.translationY),
+    onFinalize: onEnd,
+  });
+  return <GestureDetector gesture={pan}>{children}</GestureDetector>;
+}
+/** On the web the pointer listeners in ModelPlayer do it. */
+const DragArea = Platform.OS === 'web' ? ({ children }: DragAreaProps) => children : PhoneDrag;
+
 export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn, onTap }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
@@ -303,18 +324,16 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
   });
   /** A finger or the mouse went down at (x, y): remember it; nothing turns until it moves. */
   const dragDown = (x: number, y: number) => Object.assign(drag.current, { x, y, turning: false });
-  /** Starts turning once the move is more than a tap. */
-  const dragWants = (x: number, y: number) => isDrag(x - drag.current.x, y - drag.current.y);
-  const dragMove = (x: number, y: number) => {
+  /** The finger or mouse is now (dx, dy) from where the drag started. */
+  const dragBy = (dx: number, dy: number) => {
     const now = drag.current;
     if (!now.turning) {
-      if (!dragWants(x, y)) return;
       now.turning = true;
       now.start = { turn: now.turn, tilt: now.tilt };
     }
     now.now = {
-      turn: turnAfterDrag(now.start.turn, x - now.x, now.width),
-      tilt: tiltAfterDrag(now.start.tilt, y - now.y, now.width, now.viewPitch),
+      turn: turnAfterDrag(now.start.turn, dx, now.width),
+      tilt: tiltAfterDrag(now.start.tilt, dy, now.width, now.viewPitch),
     };
     setDragged(now.now);
   };
@@ -330,9 +349,9 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     const now = drag.current;
     if (!now.turning && Math.hypot(x - now.x, y - now.y) < 8) onTap?.();
   };
-  const dragRef = useRef({ dragDown, dragMove, dragEnd, dragTap });
+  const dragRef = useRef({ dragDown, dragBy, dragEnd, dragTap });
   useEffect(() => {
-    dragRef.current = { dragDown, dragMove, dragEnd, dragTap };
+    dragRef.current = { dragDown, dragBy, dragEnd, dragTap };
   });
 
   // On the web the responder system does not see a mouse or pen drag reliably (see shell/menu-overlay.tsx), so pointer
@@ -351,8 +370,11 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
       handlers().dragDown(down.clientX, down.clientY);
       const onMove = (move: PointerEvent) => {
         if (move.pointerId !== down.pointerId) return;
-        handlers().dragMove(move.clientX, move.clientY);
-        if (drag.current.turning) move.preventDefault();
+        const [dx, dy] = [move.clientX - down.clientX, move.clientY - down.clientY];
+        // Nothing turns until the move is more than a tap.
+        if (!drag.current.turning && !isDrag(dx, dy)) return;
+        handlers().dragBy(dx, dy);
+        move.preventDefault();
       };
       const onUp = (up: PointerEvent) => {
         if (up.pointerId !== down.pointerId) return;
@@ -369,9 +391,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     node.addEventListener('pointerdown', onDown);
     return () => node.removeEventListener('pointerdown', onDown);
   }, [hasDragArea]);
-  // On phones the responder system does it. The finger is taken as soon as it lands: Android's own scrolling would win an
-  // up-and-down move that is only claimed once it moves (GYM-398). A tap still counts, in onTouchEnd.
-  const phoneDrag =
+  // On phones a pan gesture does it (PhoneDrag). Here are the taps and what the rest of the page needs to know.
+  const phoneTouches =
     Platform.OS === 'web'
       ? {}
       : {
@@ -383,17 +404,10 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
             dragTap(event.nativeEvent.pageX, event.nativeEvent.pageY);
             tapInside.onTouchEnd?.();
           },
+          // Taken here, so the swipe between exercises never takes a drag that started on the model. The page closes the
+          // keyboard for a touch nobody takes, so that is done here for this one.
           onStartShouldSetResponder: () => true,
-          // Returning true keeps a scroll view from taking the touch (Android). The page closes the keyboard for a touch
-          // nobody takes, so that is done here for this one.
-          onResponderGrant: () => {
-            Keyboard.dismiss();
-            return true;
-          },
-          onResponderMove: (event: GestureResponderEvent) => dragMove(event.nativeEvent.pageX, event.nativeEvent.pageY),
-          onResponderRelease: dragEnd,
-          onResponderTerminate: dragEnd,
-          // The swipe between exercises never takes a drag that started on the model.
+          onResponderGrant: () => Keyboard.dismiss(),
           onResponderTerminationRequest: () => false,
         };
 
@@ -498,17 +512,19 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
                   <Scene loaded={loaded} frame={frame} model={model} turn={turn} tilt={tilt} seek={seek} onTime={send} />
                 </Canvas>
               </DrawingError>
-              <View
-                ref={dragArea}
-                style={styles.drag}
-                testID="model-drag"
-                accessibilityHint={`${onTap ? 'Tap to play or pause. ' : ''}Drag left or right to turn the model all the way around, up or down to tilt it`}
-                onLayout={(event) => {
-                  drag.current.width = event.nativeEvent.layout.width;
-                }}
-                {...({ dataSet: { turn: String(Math.round(turn)), tilt: String(Math.round(tilt)) } } as object)}
-                {...phoneDrag}
-              />
+              <DragArea onDrag={dragBy} onEnd={dragEnd}>
+                <View
+                  ref={dragArea}
+                  style={styles.drag}
+                  testID="model-drag"
+                  accessibilityHint={`${onTap ? 'Tap to play or pause. ' : ''}Drag left or right to turn the model all the way around, up or down to tilt it`}
+                  onLayout={(event) => {
+                    drag.current.width = event.nativeEvent.layout.width;
+                  }}
+                  {...({ dataSet: { turn: String(Math.round(turn)), tilt: String(Math.round(tilt)) } } as object)}
+                  {...phoneTouches}
+                />
+              </DragArea>
             </View>
           ) : (
             <View style={styles.cover} testID="model-loading">
