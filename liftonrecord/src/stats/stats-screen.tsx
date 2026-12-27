@@ -48,7 +48,7 @@ import {
   SetsTable,
   Tiles,
 } from './cards';
-import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
+import { nothingLogged, recordsIn, savedWhere, undoBarText, unloggedSets } from './finish';
 import { shareFinished } from './share';
 import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
@@ -105,6 +105,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const save = () => shown && saveAsWorkout(shown, units);
   // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
   const logged = !(fromFinish && !!shown && nothingLogged(shown));
+  // Only while workouts stay on the phone: a build with the server on saves them online (GYM-397).
+  const kept = fromFinish && logged ? savedWhere(Platform.OS === 'web', process.env.EXPO_PUBLIC_USE_SERVER === '1') : null;
   const [shareMessage, setShareMessage] = useState('');
   const [askDontSave, setAskDontSave] = useState(false);
   const shareNow = () => {
@@ -447,6 +449,12 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
                 <Button label="Back to the workout" variant="secondary" testID="stats-undo" onPress={back} style={styles.undoButton} />
               </View>
             ) : null}
+            {kept ? (
+              <View style={styles.kept} testID="stats-saved-where" accessible>
+                <Text style={type.bodyBold}>{kept.title}</Text>
+                <Text style={type.small}>{kept.detail}</Text>
+              </View>
+            ) : null}
             {body}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
             {fromFinish && areaHidden('finishNotTrained') ? null : <NotTrainedCard />}
@@ -519,6 +527,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   showForWide: { maxWidth: 360 },
+  kept: { gap: spacing.xs, padding: spacing.md, paddingLeft: spacing.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   undoBar: {
     flexDirection: 'row',
     flexWrap: 'wrap',

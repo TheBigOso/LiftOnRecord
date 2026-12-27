@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
+import { nothingLogged, recordsIn, savedWhere, undoBarText, unloggedSets } from './finish';
 
 const set = (weight: number, reps: number, done = true) => ({ weight, reps, done });
 
@@ -94,4 +94,12 @@ test('the bar after Finish counts the unfinished sets, one set in the singular (
   assert.equal(undoBarText(-1), 'Workout finished.');
   assert.equal(undoBarText(1), '1 set unfinished');
   assert.equal(undoBarText(3), '3 sets unfinished');
+});
+
+test('savedWhere says the phone, not the cloud, and nothing once workouts are saved online (GYM-397)', () => {
+  assert.equal(savedWhere(false, false)?.title, 'Saved on this phone only');
+  assert.match(savedWhere(false, false)?.detail ?? '', /not in the cloud/);
+  assert.equal(savedWhere(true, false)?.title, 'Saved in this browser only');
+  assert.equal(savedWhere(false, true), null);
+  assert.equal(savedWhere(true, true), null);
 });
