@@ -39,6 +39,7 @@ export function ModelBox({
   group,
   model,
   onModel,
+  onTap,
   onChangeGroups,
 }: {
   slug?: string;
@@ -46,6 +47,8 @@ export function ModelBox({
   group?: string;
   model: ModelState;
   onModel: (change: Partial<ModelState>) => void;
+  /** A tap on the 3D model (GYM-379). Missing when it is switched off in Workout settings (GYM-380). */
+  onTap?: () => void;
   onChangeGroups?: () => void;
 }) {
   const real = slug ? modelFor(slug) : undefined;
@@ -74,6 +77,7 @@ export function ModelBox({
             model={model}
             onTime={(at) => onModel({ at })}
             onTurn={(turn) => onModel({ turn })}
+            onTap={onTap}
           />
         </Suspense>
       ) : later ? (

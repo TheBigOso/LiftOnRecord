@@ -13,6 +13,7 @@ Prints the number of checks and every failure.
 import os
 import asyncio, sys, json, re
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
@@ -42,6 +43,7 @@ async def absent(pg, tid, root=''): return (await el(pg, tid, root, 400)) is Non
 
 
 async def tap(pg, tid, root=''):
+    if 'finish-workout' in tid: await to_last_exercise(pg)
     e = await el(pg, tid, root)
     if not e: return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
@@ -145,6 +147,8 @@ async def run(size, reps, shots):
             before = await text(pg, 'stats-tile-sets', S) or ''
             await tap(pg, 'stats-reopen', S)
             ok(await on(pg, '/workout'), f'{size} Reopen workout went to {await path(pg)}')
+            # Finish is pressed on the last exercise, and that is the one it opens again (GYM-374)
+            while not (await text(pg, 'strip-count', W) or '').startswith('Exercise 1 '): await tap(pg, 'strip-previous', W)
             ok('900' in (await text(pg, 'set-numbers-1', W) or ''), f'{size} Reopen lost set 1: {await text(pg, "set-numbers-1", W)!r}')
             await tap(pg, 'set-2', W); await tap(pg, 'set-done-2', W)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
@@ -328,7 +332,7 @@ async def run(size, reps, shots):
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             await tap(pg, 'stats-back-to-workout', S)
-            ok(await on(pg, '/workout') and await shown(pg, 'finish-workout', W), f'{size} Back to the workout did not continue it')
+            ok(await on(pg, '/workout') and await workout_going(pg), f'{size} Back to the workout did not continue it')
 
             # 8 Free (test builds only, #936): the short summary with the name box, Done goes Home (GYM-314)
             await start(pg, '?selected=Chest&step=exercises&noAds=1&plan=free')

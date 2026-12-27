@@ -1,4 +1,4 @@
-"""The Workout page as it is in the app (GYM-349 to GYM-358, 2026-12-26), at phone, tablet and desktop.
+"""The Workout page as it is in the app (GYM-349 to GYM-358 and GYM-373 to GYM-384, 2026-12-26), at phone, tablet and desktop.
 
 The page before it, with the parts that are hidden for now (comments, videos, ads, picked for today), is player() in
 screens.py. It stays in the mockup on the page "Earlier design".
@@ -19,6 +19,7 @@ HEAD = "font-family: 'Barlow Condensed', sans-serif; font-weight: 600"
 CARD = 'background: #121212; border: 1px solid #2B2B2B; border-radius: 12px'
 PILL = 'box-sizing: border-box; min-height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #2B2B2B; background: #1C1C1C; color: #FFFFFF; font-size: 15px; font-weight: 600'
 STEP = f'width: 56px; height: 48px; flex: none; border-radius: 10px; border: 2px solid {O}; background: rgba(255,122,26,.12); color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0'
+ROUND = 'width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #FFFFFF; background: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0'
 LINK = f'display: flex; align-items: center; min-height: 44px; color: {O}; font-size: 15px; font-weight: 700; text-decoration: none'
 
 CSS = """body{margin:0;background:#000}
@@ -65,11 +66,12 @@ def sets(size):
     return f"""<section aria-label="Sets and reps" style="{CARD}; padding: 12px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><div>{h('Sets and reps')}<span style="color: #FFA35C; font-size: 15px; font-weight: 700">{{{{name}}}}</span></div>
 <button type="button" aria-label="Workout settings" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2B2B2B; background: #1C1C1C; color: {O}; padding: 0; display: flex; align-items: center; justify-content: center">{ic('gear', 20)}</button></div>
-<div style="display: flex; align-items: center; gap: 8px"><button type="button" onClick="{{{{fewer}}}}" aria-label="One set less" style="{STEP}">{ic('minus', 20, 3)}</button>
-<span style="width: 60px; height: 48px; flex: none; box-sizing: border-box; border-radius: 10px; border: 1px solid {O}; background: #000000; color: {O}; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">{{{{count}}}}</span>
-<button type="button" onClick="{{{{more}}}}" aria-label="One set more" style="{STEP}">{ic('plus', 20, 3)}</button>
-<div style="min-width: 0"><div style="color: {O}; font-size: 16px; font-weight: 600">sets</div><div style="color: #A6A6A6; font-size: 13px; line-height: 1.25">{{{{summary}}}}</div></div></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-radius: 10px; background: #000000"><div style="flex: 1; min-width: 0"><div style="color: {O}; font-size: 16px; font-weight: 600">Number of sets</div><div style="color: #A6A6A6; font-size: 13px; line-height: 1.25">{{{{summary}}}}</div></div>
+<button type="button" onClick="{{{{fewer}}}}" aria-label="One set less" style="{ROUND}">{ic('minus', 20, 3)}</button>
+<span style="width: 48px; height: 48px; flex: none; box-sizing: border-box; border-radius: 10px; border: 1px solid #2B2B2B; background: #121212; color: {O}; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700">{{{{count}}}}</span>
+<button type="button" onClick="{{{{more}}}}" aria-label="One set more" style="{ROUND}">{ic('plus', 20, 3)}</button></div>
 <sc-if value="{{{{message}}}}" hint-placeholder-val="{{{{ true }}}}"><div role="status" style="padding: 8px 12px; border-radius: 8px; background: rgba(255,122,26,.12); color: #FFA35C; font-size: 15px; font-weight: 600">{{{{message}}}}</div></sc-if>
+<span style="color: #A6A6A6; font-size: 15px">Weight and reps for each set</span>
 <div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{{{sets}}}}" as="set" hint-placeholder-count="4">
 <div style="border-radius: 10px; border: 1px solid {{{{set.edge}}}}; background: {{{{set.ground}}}}; padding: 0 10px">
 <button type="button" onClick="{{{{set.toggle}}}}" aria-expanded="{{{{set.open}}}}" style="width: 100%; min-height: 46px; padding: 6px 0; border: 0; background: none; color: #FFFFFF; text-align: left; display: flex; align-items: center; gap: 8px">
@@ -80,9 +82,9 @@ def sets(size):
 <sc-if value="{{{{set.next}}}}" hint-placeholder-val="{{{{ false }}}}"><span style="font-size: 15px; color: #A6A6A6">Same as last time</span></sc-if></span></button>
 <sc-if value="{{{{set.open}}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px">
 <div style="display: flex; flex-direction: {rows}; gap: 8px">{stepper('Weight, lb', 'weight', 'lighter', 'heavier')}{stepper('Reps', 'reps', 'lessReps', 'moreReps')}</div>
-<div style="display: flex; gap: 8px"><button type="button" onClick="{{{{set.finish}}}}" style="flex: 1; height: 52px; border: 0; border-radius: 10px; background: {O}; color: #0A0A0A; {HEAD}; font-size: 20px">{{{{set.doneLabel}}}}</button>
-<button type="button" onClick="{{{{set.toggle}}}}" style="flex: 1; height: 52px; border: 1px solid #2B2B2B; border-radius: 10px; background: #1C1C1C; color: #FFFFFF; {HEAD}; font-size: 20px">Close set {{{{set.n}}}}</button></div></div></sc-if></div></sc-for></div>
-<sc-if value="{{{{allDone}}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" onClick="{{{{next}}}}" style="height: 52px; border: 0; border-radius: 10px; background: {O}; color: #0A0A0A; {HEAD}; font-size: 20px">{{{{nextLabel}}}}</button></sc-if></section>"""
+<button type="button" onClick="{{{{set.finish}}}}" style="height: 52px; border: 0; border-radius: 10px; background: {O}; color: #0A0A0A; {HEAD}; font-size: 20px">{{{{set.doneLabel}}}}</button></div></sc-if></div></sc-for></div>
+<button type="button" onClick="{{{{more}}}}" style="{PILL}; display: flex; align-items: center; justify-content: center; gap: 6px">{ic('plus', 18, 2.6)}Add a set</button>
+<sc-if value="{{{{allDone}}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" onClick="{{{{onward}}}}" style="height: 52px; border: 0; border-radius: 10px; background: {O}; color: #0A0A0A; {HEAD}; font-size: 20px">{{{{nextLabel}}}}</button></sc-if></section>"""
 
 
 def today(size):
@@ -93,7 +95,7 @@ def today(size):
 def figure():
     chips = ''.join(f'<button type="button" style="{PILL}{"; background: " + O + "; border-color: " + O + "; color: #0A0A0A" if on else ""}">{t}</button>'
                     for t, on in (('Play', 0), ('Front', 1), ('Side', 0), ('Back', 0), ('0.5×', 0), ('1×', 1)))
-    return (f'<div style="display: flex; flex-direction: column; gap: 12px"><div style="{CARD}; overflow: hidden; height: 298px"><img src="{{{{picture}}}}" alt="{{{{pictureAlt}}}}" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>'
+    return (f'<div style="display: flex; flex-direction: column; gap: 12px"><div style="{CARD}; overflow: hidden; height: 298px; cursor: pointer" title="Tap to play or pause"><img src="{{{{picture}}}}" alt="{{{{pictureAlt}}}}" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>'
             f'<span style="color: #A6A6A6; font-size: 15px">Front view, normal speed, paused at 0:00 of 0:05</span><div style="display: flex; flex-wrap: wrap; gap: 8px">{chips}</div></div>')
 
 
@@ -134,7 +136,8 @@ def stats(size):
 
 def finish(size):
     w = 'width: 100%' if size == 'phone' else 'width: 220px'
-    return f'<a href="Stats{SUF[size]}.dc.html" style="{w}; height: 52px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; color: #0A0A0A; display: flex; align-items: center; justify-content: center; text-decoration: none; {HEAD}; font-size: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.7)">Finish workout</a>'
+    # On the last exercise only (GYM-374).
+    return f'<sc-if value="{{{{last}}}}" hint-placeholder-val="{{{{ false }}}}"><a href="Stats{SUF[size]}.dc.html" style="{w}; height: 52px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; color: #0A0A0A; display: flex; align-items: center; justify-content: center; text-decoration: none; {HEAD}; font-size: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.7)">Finish workout</a></sc-if>'
 
 
 TABS = [('Home', 'home', 'Home'), ('Group', 'list', 'Muscle group'), ('Player', 'workout', 'Workout')]
@@ -209,7 +212,7 @@ up: (e) => {
 if (!this.from) return;
 const dx = e.clientX - this.from[0], dy = e.clientY - this.from[1];
 this.from = null;
-if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(s.at + (dx < 0 ? 1 : -1));
+if (Math.abs(dx) > 50 && Math.abs(dx) > 1.1 * Math.abs(dy)) go(s.at + (dx < 0 ? 1 : -1));
 },
 count: log.length, message: s.message,
 fewer: () => log.length > 1 && write(log.slice(0, -1)), more: () => log.length < 10 && write([...log, { ...log[log.length - 1], done: false }]),
@@ -224,7 +227,8 @@ const next = log.map((y, k) => (k === i ? { ...y, done: !y.done } : y)), left = 
 write(next, { open: left, message: x.done ? '' : `Set ${i + 1} done. ${left < 0 ? 'Every set is done.' : `Set ${left + 1} is up next.`}` });
 },
 })),
-allDone: upNext < 0, nextLabel: s.at < 2 ? `Next: ${all[s.at + 1].name}` : 'Finish: see your stats',
+allDone: upNext < 0, nextLabel: s.at < 2 ? `Next: ${all[s.at + 1].name}` : 'Add workout', last: s.at === 2,
+onward: () => { if (s.at < 2) go(s.at + 1); else location.href = 'Group__S__.dc.html'; },
 progress: top.w ? (top.w === ex.last ? 'Today matches where this range started.' : `Today you are ${Math.abs(top.w - ex.last)} lb ${top.w > ex.last ? 'above' : 'below'} where this range started.`) : 'Do this exercise again to see your progress',
 best: `${best.w} lb × ${best.r}`, oneRep: `${Math.round(best.w * (1 + best.r / 30))} lb`, sessions: top.w ? 2 : 1,
 days: ['Dec 20', 'Dec 21', 'Dec 22', 'Dec 23', 'Dec 24', 'Dec 25', 'Today'].map((date, i) => {
@@ -237,7 +241,7 @@ return { date, weight: day.w || '', reps: day.w ? `${day.r} reps` : '', height: 
 
 
 def workout(size):
-    script = SCRIPT.replace('FIGURE', FIGURE).replace('THUMB', THUMB).replace('PENDLAY', A['pendlayrow']).replace('/_blob/FLY', '/_blob/' + A['floorfly'])
+    script = SCRIPT.replace('__S__', SUF[size]).replace('FIGURE', FIGURE).replace('THUMB', THUMB).replace('PENDLAY', A['pendlayrow']).replace('/_blob/FLY', '/_blob/' + A['floorfly'])
     return f"""<!doctype html>
 <html lang="en">
 <head>

@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { carryOn, lastFinished, weightStep } from './sets';
+
+const row = (weight: number, reps: number, done = false) => ({ weight, reps, done });
+const workout = (finishedAt: number, id: string, sets: ReturnType<typeof row>[]) => ({ name: '', groups: [], finishedAt, exercises: [{ id, name: id, sets }] });
+
+test('last time comes back set by set, from the newest workout with a checked set', () => {
+  const finished = [
+    workout(3, 'row', [row(0, 10)]),
+    workout(2, 'row', [row(115, 20, true), row(145, 12, true), row(130, 20, true), row(150, 5)]),
+    workout(1, 'row', [row(95, 10, true)]),
+  ];
+  assert.deepEqual(lastFinished(finished, 'row'), {
+    sets: 3,
+    reps: 12,
+    weight: 145,
+    rows: [{ weight: 115, reps: 20 }, { weight: 145, reps: 12 }, { weight: 130, reps: 20 }],
+  });
+  assert.equal(lastFinished(finished, 'curl'), undefined);
+});
+
+test('a set just done fills in the ones after it, 5 lb up, that were not typed by hand', () => {
+  const first = carryOn([row(115, 20, true), row(0, 10), row(0, 10), row(60, 8)], 0, false, 'lb');
+  assert.deepEqual(first, [row(115, 20, true), row(120, 20), row(120, 20), row(60, 8)]);
+  const second = carryOn([first[0], row(130, 20, true), first[2], first[3]], 1, false, 'lb');
+  assert.deepEqual(second.slice(2), [row(135, 20), row(60, 8)]);
+});
+
+test('a pyramid keeps its own reps and takes only the weight', () => {
+  assert.deepEqual(carryOn([row(100, 10, true), row(0, 8), row(0, 6)], 0, true, 'lb').slice(1), [row(105, 8), row(105, 6)]);
+});
+
+test('kilograms go up by their own step, and no weight stays no weight', () => {
+  assert.deepEqual(carryOn([row(40, 10, true), row(0, 10)], 0, false, 'kg')[1], row(40 + weightStep.kg, 10));
+  assert.deepEqual(carryOn([row(0, 15, true), row(0, 10)], 0, false, 'lb')[1], row(0, 15));
+});

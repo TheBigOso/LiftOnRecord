@@ -8,7 +8,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { colors, fonts, radius, spacing, textSize } from '@/constants/theme';
+import { spacing } from '@/constants/theme';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { Button } from '@/components/button';

@@ -37,7 +37,9 @@ import { loadNewModel, newModels } from '@/exercises/new-models';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
+import { tapInside } from './tap-away';
 import { cameraYaw, isSidewaysDrag, nearestView, turnAfterDrag } from './turn';
+import { hasOwnDrag } from './use-exercise-swipe';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
 type Loaded = { scene: object; clip: unknown; duration: number };
@@ -52,6 +54,8 @@ type Props = {
   onTime: (at: number) => void;
   /** The new turn in degrees when a drag ends (GYM-52.1); while dragging, the player turns the model by itself. */
   onTurn: (turn: number) => void;
+  /** A tap on the model, not a drag or a scroll (GYM-379). */
+  onTap?: () => void;
 };
 
 /**
@@ -269,7 +273,7 @@ function Scene({
   );
 }
 
-export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn }: Props) {
+export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn, onTap }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
   const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean }>({ key: '' });
@@ -322,9 +326,14 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     setDragTurn(null);
     now.onTurn(now.now);
   };
-  const dragRef = useRef({ dragDown, dragWants, dragBegin, dragMove, dragEnd });
+  /** The finger or mouse came up at (x, y) without turning or scrolling: a tap (GYM-379). */
+  const dragTap = (x: number, y: number) => {
+    const now = drag.current;
+    if (!now.turning && Math.hypot(x - now.x, y - now.y) < 8) onTap?.();
+  };
+  const dragRef = useRef({ dragDown, dragWants, dragBegin, dragMove, dragEnd, dragTap });
   useEffect(() => {
-    dragRef.current = { dragDown, dragWants, dragBegin, dragMove, dragEnd };
+    dragRef.current = { dragDown, dragWants, dragBegin, dragMove, dragEnd, dragTap };
   });
 
   // On the web the responder system does not see a mouse or pen drag reliably (see shell/menu-overlay.tsx), so pointer
@@ -338,6 +347,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     const handlers = () => dragRef.current;
     const onDown = (down: PointerEvent) => {
       if (down.pointerType === 'mouse' && down.button !== 0) return;
+      // Measured here too: on the web the first layout can come before the box is there.
+      drag.current.width = node.clientWidth || drag.current.width;
       handlers().dragDown(down.clientX, down.clientY);
       const onMove = (move: PointerEvent) => {
         if (move.pointerId !== down.pointerId) return;
@@ -354,6 +365,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
         window.removeEventListener('pointermove', onMove, true);
         window.removeEventListener('pointerup', onUp, true);
         window.removeEventListener('pointercancel', onUp, true);
+        if (up.type === 'pointerup') handlers().dragTap(up.clientX, up.clientY);
         handlers().dragEnd();
       };
       window.addEventListener('pointermove', onMove, true);
@@ -368,7 +380,14 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     Platform.OS === 'web'
       ? {}
       : {
-          onTouchStart: (event: GestureResponderEvent) => dragDown(event.nativeEvent.pageX, event.nativeEvent.pageY),
+          onTouchStart: (event: GestureResponderEvent) => {
+            hasOwnDrag.onTouchStart?.();
+            dragDown(event.nativeEvent.pageX, event.nativeEvent.pageY);
+          },
+          onTouchEnd: (event: GestureResponderEvent) => {
+            dragTap(event.nativeEvent.pageX, event.nativeEvent.pageY);
+            tapInside.onTouchEnd?.();
+          },
           onStartShouldSetResponder: () => false,
           onMoveShouldSetResponderCapture: (event: GestureResponderEvent) => dragWants(event.nativeEvent.pageX, event.nativeEvent.pageY),
           onMoveShouldSetResponder: (event: GestureResponderEvent) => dragWants(event.nativeEvent.pageX, event.nativeEvent.pageY),
@@ -490,7 +509,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
                 ref={dragArea}
                 style={styles.drag}
                 testID="model-drag"
-                accessibilityHint="Drag left or right to turn the model all the way around"
+                accessibilityHint={`${onTap ? 'Tap to play or pause. ' : ''}Drag left or right to turn the model all the way around`}
                 onLayout={(event) => {
                   drag.current.width = event.nativeEvent.layout.width;
                 }}

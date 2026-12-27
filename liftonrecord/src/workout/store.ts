@@ -9,10 +9,10 @@ import { useSyncExternalStore } from 'react';
 
 import { entryWeight } from '@/home/history';
 import { exerciseById } from '@/pick/library';
-import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type PlannedSet } from '@/state/today-workout';
+import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 import { setSession, type Session } from '@/state/session';
 
-import { fromKg } from './sets';
+import { fromKg, lastFinished } from './sets';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
 /**
@@ -75,8 +75,13 @@ export function getSwappedOut(): string[] {
   return current.swappedOut;
 }
 
-/** Last time's numbers for an exercise, in the person's unit, from the history (stand-in, or the server's). */
-export function lastTime(session: Session, id: string, units: 'lb' | 'kg') {
+/**
+ * Last time's numbers for an exercise, in the person's unit: from the workouts finished on this device, set by set
+ * (GYM-376), else from the history (stand-in, or the server's). A render passes `finished` from useTodayWorkout().
+ */
+export function lastTime(session: Session, id: string, units: 'lb' | 'kg', finished: FinishedWorkout[] = getTodayWorkout().finished): LastTime | undefined {
+  const here = lastFinished(finished, id);
+  if (here) return here;
   const entry = session.history.find((item) => item.id === id);
   if (!entry) return undefined;
   return { sets: entry.sets, reps: entry.reps, weight: entry.unit === undefined ? fromKg(entry.kg, units) : entryWeight(entry, units) };
@@ -115,7 +120,7 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   const exercises: FinishedWorkout['exercises'] = session.pickedExercises.map((id) => ({
     id,
     name: exerciseName(id),
-    sets: setsFor(id, lastTime(session, id, today.units), today),
+    sets: setsFor(id, lastTime(session, id, today.units, today.finished), today),
   }));
   // A swapped-out exercise adds only its checked sets, after today's picks.
   for (const id of current.swappedOut) {

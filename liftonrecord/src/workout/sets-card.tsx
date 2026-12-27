@@ -12,10 +12,11 @@ import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { areaHidden } from '@/slim/slim-loop';
-import type { PlannedSet } from '@/state/today-workout';
+import { getTodayWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 
 import {
   addOne,
+  carryOn,
   countText,
   formatNumber,
   parseCount,
@@ -30,6 +31,8 @@ import {
 } from './sets';
 import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
+import { selectAgain, selectOnFocus, tapAgain } from './select-number';
+import { tapInside, useTapAway } from './tap-away';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 function rowName(rows: PlannedSet[], index: number) {
@@ -42,10 +45,12 @@ export function SetsCard({
   rows,
   units,
   last,
+  carry,
+  onReveal,
   nextName,
   onBeforeLog,
   onNext,
-  onFinish,
+  onAddWorkout,
   onGear,
   onAskCoach,
   inProgress,
@@ -57,16 +62,21 @@ export function SetsCard({
   name: string;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: LastTime;
+  /** With no last time in use, a set just done fills in the ones after it (GYM-376): weight and reps, or only the weight. */
+  carry?: 'both' | 'weight';
+  /** Brings the open set, with its buttons, above the phone's keyboard (GYM-375). */
+  onReveal: (row: React.ComponentRef<typeof View>) => void;
   /** The next exercise's name, or undefined on the last exercise. */
   nextName?: string;
   /** Called before a set is checked: starts the workout when none is in progress. */
   onBeforeLog: () => void;
   onNext: () => void;
-  onFinish: () => void;
+  /** Add workout: back to the exercise list, to pick another one for this workout (Ryan, 2026-12-26, GYM-373). */
+  onAddWorkout: () => void;
   onGear: () => void;
   onAskCoach: () => void;
-  /** A workout is going. Finish shows only then (validation, GYM-88). */
+  /** A workout is going. Add workout shows only then (validation, GYM-88). */
   inProgress: boolean;
   /** After a set is checked off, with its number from 1 (the record message, GYM-203). */
   onChecked?: (setNumber: number) => void;
@@ -83,8 +93,18 @@ export function SetsCard({
     setSeenRequest(openRequest.stamp);
     if (openRequest.index < rows.length) setOpen(openRequest.index);
   }
+  // A set the person taps opens with the cursor in its weight and the keyboard up (Ryan, 2026-12-26, GYM-378). The set
+  // that is open when the page opens does not.
+  const [typeIn, setTypeIn] = useState(false);
+  const pickSet = (index: number) => {
+    setOpen(open === index ? -1 : index);
+    setTypeIn(open !== index);
+  };
   const [message, setMessage] = useState('');
   const [countDraft, setCountDraft] = useState<string | null>(null);
+  /** Set done has just opened the next set: the keyboard may blink as the cursor moves over. */
+  const movedOn = useRef(false);
+  const countBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   const upNext = upNextIndex(rows);
   const done = rows.filter((row) => row.done);
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
@@ -94,11 +114,25 @@ export function SetsCard({
   // Closing Android's keyboard with its own button leaves the box "being typed in", and a typed count was not used.
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    const hidden = Keyboard.addListener('keyboardDidHide', () => Keyboard.dismiss());
+    const hidden = Keyboard.addListener('keyboardDidHide', () => {
+      if (!movedOn.current) Keyboard.dismiss();
+    });
     return () => hidden.remove();
   }, []);
 
+  /** Plus and minus go on from a count that is still being typed, and close the keyboard (GYM-391). */
+  const typedRows = () => {
+    const parsed = countDraft === null ? null : parseCount(countDraft);
+    setCountDraft(null);
+    Keyboard.dismiss();
+    if (!parsed || 'error' in parsed) return rows;
+    clearRemoved(id);
+    if (parsed.value === setCount(rows)) return rows;
+    return resizeRows(rows, parsed.value, () => undefined).rows;
+  };
+
   const fewer = () => {
+    const rows = typedRows();
     const result = removeOne(rows);
     if (!result) {
       setMessage(setCount(rows) > 1 ? 'A typed half set stays. Type the count to change it.' : 'The fewest is 1 set.');
@@ -111,6 +145,7 @@ export function SetsCard({
   };
 
   const more = () => {
+    const rows = typedRows();
     if (setCount(rows) + 1 > 10) {
       setMessage('The most is 10 sets.');
       return;
@@ -120,6 +155,15 @@ export function SetsCard({
     if (!result) return;
     save(result.rows);
     setMessage(comeBack ? `Set ${result.index + 1} is back exactly as it was.` : `Set ${result.index + 1} added.`);
+  };
+
+  // Add a set, under the last one (Ryan, 2026-12-26, GYM-383): the same as plus, and with every other set done it opens.
+  const addBelow = () => {
+    more();
+    if (upNext === -1 && setCount(rows) + 1 <= 10) {
+      setOpen(rows[rows.length - 1]?.half ? rows.length - 1 : rows.length);
+      setTypeIn(false);
+    }
   };
 
   const commitCount = () => {
@@ -139,21 +183,34 @@ export function SetsCard({
     setMessage('');
   };
 
-  const change = (index: number, patch: Partial<PlannedSet>) => save(rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  /** The sets as saved: two keys typed fast can arrive before the page is drawn again (GYM-390). */
+  const latestRows = () => getTodayWorkout().sets[id] ?? rows;
+
+  const change = (index: number, patch: Partial<PlannedSet>) => save(latestRows().map((row, i) => (i === index ? { ...row, ...patch } : row)));
 
   const checkOff = (index: number) => {
     onBeforeLog();
-    const next = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
+    const rows = latestRows();
+    const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
+    const next = carry && !rows[index].done ? carryOn(checked, index, carry === 'weight', units) : checked;
     save(next);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
+    // The next set opens ready for its weight, with the keyboard up; after the last one the keyboard closes (Ryan,
+    // 2026-12-26, GYM-388).
+    movedOn.current = true;
+    setTimeout(() => {
+      movedOn.current = false;
+    }, 800);
     setOpen(after);
-    // The Done button goes away, so keyboard focus moves on: the next set, else Next or Finish (validation, GYM-88).
+    setTypeIn(after !== -1);
+    if (after === -1) Keyboard.dismiss();
+    // The Done button goes away, so keyboard focus moves on: the next set's weight, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
         const root = document.querySelector('[data-testid="screen-5"]');
         const pick = (tid: string) => root?.querySelector<HTMLElement>(`[data-testid="${tid}"]`) ?? null;
-        (after !== -1 ? pick(`set-${after + 1}`) : (pick('sets-next') ?? pick('sets-finish') ?? pick(`set-${index + 1}`)))?.focus();
+        (after !== -1 ? pick(`set-weight-${after + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
       }, 50);
     }
     setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
@@ -181,31 +238,42 @@ export function SetsCard({
         </Pressable>
       </View>
 
+      {/* The count of sets has its words first, a box of its own and round white buttons, so it does not read as reps
+          (Ryan, 2026-12-26, GYM-384). */}
       <View style={styles.countRow}>
-        <StepButton sign="-" label="One fewer set" testID="sets-fewer" onPress={fewer} />
+        <View style={styles.countText}>
+          <Text style={[type.bodyBold, styles.countWord]} testID="sets-count-label">
+            Number of sets
+          </Text>
+          <Text style={styles.summary} testID="sets-summary">
+            {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
+          </Text>
+        </View>
+        <StepButton round sign="-" label="One fewer set" testID="sets-fewer" onPress={fewer} />
         <TextInput
           accessibilityLabel="Count of sets"
           testID="sets-count"
           value={countDraft ?? countText(rows)}
           onChangeText={setCountDraft}
-          onFocus={() => setCountDraft(countText(rows))}
+          ref={countBox}
+          onFocus={() => {
+            setCountDraft(countText(rows));
+          }}
           onBlur={commitCount}
           onSubmitEditing={commitCount}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus
+          selectTextOnFocus={selectOnFocus(countDraft !== null)}
+          {...{ [tapAgain]: () => {
+            if (countDraft === null || countDraft === countText(rows)) selectAgain(countBox);
+          } }}
           style={styles.countBox}
         />
-        <StepButton sign="+" label="One more set" testID="sets-more" onPress={more} />
-        <View style={styles.countText}>
-          <Text style={[type.bodyBold, styles.countWord]}>sets</Text>
-          <Text style={styles.summary} testID="sets-summary">
-            {done.length === 0 ? 'No sets done yet.' : `${done.length} of ${rows.length} sets done, ${formatNumber(moved)} ${units} moved.`}
-          </Text>
-        </View>
+        <StepButton round sign="+" label="One more set" testID="sets-more" onPress={more} />
       </View>
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
+      <Text style={styles.rowsTitle}>Weight and reps for each set</Text>
       <View style={styles.rows}>
         {rows.map((row, index) => (
           <SetRow
@@ -214,23 +282,28 @@ export function SetsCard({
             row={row}
             rows={rows}
             units={units}
-            last={last}
+            last={last?.rows?.[index] ?? last}
             suggestion={suggested?.[index]}
             upNext={index === upNext}
             open={open === index}
-            onToggle={() => setOpen(open === index ? -1 : index)}
+            typeIn={typeIn}
+            onReveal={onReveal}
+            onToggle={() => pickSet(index)}
+            // When the tap opened another set, that one stays open.
+            onAway={() => setOpen((now) => (now === index ? -1 : now))}
             onChange={(patch) => change(index, patch)}
             onDone={() => checkOff(index)}
             onMessage={setMessage}
           />
         ))}
+        <Button label="Add a set" variant="secondary" testID="sets-add-below" onPress={addBelow} />
       </View>
 
       {/* Only once every set is checked (Ryan, 2026-12-23, GYM-356). Before that, Previous, Next and swiping move on. */}
       {upNext !== -1 ? null : nextName ? (
         <Button label={`Next: ${nextName}`} variant="primary" testID="sets-next" onPress={onNext} lines={3} />
       ) : inProgress ? (
-        <Button label="Finish: see your stats" variant="primary" testID="sets-finish" onPress={onFinish} lines={2} />
+        <Button label="Add workout" variant="primary" testID="sets-add" onPress={onAddWorkout} />
       ) : null}
       {/* The slim app (GYM-314) hides the AI coach, so the Exercise page does not offer it. One line in
           src/slim/slim-loop.ts brings this link and its sheet back. */}
@@ -250,7 +323,10 @@ function SetRow({
   suggestion,
   upNext,
   open,
+  typeIn,
+  onReveal,
   onToggle,
+  onAway,
   onChange,
   onDone,
   onMessage,
@@ -259,21 +335,50 @@ function SetRow({
   row: PlannedSet;
   rows: PlannedSet[];
   units: 'lb' | 'kg';
-  last?: { sets: number; reps: number; weight: number };
+  last?: { reps: number; weight: number };
   suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
+  /** Opened by a tap or by Set done: the cursor goes to the weight. */
+  typeIn: boolean;
+  onReveal: (row: React.ComponentRef<typeof View>) => void;
   onToggle: () => void;
+  onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
   onMessage: (text: string) => void;
 }) {
   const label = rowName(rows, index);
+  const box = useRef<React.ComponentRef<typeof View>>(null);
+  // A tap anywhere else closes the open set (GYM-377). A set scrolled out of sight stays as it is, because closing it
+  // would move the page under the finger.
+  useTapAway(open ? `set-row-${index + 1}` : '', () => {
+    box.current?.measureInWindow((_x, y, _w, height) => {
+      if (y + height > 100) onAway();
+    });
+  });
+  // While the keyboard is up the open set stays above it: when it opens, and when another box is tapped (GYM-375).
+  const reveal = () => {
+    if (Platform.OS !== 'android') return;
+    // After the page has made room for the keyboard and Android has brought the box itself into view.
+    setTimeout(() => {
+      if (box.current) onReveal(box.current);
+    }, 150);
+  };
+  const latestReveal = useRef(reveal);
+  useEffect(() => {
+    latestReveal.current = reveal;
+  });
+  useEffect(() => {
+    if (!open || Platform.OS !== 'android') return;
+    const shown = Keyboard.addListener('keyboardDidShow', () => latestReveal.current());
+    return () => shown.remove();
+  }, [open]);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
   return (
-    <View style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
+    <View ref={box} {...(open ? tapInside : {})} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
@@ -330,6 +435,8 @@ function SetRow({
           <View style={styles.numberPair} testID={`set-number-pair-${index + 1}`}>
             <NumberLine
               what="weight"
+              autoFocus={typeIn}
+              onEnter={reveal}
               label={`Weight, ${units}`}
               value={row.weight}
               index={index}
@@ -342,6 +449,7 @@ function SetRow({
             />
             <NumberLine
               what="reps"
+              onEnter={reveal}
               label="Reps"
               value={row.reps}
               index={index}
@@ -353,10 +461,11 @@ function SetRow({
               moreLabel="More reps"
             />
           </View>
-          <View style={styles.editorButtons}>
+          {row.done && areaHidden('exerciseCloseSet') ? null : <View style={styles.editorButtons}>
             {!row.done ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
-            <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />
-          </View>
+            {/* Hidden (GYM-382): one line in src/slim/slim-loop.ts brings it back. */}
+            {areaHidden('exerciseCloseSet') ? null : <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />}
+          </View>}
         </View>
       ) : null}
     </View>
@@ -368,6 +477,8 @@ function NumberLine({
   label,
   value,
   index,
+  autoFocus,
+  onEnter,
   onStep,
   parse,
   onValue,
@@ -379,6 +490,9 @@ function NumberLine({
   label: string;
   value: number;
   index: number;
+  autoFocus?: boolean;
+  /** The cursor went into the box. */
+  onEnter: () => void;
   onStep: (direction: 1 | -1) => void;
   parse: (typed: string) => { value: number } | { error: string } | null;
   onValue: (value: number) => void;
@@ -399,19 +513,25 @@ function NumberLine({
     setDraft(typed);
     const parsed = parse(typed);
     const next = parsed && 'value' in parsed ? parsed.value : before.current;
-    if (next !== value) onValue(next);
+    // Also when it equals the number on the page, which can still be the one before the last key.
+    onValue(next);
   };
+  const box = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const [entered, setEntered] = useState(false);
   const enter = () => {
     before.current = value;
+    setEntered(true);
     onMessage('');
-    setDraft(String(value));
+    onEnter();
   };
-  // Plus and minus go on from the saved number, also while the box is still being typed in.
+  // Plus and minus go on from the saved number, and one tap also closes the keyboard (Ryan, 2026-12-26, GYM-391).
   const step = (direction: 1 | -1) => {
     setDraft(null);
     onStep(direction);
+    Keyboard.dismiss();
   };
   const commit = () => {
+    setEntered(false);
     if (draft === null) return;
     const parsed = parse(draft);
     setDraft(null);
@@ -420,7 +540,8 @@ function NumberLine({
       onMessage(parsed.error);
       return;
     }
-    onValue(parsed.value);
+    // Already saved while typing. Saving it again here could undo a plus pressed just before.
+    if (parsed.value !== value) onValue(parsed.value);
   };
   return (
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
@@ -430,14 +551,19 @@ function NumberLine({
         <TextInput
           accessibilityLabel={`${label}, set ${index + 1}`}
           testID={`set-${what}-${index + 1}`}
+          ref={box}
           value={draft ?? String(value)}
+          autoFocus={autoFocus}
           onChangeText={typeNumber}
           onFocus={enter}
           onBlur={commit}
           onSubmitEditing={commit}
           inputMode="decimal"
           keyboardType="decimal-pad"
-          selectTextOnFocus
+          selectTextOnFocus={selectOnFocus(entered)}
+          {...{ [tapAgain]: () => {
+            if (draft === null) selectAgain(box);
+          } }}
           style={styles.numberBox}
         />
         <StepButton sign="+" label={moreLabel} testID={`set-${what}-more-${index + 1}`} onPress={() => step(1)} />
@@ -452,22 +578,32 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headText: { flex: 1, minWidth: 0 },
   forName: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
-  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  countRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    padding: spacing.sm,
+    paddingLeft: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.background,
+  },
   countBox: {
-    width: 60,
+    width: 48,
     minHeight: touchTarget + 4,
     textAlign: 'center',
     fontFamily: fonts.bodyBold,
-    fontSize: 20,
+    fontSize: 24,
+    // Sets are orange, weight and reps white (GYM-283).
     color: colors.accent,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.accent,
+    borderColor: colors.line,
     backgroundColor: colors.background,
   },
   countText: { flex: 1, minWidth: 0 },
   countWord: { color: colors.accent },
   summary: { ...type.small, fontSize: 13 },
+  rowsTitle: { ...type.small, marginTop: spacing.xs },
   rows: { gap: 6 },
   row: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surfaceRaised, overflow: 'hidden' },
   rowDone: { borderColor: '#3A3A3A' },

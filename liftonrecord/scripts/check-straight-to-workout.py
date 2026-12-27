@@ -14,6 +14,7 @@ Prints the number of checks and every failure.
 """
 import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -29,6 +30,7 @@ async def shown(pg, sel, wait=2500):
     try: await pg.wait_for_selector(sel, state='visible', timeout=wait); return True
     except Exception: return False
 async def tap(pg, sel):
+    if 'finish-workout' in sel: await to_last_exercise(pg)
     if not await shown(pg, sel): fails.append(f'not there to tap: {sel}'); return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
     if re.search(r'"set-\d+"\]$', sel) and await pg.get_attribute(sel, 'aria-expanded') == 'true': return True
@@ -50,13 +52,13 @@ async def pick(pg, ids):
     for i in ids: await tap(pg, S(f'ex-pick-{i}', 4))
 async def ids_listed(pg):
     return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
-async def started(pg): return await shown(pg, S('finish-workout', 5), 1500)
+async def started(pg): return await shown(pg, S('sets-card', 5), 1500) and await workout_going(pg)
 async def count(pg): return await text(pg, S('strip-count', 5))
 
 async def not_started(pg, size, what):
     ok(await on(pg, '/workout'), f'{size} {what}: not on the Workout page')
     ok(await shown(pg, S('workout-start', 5)), f'{size} {what}: no Start workout button')
-    ok(not await shown(pg, S('finish-workout', 5), 300), f'{size} {what}: already started')
+    ok(not await workout_going(pg), f'{size} {what}: already started')
     box = await (await pg.query_selector(S('workout-start', 5))).bounding_box()
     ok(box and box['y'] + box['height'] <= pg.viewport_size['height'], f'{size} {what}: Start workout is out of sight {box}')
 

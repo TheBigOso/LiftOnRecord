@@ -12,6 +12,7 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
 SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
@@ -38,6 +39,7 @@ async def shown(pg, tid, wait=2500, root=True):
         await pg.wait_for_timeout(120); waited += 120
 
 async def tap(pg, tid, root=True):
+    if 'finish-workout' in tid: await to_last_exercise(pg)
     if not await shown(pg, tid, root=root): return False
     sel = f'{ROOT} [data-testid="{tid}"]' if root else f'[data-testid="{tid}"]'
     for e in reversed(await pg.query_selector_all(sel)):
@@ -142,17 +144,17 @@ async def run(size, reps):
             await tap(pg, 'next-pick', root=False); await tap(pg, 'open-5', root=False)
             ok(await on(pg, '/workout'), f'{size} did not reach workout: {await path(pg)}')
             ok(await shown(pg, 'start-card'), f'{size} no Start card before a workout')
-            ok(not await shown(pg, 'finish-workout', 300), f'{size} floating Finish before a workout')
+            ok(not await workout_going(pg), f'{size} floating Finish before a workout')
             ok(await text(pg, 'strip-count') == 'Exercise 1 of 3', f'{size} strip count {await text(pg,"strip-count")!r}')
             ok(await checked_count(pg) == 0, f'{size} a set starts checked')
             ok(await shown(pg, 'set-up-next-1'), f'{size} set 1 not up next')
             # validation GYM-88: no Finish on the last exercise before the workout starts
-            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-finish', 300), f'{size} Finish: see your stats shown with no workout going')
+            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-add', 300), f'{size} Add workout shown with no workout going')
             await tap(pg, f'tile-{ids[0]}')
             ok(await text(pg, 'sets-summary') == 'No sets done yet.', f'{size} summary {await text(pg,"sets-summary")!r}')
             await tap(pg, 'workout-start')
             ok(await text(pg, 'workout-message') == 'Workout started.', f'{size} start message')
-            ok(await shown(pg, 'finish-workout'), f'{size} no floating Finish after start')
+            ok(await workout_going(pg), f'{size} no floating Finish after start')
             ok(not await shown(pg, 'strip-finish', 300), f'{size} Finish is back in the Previous and Next row (GYM-352)')
 
             # 3 strip: Next and Previous go in a circle, tiles switch and move Now
@@ -267,7 +269,7 @@ async def run(size, reps):
             await tap(pg, 'set-2'); await typein(pg, 'set-weight-2', '60'); await tap(pg, 'set-done-2')
             # validation GYM-88: after Set done the keyboard focus moves on, not to the page body
             act = await pg.evaluate("()=>{const a=document.activeElement;return a?(a.dataset.testid||a.tagName):null}")
-            ok(act in ('set-3', 'sets-next', 'sets-finish'), f'{size} focus after Set done went to {act}')
+            ok(act in ('set-3', 'sets-next', 'sets-add'), f'{size} focus after Set done went to {act}')
             hit = await pg.evaluate("""()=>{const m=[...document.querySelectorAll('[data-testid="screen-5"] [data-testid="sets-message"]')].find(e=>e.getBoundingClientRect().height>0);if(!m)return null;const p=m.closest('[role="button"]')||m;return p.getBoundingClientRect().height}""")
             ok(hit is None or hit >= 44, f'{size} tap-to-close message is {hit} px tall')
             await tap(pg, 'sets-fewer'); await tap(pg, 'sets-more')
@@ -290,18 +292,18 @@ async def run(size, reps):
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise
             await tap(pg, f'tile-{ids[1]}'); await tap(pg, f'tile-{ids[0]}')
             ok(await checked_count(pg) == 1, f'{size} checked sets lost after switching')
-            # GYM-356: Next: (name) and Finish: see your stats wait for every set; check-workout-top.py checks them all off
+            # GYM-356: Next: (name) and Add workout wait for every set; check-workout-top.py checks them all off
             ok(not await shown(pg, 'sets-next', 300), f'{size} Next: shown with sets left')
             await tap(pg, 'strip-next'); ok(await text(pg, 'strip-count') == 'Exercise 2 of 3', f'{size} Next did not go on')
-            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-finish', 300), f'{size} Finish: see your stats shown with sets left')
+            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-add', 300), f'{size} Add workout shown with sets left')
             # Ryan 2026-12-08: Finish can be undone on Stats; Undo reopens the workout as it was
             before = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
-            ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish: see your stats')
+            ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish workout')
             await tap(pg, 'stats-undo', root=False); ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             after = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             ok(after == before, f'{size} Undo did not reopen the workout as it was: {before} then {after}')
-            ok(await shown(pg, 'finish-workout'), f'{size} workout not in progress after Undo')
+            ok(await workout_going(pg), f'{size} workout not in progress after Undo')
             # validation GYM-144: keyboard focus lands on the reopened workout's first set
             await pg.wait_for_timeout(600)
             fid = await pg.evaluate("document.activeElement&&document.activeElement.closest('[data-testid=\"screen-5\"]')?document.activeElement.dataset.testid:null")
@@ -485,6 +487,7 @@ async def run(size, reps):
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             # 15 Finish: Stats opens, the workout ends, the next one starts unchecked
             # Ryan 2026-12-08: the floating Finish can be undone too, the swapped-out exercise stays out
+            await to_last_exercise(pg)
             before = (await checked_count(pg), await text(pg, 'strip-count'))
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             ok(await shown(pg, 'stats-undo', root=False), f'{size} no Undo after the floating Finish')

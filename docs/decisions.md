@@ -690,19 +690,23 @@ Steve (the project manager) checks every change against this file. Newest entry 
   - "Finish: see your stats" waits until every set is checked: good (GYM-356).
   - The mockups are updated to the new Workout page before the merge.
 
-## 2026-12-23 (voice, trying build 1.1 on the Pixel: Pick exercises)
-- The Muscle group filter is a drop-down of checkboxes with today's muscles checked. Ryan: "So you see where it says muscle group? I should have a drop down, and muscle shoulder should be checked. And I should have the ability to check other muscle groups within this pick exercise." (GYM-347)
-- Picking an exercise adds its muscle to the day. Ryan: "if I select the chest exercise, it should automatically select the chest and record it as shoulders and chest day." Our choice: taking off the last chest exercise takes Chest off again, unless it was chosen by hand. (GYM-348)
-
-## 2026-12-26 (chat with a screenshot from the Pixel: Pick exercises)
-- The Search and filters bar becomes the search box itself. Ryan: "The search where it says search and filter . The bar should be a search bar when you click on it it allows you to type and the filters alsobexplains and the + button will collapse it back  if you would like." "alsobexplains" is read as "also expands". The button is a + while closed and a minus while open (our choice). (GYM-371, #1105)
-- Muscles can be taken off the day on the page, and no muscle picked means every exercise. Ryan: "Sometimes I want to change up the workout I should be able to remove the chest back groups and click nothing to select everything." This replaces "Pick a muscle group first." (GYM-308). (GYM-372, #1106)
-- Ryan wants tickets named by their GitHub issue number: "should show the git ticket number".
-
 ## 2026-12-26 (chat: the Android download)
 - Ryan, trying the Android test download on his phone: "After I press let's go to the workout, the app shuts down and closes." Fixed in the Android build settings; no screen changed. (GYM-370, PR 1104)
 - After getting the fixed download: "Ok perfect let's post this to git". Claude's call: finish the checks, then ask him before merging.
-- The button on Pick exercises says "Add exercise". Ryan: "Ticket it should say add excerise instead of let's go" (GYM-385, #1119)
-- Unchecking is the cancel while adding to a workout. Ryan: "Ticket canceling should just be me unchecking an excerise at that point you should be a able to return to the current workout without addinf anything" "Back to workout" on the button is our wording. (GYM-386, #1120)
-- Adding an exercise opens it. Ryan: "When I add an new excerise it should bring me to that workout it currently me brought me to they place I left off last" (GYM-387, #1121)
-- Exercise details open from the list and close back to the same search. On the card Ryan chose "Build it with videos too"; the videos show here only, and stay hidden on the Workout page. Ryan: "There should be a button to select the excerise in more detail and be able to see the 3d model of that excerise and be able to return back to the search we were at. Almost like an expansion button. Shows the how to do the workout articles videos and my stats on the excerise" (GYM-389, #1123)
+
+## 2026-12-26 (chat, trying build 1.3 on his Pixel: the Workout page)
+- "Finish see stats should change to add workout we already have a finish button." The orange button after the last set says Add workout and opens the exercise list for the same workout. (GYM-373)
+- "The finish button should be shown at the last workout". Our reading: the white Finish workout button shows on the last exercise only. This replaces the part of GYM-355 that kept it on every exercise. (GYM-374)
+- "When you select the lower set the button and sets get covered". The open set and its button move above the keyboard. (GYM-375)
+- "It should remember my lift weights and number of reps". Each set starts with its own weight and reps from last time. With no last time, Ryan: "it should take the weight of the first set and add 5 and it should copy the number or reps from the previous rep unless they have data set on the workout". Our reading: the set just done, plus 5 lb. (GYM-376, GYM-392)
+- "When I click away from the expansed set it should collapse and when I click it again it will expand". (GYM-377) So there is no Close set button: "there should be a closed set button just clock away", read as "shouldn't". (GYM-382)
+- "When I pick a set it should put me on the weight with the key board opened ready to type in a weight". The keyboard stays closed when the page opens. (GYM-378)
+- "When I tape the 3d rendering it should start playing. There should be a setting to turn this off this is two separate tickets". Claude's call: a second tap pauses, and the switch is in Workout settings, on to begin with. (GYM-379, GYM-380)
+- "Sometimes I try to swipe and nothing happens. I need to swipe a few times to get it to work. It should be more sensitive". (GYM-381)
+- "I might want to add another set can we add a button to the bottom set indicating to add a set". The plus at the top stays. (GYM-383)
+- "i need some separation or indicator to tell me that's set and not rep". The words, the box and the round white buttons are our proposal. (GYM-384)
+- "when I hit set done it should close the keyboard and set and move me to the next set", then "When I close a set it should bring me to the next set with the keyboard up asking what is my desired weight". After the last set the keyboard closes: our reading. (GYM-388)
+- "I typed in 230 and I got 30 on display": every digit counts. (GYM-390)
+- "after changing the weight I want to increase the reps by 1 but I need to click on the + button twice". "It should just add a rep and close the keyboard". (GYM-391)
+- About "Workouts that day" on the calendar: "we should give the user the ability to press save workout". Claude's call: the same button on the day card in Workout history. (GYM-395)
+- "Make all these into tickets", with the GitHub number shown to him, then "Start working on these tickets I'm giving you".
