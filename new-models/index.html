@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3,200 new exercises</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#fff;--soft:#b9b9b9;--key:#262626;--orange:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;position:relative;min-height:0;background:#cfcdc8;color:#141414}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{padding:14px max(16px,calc(50vw - 380px)) 12px}
+h1{font:700 clamp(22px,4vw,32px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0 0 4px}
+#num{margin:0 0 2px;font-weight:600;color:var(--orange);font-variant-numeric:tabular-nums}
+#phase{margin:0;font-weight:600;color:var(--soft)}
+#open{flex:1;display:flex;align-items:center;justify-content:center;gap:9px}
+#open svg,.sq svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sq{flex:none;width:52px;padding:0;display:grid;place-items:center}
+dialog{width:min(100%,760px);max-width:none;height:100%;max-height:none;margin:0 auto;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0a0a0a}
+.top{padding:14px 16px 10px;display:grid;gap:10px}
+.top h2{font:700 22px/1.1 "Space Grotesk",system-ui,sans-serif;margin:0;flex:1}
+#q{width:100%;min-height:48px;border-radius:10px;border:1px solid #6b6b6b;background:#161616;color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 14px}
+#q::placeholder{color:var(--soft)}
+#kinds{display:flex;flex-wrap:wrap;gap:8px}
+#kinds button{flex:none;padding:0 13px}
+#kinds button[aria-pressed=true],#list button[aria-current=true]{background:var(--orange);color:#0a0a0a;font-weight:800}
+#count{margin:0;color:var(--soft)}
+#list{flex:1;overflow-y:auto;margin:0;padding:0 16px 24px;list-style:none;display:grid;gap:6px;align-content:start}
+#list li{content-visibility:auto;contain-intrinsic-size:auto 62px}
+#list button{width:100%;min-height:56px;text-align:left;padding:9px 14px;display:grid;gap:4px;line-height:1.2}
+#list small{font-weight:400;font-size:14px;color:var(--soft)}
+#list button[aria-current=true] small{color:#0a0a0a}
+#note{position:absolute;z-index:1;inset:auto 16px 16px;margin:0;text-align:center;font-weight:600}
+.panel{padding:12px max(16px,calc(50vw - 380px)) 18px;display:grid;gap:12px}
+.row{display:flex;gap:8px;align-items:center}
+button{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--key);border:0;border-radius:10px;min-height:44px;padding:0 10px;flex:1;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#0a0a0a}
+#play{flex:none;width:132px;min-height:56px;background:var(--orange);color:#0a0a0a;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:9px}
+#play:disabled{opacity:.5}
+#play svg{width:18px;height:18px;fill:currentColor}
+button:focus-visible,input:focus-visible,#q:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--orange);background:none}
+#clock{flex:none;width:44px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(max-height:520px){.panel{padding-block:8px;gap:8px}#play{min-height:44px}}
+</style></head><body>
+<header><p id="num">&nbsp;</p><h1 id="name">Kettlebell Bulgarian Split Squat from Deficit</h1><p id="phase">&nbsp;</p></header>
+<main id="stage"><p id="note" role="status">Loading the 3D model</p></main>
+<section class="panel" aria-label="Player controls">
+<div class="row"><button class="sq" id="prev" aria-label="Previous exercise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><button id="open" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 13l4.5 4.5M14.5 8.500a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/></svg>Choose exercise</button><button class="sq" id="next" aria-label="Next exercise"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button></div>
+<div class="row"><button id="play" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M4 2l14 8-14 8z"/></svg><span id="word">Play</span></button><input id="scrub" type="range" min="0" max="5" step="0.01" value="0" aria-label="Move through the rep" disabled><span id="clock">0.0 s</span></div>
+<div class="row" id="views" role="group" aria-label="Camera"><button data-v="angle" aria-pressed="true">Angle</button><button data-v="front" aria-pressed="false">Front</button><button data-v="side" aria-pressed="false">Side</button><button data-v="back" aria-pressed="false">Back</button></div>
+<div class="row"><button id="slow" aria-pressed="false">Half speed</button><button id="muscles" aria-pressed="true">Red muscles</button></div>
+</section>
+<dialog id="menu" aria-labelledby="mh"><div class="top"><div class="row"><h2 id="mh">Choose exercise</h2><button id="close" style="flex:none;width:88px">Close</button></div>
+<input id="q" type="search" placeholder="Search by name, number or muscle" aria-label="Search exercises" autocomplete="off"><div id="kinds" role="group" aria-label="Type"></div><p id="count" role="status"></p></div><ul id="list"></ul></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+// If the 3D library or the graphics can't start, say so instead of leaving a blank stage.
+const note=document.getElementById('note');
+const fail=t=>{note.hidden=false;note.textContent=t};
+const slowLoad=setTimeout(()=>fail('Still loading. Check your connection, then reload the page.'),20000);
+window.addEventListener('unhandledrejection',()=>fail('The 3D model could not load. Reload the page to try again.'));
+</script>
+<script type="module">
+// The loader would otherwise fetch blob: addresses for the texture, which this page's security rules may block.
+window.createImageBitmap=undefined;
+const T=await import('three');
+const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const $=i=>document.getElementById(i),stage=$('stage');
+let r;try{r=new T.WebGLRenderer({antialias:true})}catch(e){fail('This browser has 3D graphics turned off, so the model cannot be shown.');throw e}
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;stage.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#cfcdc8');s.fog=new T.Fog('#cfcdc8',9,18);
+s.add(new T.HemisphereLight('#ffffff','#8f8c86',1.5));
+const sun=new T.DirectionalLight('#ffffff',2.1);sun.position.set(2.2,4,2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;sun.shadow.normalBias=.012;Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});s.add(sun);
+const floor=new T.Mesh(new T.CircleGeometry(30,48),new T.MeshStandardMaterial({color:'#bdbab4',roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;s.add(floor);
+const cam=new T.PerspectiveCamera(32,1,.05,60),ctl=new OrbitControls(cam,r.domElement);
+ctl.enablePan=false;ctl.minDistance=1;ctl.maxDistance=11;ctl.maxPolarAngle=1.53;
+// name = library name; at = when each part of the rep starts, in seconds; mid/h = height to center on and height to fit, in meters; v = its own camera angles, z = where to look, front to back
+const LIST=await (await fetch('list.json')).json();
+let ex=LIST.find(e=>e.id==='kettlebell-bulgarian-split-squat-from-deficit');const KINDS=['All',...new Set(LIST.map(e=>e.kind))];
+const DEG=Math.PI/180,VIEWS={angle:[40,14,2.15],front:[0,8,2.4],side:[90,6,1.6],back:[180,14,2.4]};let view='angle';
+function look(){const [yaw,pitch,w]=ex.v?.[view]||VIEWS[view],t=Math.tan(cam.fov*DEG/2),d=Math.max((ex.h+.35)/2/t,w/2/(t*cam.aspect))+.6;
+ const z=ex.z??-.02,x=ex.x??0;ctl.target.set(x,ex.mid,z);cam.position.set(x+d*Math.sin(yaw*DEG)*Math.cos(pitch*DEG),ex.mid+d*Math.sin(pitch*DEG),z+d*Math.cos(yaw*DEG)*Math.cos(pitch*DEG));ctl.update();draw()}
+let queued=false;function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;r.render(s,cam)})}}
+ctl.addEventListener('change',draw);
+const size=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();look()});size.observe(stage);
+// One body and one plain clay texture are shared by every exercise; each exercise only adds its motion, equipment and muscle mask.
+const loader=new GLTFLoader(),ready=new Map(),pics=new T.TextureLoader();
+const pic=async(u,mask)=>{const x=await pics.loadAsync(u);x.flipY=false;x.colorSpace=mask?T.NoColorSpace:T.SRGBColorSpace;x.anisotropy=4;return x};
+let skinP;const skins=()=>skinP??=Promise.all([pic('clay.jpg'),pic('red.jpg')]).catch(e=>{skinP=null;throw e});const redOn={value:1};
+let bodyP;const body=()=>bodyP??=loader.loadAsync('body.glb').then(g=>{let b;g.scene.traverse(o=>{if(o.isSkinnedMesh)b=o});return b}).catch(e=>{bodyP=null;throw e});
+// Each exercise is two files: its motion with the equipment (.glb), and a small mask that says where the skin turns red (.webp).
+function model(e){return Promise.all([loader.loadAsync('models/'+e.id+'.glb'),pic('models/'+e.id+'.webp',true)])}
+function drop(id){const p=ready.get(id);ready.delete(id);p.then(m=>{m.mask.dispose();m.skin.dispose();m.scene.traverse(o=>{if(o.isMesh&&!o.userData.shared){o.geometry.dispose();o.material.dispose()}})}).catch(()=>{})}
+function get(e){if(ready.has(e.id)){const p=ready.get(e.id);ready.delete(e.id);ready.set(e.id,p);return p}
+ const p=Promise.all([body(),model(e),skins()]).then(([b,[g,mask],[clay,red]])=>{const by={};g.scene.traverse(o=>{by[o.name]=o;if(o.isMesh){if(o.material.name==='PartnerClay'){o.material.map=clay;o.material.needsUpdate=true}if(o.material.metalness>.4)o.material.metalness=.35}});
+  const skin=b.material.clone();skin.map=clay;skin.onBeforeCompile=h=>{Object.assign(h.uniforms,{redMap:{value:red},maskMap:{value:mask},redOn});h.fragmentShader='uniform sampler2D redMap,maskMap;uniform float redOn;\n'+h.fragmentShader.replace('#include <map_fragment>','diffuseColor*=mix(texture2D(map,vMapUv),texture2D(redMap,vMapUv),texture2D(maskMap,vMapUv).g*redOn);')};const k=new T.SkinnedMesh(b.geometry,skin);k.bind(new T.Skeleton(b.skeleton.bones.map(x=>by[x.name]),b.skeleton.boneInverses),new T.Matrix4());k.userData.shared=true;g.scene.add(k);
+  g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}});
+  const m={scene:g.scene,skin,mask,mix:new T.AnimationMixer(g.scene),len:g.animations[0].duration};m.mix.clipAction(g.animations[0]).play();return m});
+ ready.set(e.id,p);p.catch(()=>ready.get(e.id)===p&&ready.delete(e.id));for(const id of [...ready.keys()].slice(0,-6))if(id!==ex.id)drop(id);return p}
+let cur=null,t=0,on=false,speed=1,last=0;
+function show(){if(!cur)return;cur.mix.setTime(Math.min(t,cur.len-1e-4));$('scrub').value=t;$('clock').textContent=t.toFixed(1)+' s';let p='';for(const [a,b] of ex.at)if(t>=a)p=b;if($('phase').textContent!==p)$('phase').textContent=p;draw()}
+async function choose(e,first){const keep=on;play(false);ex=e;$('name').textContent=e.name;$('num').textContent='Number '+e.n;$('phase').textContent='\u00a0';for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.id===e.id);
+ $('play').disabled=$('scrub').disabled=true;if(cur)s.remove(cur.scene);cur=null;draw();if(!first)fail('Loading the 3D model');
+ let m;try{m=await get(e)}catch(x){if(ex===e)fail('This model could not load. Choose the exercise again to retry.');return}
+ if(ex!==e)return;cur=m;s.add(m.scene);t=0;$('scrub').max=m.len;if(!first)note.hidden=true;look();show();$('play').disabled=$('scrub').disabled=false;if(keep)play(true)}
+const menu=$('menu');let kind='All',shown=LIST;
+for(const k of KINDS){const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',k===kind);b.onclick=()=>{kind=k;for(const x of $('kinds').children)x.setAttribute('aria-pressed',x===b);sift()};$('kinds').append(b)}
+for(const e of LIST){const li=document.createElement('li'),b=document.createElement('button'),w=document.createElement('small');b.append(e.n+'. '+e.name,w);w.textContent=e.sub;b.dataset.id=e.id;b.onclick=()=>{menu.close();choose(e)};li.append(b);$('list').append(li);e.li=li;e.key=(e.name+' '+e.sub+' '+e.kind+' '+(e.more||'')).toLowerCase()}
+function sift(){const w=$('q').value.toLowerCase().split(/[\s-]+/).filter(Boolean);shown=LIST.filter(e=>(kind==='All'||e.kind===kind)&&w.every(x=>/^\d+$/.test(x)?x===String(e.n)||e.key.includes(x):e.key.includes(x)));const S=new Set(shown);for(const e of LIST)e.li.hidden=!S.has(e);
+ $('count').textContent=shown.length?shown.length+(shown.length===1?' exercise':' exercises'):'No match. Try another word or tap All.';$('list').scrollTop=0}
+$('q').oninput=sift;sift();
+$('open').onclick=()=>{play(false);menu.showModal();ex.li.scrollIntoView({block:'center'})};$('close').onclick=()=>menu.close();
+const step=d=>{const L=shown.length?shown:LIST,i=L.indexOf(ex);choose(L[i<0?0:(i+d+L.length)%L.length])};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+function tick(now){if(!on||!cur)return;t=(t+Math.min(.1,(now-last)/1000)*speed)%cur.len;last=now;show();requestAnimationFrame(tick)}
+function play(v){on=v;$('word').textContent=v?'Pause':'Play';$('icon').setAttribute('d',v?'M3 2h5v16H3zM12 2h5v16h-5z':'M4 2l14 8-14 8z');if(v){last=performance.now();requestAnimationFrame(tick)}}
+$('play').onclick=()=>play(!on);
+$('scrub').oninput=e=>{play(false);t=+e.target.value;show()};
+$('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('views').children)x.setAttribute('aria-pressed',x===b);look()};
+$('slow').onclick=e=>{const v=speed===1;speed=v?.5:1;e.currentTarget.setAttribute('aria-pressed',v)};
+$('muscles').onclick=e=>{redOn.value=1-redOn.value;e.currentTarget.setAttribute('aria-pressed',redOn.value===1);draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+await choose(ex,true);clearTimeout(slowLoad);if(cur)note.textContent='Drag to turn, pinch to zoom';stage.addEventListener('pointerdown',()=>{if(cur)note.hidden=true},{once:true});
+</script></body></html>
