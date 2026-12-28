@@ -9,6 +9,7 @@ These are the newest models: the gray clay athlete, with the working muscles in 
 - `exercises.csv`: every exercise with its number, name, file name, type, body part and equipment. It opens in Excel.
 - `list.json`: the same list for the viewer, with the camera views and the short cues.
 - `index.html`: a viewer with search, Play, slow motion and turning.
+- `other-names.json`: what other gyms and sites call the same exercises, ready for when they join the app.
 
 ## Look at them
 From the top of the project, run `npx http-server new-models` and open the address it prints. The viewer loads three.js from the internet.
