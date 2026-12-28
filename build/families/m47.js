@@ -69,7 +69,7 @@ module.exports = function m47(id) {
   for (const k in s.n) if (!all.some((x) => x === k || base(x) === k)) throw new Error(`${id}: note for a muscle it does not use, ${k}`);
   const activation = {};
   const curve = (x, low, high) => {
-    if (cyclic) { const r = x.endsWith('_r'), a = r ? high : low, b = r ? low : high; return base(x) === 'hip_flexors' ? [[0, b], [dur / 2, a], [dur, b]] : /_[rl]$/.test(x) ? [[0, low], [dur / 4, r ? high : low], [dur / 2, low], [(dur * 3) / 4, r ? low : high], [dur, low]] : [[0, high], [dur, high]]; }
+    if (cyclic) { const r = x.endsWith('_r') !== (base(x) === 'hip_flexors'); return /_[rl]$/.test(x) ? [[0, low], [dur / 4, r ? high : low], [dur / 2, low], [(dur * 3) / 4, r ? low : high], [dur, low]] : [[0, high], [dur, high]]; }
     const [t1, t2, t3, t4] = n === 6 ? [starts[1], starts[3], starts[4], starts[5]] : [starts[1], starts[2], starts[3], starts[4]], mid = low + (high - low) * 0.7;
     return down ? [[0, low], [t1, low], [(t1 + t2) / 2, mid], [t2, high], [t3 + (t4 - t3) * 0.35, high], [t4, low], [dur, low]] : [[0, low], [t1, low], [(t1 + t2) / 2, mid], [t2, high], [t3, high], [(t3 + t4) / 2, mid], [t4, low], [dur, low]];
   };

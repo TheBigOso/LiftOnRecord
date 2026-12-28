@@ -148,7 +148,7 @@ module.exports = {
     br: ['squeeze', 'open the hands'], reps: '10-20', load: 'the handle closes fully on every rep', prog: 'Add reps, then the smallest plate, then longer holds',
     cue: ['Stand tall, heels of the hands on the fixed bar and fingers around the moving handle.', 'Breathe out and squeeze the handle to the bar.', 'Hold it closed.', 'Breathe in and open the hands slowly.', 'Keep hold of the handle and go again.'],
     mi: [['Pulling with the arms', 'Keep the elbows and shoulders still.'], ['Bending the wrists', 'Keep the wrists steady.'], ['Letting the handle drop', 'Open over about a second.'], ['Half squeezes', 'Use less weight and close it fully.']],
-    k: [['Wrist', '=Steady|Steady', 'Slightly bent back: grip is strongest at about 35 degrees of wrist extension and needs at least 25 degrees (O\'Driscoll 1992)', 'odriscoll1992'], ['Elbow flexion', 'elbow', 'Softly bent and still' + CO]],
+    k: [['Wrist', '=Steady|Steady', 'About straight on this machine. Grip is strongest with the wrist bent back about 35 degrees (O\'Driscoll 1992)', 'odriscoll1992'], ['Elbow flexion', 'elbow', 'Softly bent and still' + CO]],
     ca: ['Numb or tingling fingers: stop and ask a clinician.', 'Keep skin and clothing clear of the handles.'], mo: ['Sore fingers: use less weight and higher reps.'], re: ['Less weight.', 'Soft hand gripper or ball.'], pr: ['Five second holds.', 'One hand at a time.'], guide: ['handtip_r', 'Path of the hand'] },
   'machine-rotator-cuff-rotation': {
     name: 'Machine Rotator Cuff Rotation', al: ['External rotation machine', 'Rotator cuff machine', 'Shoulder external rotation machine', 'Rotary shoulder'], body: 'Shoulders (rotator cuff)', sec: ['Back of the shoulder', 'Upper back'],
