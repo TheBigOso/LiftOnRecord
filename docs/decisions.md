@@ -667,3 +667,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Voice, looking through the 3D demo at names that start with "Lever": "Let's change them to machine." So "Lever Seated Fly" is now "Machine Seated Fly", in 154 names. This is his one exception to "never rename library exercises". Ids stay the same, and the original names stay in his reference spreadsheet. (GYM-367)
 - Voice, asked whether to fix the other eight exercises with the timing fault found on the sled hack squat: "Yeah, there's yes." (GYM-366)
 - Voice, on when the new 3D models go into the phone app: "Once they're fixed, we're probably gonna have to fix some more. When you do the 200 or the 2000. So let's just group them up." So they go in together, later. Then a tap: build the next 200 first and let him look.
+
+## 2026-12-28 (chat: research papers, and one exercise with several names)
+
+- Shown what an outside research file adds, he agreed to a review list of the 129 exercises with new papers: "Yeah that sounds like a good plan". Nothing goes into the library until he has gone through the list.
+- In the same message, on repeats: "any repeats should the name should be kept", and "if I live in the east coast, it maybe the exercise may be different from definitely named from the exercise that's on the West Coast so but they are the same exercise they're just named differently". So when two names mean the same exercise, both names are kept and both lead to the same exercise. The library already stores other names for every exercise and search uses them; the review list proposes the missing ones and the new models (GYM-401) that match a library exercise.
