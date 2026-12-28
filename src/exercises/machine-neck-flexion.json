@@ -150,8 +150,8 @@
     },
     "muscleNotes": {
       "core": "Keeps the trunk steady.",
-      "upper_traps_r": "Keep the shoulders steady. The main movers at the front of the neck are not separate regions on this rig, so they do not glow.",
-      "upper_traps_l": "Keep the shoulders steady. The main movers at the front of the neck are not separate regions on this rig, so they do not glow.",
+      "upper_traps_r": "Keep the shoulders steady. The main movers at the front of the neck are not marked separately on this model, so they do not light up.",
+      "upper_traps_l": "Keep the shoulders steady. The main movers at the front of the neck are not marked separately on this model, so they do not light up.",
       "forearm_flexors_r": "Hold the handles.",
       "forearm_flexors_l": "Hold the handles."
     }

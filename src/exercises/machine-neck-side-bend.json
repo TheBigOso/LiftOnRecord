@@ -150,7 +150,7 @@
       ]
     },
     "muscleNotes": {
-      "upper_traps_r": "Helps to tilt the head. The main movers on the side of the neck are not separate regions on this rig, so they do not glow.",
+      "upper_traps_r": "Helps to tilt the head. The main movers on the side of the neck are not marked separately on this model, so they do not light up.",
       "core": "Keeps the trunk steady.",
       "forearm_flexors_r": "Hold the handles.",
       "forearm_flexors_l": "Hold the handles."

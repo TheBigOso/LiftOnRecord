@@ -63,7 +63,7 @@ module.exports = function m47(id) {
   const muscleNotes = {};
   for (const x of all) {
     if (x !== CORE_ONLY && !BILATERAL_IDS.has(base(x))) throw new Error(`${id}: no muscle ${x}`);
-    muscleNotes[x] = s.n[x] || s.n[base(x)] || STEADY[base(x)];
+    muscleNotes[x] = s.n[x] || s.n[base(x)] || (base(x) === 'forearm_flexors' && id.startsWith('smith-') ? 'Hold the bar.' : STEADY[base(x)]);
     if (!muscleNotes[x]) throw new Error(`${id}: no note for ${x}`);
   }
   for (const k in s.n) if (!all.some((x) => x === k || base(x) === k)) throw new Error(`${id}: note for a muscle it does not use, ${k}`);

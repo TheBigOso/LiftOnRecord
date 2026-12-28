@@ -156,8 +156,8 @@
       "core": "Keeps the trunk steady.",
       "quads_r": "Hold the legs still.",
       "quads_l": "Hold the legs still.",
-      "calves_r": "The calves lengthen as the toes come up. The main mover, the tibialis anterior on the front of the shin, is not a separate region on this rig, so it does not glow.",
-      "calves_l": "The calves lengthen as the toes come up. The main mover, the tibialis anterior on the front of the shin, is not a separate region on this rig, so it does not glow."
+      "calves_r": "The calves lengthen as the toes come up. The main mover, the tibialis anterior on the front of the shin, is not marked separately on this model, so it does not light up.",
+      "calves_l": "The calves lengthen as the toes come up. The main mover, the tibialis anterior on the front of the shin, is not marked separately on this model, so it does not light up."
     }
   },
   "camera": {

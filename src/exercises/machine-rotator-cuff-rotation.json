@@ -57,7 +57,7 @@
       {
         "id": "c1",
         "phase": "setup",
-        "text": "Sit tall with the elbow bent about 90 degrees on the pad and the forearm across the body."
+        "text": "Sit tall with the elbow bent about 90 degrees on the pad and the forearm turned in a little."
       },
       {
         "id": "c2",
@@ -107,7 +107,7 @@
         "measure": "Forearm turn",
         "setup": "Start position",
         "peak": "≈76° from the start",
-        "norm": "From across the belly to about 70-90 degrees of turn (clinical opinion); Reinold 2004 measured rotator cuff activity in external rotation exercises",
+        "norm": "From turned in a little to turned well out (clinical opinion); Reinold 2004 measured rotator cuff activity in external rotation exercises",
         "sources": [
           "reinold2004"
         ]
