@@ -699,3 +699,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (a card, answered by voice: doubled exercises)
 - Asked what to do with two exercises that are in the library twice and two that share the name Frog Crunch, Ryan said by voice: "Okay. Whatever your recommendation is." The recommendation was: keep Dumbbell One Arm Lunge and Side Lying External Rotation and hide their copies (Dumbbell Contralateral Forward Lunge, Bodyweight Side Lying Shoulder External Rotation), and rename the second Frog Crunch to Frog Tuck Crunch. Ids stay and nothing is deleted. (GYM-39, issues 989 and 993)
+
+## 2026-12-27 (voice, text and a card: machine exercises)
+- Ryan by voice: "we might be missing some workouts, especially some machine style workouts." 47 machine and Smith exercises from GYM-400 (issue 1135) were built in three steps, each on his go. He wrote "Looks great" about them.
+- Asked "Write up all 47 for the library now?", he picked "Yes, write up all 47" and said by voice: "Yes, right, all 47." They reach the phone with the one big model update, not before.
