@@ -5,6 +5,7 @@
  * library search (GYM-70.1) replaces this.
  */
 
+import { otherNames } from '@/exercises/other-names';
 import { oldSpellings } from '@/exercises/spelling';
 import { muscleGroups } from '@/home/groups';
 import type { HistoryEntry } from '@/home/history';
@@ -42,7 +43,7 @@ function searchText(): Map<string, string> {
     index = new Map(
       libraryAll().map((exercise) => [
         exercise.id,
-        ` ${words([exercise.name, ...(aliases.get(exercise.id) ?? []), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group].join(' ')).join(' ')}`,
+        ` ${words([exercise.name, ...(aliases.get(exercise.id) ?? []), ...otherNames(exercise.id), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group].join(' ')).join(' ')}`,
       ])
     );
   }
