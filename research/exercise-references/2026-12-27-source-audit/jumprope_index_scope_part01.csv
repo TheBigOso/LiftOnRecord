@@ -1,0 +1,679 @@
+source_url,fetch_status,classification,source_button_count,media_count,named_evidence_rows
+https://thejumpropeindex.webador.com/single-rope/categorized-2,HTTP 200,category or level listing,11,0,0
+https://thejumpropeindex.webador.com/double-dutch/categorized-1,HTTP 200,category or level listing,8,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5,HTTP 200,category or level listing,46,0,0
+https://thejumpropeindex.webador.com/double-dutch/leveled-1/level-0-5-1,HTTP 200,category or level listing,30,0,30
+https://thejumpropeindex.webador.com/single-rope/categorized-2/pairs-interaction/2-in-1,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/categorized,HTTP 200,category or level listing,4,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1,cached prior category,category or level listing,5,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1/wraps-1,cached prior category,category or level listing,2,0,2
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2/level-0-5-2,HTTP 200,category or level listing,33,0,33
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/bell-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/full-turn,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/inverse-toad-go-go,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/front-flip-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/double-bounce,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/double-bounce-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/push-up-whip-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/triple-under-tu,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/basic-arm-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses/chicken,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/rodeo,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/candy-cane,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/cartwheel,previous HTTP 200 exercise,named exercise page,0,0,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/poses/mick-catch,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-7/money-maker,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/releases-2,cached prior category,category or level listing,4,0,4
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/rocker-toad,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch/leveled-1,HTTP 200,category or level listing,4,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork,cached prior category,category or level listing,28,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2,HTTP 200,category or level listing,144,0,6
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/multiples-1/beginner-pop-up-sequences,HTTP 200,named exercise page,0,0,1
+https://thejumpropeindex.webador.com/double-dutch/leveled-1/level-1-2-1,HTTP 200,category or level listing,43,0,43
+https://thejumpropeindex.webador.com/single-rope/categorized-2/pairs-interaction/traveler,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2,HTTP 200,category or level listing,5,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/power-2,cached prior category,category or level listing,23,0,23
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1/releases-1,cached prior category,category or level listing,19,0,19
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2/level-1-2-2,HTTP 200,category or level listing,55,0,55
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tummy-tuck-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/180,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/fishing-release,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/inverse-eb-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/inverse-toad-awesome-annie,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/quad-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/bubble,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses/cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/single-bounce,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/single-bounce-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/skier-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/step-over-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/back-flip-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-crougar-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/one-handed-cartwheel,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/switches,cached prior category,category or level listing,4,0,4
+https://thejumpropeindex.webador.com/double-dutch/leveled-1/level-3-4-1,HTTP 200,category or level listing,21,0,21
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/gymnastics-2,cached prior category,category or level listing,13,0,13
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2/level-3-4-2,HTTP 200,category or level listing,23,0,23
+https://thejumpropeindex.webador.com/chinese-wheel/3-and-4-wheel,HTTP 200,category or level listing,40,0,40
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1/crosses-1,cached prior category,category or level listing,47,0,47
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/360,previous HTTP 200 exercise,named exercise page,0,3,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tj,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/kn,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mountain-climber,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses/side-swing-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/crougar-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/slam-release,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/footwork-2,cached prior category,category or level listing,27,0,27
+https://thejumpropeindex.webador.com/single-rope,HTTP 200,category or level listing,2,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled,HTTP 200,category or level listing,5,0,0
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/turner-involvement,cached prior category,category or level listing,21,0,21
+https://thejumpropeindex.webador.com/double-dutch/leveled-1/level-5,HTTP 200,category or level listing,1,0,1
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2/level-5-6-2,HTTP 200,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1/turns-1,cached prior category,category or level listing,4,0,4
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/mad-dog,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/toad-wrap,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ariel-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/awesome-annie,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/eb-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/roundoff,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/side-swing,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/side-swing-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/crougar-wrap-variation-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/inverse-tj,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/cowboy,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch,HTTP 200,category or level listing,2,0,0
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/power-1,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/chinese-wheel/leveled-2/level-7-1,HTTP 200,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns,cached prior category,category or level listing,7,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/slide-forward-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/sunrise,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/texas-style-full-turn,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/manipulation-1/footwork-1,cached prior category,category or level listing,24,0,24
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/sunny-d-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses/cross-switch-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/snake-release,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/sunrise-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/crougar-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/forward-roll,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/slam-release-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/quad-q-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/gymnastics-1,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/sunset,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/texas-style-360,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/multiples-2,cached prior category,category or level listing,82,0,82
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/inverse-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/sunset-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses/go-go,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/inverse-crougar-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/death-wish,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4,HTTP 200,category or level listing,108,0,4
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/multiples-1,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/chinese-wheel,HTTP 200,category or level listing,3,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/slide-backward-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/kn-tj-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/turns/texas-style-mad-dog,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/kip,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/quad-tj-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/double-dutch/categorized-1/pair-interaction,cached prior category,category or level listing,0,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/crosses,cached prior category,category or level listing,5,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/ariel,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/eb-tj,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/fishing-release-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/crougar-wrap-variation,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/snake-180,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/hummingbird,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/chinese-wheel/categorized/interaction,cached prior category,category or level listing,2,0,2
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/inverse-eb-tj,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/one-handle-windmill-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/suicide-flip,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-open-side-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6,HTTP 200,category or level listing,10,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/catch-wrap-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/one-handed-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/q-tj-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/snake-release-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/weave-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/king-cobra,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/t-toad-tj,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-7,HTTP 200,category or level listing,1,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/front-flip,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/catch-wrap,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-weave,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/candy-cane-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/snake-180-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-open-side-cross,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation,cached prior category,category or level listing,7,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/q-tj-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/back-flip,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-360,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples,cached prior category,category or level listing,100,0,4
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps,cached prior category,category or level listing,19,0,4
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/basic-arm-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/caboose,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-push-up-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/q-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power,cached prior category,category or level listing,71,0,4
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/backwards-tu-side-side-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/step-over-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-push-up-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/front-walk-over-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/q-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/double-handle-release-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-cross-side-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-push-up-eb,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/backwards-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-5-6/q-eb-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases,cached prior category,category or level listing,31,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/front-handspring,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/backwards-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/hummingbird-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-side-open-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics,cached prior category,category or level listing,12,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/backwards-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/ek,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/t-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/side-swing-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/the-anya-wrap,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/the-anya-wrap-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/gymnastics/back-handspring,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/slide-to-the-left,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/backwards-ek,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/inverse-t-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/toad,previous HTTP 200 exercise,named exercise page,0,0,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/poppy-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/poppy-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/iris-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/slide-to-the-right-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/ek-with-cross,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-arm-wrap-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/backwards-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mick-360-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/clover-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/poses,cached prior category,category or level listing,1,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/mission-impossible,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/ek-cross-switch-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/one-handle-windmill,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-cross-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/chicken-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/jasmine-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/elephant-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mick-to-cross-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-side-side-open-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/inverse-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/mick-wrap,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/cross-cross-floater,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/q-tj-open-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/bell,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/backwards-inverse-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/nyx-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/king-cobra-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions,cached prior category,category or level listing,15,0,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/pairs-interaction,cached prior category,category or level listing,2,0,0
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/skier,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/cross-toad-floater,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/marley,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/ruby-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-elephant-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/cross-switch-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/toad-toad-floater-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/wounded-duck-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/ts-twist-wrap,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/toad-open-floater,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-shoot-through,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/wraps/zazi-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-eb-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/slide-forward,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/side-straddle,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/cross-cross-floater-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/johmmy,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-inverse-t-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/one-arm-restrictions/inverse-marley,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction,cached prior category,category or level listing,30,0,0
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/forward-straddle,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-kn,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/cross-toad-floater-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/slide-backward,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/inverse-johmmy,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/x-motion,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/johmmy-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-t-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/backwards-under-the-leg-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/slide-to-the-left-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/go-round,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/hopscotch,previous HTTP 200 exercise,named exercise page,0,0,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/toad-toad-floater,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/eb-toad-awesome-annie,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/slide-to-the-right,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/inverse-johmmy-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/twister,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/kn-awesome-annie,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/straddle,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/toad-open-floater-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/wounded-duck,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/t-toad-awesome-annie,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/toe-tap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/under-the-leg-mick,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/as-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/bc-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/go-go-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/heel-tap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tj-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/cl-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/under-the-leg-twirl-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/heel-toe-tap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/ts-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/inverse-tj-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/heel-cross-toe-tap,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-540,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/fling,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/forward-straddle-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/cl-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/irish-fling,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/kn-tj,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/caboose-to-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/as-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/toe-tap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/knee-cross-knee-down,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/eb-tj-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-cross-open-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-du,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/ts-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/jog-step,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-eb-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/marley-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ek-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/traveling-jog-step,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/fling-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/du-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/cl-to-backwards-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-ek-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/eb-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/irish-fling-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/swing-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/push-up-whip,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/swing-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-eb-open,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ek-with-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/can-can,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-to-toad,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-fake-eb-ts,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-inverse-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/peek-a-boo,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/as-switch-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/kamikaze,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-to-cross,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ek-cross-switch-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-fake-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/waddle,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/cl-switch-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-belch,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/ww-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-marley-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-open-cross-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/belch,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/grape-vine,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/as-to-cl,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-catch-in-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-open-open-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/footwork/russian-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tummy-tuck,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/cl-to-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-catch-in-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/can-can-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-open-side-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/bc,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-catch-in-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/russian-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/ts-to-as,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-cross-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/inverse-eb-tj-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/hopscotch-1,HTTP 200,named exercise page,0,0,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-open-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/as-to-ts,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-mule-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/mick-catch-on-leg,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/knee-cross-knee-down-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-side-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/double-handle-release,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-side-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/eb-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/backwards-mule-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/jog-step-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-eb-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-cross-open-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-as,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-eb-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/toad-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-eb-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-open-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/lasso,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/traveling-jog-step-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-mule-kick-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-as-to-cl,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-toad-awesome-annie-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/grape-vine-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-fake-eb-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/releases/lasso-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-mule-kick-to-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/heel-tap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-fake-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-cl-to-as,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-mule-kick-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/heel-toe-tap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-side-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-open-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/elephant-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/basic-mule-kick-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/peek-a-boo-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-ts-to-as,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/t-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-ts-to-cl,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-cross-switch-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-cross-switch-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-as-switch-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/one-handed-mule-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-elephant-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-side-open-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-cl-switch-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/heel-cross-toe-tap-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/caboose-to-mule-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-ts-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-eb-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-overhead-side-swing,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/backwards-as-to-ts,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/twister-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/tu-open-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-inverse-t-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-side-open-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-kn-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/waddle-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-open-ts,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/side-swing-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/ww-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-ts-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/x-motion-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-turn-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/manipulation/two-arm-restriction/caboose-to-backwards-caboose,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-turn-open-cross,previous HTTP 200 exercise,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/as-mule-kick,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-turn-open-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/cl-mule-kick-1,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/eb,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/180-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/tu-540-full-twist,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/ts-mule-kick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/full-turn-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-t-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-backwards-side-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/360-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-t-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/mad-dog-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/kn-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/caboose-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/texas-style-360-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/texas-style-full-turn-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-ts-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/texas-style-mad-dog-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/weave,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-eb-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-weave-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/mule-kick-shoot-through,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/bubble-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/french-trick-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/cowgirl-mule-kick,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/roundoff-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-0-5/side-swing-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/opposite-french-trick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/forward-roll-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/frog,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/front-walk-over,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/elephant-toad-du-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/cartwheel-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-elephant-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/one-handed-cartwheel-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/double-under-du,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-backwards-side-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/suicide-flip-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-cross-switch-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/du-frog,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/sunny-d,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-backwards-side-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/straddle-up-from-push-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/straddle-up,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-as-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/split,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/under-the-leg-mick-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/backwards-split,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mick-catch-in-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-ts,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mick-catch-in-eb,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-go-go,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mick-catch-in-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mick-catch-in-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/split-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-eb-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/split-crougar,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mick-catch-on-leg-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/kip-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/split-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-inverse-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/split-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/inverse-toad-du,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-under-the-leg-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/du-split,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/toad-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/under-the-leg-twirl-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-side-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/rodeo-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/crab,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-side-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/eb-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/crab-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/cross-crab,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/elephant-toad-du,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ts-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-crab-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-elephant-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/toad-mick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/lasso-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mountain-climber-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/backwards-crab,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/french-trick,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/split-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/lasso-catch-in-eb,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-180-back-to-forward,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/crab-awesome-annie,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-180-forward-to-back,previous HTTP 200 exercise,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-split-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/power/crab-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-180-cross-back-to-forward,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-split-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-180-cross-forward-to-back,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-belch-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-cross-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-cross-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-open-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-arm-wrap,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-side-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-crougar-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-to-backwards-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-toad-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-switch-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-marley,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-switch-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/echo,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-to-as,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/du-mick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-push-up-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/full-twist,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-to-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ts-to-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-push-up-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/full-twist-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-to-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-push-up-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/k-mile,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-as-switch-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/opposite-french-trick,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-cl-to-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/quad-q,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-ts-to-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-as-to-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-as-to-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-mule-kick-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-ts-to-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-mule-kick-to-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/backwards-cl-switch-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-arm-wrap-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-mule-kick-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-cross-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/basic-mule-kick-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/frog-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-open-side-cross-1,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/kn-awesome-annie-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-cross-side-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-side-open-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/t-toad-awesome-annie-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-open-side-open,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-side-open-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-toad-go-go-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/awesome-annie-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-mule-kick-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/eb-toad-awesome-annie-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/quad-mick,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-mule-kick,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/quad-tj,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-tj-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ts-mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-tj-eb,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/caboose-to-mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-tj-open-cross,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/mission-impossible-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-as,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-cl,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-eb-toad,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-as-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/categorized-2/multiples/q-side-open-ts,previous HTTP 200 exercise,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/backwards-cl-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-as-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-ts-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/double-under-du-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-side-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-side-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-side-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/mule-kick-shoot-through-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/one-handed-mule-kick-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-backwards-side-toad,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-180-back-to-forward-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/one-handed-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-180-forward-to-back-1,HTTP 200,named exercise page,0,1,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/push-up-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-180-cross-back-to-forward-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/push-up-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-180-cross-forward-to-back-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/push-up-shoot-through-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/push-up-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-inverse-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/as-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-toad-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cl-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/inverse-toad-du-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-cross-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/ts-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-cross-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-open-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-cross-switch-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-frog-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-arm-wrap-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/push-up-du-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-crougar-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-go-go-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/du-marley-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/caboose-to-push-up-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/echo-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/kamikaze-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/full-twist-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/belch-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/full-twist-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/k-mile-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/du-as,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/split-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/split-crougar-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/split-eb-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/split-toad-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/triple-under-tu-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/cross-crab-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-open-cross-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-3-4/toad-crab,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-cross-open-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-open-open-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-open-side-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-side-cross-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-side-open-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-side-side-cross-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-side-side-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-overhead-side-swing-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-turn-open-open-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/tu-turn-open-cross-1,HTTP 200,named exercise page,0,4,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/front-handspring-1,HTTP 200,named exercise page,0,2,1
+https://thejumpropeindex.webador.com/single-rope/leveled/level-1-2/back-handspring-1,HTTP 200,named exercise page,0,2,1
