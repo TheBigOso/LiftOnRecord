@@ -9,9 +9,9 @@ After Finish you can save a workout and still change its name on the same page. 
 ## Why
 Found in the check of GYM-327 to GYM-344 (`docs/validation/GYM-327-to-344-merge.md`, problem 4). Ryan was offered the fix with two others and said on 2026-12-29 to go ahead with the workout app changes.
 
-The other two needed no new code:
+The other two need no new code here:
 - The first tap on "Set 2 done" being ignored after typing a weight: already fixed on main (GYM-355).
-- The exercise list looking empty after reopening the app: pull request 1091 lists every exercise when no muscle group is picked (GYM-372). Read in its code, not run here.
+- The exercise list looking empty after reopening the app: pull request 1091 lists every exercise when no muscle group is picked (GYM-372). It is not merged yet, so main still has the problem. Read in its code, not run here.
 
 ## Screenshots (phone, before and after)
 ![The page after Finish](after-finish-phone.jpg)

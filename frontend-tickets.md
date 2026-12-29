@@ -5896,7 +5896,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skills:** `skill:expo-app`, `skill:qa`
 **Storyboard step:** 6 Stats (after Finish)
 **Build**
-- Asked for by Ryan on 2026-12-29 (voice): "And the workout app changes", answering the offer to fix three small problems left from GYM-344. The other two were already fixed (GYM-355, GYM-372).
+- Asked for by Ryan on 2026-12-29 (voice): "And the workout app changes", answering the offer to fix three small problems left from GYM-344. Of the other two, GYM-355 is on main; GYM-372 is in PR 1091, not merged yet.
 - How to build it: Stats keeps the id of the copy Save as a workout made (`savedIds`), and the name box renames that copy too (`renameWorkout`, src/stats/actions.ts). A copy with a name of its own, or a removed one, is left alone.
 **Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
 - Every function tested 10 times: save then rename; save with no name then name it; clear the name; open Saved workouts.
@@ -5906,6 +5906,7 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - "Saved as" and the row on Saved workouts show the same name as the box, and there is one copy.
 **Acceptance**
 - [ ] If I rename a workout after saving it, does Saved workouts show the new name?
+- [ ] Before the server is switched on: a rename is not lost when the saved list is read again, or the app closed, within 0.8 seconds of the last letter (problems 1 and 2 in `docs/validation/GYM-416.md`).
 - [ ] It holds on phone, tablet and web.
 - [ ] Nothing in this ticket ships to production until GYM-416.1 has passed.
 **Skill tasks**
