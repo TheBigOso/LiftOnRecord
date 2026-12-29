@@ -14,6 +14,7 @@
 import asyncio, os, sys
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -141,7 +142,7 @@ async def one(pg, size):
     ids = [i for i in ('dumbbell-upright-row', 'landmine-press', 'smith-standing-military-press') if await count(pg, f'ex-pick-{i}')]
     if len(ids) < 3: ids = (await picks(pg))['rows'][-3:]
     for i in ids: await tap(pg, f'ex-pick-{i}')
-    await tap(pg, 'lets-go'); await pg.locator(T('set-weight-1')).last.fill('25'); await tap(pg, 'set-done-1'); await tap(pg, 'strip-finish')
+    await tap(pg, 'lets-go'); await pg.locator(T('set-weight-1')).last.fill('25'); await tap(pg, 'set-done-1'); await to_last_exercise(pg); await tap(pg, 'finish-workout')
     await pg.locator(T('stats-save-name')).last.fill('test one'); await tap(pg, 'stats-save'); await tap(pg, 'stats-done')
     row = pg.locator('[data-testid^="home-saved-saved-"]:visible').first
     ok('test one' in await row.inner_text(), f'{size} test one is not on Home')

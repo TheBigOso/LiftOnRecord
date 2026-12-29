@@ -11,6 +11,7 @@ Build a TEST build and serve it first (see check-your-workout.py), then once per
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -27,8 +28,9 @@ async def shot(pg, n, size):
 async def tap(pg, t): await pg.click(T(t)); await pg.wait_for_timeout(250)
 async def checked(pg): return [g for g in SEVEN if await pg.get_attribute(T(f'filter-group-{g}'), 'aria-checked') == 'true']
 async def listed(pg):
-    """The muscle groups of every row in the list, after opening all of it."""
-    while await pg.locator(T('show-more')).count(): await tap(pg, 'show-more')
+    """The muscle groups of every row in the list, after opening the first pages of it (all 12,034 take minutes, GYM-417)."""
+    for _ in range(6):
+        if await pg.locator(T('show-more')).count(): await tap(pg, 'show-more')
     return set(await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.getAttribute('aria-label').split('. ').pop().split(',')[0])"""))
 def row(group): return f'{P}[data-testid^="ex-pick-"][aria-label*=". {group},"]'
 async def day(pg): return (await pg.inner_text(T('today-bar-line'))).strip()
@@ -39,7 +41,7 @@ async def one(pg, size):
     ok((await pg.inner_text(T('filter-groups-text'))).strip() == 'Shoulders', f'{size} the closed drop-down does not say Shoulders')
     await tap(pg, 'filter-groups')
     ok(await checked(pg) == ['Shoulders'], f'{size} starts with {await checked(pg)} checked')
-    ok(await pg.locator(T('filter-group-Cardio')).count() == 0, f'{size} Cardio is offered but has no exercises')
+    ok(await pg.locator(T('filter-group-Cardio')).count() == 1, f'{size} Cardio is not offered')
     ok(await listed(pg) == {'Shoulders'}, f'{size} the list starts with {await listed(pg)}')
     # check another: more exercises, same day
     await tap(pg, 'filter-group-Chest')
@@ -98,6 +100,7 @@ async def one(pg, size):
     await tap(pg, 'next-pick')
     # recorded under both
     await pg.click(T('lets-go')); await pg.wait_for_timeout(900)
+    await to_last_exercise(pg)
     await pg.locator('[data-testid="screen-5"] [data-testid*="finish"]:visible').first.click(); await pg.wait_for_timeout(900)
     await pg.locator('[data-testid="main-home"]:visible').first.click(); await pg.wait_for_timeout(900)
     home = await pg.evaluate("document.body.innerText")

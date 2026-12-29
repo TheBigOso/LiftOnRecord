@@ -80,7 +80,7 @@ async def wait_state(pg, wanted, ms=30000):
 
 async def open_exercise(pg, slug):
     """Opens the Workout page looking at this exercise, without picking it (GYM-389)."""
-    await pg.goto(BASE + f'/workout?opened={slug}&noAds=1', wait_until='networkidle')
+    await pg.goto(BASE + f'/workout?opened={slug}&noAds=1', wait_until='domcontentloaded')  # not networkidle: that is after the download
     for _ in range(50):
         if await pg.evaluate('location.pathname') == '/workout':
             return True
