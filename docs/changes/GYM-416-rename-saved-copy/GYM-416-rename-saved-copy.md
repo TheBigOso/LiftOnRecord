@@ -17,18 +17,26 @@ The other two needed no new code:
 ![The page after Finish](after-finish-phone.jpg)
 ![Saved workouts](saved-workouts-phone.jpg)
 
+After, at tablet and desktop size: the page after Finish, then Saved workouts.
+
+![Tablet](after-tablet.jpg)
+![Desktop](after-desktop.jpg)
+
 ## How it was tested
 - `check-finish.py` has a new step: save, rename, open Saved workouts. It fails on main and passes here at phone, tablet and desktop, one run each.
-- One other check in it, Share, fails on main too on this Windows PC. It passed on GitHub's Linux machines on 2026-12-23.
-- `check-stats.py` and `check-save-on-device.py` at phone size pass, one run each. The saved workouts and sync unit tests (90), TypeScript and lint pass.
+- The full runs: `check-finish.py`, `check-stats.py`, `check-save-on-device.py`, `check-straight-to-workout.py` and `check-home.py`, 10 times each at phone, tablet and desktop (150 runs). All clean except the one Share step below, which failed every time.
+- That Share step, in `check-finish.py`, fails on main too on this Windows PC. It passed on GitHub's Linux machines on 2026-12-23.
+- Independent check: PASS on web, `docs/validation/GYM-416.md`. The saved workouts and sync unit tests (90), TypeScript and lint pass.
 - By hand at phone size: a workout saved with no name and named afterwards; the name cleared again (the list shows the muscle groups and date); the app closed and opened (the new name stays).
 
 ## Code in plain words
 Stats remembers which saved workout the button made, and the name box now updates that one as well. If the saved copy was given its own name, or was removed, it is left alone. With the server on, the new name is sent a moment after the last letter.
 
 ## Not done
-- The rules for a copy with its own name or a removed copy were read in the code only: the app gives no way back to the name box after leaving the page.
-- Real phone, live server, the full 10 runs, the independent check and Steve's review.
+- The rules for a copy with its own name or a removed copy could not be reached by tapping. The independent check ran the code for both, and both are left alone.
+- Before the server is switched on: the new name is sent 0.8 seconds after the last letter. If the saved list is read again, or the app is closed, inside that time, the server keeps the old name. Main never sends it at all. (Problems 1 and 2 in `docs/validation/GYM-416.md`)
+- After reloading the page after Finish, the button offers to save again and a rename no longer reaches the copy. Main is the same.
+- Real phone and live server: not tried.
 - Reopen workout, then Finish again, counts as a new workout, so the button offers to save a second copy. That is how main works too.
 
 ## How to undo
