@@ -19,7 +19,7 @@ import { openPickExercises } from '@/pick/enter';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
-import { comingSoonGroups, groupsWithoutPicks, joinGroups, pickedCount, planSummary } from './groups';
+import { groupsWithoutPicks, joinGroups, pickedCount, planSummary } from './groups';
 
 export function TodayCard({ wide = false, resumeOnly = false }: { wide?: boolean; resumeOnly?: boolean }) {
   const session = useSession();
@@ -30,11 +30,9 @@ export function TodayCard({ wide = false, resumeOnly = false }: { wide?: boolean
 
   // The question only stands while a selected group still has nothing picked.
   const asking = session.addExercisesAsk && missing.length > 0;
-  const onlyComingSoon =
-    session.selectedGroups.length > 0 && session.selectedGroups.every((group) => comingSoonGroups.includes(group));
 
-  const startNow = (note = '') => {
-    setSession({ workoutInProgress: true, addExercisesAsk: false, todayMessage: note });
+  const startNow = () => {
+    setSession({ workoutInProgress: true, addExercisesAsk: false, todayMessage: '' });
     goTo(screens.workout.path);
   };
 
@@ -44,8 +42,7 @@ export function TodayCard({ wide = false, resumeOnly = false }: { wide?: boolean
       setSession({ addExercisesAsk: true, todayMessage: '' });
       return;
     }
-    // Only Cardio and Stretching selected: no question, the plan starts and a short line says why (GYM-119).
-    startNow(onlyComingSoon ? 'Cardio and Stretching are coming soon.' : '');
+    startNow();
   };
 
   // The sets already checked off are saved to Stats, then the workout ends (GYM-92.2).

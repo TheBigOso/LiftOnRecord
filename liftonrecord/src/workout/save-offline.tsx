@@ -1,7 +1,6 @@
 /**
  * Save for offline (GYM-241): downloads the 3D animations of today's picked exercises ahead of time, for gyms with no
- * signal (Ryan's plan). Shown only in builds that download models (server builds); test builds bundle them, so
- * there is nothing to save. Exercises without a model yet are skipped.
+ * signal (Ryan's plan).
  */
 
 import { useEffect, useState } from 'react';
@@ -30,7 +29,7 @@ export function SaveOffline({ ids }: { ids: string[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- key holds the list and the saved count
   }, [key]);
 
-  if (!models.downloads || withModel.length === 0) return null;
+  if (withModel.length === 0) return null;
   const saving = downloads.saving;
   const missing = left?.key === key ? left.ids : null;
   const off = Boolean(saving) || missing === null || missing.length === 0;

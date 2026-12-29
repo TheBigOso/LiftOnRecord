@@ -1,8 +1,8 @@
 /**
  * Other names for the same exercise (GYM-415): "Reverse Grip Pull-up" is our Chin-Up, "Back Squat" is our
  * Barbell Full Squat. Search finds the exercise by either name and always shows ours. Each name in the list was read by
- * hand; a name that could mean another movement stays out. The names for the exercises that are not in the app yet are
- * in new-models/other-names.json.
+ * hand; a name that could mean another movement stays out. The names of the newer exercises (GYM-417)
+ * are in the same list.
  */
 
 let names: Record<string, string[]> | null = null;

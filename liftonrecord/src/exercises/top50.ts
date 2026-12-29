@@ -1,15 +1,14 @@
 /**
  * The top 50 exercises (GYM-235): the most common gym exercises in the library, with their still pictures (GYM-237)
- * and 3D models (GYM-238). The list is src/data/top50.json, made by scripts/make-top50.py; the framing and camera
- * angles are src/data/top50-frames.json, made by scripts/render-thumbs.py. Every other exercise has none of these yet.
+ *. The list is src/data/top50.json, made by scripts/make-top50.py. The 3D models of every exercise are in
+ * new-models.ts (GYM-417).
  */
 
-import framesJson from '@/data/top50-frames.json';
 import rowsJson from '@/data/top50.json';
 
 import { pictures } from './assets';
-import { models } from './model-source';
-import { nextExercise, nextFrameFor, nextPictureFor } from './top250';
+import { newFrameFor } from './new-models';
+import { nextExercise, nextPictureFor } from './top250';
 
 export type ViewAngle = { yaw: number; pitch: number };
 export type TopExercise = {
@@ -38,10 +37,11 @@ export type ModelFrame = {
   views: { front: ViewAngle; side: ViewAngle; back: ViewAngle };
   /** Per angle, the parts (mesh ids) that stand in front of the body and are drawn see-through: a tower, an upright, a plate. */
   seeThrough?: { front?: string[]; side?: string[]; back?: string[] };
+  /** What to look at, and the height and width (per angle) to fit in the box, in metres. */
+  fit?: { center: [number, number, number]; height: number; width: { front: number; side: number; back: number } };
 };
 
 export const top50 = rowsJson as TopExercise[];
-const frames = framesJson as unknown as Record<string, ModelFrame>;
 const bySlug = new Map(top50.map((row) => [row.slug, row]));
 const rank = new Map(top50.map((row, index) => [row.slug, index]));
 
@@ -60,13 +60,10 @@ export function pictureFor(id: string): number | undefined {
 }
 
 /**
- * The framing of an exercise whose model this build can play (bundled, or downloadable from Storage, GYM-241), or
- * undefined when it has none yet (the player shows the stand-in). The player gets the file from model-source.ts.
- * The next 200 (GYM-240) are in Storage only, with their framing in top250-frames.json (GYM-242): they play in
- * builds that download models, and builds with no server address show their still picture instead (model-box.tsx).
+ * The framing of an exercise's 3D model (every exercise has one since GYM-417), with its row when it is one of the
+ * top 250. The player gets the files from model-source.ts.
  */
-export function modelFor(id: string): { frame: ModelFrame; exercise: TopExercise } | undefined {
-  const frame = frames[id] ?? nextFrameFor(id);
-  const exercise = bySlug.get(id) ?? nextExercise(id);
-  return models.has(id) && frame && exercise ? { frame, exercise } : undefined;
+export function modelFor(id: string): { frame: ModelFrame; exercise?: TopExercise } | undefined {
+  const frame = newFrameFor(id);
+  return frame ? { frame, exercise: bySlug.get(id) ?? nextExercise(id) } : undefined;
 }

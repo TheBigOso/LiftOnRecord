@@ -703,3 +703,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-27 (voice, text and a card: machine exercises)
 - Ryan by voice: "we might be missing some workouts, especially some machine style workouts." 47 machine and Smith exercises from GYM-400 (issue 1135) were built in three steps, each on his go. He wrote "Looks great" about them.
 - Asked "Write up all 47 for the library now?", he picked "Yes, write up all 47" and said by voice: "Yes, right, all 47." They reach the phone with the one big model update, not before.
+
+## 2026-12-29 (voice, then a tap: every exercise in the app)
+- Ryan, by voice: "I'd like everything added to the app. All the exercises added to the app and make sure they're searchable." On the card "Start adding all 12,034 exercises to the app and GitHub?" he tapped "Yes, download each when opened": the app stays small, and a model needs internet the first time it is opened. (GYM-417, issue 1166)
+- The models download from the project's public GitHub folder `new-models/`, because the server is paused. If many people use the app, GitHub may slow the downloads down; `EXPO_PUBLIC_MODELS_URL` moves them to another place without other changes.
+- Nothing older is deleted. The older models are only no longer packed into the app.

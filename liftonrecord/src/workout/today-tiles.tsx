@@ -7,6 +7,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 
+import { stepsFor } from '@/exercises/steps';
+
 import { sampleMistake, sampleSafety, sampleSteps, timeText } from './stand-in';
 import { LinkButton, Section, styles as ui } from './ui';
 
@@ -61,21 +63,26 @@ export function TodayTiles({
 }
 
 export function HowTo({
+  id,
   name,
   open,
   onToggle,
   onJump,
 }: {
+  id: string | undefined;
   name: string;
   open: boolean;
   onToggle: () => void;
   onJump: (seconds: number) => void;
 }) {
+  // The newer exercises have their own steps (GYM-417); the library's wait for the reviewed guide (GYM-35).
+  const own = stepsFor(id)?.steps;
+  const steps = own ?? sampleSteps;
   return (
     <View style={styles.how} testID="how-to">
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`How to do it, ${name}, ${sampleSteps.length} steps`}
+        accessibilityLabel={`How to do it, ${name}, ${steps.length} steps`}
         accessibilityState={{ expanded: open }}
         aria-expanded={open}
         testID="how-to-bar"
@@ -84,15 +91,15 @@ export function HowTo({
         <View style={styles.howText}>
           <Text style={type.heading}>How to do it</Text>
           <Text numberOfLines={1} style={type.small}>
-            {name} · {sampleSteps.length} steps
+            {name} · {steps.length} steps
           </Text>
         </View>
         <Text style={styles.chevron}>{open ? '−' : '+'}</Text>
       </Pressable>
       {open ? (
         <View style={styles.steps} testID="how-to-steps">
-          <Text style={type.label}>Sample steps until the reviewed guide is written (GYM-35)</Text>
-          {sampleSteps.map((step, index) => (
+          {own ? null : <Text style={type.label}>Sample steps until the reviewed guide is written (GYM-35)</Text>}
+          {steps.map((step, index) => (
             <View key={index} style={styles.step}>
               <Pressable
                 accessibilityRole="button"
@@ -107,10 +114,12 @@ export function HowTo({
               </Text>
             </View>
           ))}
-          <Text style={type.body}>
-            <Text style={type.bodyBold}>Common mistake: </Text>
-            {sampleMistake}
-          </Text>
+          {own ? null : (
+            <Text style={type.body}>
+              <Text style={type.bodyBold}>Common mistake: </Text>
+              {sampleMistake}
+            </Text>
+          )}
           <Text style={type.body}>
             <Text style={type.bodyBold}>Safety: </Text>
             {sampleSafety}

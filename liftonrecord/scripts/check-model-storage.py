@@ -1,9 +1,9 @@
-"""Checks that a build without bundled models downloads them from Supabase Storage (GYM-241), in a real browser,
-against a local stand-in for Storage (scripts/storage-stand-in.py).
+"""Checks that the app downloads the exercise models and keeps them (GYM-241, GYM-417), in a real browser, against a
+local stand-in for their address (scripts/storage-stand-in.py).
 
 What it checks, at one screen size:
-  1. The bundle has no .glb files (the models are not carried by the app).
-  2. Opening an exercise asks the storage address for exactly the manifest path, shows the download progress, and
+  1. The bundle has one .glb file, the athlete's body (the exercises are not carried by the app).
+  2. Opening an exercise asks the address for exactly the paths in the list, shows the download progress, and
      the player then draws and plays the model.
   3. With the storage address cut off (as in airplane mode), the same exercise opens again from the saved copy, with
      no request.
@@ -15,11 +15,10 @@ What it checks, at one screen size:
      downloads again.
   8. No console errors (other than the expected failed requests while offline).
 
-Build and serve (from liftonrecord/; the servers are started outside flock). `expo serve` serves liftonrecord/dist, so the
-storage-mode build goes there (a later test build replaces it):
-    flock -o /tmp/gym-heavy.lock env -u EXPO_PUBLIC_USE_SERVER EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODEL_SOURCE=storage \
-        EXPO_PUBLIC_SUPABASE_URL=http://localhost:8721 npx expo export -p web --clear --output-dir dist
-    nohup python3 scripts/storage-stand-in.py --port 8721 --chunk-ms 15 > /tmp/storage-8721.log 2>&1 &
+Build and serve (from liftonrecord/; the servers are started outside flock). `expo serve` serves liftonrecord/dist):
+    flock -o /tmp/gym-heavy.lock env -u EXPO_PUBLIC_USE_SERVER EXPO_PUBLIC_TEST_BUILD=1 \
+        EXPO_PUBLIC_MODELS_URL=http://localhost:8721 npx expo export -p web --clear --output-dir dist
+    nohup python3 scripts/storage-stand-in.py --port 8721 --chunk-ms 150 > /tmp/storage-8721.log 2>&1 &
     nohup node node_modules/expo/bin/cli serve --port 8722 > /tmp/serve-8722.log 2>&1 &
 Then:
     GYM_BASE=http://localhost:8722 GYM_STORAGE=http://localhost:8721 flock -o /tmp/gym-heavy.lock python3 scripts/check-model-storage.py phone [--dist dist]
@@ -36,8 +35,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
 ARGS = ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 IGNORED = ('THREE.Clock', 'GL Driver Message', 'GPU stall', 'ERR_INTERNET_DISCONNECTED', 'Failed to load resource', 'Failed to fetch')
-MANIFEST = json.load(open(os.path.join(ROOT, 'src/data/model-manifest.json')))
-PATHS = {m['slug']: m['path'] for m in MANIFEST['models']}
+MODELS = json.load(open(os.path.join(ROOT, 'src/data/exercise-models.json')))
+PATHS = {slug: f"{'library' if row[0] else 'models'}/{slug}.glb" for slug, row in MODELS.items()}
 TOP = {r['slug']: r for r in json.load(open(os.path.join(ROOT, 'src/data/top50.json')))}
 PLAYER = '[data-testid="screen-5"] [data-testid="model-player"]'
 
@@ -112,7 +111,7 @@ async def plays(pg, size, slug, label):
 async def run(size, dist):
     if dist:
         glbs = [f for _, _, names in os.walk(dist) for f in names if f.endswith('.glb')]
-        ok(not glbs, f'the bundle carries {len(glbs)} .glb files')
+        ok(len(glbs) == 1 and glbs[0].startswith('body'), f'the bundle carries {len(glbs)} .glb files')
     stand_in('/__reset')
     w, h = SIZES[size]
     shots = os.environ.get('GYM_SHOTS')
@@ -148,7 +147,7 @@ async def run(size, dist):
             await pg.wait_for_timeout(50)
         ok(seen, f'{size} no download progress shown')
         await plays(pg, size, first, 'first open')
-        want = f'{STORAGE}/storage/v1/object/public/exercise-models/{PATHS[first]}'
+        want = f'{STORAGE}/{PATHS[first]}'
         ok(want in requests, f'{size} did not fetch {want}; storage requests: {requests[:5]}')
         ok(stand_in('/__stats')['counts'].get(PATHS[first]) == 1, f'{size} expected one download of {first}: {stand_in("/__stats")}')
 

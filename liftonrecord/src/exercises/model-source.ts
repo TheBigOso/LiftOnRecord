@@ -1,40 +1,23 @@
 /**
- * The exercise models for this build (GYM-241): bundled in test builds, downloaded from Supabase Storage and saved
- * on the device in server builds. The rules are in model-core.ts; the saving is model-store.ts (phones) and
- * model-store.web.ts (browsers).
+ * The 3D models of the exercises (GYM-241, GYM-417): each one is downloaded the first time its exercise is opened and
+ * kept on the device. The rules are in model-core.ts, the list of files in new-models.ts, the saving in
+ * model-store.ts (phones) and model-store.web.ts (browsers).
  *
- * Which builds bundle the top 50 models (about 72 MB), decided at build time so a server build carries none of them:
- * - EXPO_PUBLIC_MODEL_SOURCE=bundle: always bundled. EXPO_PUBLIC_MODEL_SOURCE=storage: never bundled (the check
- *   scripts/check-model-storage.py builds a test build this way against a local stand-in for Storage).
- * - Otherwise bundled in test builds (EXPO_PUBLIC_TEST_BUILD=1, so the check scripts never need a network) and in
- *   builds with the server switch off (there is nothing to download from); downloaded in server builds.
- * build-tools/inline-test-flag.js writes these flags into every bundle as literals, so the minifier drops the
- * require below, and with it every .glb, from a server build. The test is written inline on purpose (see
- * src/server/gate.ts for why an imported constant is not enough).
- *
- * Downloads come from <EXPO_PUBLIC_SUPABASE_URL>/storage/v1/object/public/exercise-models/<path>, the public bucket
- * made by supabase/migrations/10700_exercise_models_bucket.sql; no key is needed to read it.
+ * They come from the project's own public GitHub folder new-models/ (Ryan, 2026-12-29: "Yes, download each when
+ * opened"). EXPO_PUBLIC_MODELS_URL points a build at another place, for example a local copy while testing.
  */
 
 import { useSyncExternalStore } from 'react';
 
-import manifestJson from '@/data/model-manifest.json';
-
-import { createModelSource, type Manifest, type ModelError } from './model-core';
+import { createModelSource, type ModelError } from './model-core';
 import { modelStore } from './model-store';
+import { filesFor } from './new-models';
 
-const bundled: Record<string, number> | null =
-  process.env.EXPO_PUBLIC_MODEL_SOURCE === 'bundle' ||
-  (process.env.EXPO_PUBLIC_MODEL_SOURCE !== 'storage' &&
-    (process.env.EXPO_PUBLIC_TEST_BUILD === '1' || process.env.EXPO_PUBLIC_USE_SERVER !== '1'))
-    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-      (require('./model-assets') as { models: Record<string, number> }).models
-    : null;
+const GITHUB = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models';
 
 export const models = createModelSource({
-  manifest: manifestJson as Manifest,
-  bundled,
-  serverUrl: (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim(),
+  find: filesFor,
+  address: (process.env.EXPO_PUBLIC_MODELS_URL ?? '').trim() || GITHUB,
   store: modelStore,
 });
 

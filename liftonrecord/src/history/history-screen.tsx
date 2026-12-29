@@ -47,7 +47,7 @@ const modes: { key: Mode; label: string }[] = [
   { key: 'year', label: 'Year' },
 ];
 
-/** The seven everyday muscle groups (Cardio and Stretching have no exercises yet). */
+/** The seven everyday muscle groups (Cardio and Stretching are not muscles). */
 const trainedGroups = muscleGroups.filter((group) => group !== 'Cardio' && group !== 'Stretching');
 
 /** The first and last day of the period that holds `anchor`. */
