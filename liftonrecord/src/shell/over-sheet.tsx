@@ -9,6 +9,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
@@ -74,7 +75,8 @@ export function OverSheet({ title, closeLabel, testID, testPrefix, onClose, chil
           </View>
           {/* Any button inside that moves to another screen closes the sheet first (Go Pro, Start workout). */}
           <SheetLeaveContext.Provider value={onClose}>
-            <View style={styles.body}>{children}</View>
+            {/* A Modal is its own window on Android, so dragging the 3D model in it needs its own gesture view (GYM-398). */}
+            <GestureHandlerRootView style={styles.body}>{children}</GestureHandlerRootView>
           </SheetLeaveContext.Provider>
         </View>
       </View>

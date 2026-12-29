@@ -1,6 +1,6 @@
 /**
  * Drag to turn the 3D model (GYM-52.1): dragging left or right on the model turns it all the way around (360
- * degrees) while it keeps playing; dragging up and down still scrolls the page. Front, Side and Back pick a straight
+ * degrees) while it keeps playing, and dragging up or down tilts it (GYM-398). Front, Side and Back pick a straight
  * angle again. This file is only the angle maths, so it can be unit-tested without the app (turn.test.ts, run by
  * scripts/check-model-turn.py). model-player.tsx uses it for the drag and the camera, model-box.tsx for the status line.
  */
@@ -8,8 +8,17 @@
 /** A drag across the whole width of the model box turns the model once around. */
 export const DEGREES_PER_BOX_WIDTH = 360;
 
-/** How far (in pixels) a finger or the mouse must move sideways before the move counts as a turn. */
+/** A drag as long as the model box is wide tilts the model half around, before the limits below. */
+export const TILT_PER_BOX_WIDTH = 180;
+
+/** The camera's lowest and highest angle in degrees: a little from below, and almost straight down. It never flips. */
+export const TILT_LIMITS = { low: -20, high: 85 } as const;
+
+/** How far (in pixels) a finger or the mouse must move before the move counts as a turn and not a tap. */
 export const DRAG_START = 8;
+
+/** The library's name for the picked view. */
+export const viewKey = (angle: 'Front' | 'Side' | 'Back') => (angle === 'Front' ? 'front' : angle === 'Side' ? 'side' : 'back');
 
 /** Any angle in degrees, as more than -180 and up to 180 (0 is straight on, as Front, Side or Back show it). */
 export function wrapTurn(degrees: number): number {
@@ -21,12 +30,9 @@ export function wrapTurn(degrees: number): number {
   return angle === 0 ? 0 : angle;
 }
 
-/**
- * True when a move is a sideways drag, which turns the model. Up and down moves (and tiny moves, which are taps) are
- * left alone so the page still scrolls over the model.
- */
-export function isSidewaysDrag(dx: number, dy: number): boolean {
-  return Math.abs(dx) >= DRAG_START && Math.abs(dx) > Math.abs(dy);
+/** True when a move is a drag, in any direction. Tiny moves are taps. The page scrolls from anywhere beside the model. */
+export function isDrag(dx: number, dy: number): boolean {
+  return Math.hypot(dx, dy) >= DRAG_START;
 }
 
 /**
@@ -35,6 +41,23 @@ export function isSidewaysDrag(dx: number, dy: number): boolean {
  */
 export function turnAfterDrag(start: number, dx: number, width: number): number {
   return wrapTurn(start + (dx / Math.max(width, 1)) * DEGREES_PER_BOX_WIDTH);
+}
+
+/**
+ * The tilt after dragging `dy` pixels (down is positive), starting from `start` degrees. 0 is the view's own height
+ * angle, `viewPitch`. Dragging down brings the top of the model toward you, so you look at it from above.
+ */
+export function tiltAfterDrag(start: number, dy: number, width: number, viewPitch: number): number {
+  const pitch = viewPitch + start + (dy / Math.max(width, 1)) * TILT_PER_BOX_WIDTH;
+  return Math.min(TILT_LIMITS.high, Math.max(TILT_LIMITS.low, pitch)) - viewPitch;
+}
+
+/** The words for the status line: nothing at the view's own height angle, otherwise for example "seen 45° from above". */
+export function tiltText(tilt: number, viewPitch: number): string {
+  if (Math.round(tilt) === 0) return '';
+  const pitch = Math.round(viewPitch + tilt);
+  if (pitch === 0) return 'seen straight on';
+  return `seen ${Math.abs(pitch)}° from ${pitch > 0 ? 'above' : 'below'}`;
 }
 
 /**

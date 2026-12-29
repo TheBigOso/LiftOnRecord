@@ -14,12 +14,12 @@ import { stepsFor } from '@/exercises/steps';
 import { modelFor, pictureFor } from '@/exercises/top50';
 
 import { timeText, workingMuscles } from './stand-in';
-import { turnText } from './turn';
+import { tiltText, turnText, viewKey } from './turn';
 import { Chip, LinkButton, Section } from './ui';
 
 /** `turn`: degrees the user turned the model by dragging (GYM-52.1, src/workout/turn.ts); 0 is the angle as picked. */
-export type ModelState = { playing: boolean; angle: 'Front' | 'Side' | 'Back'; speed: '0.5x' | '1x'; at: number; turn: number };
-export const startingModel: ModelState = { playing: false, angle: 'Front', speed: '1x', at: 0, turn: 0 };
+export type ModelState = { playing: boolean; angle: 'Front' | 'Side' | 'Back'; speed: '0.5x' | '1x'; at: number; turn: number; tilt: number };
+export const startingModel: ModelState = { playing: false, angle: 'Front', speed: '1x', at: 0, turn: 0, tilt: 0 };
 /** The stand-in clip length in seconds. */
 export const clipLength = 6;
 
@@ -55,6 +55,10 @@ export function ModelBox({
   const own = listed ? undefined : stepsFor(slug)?.muscles;
   const known = Boolean(listed || own?.length);
   const muscles = listed ? { main: listed.main, helping: listed.helpers } : own?.length ? { main: own, helping: [] } : workingMuscles(group);
+  // How the model was dragged away from the picked view, if it was.
+  const moved = real
+    ? [turnText(model.turn), tiltText(model.tilt, real.frame.views[viewKey(model.angle)].pitch)].filter(Boolean).map((words) => `${words}, `).join('')
+    : '';
   const length = real ? real.frame.clipSeconds : clipLength;
   return (
     <View style={styles.wrap} testID="model-box">
@@ -73,7 +77,7 @@ export function ModelBox({
             frame={real.frame}
             model={model}
             onTime={(at) => onModel({ at })}
-            onTurn={(turn) => onModel({ turn })}
+            onTurn={(turn, tilt) => onModel({ turn, tilt })}
             onTap={onTap}
           />
         </Suspense>
@@ -95,7 +99,7 @@ export function ModelBox({
       </View>
       )}
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
-        {model.angle} view, {real && turnText(model.turn) ? `${turnText(model.turn)}, ` : ''}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
+        {model.angle} view, {moved}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>
       <View style={styles.controls}>
         <Chip
@@ -106,7 +110,7 @@ export function ModelBox({
           onPress={() => onModel({ playing: !model.playing })}
         />
         {(['Front', 'Side', 'Back'] as const).map((angle) => (
-          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle, turn: 0 })} />
+          <Chip key={angle} label={angle} accessibilityLabel={`${angle} view`} testID={`model-angle-${angle}`} selected={model.angle === angle} onPress={() => onModel({ angle, turn: 0, tilt: 0 })} />
         ))}
         {(['0.5x', '1x'] as const).map((speed) => (
           <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={model.speed === speed} onPress={() => onModel({ speed })} />

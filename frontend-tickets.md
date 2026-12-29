@@ -6282,3 +6282,36 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 **Skill tasks**
 - [ ] GYM-395.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
 - [ ] GYM-395.2 Function review: go through each function review line and record the result.
+
+## GYM-398 3D model: tilt the view up and down, not only left and right
+**Layer:** 1 (Core loop)
+**Skills:** `skill:3d-player`, `skill:qa`
+**Storyboard step:** Workout page, the 3D model
+**Build**
+- Asked for by Ryan on 2026-12-27 (chat): "On the 3D model I can't pitch up and down"
+- Today: dragging left or right turns the 3D model all the way around (GYM-52). Dragging up or down on it scrolls the page, so the view can't be tilted. Each of Front, Side and Back has one fixed height angle.
+- Wanted: drag down to look from above, drag up to look from below. Turning left and right keeps working, and one drag can do both.
+- Limits: from 20 degrees below to 85 degrees above, so the model never flips over. The camera distance is refitted so the athlete stays in the box.
+- Tapping Front, Side or Back puts the tilt back to that view's own angle, the same as it does for turning. The line under the model says the tilt too, for screen readers.
+- **Claude's choice, not Ryan's words:** a finger on the model always moves the model, so an up or down drag tilts it at once. The page scrolls from anywhere beside the model. Ryan can ask for a different gesture once he has tried it. The other two: tilt only after a sideways start, or with two fingers.
+- On phones a native gesture takes the drag, because Android's own scrolling wins a quick flick otherwise.
+- Files: `liftonrecord/src/workout/model-player.tsx`, `turn.ts`, `model-box.tsx`. The camera height is `frame.views[key].pitch`, which nothing changes after loading. Build on the December 26 Workout page branch, which changes the same file (GYM-379, tap to play).
+- Parts that turn see-through when they hide the athlete are worked out per view at its own height angle, so check walls, racks and machines when tilted.
+**Testing**
+- Tilt up, tilt down, turn, and both in one drag, while playing and while paused.
+- The tilt stops at both limits and the athlete stays in the box.
+- Front, Side and Back reset it. The next exercise starts at its own angle.
+- A tap still plays and pauses. Swiping to the next exercise still works, and the page can still be scrolled past the model.
+- Phone touch, and mouse on the web.
+- One run at phone size while building; tablet, desktop and the full 10 runs before the merge. A short recording for Ryan.
+**Function review** (each is checked before release, per GYM-80)
+- Drag to tilt, tilt limits, reset by Front, Side and Back, tap to play, page scroll, swipe between exercises.
+**Acceptance**
+- [ ] Can I tilt the 3D model up and down with my finger on the Pixel?
+- [ ] Can I still scroll the page and turn the model?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-398.1 has passed.
+**Skill tasks**
+- [ ] GYM-398.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-398.2 Function review: go through each function review line and record the result.
+---

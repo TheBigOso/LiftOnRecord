@@ -66,7 +66,7 @@ function Details({ exercise }: { exercise: Exercise }) {
         />
       </View>
       <ModelBox slug={id} name={name} group={group} model={model} onModel={(change) => setModel((m) => ({ ...m, ...change }))} />
-      <HowTo name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
+      <HowTo id={id} name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
       <WhyItWorks id={id} name={name} />
       {/* Watch it done is off the Workout page for now (GYM-332). Ryan asked for the videos here (2026-12-26). */}
       <Section title="Watch it done" testID="details-videos">

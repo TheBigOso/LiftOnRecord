@@ -7,8 +7,8 @@ For each exercise it opens Pick exercises on the exercise's group and checks:
   - "How to do it" opens the exercise page, whose header picture is loaded,
   - the 3D player finishes loading (no error box) and draws a picture that is not blank,
   - Play changes the frame after a moment and the status says playing, Side changes the view, Pause stops it,
-  - dragging sideways a quarter of the box turns the model 90 degrees (GYM-52.1), an up-and-down drag does not turn
-    it, and Front straightens it again,
+  - dragging sideways a quarter of the box turns the model 90 degrees (GYM-52.1), an up-and-down drag tilts it without
+    turning it and stops at the limits (GYM-398), and Front straightens it again,
   - no console errors and no page errors while it is open.
 Once per run it also checks that all nine muscle group tiles on Home show their picture.
 
@@ -167,7 +167,8 @@ async def check_one(pg, size, row, top_count, errs, shots):
     turned = changed_share(still, side)
     result['sideTurned'] = round(turned, 4)
     ok(turned > 0.01, f'{size} {slug}: Side did not change the view ({turned:.4f})')
-    # Drag to turn (GYM-52.1): a quarter of the box sideways turns the model 90 degrees; up and down does not turn it.
+    # Drag to turn (GYM-52.1): a quarter of the box sideways turns the model 90 degrees. Up and down
+    # tilts it and does not turn it (GYM-398).
     drag_sel = f'{player_sel} [data-testid="model-drag"]'
     drag = await visible(pg, drag_sel)
     if ok(drag, f'{size} {slug}: no drag area over the model'):
@@ -175,8 +176,22 @@ async def check_one(pg, size, row, top_count, errs, shots):
         x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
         await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x, y + 80, steps=8); await pg.mouse.up()
         await pg.wait_for_timeout(300)
-        turn = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.dataset.turn; }', drag_sel)
+        angles = 's => { const e = document.querySelector(s); return e && [e.dataset.turn, Number(e.dataset.tilt)]; }'
+        turn, tilt = await pg.evaluate(angles, drag_sel)
         ok(turn == '0', f'{size} {slug}: an up-and-down drag turned the model ({turn})')
+        ok(tilt > 0, f'{size} {slug}: dragging down did not tilt the model ({tilt})')
+        tilted = changed_share(side, await canvas.screenshot())
+        result['dragTilted'] = round(tilted, 4)
+        ok(tilted > 0.01, f'{size} {slug}: the tilted model looks the same ({tilted:.4f})')
+        for end, words in ((y + 700, 'seen 85° from above'), (y - 700, 'seen 20° from below')):
+            await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x, end, steps=6); await pg.mouse.up()
+            await pg.wait_for_timeout(200)
+            status = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.innerText; }', f'{page} [data-testid="model-status"]')
+            ok(status and words in status, f'{size} {slug}: the tilt does not stop at its limit ({status})')
+        await (await visible(pg, f'{page} [data-testid="model-angle-Side"]')).click()
+        await pg.wait_for_timeout(300)
+        _, tilt = await pg.evaluate(angles, drag_sel)
+        ok(tilt == 0, f'{size} {slug}: Side did not take the tilt back ({tilt})')
         await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + box['width'] / 4, y, steps=10); await pg.mouse.up()
         await pg.wait_for_timeout(500)
         dragged_shot = await canvas.screenshot()
@@ -246,7 +261,7 @@ def main():
             sys.exit(f'not in the top 50: {sorted(missing)}')
     results = asyncio.run(run(size, rows, out, shots))
     for r in results:
-        print(('PASS ' if r['ok'] else 'FAIL ') + r['slug'], {k: r[k] for k in ('drawn', 'playMoved', 'sideTurned', 'dragTurned') if k in r})
+        print(('PASS ' if r['ok'] else 'FAIL ') + r['slug'], {k: r[k] for k in ('drawn', 'playMoved', 'sideTurned', 'dragTilted', 'dragTurned') if k in r})
     print(json.dumps({'size': size, 'exercises': len(results), 'passed': sum(r['ok'] for r in results), 'checks': checks, 'failed': len(fails), 'fails': fails}))
     sys.exit(1 if fails else 0)
 

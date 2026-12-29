@@ -9,6 +9,7 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { colors } from '@/constants/theme';
 import { startSavedLoop, useSavedLoopReady } from '@/save/saved-loop';
@@ -65,33 +66,36 @@ export default function RootLayout() {
     <ThemeProvider value={navigationTheme}>
       <StatusBar style="light" />
       <FrameCoverProvider>
-        <Shell>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
-            }}>
-            <Stack.Screen name="(main)" />
-            <Stack.Screen name="sign-in" />
-            <Stack.Screen name="ad" />
-            <Stack.Screen name="go-pro" />
-            <Stack.Screen name="stats" />
-            <Stack.Screen name="history" />
-            <Stack.Screen name="profile" />
-            <Stack.Screen name="progress-photos" />
-            <Stack.Screen name="workout-settings" />
-            <Stack.Screen name="developer" />
-            <Stack.Screen name="+not-found" />
-            <Stack.Screen
-              name="menu"
-              options={{
-                presentation: 'transparentModal',
-                animation: 'none',
-                contentStyle: { backgroundColor: 'transparent' },
-              }}
-            />
-          </Stack>
-        </Shell>
+        {/* Native gestures, such as dragging the 3D model (GYM-398), work inside this view only. */}
+        <GestureHandlerRootView>
+          <Shell>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}>
+              <Stack.Screen name="(main)" />
+              <Stack.Screen name="sign-in" />
+              <Stack.Screen name="ad" />
+              <Stack.Screen name="go-pro" />
+              <Stack.Screen name="stats" />
+              <Stack.Screen name="history" />
+              <Stack.Screen name="profile" />
+              <Stack.Screen name="progress-photos" />
+              <Stack.Screen name="workout-settings" />
+              <Stack.Screen name="developer" />
+              <Stack.Screen name="+not-found" />
+              <Stack.Screen
+                name="menu"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { backgroundColor: 'transparent' },
+                }}
+              />
+            </Stack>
+          </Shell>
+        </GestureHandlerRootView>
       </FrameCoverProvider>
     </ThemeProvider>
   );

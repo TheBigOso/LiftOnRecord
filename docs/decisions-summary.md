@@ -60,6 +60,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356). On the last exercise that button is Add workout (GYM-373).
 - Tapping a set opens it with the cursor in its weight and the keyboard up (GYM-378), Set done does the same for the next set (GYM-388), and tapping away closes it (GYM-377), so there is no Close set button (GYM-382). Add a set sits under the last set (GYM-383). The count of sets says "Number of sets" (GYM-384).
 - Tapping the 3D model plays it, unless that is switched off in Workout settings (GYM-379, GYM-380).
+- Dragging the 3D model sideways turns it, and up or down tilts it. The page scrolls from beside the model (GYM-52, GYM-398).
 - Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
 - Videos play inside the page (GYM-56).

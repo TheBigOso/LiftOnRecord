@@ -724,3 +724,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "after changing the weight I want to increase the reps by 1 but I need to click on the + button twice". "It should just add a rep and close the keyboard". (GYM-391)
 - About "Workouts that day" on the calendar: "we should give the user the ability to press save workout". Claude's call: the same button on the day card in Workout history. (GYM-395)
 - "Make all these into tickets", with the GitHub number shown to him, then "Start working on these tickets I'm giving you".
+
+## 2026-12-27 (chat, trying Pixel build 1.4)
+- "On the 3D model I can't pitch up and down". Claude's call: any drag on the model moves the model, and the page scrolls from beside it. (GYM-398)
