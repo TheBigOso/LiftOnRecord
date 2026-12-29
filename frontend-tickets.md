@@ -5890,3 +5890,27 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-399.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-416 Renaming a workout after saving it renames the saved copy
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 6 Stats (after Finish)
+**Build**
+- Asked for by Ryan on 2026-12-29 (voice): "And the workout app changes", answering the offer to fix three small problems left from GYM-344. Of the other two, GYM-355 is on main; GYM-372 is in PR 1091, not merged yet.
+- How to build it: Stats keeps the id of the copy Save as a workout made (`savedIds`), and the name box renames that copy too (`renameWorkout`, src/stats/actions.ts). A copy with a name of its own, or a removed one, is left alone.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: save then rename; save with no name then name it; clear the name; open Saved workouts.
+- Edge cases: the app closed and opened, offline, a second device, the saved copy renamed or removed first.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button.
+**Function review** (each is checked before release, per GYM-80)
+- "Saved as" and the row on Saved workouts show the same name as the box, and there is one copy.
+**Acceptance**
+- [ ] If I rename a workout after saving it, does Saved workouts show the new name?
+- [ ] Before the server is switched on: a rename is not lost when the saved list is read again, or the app closed, within 0.8 seconds of the last letter (problems 1 and 2 in `docs/validation/GYM-416.md`).
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-416.1 has passed.
+**Skill tasks**
+- [ ] GYM-416.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-416.2 Function review: go through each function review line and record the result.
+
+---

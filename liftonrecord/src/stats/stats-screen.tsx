@@ -28,10 +28,10 @@ import { screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { statsFocusKey } from '@/workout/sheet-rules';
-import { clearFinishUndo, getFinishUndo, renameFinished, undoMs } from '@/workout/store';
+import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
 
-import { discardFinished, finishUp, reopenWorkout, saveAsWorkout, undoFinish } from './actions';
+import { discardFinished, finishUp, reopenWorkout, renameWorkout, saveAsWorkout, undoFinish } from './actions';
 import { BarChart } from './bar-chart';
 import {
   DontSaveSheet,
@@ -123,7 +123,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       savedAs={savedAs}
       name={shown.today?.name ?? ''}
       fallbackName={workoutName('', shown.groups, shown.daysAgo)}
-      onName={(name) => shown.today && renameFinished(shown.today, name)}
+      onName={(name) => renameWorkout(shown, name)}
       onSave={save}
       onOpenSaved={openSaved}
     />

@@ -58,7 +58,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Finish and Stats
 - Finish opens Stats, with "Workout finished. Undo" for a few seconds (GYM-76). There is a way back to the workout.
-- Save as a workout saves and stays on Stats (GYM-141). Notes stay private (GYM-140).
+- Save as a workout saves and stays on Stats (GYM-141). Notes stay private (GYM-140). A name changed after saving also renames the saved copy (GYM-416).
 - Time ranges on a slider: 1, 7, 30, 90, 180 and 275 days, then 1 to 5 years and all time. Check GYM-65 and GYM-88 before changing them.
 - Pounds are bars and reps are a line on top (GYM-84). The year calendar is for looking; a month opens to tap days.
 - Stats from the menu opens on the last finished workout (GYM-144).
