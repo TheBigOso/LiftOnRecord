@@ -67,7 +67,7 @@ def tap(pattern, scrolls=8, must=True, wait=3, low=2400):
             alive(f'tapping {pattern}')
             return True
         alive(f'looking for {pattern}')
-        if i < scrolls: adb('shell', 'input', 'swipe', '540', '1400', '540', '1050', '400'); time.sleep(1)
+        if i < scrolls: adb('shell', 'input', 'swipe', '30', '1400', '30', '1050', '400'); time.sleep(1)
     print('not found', pattern)
     shot('missing')
     if must:
@@ -106,7 +106,7 @@ def orange_star():
     return round(sum(r > 200 and 90 < g < 160 and b < 90 for r, g, b in px) / len(px), 4)
 
 adb('install', sys.argv[1], check=True)
-adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
+adb('shell', 'svc', 'wifi', 'enable')
 adb('logcat', '-b', 'all', '-c')
 adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 tap_wait()
@@ -141,7 +141,7 @@ shot('picked'); tap('lets-go'); time.sleep(8); shot('workout')
 if find('workout-start'): tap('workout-start', must=False)
 print('strip', strip())
 def top_of_page():
-    for _ in range(4): adb('shell', 'input', 'swipe', '540', '800', '570', '1900', '150')
+    for _ in range(4): adb('shell', 'input', 'swipe', '30', '800', '30', '1900', '150')
     time.sleep(1.5)
 def where():
     return strip() or (top_of_page() or strip())
@@ -149,7 +149,7 @@ def status():
     for _ in range(5):
         said = words('model-status')
         if said: return said
-        adb('shell', 'input', 'swipe', '540', '1400', '540', '1250', '400'); time.sleep(.7)
+        adb('shell', 'input', 'swipe', '30', '1400', '30', '1250', '400'); time.sleep(.7)
 # Ten short, quick swipes that slant, from different places (GYM-381)
 want, got, at = [], [], 1
 plan = [(-1, 820, 1500), (-1, 700, 1250), (-1, 940, 1350), (1, 300, 1500), (1, 420, 1250), (1, 140, 1350), (-1, 760, 1700), (-1, 640, 1100), (1, 500, 1600), (-1, 900, 1300)]
@@ -192,7 +192,7 @@ tap('set-done-2', scrolls=0, must=False, wait=3); tap('set-done-3', scrolls=0, m
 ok(not keyboard_top() and not find('set-editor-\\d'), f'after the last set the keyboard and the set are closed: {keyboard_top()}')
 # Tapping away closes the open set and the keyboard, and the number is kept (GYM-377)
 if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
-adb('shell', 'input', 'swipe', '540', '900', '540', '1900', '300'); time.sleep(2)
+adb('shell', 'input', 'swipe', '30', '900', '30', '1900', '300'); time.sleep(2)
 if not find('set-editor-2'): tap('set-2', wait=3, low=1950)
 top = keyboard_top(); adb('shell', 'input', 'text', '60'); time.sleep(1.5)
 ok(find('set-editor-2|set-done-2'), 'set 2 is open')
@@ -218,7 +218,7 @@ ok(not find('finish-workout'), 'no Finish workout on the first exercise (GYM-374
 tap('sets-add-below', low=1950, must=False); ok(find('set-5'), 'Add a set gives a set 5'); shot('added')
 ok(not find('set-close-\\d'), 'no Close set button')
 tap('set-done-5', low=1950, must=False)
-top_of_page(); adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '400'); time.sleep(1.5)
+top_of_page(); adb('shell', 'input', 'swipe', '30', '1500', '30', '1100', '400'); time.sleep(1.5)
 kept = lines(); print('sets now', kept)
 # The switch in Workout settings turns the tap off (GYM-380)
 top_of_page(); tap('menu-button', scrolls=0, must=False); tap('Workout settings', scrolls=2, must=False)
@@ -248,7 +248,7 @@ if tap('finish-workout', scrolls=0, must=False):
     tap('home-start-workout', must=False); 
     if not find('1 muscle group picked'): tap('group-Chest', must=False)
     tap('next-pick', must=False); tap('ex-pick-' + picks[0], must=False, low=1700); tap('lets-go', must=False); time.sleep(5)
-    top_of_page(); adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '400'); time.sleep(1.5); shot('next-time')
+    top_of_page(); adb('shell', 'input', 'swipe', '30', '1500', '30', '1100', '400'); time.sleep(1.5); shot('next-time')
     again = lines(); ok(kept and again[:len(kept)] == kept[:len(again)] and len(again) > 1, f'next time: {again}, last time {kept}')
 else: ok(False, 'could not finish')
 finish(0 if rows and all(rows) else 1, f'{sum(rows)} of {len(rows)} right')

@@ -73,7 +73,7 @@ def tap(pattern, scrolls=8, must=True, wait=3, low=2400):
             alive(f'tapping {pattern}')
             return True
         alive(f'looking for {pattern}')
-        if i < scrolls: adb('shell', 'input', 'swipe', '100', '1400', '100', '1050', '400'); time.sleep(1)
+        if i < scrolls: adb('shell', 'input', 'swipe', '30', '1400', '30', '1050', '400'); time.sleep(1)
     print('not found', pattern)
     shot('missing')
     if must:
@@ -105,7 +105,7 @@ def hide_keys():
 
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')
-    for _ in range(times): adb('shell', 'input', 'swipe', '100', y[0], '100', y[1], '300'); time.sleep(0.7)
+    for _ in range(times): adb('shell', 'input', 'swipe', '30', y[0], '30', y[1], '300'); time.sleep(0.7)
 
 def texts(): return [a.get('text') or a.get('content-desc') for a in nodes() if a.get('text') or a.get('content-desc')]
 
@@ -173,8 +173,8 @@ def tour():
     tap('next-pick', scrolls=0)
     tap('Clear', scrolls=0, must=False)
     seen = 0
-    # The corrected models and the one Ryan is asked to look at for the red muscles.
-    for name in ('barbell-bench-press', 'one-arm-dumbbell-row', 'landmine-180'):
+    # The one Ryan is asked to look at for the red muscles, an older one, and three of the newer ones (GYM-417).
+    for name in ('barbell-bench-press', 'one-arm-dumbbell-row', 'calf-wall-stretch-with-band-pull', 'double-under-jump-rope', '10-meter-fly'):
         tap('find-exercise', scrolls=0, wait=2); adb('shell', 'input', 'text', name.replace('-', '%s')); time.sleep(2); hide_keys()
         tap('ex-pick-' + name, scrolls=6, wait=1.5, low=1900); seen += 1
         scroll(6, up=True); tap('find-clear', scrolls=0, must=False, wait=1); hide_keys()
@@ -190,7 +190,9 @@ def tour():
     tap('lets-go', scrolls=0, wait=8)
     for e in range(seen):
         play(f'tour-{e + 1}')
-        print('tour', e + 1, 'error shown:', bool(find('model-error')), '| stand-in:', bool(find('model-stand-in')))
+        bad = bool(find('model-error')) or bool(find('model-stand-in')) or not find('model-drag')
+        print('tour', e + 1, 'MODEL MISSING' if bad else 'model shown')
+        if bad: shot('model-failed'); finish(5, f'tour {e + 1}: no 3D model')
         scroll(16, up=True)
         if e < seen - 1:
             # From one exercise to the next with a finger, as Ryan does it.
@@ -218,7 +220,7 @@ def version(): return re.findall(r'version(?:Name|Code)=\S+', adb('shell', 'dump
 mode = sys.argv[3]
 if mode == 'update': adb('install', sys.argv[1], check=True)
 else: adb('install', sys.argv[2], check=True)
-adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
+if mode == 'update': adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
 adb('logcat', '-b', 'all', '-c')
 adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 print('installed', version())
@@ -227,6 +229,7 @@ if mode == 'update':
     launch(); shot('old-home')
     walk('old', picks=True)
     adb('install', '-r', sys.argv[2], check=True)
+    adb('shell', 'svc', 'wifi', 'enable'); adb('shell', 'svc', 'data', 'enable'); time.sleep(8)
     print('new, installed over it', version())
     saved('updated', 1)
     walk('new', picks=True)
@@ -239,4 +242,10 @@ if mode == 'update':
     if not said[0]: finish(4, 'Save workout did not say Saved')
 else:
     launch(); tour()
+    # What was opened once plays with no internet, after a restart.
+    adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(3)
+    adb('shell', 'am', 'force-stop', APP); time.sleep(3); launch()
+    tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6)
+    play('offline'); print('offline model on screen:', bool(find('model-drag')), 'error:', bool(find('model-error')))
+    if not find('model-drag'): shot('offline-model-failed'); finish(6, 'no 3D model without internet')
 finish(0, mode + ' finished without a crash')
