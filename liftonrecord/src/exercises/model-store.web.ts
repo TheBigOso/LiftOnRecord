@@ -116,20 +116,20 @@ export const modelStore: ModelStore = {
     return { kind: 'bytes', data };
   },
 
-  async usage(known) {
+  read: async (file) => (file.kind === 'bytes' ? file.data : (await fetch(file.uri)).arrayBuffer()),
+
+  async usage(find) {
     const api = cacheApi();
     if (!api) return { count: 0, bytes: 0, counted: false };
-    const byKey = new Map(known.map((entry) => [keyFor(entry), entry.bytes]));
     try {
       const cache = await api.open(CACHE);
       let count = 0;
       let bytes = 0;
       for (const request of await cache.keys()) {
-        const size = byKey.get(new URL(request.url).pathname);
-        if (size !== undefined) {
-          count += 1;
-          bytes += size;
-        }
+        const key = new URL(request.url).pathname;
+        const entry = find(key.slice(key.lastIndexOf('/') + 1).replace(/\.glb$/, ''));
+        if (entry && keyFor(entry) === key) count += 1;
+        bytes += Number((await cache.match(request))?.headers.get('content-length') ?? 0);
       }
       return { count, bytes, counted: true };
     } catch {

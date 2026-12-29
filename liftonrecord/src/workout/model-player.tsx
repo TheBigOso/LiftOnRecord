@@ -20,19 +20,18 @@
 /* eslint-disable react/no-unknown-property -- the three.js elements of @react-three/fiber take attach, args, position and object */
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, AppState, Platform, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
-import { ModelError, sizeText, type ModelFile, type Progress } from '@/exercises/model-core';
+import { ModelError, sizeText, type PlayFiles, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
+import { loadNewModel } from '@/exercises/new-models';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
@@ -53,28 +52,14 @@ type Props = {
   onTurn: (turn: number) => void;
 };
 
-/**
- * Reads the glb. A bundled model: a web address from the bundle on the web; on phones fiber's loader reads the
- * bundled file itself. A saved model on a phone: its file address (fiber's loader reads file: addresses through
- * expo-file-system). A model in the browser: the checked bytes, parsed directly.
- */
-function loadModel(file: ModelFile): Promise<Loaded> {
-  return new Promise((resolve, reject) => {
-    const done = (gltf: { scene: object; animations: { duration: number }[] }) => {
-      seeThroughWalls(gltf.scene);
-      const clip = gltf.animations[0];
-      if (!clip) reject(new Error('The model has no animation.'));
-      else resolve({ scene: gltf.scene, clip, duration: clip.duration });
-    };
-    const failed = (error: unknown) => reject(error instanceof Error ? error : new Error('The model could not be loaded.'));
-    const loader = new GLTFLoader();
-    if (file.kind === 'bytes') {
-      loader.parse(file.data, '', done, failed);
-      return;
-    }
-    const url = file.kind === 'uri' ? file.uri : Platform.OS === 'web' ? Asset.fromModule(file.module).uri : file.module;
-    loader.load(url, done, undefined, failed);
-  });
+/** Loads the exercise's two files with three.js and puts the athlete on them. */
+async function loadModel(files: PlayFiles): Promise<Loaded> {
+  const [model, mask] = await Promise.all([models.read(files.model), models.read(files.mask)]);
+  const gltf = await loadNewModel(model, mask);
+  seeThroughWalls(gltf.scene);
+  const clip = gltf.animations[0];
+  if (!clip) throw new Error('The model has no animation.');
+  return { scene: gltf.scene, clip, duration: clip.duration };
 }
 
 /**
@@ -215,6 +200,8 @@ function Scene({
     const animation = new THREE.AnimationMixer(loaded.scene);
     const action = animation.clipAction(loaded.clip);
     action.play();
+    // The first moment of the clip, so a paused model starts in the exercise and not in its resting pose.
+    animation.update(0);
     mixer.current = { mixer: animation, action };
     invalidate();
     return () => {
@@ -237,7 +224,7 @@ function Scene({
     const view = { ...frame.views[key], yaw: cameraYaw(frame.views[key].yaw, turn) };
     const near = turn === 0 ? key : nearestView(view.yaw, frame.views, ['front', 'side', 'back'] as const);
     showSeeThrough(loaded.scene, frame.seeThrough?.[near] ?? []);
-    placeCamera(camera as Parameters<typeof placeCamera>[0], frame, view, size.width / Math.max(1, size.height));
+    placeCamera(camera as Parameters<typeof placeCamera>[0], frame, view, size.width / Math.max(1, size.height), frame.fit?.width[key]);
     invalidate();
   }, [camera, frame, loaded, model.angle, turn, size.width, size.height, invalidate]);
 
@@ -331,6 +318,8 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
     const handlers = () => dragRef.current;
     const onDown = (down: PointerEvent) => {
       if (down.pointerType === 'mouse' && down.button !== 0) return;
+      // Measured here too: on the web the first layout can come before the box is there.
+      drag.current.width = node.clientWidth || drag.current.width;
       handlers().dragDown(down.clientX, down.clientY);
       const onMove = (move: PointerEvent) => {
         if (move.pointerId !== down.pointerId) return;
@@ -472,6 +461,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn 
                 <Canvas
                   style={styles.canvas}
                   frameloop={running ? 'always' : 'demand'}
+                  flat
                   dpr={[1, 1.5]}
                   gl={{ antialias: true, powerPreference: 'low-power' }}
                   camera={{ fov: 30, near: 0.05, far: 50, position: [3, 1.5, 3] }}>

@@ -1,7 +1,7 @@
 /// <reference types="node" />
 /**
  * Node unit test for the model source rules (GYM-241, src/exercises/model-core.ts) with a fake store and a fake
- * network: bundled models, a saved copy used with no network, a broken download fetched once more, no connection,
+ * network: a saved copy used with no network, a broken download fetched once more, no connection,
  * server errors, one shared download, Save for offline and Clear. Run with scripts/check-model-source.py, which
  * compiles src/exercises/model-core.ts and this file to plain JavaScript and runs it with `node --test`.
  */
@@ -19,26 +19,33 @@ import {
   modelUrl,
   ServerAnswer,
   sizeText,
-  type Manifest,
+  type ExerciseFiles,
   type ModelEntry,
   type ModelFile,
   type ModelStore,
   type Progress,
 } from './model-core';
 
-const SERVER = 'https://abc.supabase.co';
+const ADDRESS = 'https://example.com/new-models';
 
 function bytesOf(text: string): Buffer {
   return Buffer.from(text.repeat(50));
 }
-function entryFor(slug: string, data: Buffer): ModelEntry {
-  const sha256 = createHash('sha256').update(data).digest('hex');
-  return { slug, path: `${slug}/${sha256.slice(0, 12)}.glb`, bytes: data.length, sha256 };
+function entryFor(slug: string, path: string, data: Buffer): ModelEntry {
+  return { slug, path, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex').slice(0, 12) };
 }
 
-const files: Record<string, Buffer> = { 'push-up': bytesOf('push'), 'pull-up': bytesOf('pull'), 'dumbbell-fly': bytesOf('fly') };
-const manifest: Manifest = { version: 1, bucket: 'exercise-models', models: Object.entries(files).map(([slug, data]) => entryFor(slug, data)) };
-const entry = (slug: string) => manifest.models.find((m) => m.slug === slug)!;
+const files: Record<string, Buffer> = {};
+for (const slug of ['push-up', 'pull-up', 'dumbbell-fly']) {
+  files[slug] = bytesOf(slug);
+  files[`${slug}.mask`] = bytesOf(`red ${slug}`);
+}
+const find = (slug: string): ExerciseFiles | undefined =>
+  slug in files && !slug.endsWith('.mask')
+    ? { model: entryFor(slug, `models/${slug}.glb`, files[slug]), mask: entryFor(`${slug}.mask`, `models/${slug}.mask`, files[`${slug}.mask`]) }
+    : undefined;
+const entry = (slug: string) => find(slug)!.model;
+const size = (slug: string) => find(slug)!.model.bytes + find(slug)!.mask.bytes;
 
 /**
  * A store that keeps saved files in memory and downloads through a fake network. `answers` decides what each
@@ -75,8 +82,11 @@ function fakeStore(answers: Answer[] = []) {
       saved.set(e.path, data);
       return { kind: 'uri', uri: `file:///doc/exercise-models/${e.slug}.glb` };
     },
-    async usage(known) {
-      const paths = new Set(known.map((k) => k.path));
+    async read() {
+      return new ArrayBuffer(0);
+    },
+    async usage(findModel) {
+      const paths = new Set(Object.keys(files).map((slug) => findModel(slug)?.path));
       let count = 0;
       let bytes = 0;
       for (const [path, data] of saved) {
@@ -103,27 +113,19 @@ function fakeStore(answers: Answer[] = []) {
   };
 }
 
-const source = (store: ModelStore, bundled: Record<string, number> | null = null, serverUrl = SERVER) =>
-  createModelSource({ manifest, bundled, serverUrl, store });
+const source = (store: ModelStore) => createModelSource({ find, address: ADDRESS, store });
 
-test('a bundled model is used as it is, with no request', async () => {
-  const fake = fakeStore();
-  const s = source(fake.store, { 'push-up': 42 });
-  assert.deepEqual(await s.get('push-up'), { kind: 'module', module: 42 });
-  assert.equal(fake.requests.length, 0);
-  assert.equal(s.downloads, false);
-  assert.equal(s.has('push-up'), true);
-});
-
-test('the first open downloads from the public bucket address with progress, then saves', async () => {
+test('the first open downloads both files with one progress, then saves', async () => {
   const fake = fakeStore();
   const s = source(fake.store);
   const seen: Progress[] = [];
   const file = await s.get('pull-up', (p) => seen.push(p));
-  assert.equal(file.kind, 'uri');
-  assert.deepEqual(fake.requests, [`${SERVER}/storage/v1/object/public/exercise-models/${entry('pull-up').path}`]);
-  assert.ok(seen.length >= 2 && seen.at(-1)!.received === entry('pull-up').bytes, 'progress reaches the full size');
-  assert.equal(fake.saved.size, 1);
+  assert.equal(file.model.kind, 'uri');
+  assert.equal(file.mask.kind, 'uri');
+  assert.deepEqual(fake.requests, [`${ADDRESS}/models/pull-up.glb`, `${ADDRESS}/models/pull-up.mask`]);
+  assert.ok(seen.every((p, i) => p.total === size('pull-up') && (i === 0 || p.received >= seen[i - 1].received)), 'one progress that only grows');
+  assert.equal(seen.at(-1)!.received, size('pull-up'), 'progress reaches the full size');
+  assert.equal(fake.saved.size, 2);
 });
 
 test('cache hit: a saved model opens with no network', async () => {
@@ -133,19 +135,19 @@ test('cache hit: a saved model opens with no network', async () => {
   fake.goOffline();
   for (let i = 0; i < 10; i++) {
     const seen: Progress[] = [];
-    assert.equal((await s.get('push-up', (p) => seen.push(p))).kind, 'uri');
+    assert.equal((await s.get('push-up', (p) => seen.push(p))).model.kind, 'uri');
     assert.equal(seen.length, 0, 'no download progress for a saved model');
   }
-  assert.equal(fake.requests.length, 1, 'only the first open made a request');
+  assert.equal(fake.requests.length, 2, 'only the first open made requests');
   assert.equal(await s.isSaved('push-up'), true);
 });
 
 test('sha mismatch: a damaged file is fetched once more and the good copy is saved', async () => {
   const fake = fakeStore(['damaged', 'ok']);
   const s = source(fake.store);
-  assert.equal((await s.get('dumbbell-fly')).kind, 'uri');
-  assert.equal(fake.requests.length, 2);
-  assert.deepEqual(fake.agains, [false, true], 'the second try skips caches on the way');
+  assert.equal((await s.get('dumbbell-fly')).model.kind, 'uri');
+  assert.equal(fake.requests.length, 3);
+  assert.deepEqual(fake.agains, [false, true, false], 'the second try skips caches on the way');
   assert.equal(fake.saved.get(entry('dumbbell-fly').path)?.length, entry('dumbbell-fly').bytes);
 });
 
@@ -163,7 +165,16 @@ test('offline message: not saved and no connection says so clearly; Try again wo
   const s = source(fake.store);
   await assert.rejects(s.get('pull-up'), (e: unknown) => e instanceof ModelError && e.kind === 'offline' && /No connection/.test(e.message) && /Try again/.test(e.message));
   fake.goOnline();
-  assert.equal((await s.get('pull-up')).kind, 'uri');
+  assert.equal((await s.get('pull-up')).model.kind, 'uri');
+});
+
+test('a connection lost between the two files: Try again only fetches the missing one', async () => {
+  const fake = fakeStore(['ok', 'offline']);
+  const s = source(fake.store);
+  await assert.rejects(s.get('pull-up'), (e: unknown) => e instanceof ModelError && e.kind === 'offline');
+  assert.equal(await s.isSaved('pull-up'), false);
+  await s.get('pull-up');
+  assert.deepEqual(fake.requests.slice(2), [`${ADDRESS}/models/pull-up.mask`]);
 });
 
 test('a server error is not called offline', async () => {
@@ -179,14 +190,12 @@ test('a saved file of the wrong size is thrown away and downloaded again', async
   await s.get('push-up');
   fake.saved.set(entry('push-up').path, Buffer.from('half'));
   await s.get('push-up');
-  assert.equal(fake.requests.length, 2);
+  assert.equal(fake.requests.length, 3);
   assert.equal(fake.saved.get(entry('push-up').path)?.length, entry('push-up').bytes);
 });
 
-test('no server address, or an exercise with no model, gives a clear error', async () => {
-  await assert.rejects(source(fakeStore().store, null, '').get('push-up'), (e: unknown) => e instanceof ModelError && e.kind === 'not-set-up');
+test('an exercise with no model gives a clear error', async () => {
   await assert.rejects(source(fakeStore().store).get('barbell-curl'), (e: unknown) => e instanceof ModelError && e.kind === 'missing');
-  assert.equal(source(fakeStore().store, null, '').has('push-up'), false);
   assert.equal(source(fakeStore().store).has('barbell-curl'), false);
 });
 
@@ -195,16 +204,17 @@ test('two opens of the same model at once share one download', async () => {
   const s = source(fake.store);
   const [a, b] = await Promise.all([s.get('pull-up'), s.get('pull-up')]);
   assert.deepEqual(a, b);
-  assert.equal(fake.requests.length, 1);
+  assert.equal(fake.requests.length, 2);
 });
 
-test('Save for offline saves the ones not saved yet, skips bundled and unknown ones, and stops at no connection', async () => {
+test('Save for offline saves the ones not saved yet, skips unknown ones, and stops at no connection', async () => {
   const fake = fakeStore();
-  const s = source(fake.store, { 'push-up': 1 });
+  const s = source(fake.store);
+  await s.get('push-up');
   const steps: number[] = [];
   const first = await s.saveAll(['push-up', 'pull-up', 'dumbbell-fly', 'no-such-exercise'], (step) => steps.push(step.done));
-  assert.deepEqual(first, { saved: 2, total: 2 });
-  assert.equal(steps.at(-1), 2);
+  assert.deepEqual(first, { saved: 3, total: 3 });
+  assert.equal(steps.at(-1), 3);
   assert.deepEqual(await s.notSaved(['push-up', 'pull-up', 'dumbbell-fly']), []);
 
   const offline = fakeStore();
@@ -224,18 +234,20 @@ test('usage counts saved models and Clear empties it, so the next open downloads
   await s.get('pull-up');
   const used = await s.usage();
   assert.equal(used.count, 2);
-  assert.equal(used.bytes, entry('push-up').bytes + entry('pull-up').bytes);
+  assert.equal(used.bytes, size('push-up') + size('pull-up'));
   await s.clear();
   assert.deepEqual(await s.usage(), { count: 0, bytes: 0, counted: true });
   await s.get('push-up');
-  assert.equal(fake.requests.length, 3);
+  assert.equal(fake.requests.length, 6);
 });
 
 test('helpers: the public address, file checks and sizes', () => {
-  assert.equal(modelUrl('https://abc.supabase.co/', 'exercise-models', 'push-up/abc.glb'), 'https://abc.supabase.co/storage/v1/object/public/exercise-models/push-up/abc.glb');
-  assert.equal(modelUrl('http://localhost:8721', 'b', 'a b/c.glb'), 'http://localhost:8721/storage/v1/object/public/b/a%20b/c.glb');
+  assert.equal(modelUrl('https://example.com/new-models/', 'models/push-up.glb'), 'https://example.com/new-models/models/push-up.glb');
+  assert.equal(modelUrl('http://localhost:8721', 'a b/c.glb'), 'http://localhost:8721/a%20b/c.glb');
   const e = entry('push-up');
-  assert.doesNotThrow(() => checkFile(e, e.bytes, e.sha256.toUpperCase()));
+  const whole = createHash('sha256').update(files['push-up']).digest('hex');
+  assert.doesNotThrow(() => checkFile(e, e.bytes, whole.toUpperCase()), 'the list keeps only the first letters of the code');
+  assert.doesNotThrow(() => checkFile({ ...e, sha256: whole }, e.bytes, whole));
   assert.doesNotThrow(() => checkFile(e, e.bytes, null));
   assert.throws(() => checkFile(e, e.bytes - 1, e.sha256), BrokenDownload);
   assert.throws(() => checkFile(e, e.bytes, '0'.repeat(64)), BrokenDownload);
@@ -244,17 +256,27 @@ test('helpers: the public address, file checks and sizes', () => {
   assert.equal(sizeText(72.5 * 1024 * 1024), '73 MB');
 });
 
-test('the real manifest: 250 models, unique slugs and paths with their sha, every file under 5 MB', async () => {
+test('the real list: every exercise of the lists has both files, a camera and steps inside the clip', async () => {
   const { readFileSync } = await import('node:fs');
   const { join } = await import('node:path');
-  const real = JSON.parse(readFileSync(join(process.env.GYM_APP ?? process.cwd(), 'src/data/model-manifest.json'), 'utf8')) as Manifest;
-  assert.equal(real.models.length, 250);
-  assert.ok(Number.isInteger(real.version) && real.version >= 1);
-  assert.equal(real.bucket, 'exercise-models');
-  assert.equal(new Set(real.models.map((m) => m.slug)).size, 250);
-  for (const m of real.models) {
-    assert.match(m.sha256, /^[0-9a-f]{64}$/);
-    assert.equal(m.path, `${m.slug}/${m.sha256.slice(0, 12)}.glb`);
-    assert.ok(m.bytes > 0 && m.bytes <= 5 * 1024 * 1024, `${m.slug} size`);
+  const read = (name: string) => JSON.parse(readFileSync(join(process.env.GYM_APP ?? process.cwd(), 'src/data', name), 'utf8'));
+  const models = read('exercise-models.json') as Record<string, [number, number, string, number, string, number, number, number, number, number, unknown[]]>;
+  const names = (read('exercise-index.json') as [string][]).map((row) => row[0]);
+  const groups = read('exercise-groups.json') as Record<string, [number, number]>;
+  const steps = read('exercise-steps.json') as Record<string, [string, ...(number | string)[]]>;
+  assert.equal(names.length, 12034);
+  assert.equal(new Set(names).size, 12034);
+  assert.deepEqual(Object.keys(models).sort(), [...names].sort());
+  assert.deepEqual(Object.keys(groups).sort(), [...names].sort());
+  for (const [id, [library, bytes, code, maskBytes, maskCode, seconds, mid, height, x, z, views]] of Object.entries(models)) {
+    assert.match(id, /^[a-z0-9-]+$/);
+    assert.ok(library === 0 || library === 1, id);
+    assert.ok(bytes > 1000 && bytes < 5 * 1024 * 1024 && maskBytes > 100 && maskBytes < 262144, `${id} sizes`);
+    assert.match(code + maskCode, /^[0-9a-f]{24}$/);
+    assert.ok([seconds, mid, height, x, z].every(Number.isFinite) && seconds > 0 && height > 0 && views.length === 3, `${id} camera`);
+  }
+  for (const [id, [, ...row]] of Object.entries(steps)) {
+    assert.ok(row.length >= 2 && row.length % 2 === 0, `${id} steps`);
+    for (let i = 0; i < row.length; i += 2) assert.ok(typeof row[i] === 'number' && (row[i] as number) <= models[id][5] && typeof row[i + 1] === 'string', `${id} step ${i / 2 + 1}`);
   }
 });

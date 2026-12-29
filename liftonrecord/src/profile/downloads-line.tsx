@@ -1,7 +1,7 @@
 /**
  * Downloaded exercises (GYM-241), in the Settings card on Profile (the wire diagram sends the Settings menu line to
  * Profile): how much space the saved 3D animations use, and Clear, which removes them all (each downloads again the
- * next time its exercise is opened). Shown only in builds that download models; test builds bundle them.
+ * next time its exercise is opened).
  */
 
 import { useFocusEffect } from 'expo-router';
@@ -10,7 +10,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { spacing, type } from '@/constants/theme';
 import { sizeText } from '@/exercises/model-core';
-import { clearDownloads, models, refreshUsage, useDownloads } from '@/exercises/model-source';
+import { clearDownloads, refreshUsage, useDownloads } from '@/exercises/model-source';
 
 import { Message, SmallButton, shared } from './ui';
 
@@ -22,7 +22,6 @@ export function DownloadsLine() {
       void refreshUsage();
     }, [])
   );
-  if (!models.downloads) return null;
   const usage = downloads.usage;
   const line =
     usage === null

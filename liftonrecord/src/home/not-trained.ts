@@ -6,7 +6,7 @@
 
 import { daysFrom } from './calendar';
 
-/** The seven everyday groups the card ranks, in Home tile order (Cardio and Stretching are still coming soon). */
+/** The seven everyday groups the card ranks, in Home tile order (Cardio and Stretching are not muscles to train twice a week). */
 export const rankedGroups = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core'] as const;
 
 /** Orange from this many days (GYM-276: ACSM advises training every major group at least twice a week). */

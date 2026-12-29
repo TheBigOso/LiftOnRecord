@@ -2,22 +2,18 @@
 the next 200 (src/data/top250-next.json).
 
 For each exercise it opens Pick exercises on the exercise's library group (Cardio and Stretching picks sit in their
-library group until those groups get lists, GYM-123) and checks:
+library group) and checks:
   - the row is there (pressing "Show more" as needed) and sits where its rank puts it: the top 50 first, then the next
     200 in list order, after the starred ones,
   - the row shows the list's name (the reviewed name where GYM-242 changed it) and its still picture is loaded,
   - "How to do it" opens the exercise page, which shows the same name and a loaded header picture,
-  - a top 50 exercise has its 3D player; one of the next 200 shows its still picture and the "3D model downloads when
-    you open it" note in a test build (no server address, so nothing to download from), and with --storage (a
-    storage-mode build against scripts/storage-stand-in.py, see check-model-storage.py) it downloads and its 3D
-    player finishes loading and draws,
+  - its 3D model downloads, and the player finishes loading and draws,
   - no console errors and no page errors.
 
-Build a TEST build and serve it first (from liftonrecord/), as for check-top50.py, then:
+Build a TEST build and serve it first (from liftonrecord/), as for check-model-storage.py, then:
     GYM_BASE=http://localhost:8731 flock -o /tmp/gym-heavy.lock python3 scripts/check-top250.py phone          all 250
     GYM_BASE=http://localhost:8731 python3 scripts/check-top250.py phone 20                                     20 spread over the list
     GYM_BASE=http://localhost:8731 python3 scripts/check-top250.py phone air-bike push-up                        just these
-    GYM_BASE=http://localhost:8722 python3 scripts/check-top250.py phone --storage                             storage-mode build
 Prints the number of checks, every failure and a JSON summary line.
 """
 import asyncio, io, json, os, sys
@@ -35,9 +31,7 @@ TOP50 = json.load(open(os.path.join(ROOT, 'src/data/top50.json')))
 NEXT200 = json.load(open(os.path.join(ROOT, 'src/data/top250-next.json')))
 ALL = TOP50 + NEXT200  # list order is the sort order in Pick exercises
 SORTED = json.load(open(os.path.join(ROOT, 'src/data/exercise-groups.json')))
-FIRST = {r['slug'] for r in TOP50}
 
-STORAGE = False
 checks = 0
 fails = []
 
@@ -129,28 +123,15 @@ async def check_one(pg, size, row, errs):
     ok(await pg.evaluate(IMG, head), f'{size} {slug}: exercise page header picture not loaded')
     title = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.innerText.trim(); }', f'{page} [data-testid="exercise-name"]')
     ok(title == name, f'{size} {slug}: page shows {title!r}, expected {name!r}')
-    if slug in FIRST and not STORAGE:
-        ok(await wait_for(pg, 's => !!document.querySelector(s)', f'{page} [data-testid="model-player"], {page} [data-testid="model-loading"]'),
-           f'{size} {slug}: no 3D player on a top 50 exercise')
-    elif STORAGE:
-        player = f'{page} [data-testid="model-player"]'
-        done = await wait_for(pg, 's => { const e = document.querySelector(s); return !!e && ["paused", "playing", "error", "offline"].includes(e.dataset.state); }', player, 60000)
-        state = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.dataset.state; }', player)
-        if ok(done and state in ('paused', 'playing'), f'{size} {slug}: downloaded player state {state!r}'):
-            canvas = await visible(pg, f'{player} canvas')
-            if ok(canvas, f'{size} {slug}: no 3D canvas'):
-                await canvas.scroll_into_view_if_needed()
-                await pg.wait_for_timeout(500)
-                ok(drawn_share(await canvas.screenshot()) > 0.01, f'{size} {slug}: the 3D canvas is blank')
-    else:
-        box = f'{page} [data-testid="model-picture-only"]'
-        ok(await wait_for(pg, 's => !!document.querySelector(s)', box), f'{size} {slug}: no "3D model downloads" box')
-        text = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.innerText; }', box)
-        ok(text and '3D model downloads when you open it' in text, f'{size} {slug}: download box says {text!r}')
-        still = f'{page} [data-testid="model-picture-only-picture"]'
-        await wait_for(pg, IMG, still)
-        ok(await pg.evaluate(IMG, still), f'{size} {slug}: download box picture not loaded')
-        ok(not await pg.query_selector(f'{page} [data-testid="model-stand-in"]'), f'{size} {slug}: still shows the stand-in box')
+    player = f'{page} [data-testid="model-player"]'
+    done = await wait_for(pg, 's => { const e = document.querySelector(s); return !!e && ["paused", "playing", "error", "offline"].includes(e.dataset.state); }', player, 60000)
+    state = await pg.evaluate('s => { const e = document.querySelector(s); return e && e.dataset.state; }', player)
+    if ok(done and state in ('paused', 'playing'), f'{size} {slug}: downloaded player state {state!r}'):
+        canvas = await visible(pg, f'{player} canvas')
+        if ok(canvas, f'{size} {slug}: no 3D canvas'):
+            await canvas.scroll_into_view_if_needed()
+            await pg.wait_for_timeout(500)
+            ok(drawn_share(await canvas.screenshot()) > 0.01, f'{size} {slug}: the 3D canvas is blank')
     real = [e for e in errs if not any(word in e for word in IGNORED)]
     ok(not real, f'{size} {slug}: console errors {real[:3]}')
     return {'slug': slug, 'ok': len(fails) == before, 'notes': fails[before:]}
@@ -172,11 +153,7 @@ async def run(size, rows):
 
 
 def main():
-    global STORAGE
     args = sys.argv[1:]
-    if '--storage' in args:
-        STORAGE = True
-        args.remove('--storage')
     size = args[0] if args else 'phone'
     rest = args[1:]
     rows = ALL

@@ -3,8 +3,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 
 /**
- * The bundled 3D model of each top 50 exercise (GYM-238). Only test builds and builds with no server load this
- * file (src/exercises/model-source.ts); server builds download the models from Supabase Storage instead.
+ * The bundled 3D model of each top 50 exercise (GYM-238). Not loaded since GYM-417: every
+ * exercise now downloads its red-muscle model (src/exercises/new-models.ts). The older models stay in the project.
  */
 export const models: Record<string, number> = {
   'barbell-bench-press': require('@/assets/models/barbell-bench-press.glb'),

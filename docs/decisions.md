@@ -706,3 +706,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-29 (voice: small workout problems)
 - Asked on 2026-12-23 whether to fix three small workout problems, and reminded of "this week's workout app changes" on a call, Ryan said: "let's do the rename. And the workout app changes." Claude's reading: a yes to those three (the rename he named first is the gymbro folder rename, already merged). One was already fixed (GYM-355). The empty exercise list is fixed in PR 1091 (GYM-372), which is not merged yet. The third is that renaming a workout after saving it now renames the saved copy. (GYM-416)
+
+## 2026-12-29 (voice, then a tap: every exercise in the app)
+- Ryan, by voice: "I'd like everything added to the app. All the exercises added to the app and make sure they're searchable." On the card "Start adding all 12,034 exercises to the app and GitHub?" he tapped "Yes, download each when opened": the app stays small, and a model needs internet the first time it is opened. (GYM-417, issue 1166)
+- The models download from the project's public GitHub folder `new-models/`, because the server is paused. If many people use the app, GitHub may slow the downloads down; `EXPO_PUBLIC_MODELS_URL` moves them to another place without other changes.
+- Nothing older is deleted. The older models are only no longer packed into the app.

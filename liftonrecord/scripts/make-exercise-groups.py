@@ -2,8 +2,9 @@
 Stand-in until the server catalog (GYM-18, GYM-54). Reads ../src/exercises/*.json, writes src/data/exercise-groups.json
 as {id: [group, equipment]} with group 0 to 6 = Chest, Back, Shoulders, Arms, Legs, Glutes, Core and
 equipment 0 to 5 = Barbell, Dumbbell, Cable, Machine, Bodyweight, Other.
-Cardio and Stretching have no exercises yet, so nothing is sorted into them."""
-import glob, json, os, re, collections
+The newer exercises (GYM-417) come from ../new-models/list.json, or the folder given as the first argument, and also fill
+group 7 and 8 = Cardio and Stretching. The library has no exercises sorted into those two."""
+import glob, json, os, re, collections, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', '..', 'src', 'exercises')
@@ -47,6 +48,50 @@ out, count, eq = {}, collections.Counter(), collections.Counter()
 for f in sorted(glob.glob(os.path.join(SRC, '*.json'))):
     e = json.load(open(f))['exercise']
     g, q = GROUP_OVERRIDE.get(e['id'], group(e['bodyPart'])), equipment(e.get('equipment', []))
+    out[e['id']] = [g, q]; count[g] += 1; eq[q] += 1
+# The newer exercises: their kind says cardio or stretching, else the first body part they name decides, as above.
+CARDIO = {'Cardio and drills', 'Cardio machines', 'Jumps', 'Jump rope', 'Boxing and kicks', 'Running and walking', 'Battle ropes', 'Jacks', 'Burpees'}
+STRETCHING = {'Stretch', 'Partner stretch', 'Mobility and warm-up', 'Yoga', 'Foam roller and massage ball'}
+# What a body weight exercise may stand on, hold on to or lie on.
+PROPS = {'body weight', 'mat', 'wall', 'chair', 'chairs', 'bench', 'box', 'plyo box', 'partner', 'pull-up bar', 'parallel bars', 'low bar', 'step',
+         'floor line', 'parallettes', 'blocks', 'two blocks', 'post', 'table', 'towel', 'glute ham developer', 'stairs', 'door frame', 'bar'}
+
+# These body parts say nothing about the muscle, so the muscle words of the list decide.
+VAGUE = ('seated', 'bands', 'mobility', 'breathing', 'upper body', 'lower body')
+
+def new_group(kind: str, parts: str, muscles: str) -> int:
+    if kind in CARDIO: return 7
+    if kind in STRETCHING: return 8
+    low = parts.lower()
+    if low.startswith(('cardio', 'sprint', 'boxing', 'kickboxing')): return 7
+    if low.startswith('glute'): return 5
+    if low.startswith(('hips, core', 'core', 'waist', 'balance')): return 6
+    if low.startswith(('foot', 'feet', 'ankle', 'shin', 'inner thigh', 'outer thigh', 'knee')): return 4
+    if low.startswith(('wrist', 'hand', 'grip', 'finger', 'elbow')): return 3
+    if low.startswith('hips'): return 5
+    if low.startswith('neck'): return 2
+    if low.startswith(VAGUE):
+        for words, g in ((('chest',), 0), (('abs', 'obliques', 'hip flexors abs'), 6), (('lats', 'upper back', 'traps', 'lower back'), 1), (('front shoulders', 'side', 'shoulders', 'rear', 'rotator', 'serratus'), 2),
+                         (('triceps', 'biceps', 'forearms'), 3), (('glutes', 'outer hips', 'hip flexors glutes'), 5)):
+            if muscles.startswith(words): return g
+        return 4
+    return group(parts)
+
+def new_equipment(text: str) -> int:
+    items = [item.strip().lower() for item in text.split(',')]
+    if all(item in PROPS for item in items): return 4
+    for item in items:
+        if 'cable' in item: return 2
+        if 'machine' in item or 'reformer' in item: return 3
+        if 'dumbbell' in item: return 1
+        if 'barbell' in item or item in ('ez bar', 'trap bar', 'safety squat bar'): return 0
+    return 5
+
+NEW = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'new-models'), 'list.json')
+for e in json.load(open(NEW)):
+    parts, _, gear = e['sub'].partition(' \u00b7 ')
+    g, q = new_group(e['kind'], parts, e['more']), new_equipment(gear)
+    assert e['id'] not in out, e['id']
     out[e['id']] = [g, q]; count[g] += 1; eq[q] += 1
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, 'w'), separators=(',', ':'), sort_keys=True)

@@ -1,7 +1,7 @@
 /**
  * The exercise library as Pick exercises sees it (GYM-06, GYM-83): every exercise with its muscle group and equipment.
  * Names come from the stand-in index (the top 250 list's reviewed name where GYM-242 changed it), groups and equipment
- * from a file made by scripts/make-exercise-groups.py.
+ * from a file made by scripts/make-exercise-groups.py. Since GYM-417 it also holds the 9,116 newer exercises.
  * The server catalog (GYM-18, GYM-54) replaces both.
  */
 
@@ -14,9 +14,6 @@ export type Exercise = { id: string; name: string; group: string; equipment: num
 
 export const equipmentNames = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other'] as const;
 
-/** Cardio and Stretching have no exercise lists yet (GYM-123). */
-export const comingSoonNames: readonly string[] = ['Cardio', 'Stretching'];
-
 let all: Exercise[] | null = null;
 let byId: Map<string, Exercise> | null = null;
 /** Library names that the top 250 list shows differently and old spellings, lower case, to the exercise (a shared workout may use either). */
@@ -26,10 +23,10 @@ function load(): Exercise[] {
   if (!all) {
     const names = require('@/data/exercise-index.json') as Entry[];
     const sorted = require('@/data/exercise-groups.json') as Record<string, [number, number]>;
+    // The file is already A to Z by the shown name: sorting 12,000 names takes a phone too long.
     all = names
       .filter(([id]) => sorted[id])
-      .map(([id, name]) => ({ id, name: nextDisplayName(id) ?? name, group: muscleGroups[sorted[id][0]], equipment: sorted[id][1] }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .map(([id, name]) => ({ id, name: nextDisplayName(id) ?? name, group: muscleGroups[sorted[id][0]], equipment: sorted[id][1] }));
     byId = new Map(all.map((exercise) => [exercise.id, exercise]));
     oldNames = new Map(names.filter(([id, name]) => byId!.get(id) && byId!.get(id)!.name !== name).map(([id, name]) => [name.toLowerCase(), byId!.get(id)!]));
     for (const [copy, shown] of Object.entries(hiddenCopies)) {

@@ -19,10 +19,10 @@ import { allWorkouts, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 import { Chip } from '@/workout/ui';
 
 import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
-import { comingSoonGroups, joinGroups, muscleGroups } from './groups';
+import { joinGroups, muscleGroups } from './groups';
 
-/** The groups a day can be planned with: the nine on Home, less the ones still coming soon. */
-const plannable = muscleGroups.filter((group) => !comingSoonGroups.includes(group));
+/** The groups a day can be planned with: the nine on Home. */
+const plannable = muscleGroups;
 
 export type DayWorkout = StatsWorkout & { day: string };
 

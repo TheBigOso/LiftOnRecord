@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3,200 new exercises</title>
+<title>9,116 new exercises</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0a;--ink:#fff;--soft:#b9b9b9;--key:#262626;--orange:#ff7a1a}
@@ -93,8 +93,9 @@ const loader=new GLTFLoader(),ready=new Map(),pics=new T.TextureLoader();
 const pic=async(u,mask)=>{const x=await pics.loadAsync(u);x.flipY=false;x.colorSpace=mask?T.NoColorSpace:T.SRGBColorSpace;x.anisotropy=4;return x};
 let skinP;const skins=()=>skinP??=Promise.all([pic('clay.jpg'),pic('red.jpg')]).catch(e=>{skinP=null;throw e});const redOn={value:1};
 let bodyP;const body=()=>bodyP??=loader.loadAsync('body.glb').then(g=>{let b;g.scene.traverse(o=>{if(o.isSkinnedMesh)b=o});return b}).catch(e=>{bodyP=null;throw e});
-// Each exercise is two files: its motion with the equipment (.glb), and a small mask that says where the skin turns red (.webp).
-function model(e){return Promise.all([loader.loadAsync('models/'+e.id+'.glb'),pic('models/'+e.id+'.webp',true)])}
+// Each exercise is two files: its motion with the equipment (.glb), and a small squeezed gray picture, 512 by 512, that says where the skin turns red (.mask).
+const redMask=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);const g=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()),d=new Uint8Array(g.length*4);g.forEach((v,i)=>d.fill(v,i*4,i*4+4));const x=new T.DataTexture(d,512,512,T.RGBAFormat);x.magFilter=x.minFilter=T.LinearFilter;x.needsUpdate=true;return x};
+function model(e){return Promise.all([loader.loadAsync('models/'+e.id+'.glb'),redMask('models/'+e.id+'.mask')])}
 function drop(id){const p=ready.get(id);ready.delete(id);p.then(m=>{m.mask.dispose();m.skin.dispose();m.scene.traverse(o=>{if(o.isMesh&&!o.userData.shared){o.geometry.dispose();o.material.dispose()}})}).catch(()=>{})}
 function get(e){if(ready.has(e.id)){const p=ready.get(e.id);ready.delete(e.id);ready.set(e.id,p);return p}
  const p=Promise.all([body(),model(e),skins()]).then(([b,[g,mask],[clay,red]])=>{const by={};g.scene.traverse(o=>{by[o.name]=o;if(o.isMesh){if(o.material.name==='PartnerClay'){o.material.map=clay;o.material.needsUpdate=true}if(o.material.metalness>.4)o.material.metalness=.35}});
