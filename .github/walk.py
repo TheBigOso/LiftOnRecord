@@ -163,6 +163,8 @@ def play(label):
         print(label, [t for t in texts() if ' view, ' in t], re.findall(r'TOTAL PSS:\s+\d+', adb('shell', 'dumpsys', 'meminfo', APP)))
         alive('pressing Play')
         tap('model-play', scrolls=0, must=False, wait=1, low=1900)
+        # The emulator can report where the button was before the last scroll, so the tap lands on a link below it: go back.
+        if find('resume-bar-resume'): print('the tap on Pause left the page; coming back'); tap('resume-bar-resume', scrolls=0, must=False, wait=4)
 
 def strip(): return next((a['text'] for a in nodes() if re.match(r'Exercise \d+ of \d+', a.get('text', ''))), None)
 
