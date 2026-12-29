@@ -4,12 +4,12 @@
  */
 
 import { setPicked } from '@/pick/picks';
-import { addSaved } from '@/pick/saved/saved-store';
+import { addSaved, findSaved, renameSaved } from '@/pick/saved/saved-store';
 import { setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
-import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, restoreRemoved } from '@/workout/store';
+import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, restoreRemoved } from '@/workout/store';
 
-import type { StatsWorkout } from './data';
+import { workoutName, type StatsWorkout } from './data';
 import { getStats, setStats } from './store';
 
 /**
@@ -62,7 +62,7 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
   if (state.savedAs[workout.key]) return;
   // The box on the page after Finish names the workout itself (GYM-344), so its name is the one to save.
   const name = workout.today ? workout.today.name.trim() : workout.name;
-  addSaved({
+  const saved = addSaved({
     name,
     groups: workout.groups,
     units,
@@ -71,7 +71,25 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
     })),
   });
-  setStats({ savedAs: { ...state.savedAs, [workout.key]: name || workout.name } });
+  setStats({
+    savedAs: { ...state.savedAs, [workout.key]: name || workout.name },
+    savedIds: { ...state.savedIds, [workout.key]: saved.id },
+  });
+}
+
+/**
+ * The name box after Finish (GYM-344). Once the workout is saved, its saved copy takes the new name too (GYM-416),
+ * unless the copy was given a name of its own on Saved workouts, or was removed.
+ */
+export function renameWorkout(workout: StatsWorkout, name: string) {
+  const { today, key } = workout;
+  if (!today) return;
+  renameFinished(today, name);
+  const { savedAs, savedIds } = getStats();
+  const copy = savedIds[key] ? findSaved(savedIds[key]) : null;
+  if (!copy || copy.name !== today.name.trim()) return;
+  renameSaved(copy.id, name);
+  setStats({ savedAs: { ...savedAs, [key]: name.trim() || workoutName('', workout.groups, workout.daysAgo) } });
 }
 
 /**

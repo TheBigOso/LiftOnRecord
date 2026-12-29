@@ -415,6 +415,29 @@ export function updateSaved(id: string, change: { name: string; groups: string[]
   return workout;
 }
 
+/** The rename to send, by saved workout id. Sent a moment after the last letter, not once per letter. */
+const renameTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const renameWaitMs = 800;
+
+/** A new name for a saved workout, kept as it is typed (GYM-416). Everything else in it stays. */
+export function renameSaved(id: string, name: string) {
+  const next = name.trim().slice(0, 80);
+  const before = current.saved.find((item) => item.id === id);
+  if (!before || before.name === next) return;
+  update({ saved: current.saved.map((item) => (item.id === id ? { ...item, name: next } : item)) });
+  if (!live?.serverOn()) return;
+  clearTimeout(renameTimers.get(id));
+  renameTimers.set(
+    id,
+    setTimeout(() => {
+      renameTimers.delete(id);
+      // Read again: a workout removed in the meantime is not written, which would bring it back.
+      const latest = current.saved.find((item) => item.id === id);
+      if (latest) void live?.writeSaved(latest);
+    }, renameWaitMs)
+  );
+}
+
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "3 Dec", worked out from the text so the server and the browser always agree. */

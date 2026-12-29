@@ -43,6 +43,8 @@ export type StatsState = {
   saved: Record<string, FinishNote>;
   /** Workouts saved with Save as a workout, by workout key, with the name they were saved as (GYM-141). */
   savedAs: Record<string, string>;
+  /** The id of that saved copy, by workout key, so a later rename reaches it (GYM-416). */
+  savedIds: Record<string, string>;
   /** Workouts whose finish-up was closed with Done. Coming back to Stats shows them without the finish-up card. */
   closed: string[];
 };
@@ -55,6 +57,7 @@ let current: StatsState = {
   draftShare: false,
   saved: {},
   savedAs: {},
+  savedIds: {},
   closed: [],
 };
 

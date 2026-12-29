@@ -703,3 +703,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-27 (voice, text and a card: machine exercises)
 - Ryan by voice: "we might be missing some workouts, especially some machine style workouts." 47 machine and Smith exercises from GYM-400 (issue 1135) were built in three steps, each on his go. He wrote "Looks great" about them.
 - Asked "Write up all 47 for the library now?", he picked "Yes, write up all 47" and said by voice: "Yes, right, all 47." They reach the phone with the one big model update, not before.
+
+## 2026-12-29 (voice: small workout problems)
+- Asked on 2026-12-23 whether to fix three small workout problems, and reminded of "this week's workout app changes" on a call, Ryan said: "let's do the rename. And the workout app changes." Read as a yes to those three. Two were already fixed (GYM-355 on main, GYM-372 in PR 1091); the third is that renaming a workout after saving it now renames the saved copy. (GYM-416)
