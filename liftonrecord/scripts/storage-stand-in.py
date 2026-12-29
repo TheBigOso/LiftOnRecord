@@ -1,7 +1,6 @@
-"""A local stand-in for Supabase Storage's public object address (GYM-241), for scripts/check-model-storage.py only.
+"""A local stand-in for the address the exercise models are downloaded from (GYM-241, GYM-417), for the check scripts.
 
-Serves GET and HEAD /storage/v1/object/public/exercise-models/<slug>/<sha12>.glb for every model in
-src/data/model-manifest.json, read straight from git (`git -C <repo> show <ref>:exports/<slug>.glb`), with the
+Serves the files of new-models/ (GET and HEAD /library/<id>.glb, /library/<id>.mask and the same under /models/) with the
 headers a browser needs (CORS, content type, length). Anything else is 404.
 
 Test controls (plain GET, answered with JSON):
@@ -10,40 +9,32 @@ Test controls (plain GET, answered with JSON):
   /__reset          forgets the counts
 
 Usage (from liftonrecord/, never inside flock, it is a server):
-  nohup python3 scripts/storage-stand-in.py --port 8721 [--repo /home/claude/work/gym] [--ref <commit>] [--chunk-ms 15] > /tmp/storage-8721.log 2>&1 &
+  nohup python3 scripts/storage-stand-in.py --port 8721 [--models ../new-models] [--chunk-ms 15] > /tmp/storage-8721.log 2>&1 &
 --chunk-ms sends each model in 64 KB pieces with a pause between them, so the app's download progress can be seen.
 """
-import argparse, json, subprocess, sys, threading, time
+import argparse, json, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 APP = Path(__file__).resolve().parent.parent
-PREFIX = '/storage/v1/object/public/'
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=8721)
-parser.add_argument('--repo', default='/home/claude/work/gym')
-parser.add_argument('--ref', default='', help='default: the commit the manifest was made from')
+parser.add_argument('--models', default=str(APP.parent / 'new-models'))
 parser.add_argument('--chunk-ms', type=float, default=0)
 args = parser.parse_args()
 
-manifest = json.loads((APP / 'src' / 'data' / 'model-manifest.json').read_text())
-if not args.ref:
-    args.ref = manifest['madeFrom'].split(' at ')[-1]
-by_path = {m['path']: m for m in manifest['models']}
-bucket = manifest['bucket']
+folder = Path(args.models).resolve()
 counts: dict[str, int] = {}
 broken: set[str] = set()
-cache: dict[str, bytes] = {}
 lock = threading.Lock()
 
 
-def model_bytes(slug: str) -> bytes:
-    with lock:
-        if slug not in cache:
-            cache[slug] = subprocess.run(['git', '-C', args.repo, 'show', f'{args.ref}:exports/{slug}.glb'], capture_output=True, check=True).stdout
-        return cache[slug]
+def file_for(path: str) -> Path | None:
+    """The file of a path such as models/push-up.glb, or None. Only names the app asks for, so never outside the folder."""
+    file = folder / path
+    return file if re.fullmatch(r'(models|library)/[a-z0-9-]+\.(glb|mask)', path) and file.is_file() else None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -87,17 +78,16 @@ class Handler(BaseHTTPRequestHandler):
             path = parse_qs(url.query).get('path', [''])[0]
             with lock:
                 broken.add(path)
-            return self.json({'ok': path in by_path})
+            return self.json({'ok': file_for(path) is not None})
         self.serve(head=False)
 
     def serve(self, head):
         url = urlparse(self.path)
-        want = f'{PREFIX}{bucket}/'
-        path = url.path[len(want):] if url.path.startswith(want) else ''
-        entry = by_path.get(path)
-        if not entry:
-            return self.json({'statusCode': '404', 'error': 'not_found', 'message': 'Object not found'}, 404)
-        data = model_bytes(entry['slug'])
+        path = url.path.lstrip('/')
+        file = file_for(path)
+        if not file:
+            return self.json({'error': 'not_found'}, 404)
+        data = file.read_bytes()
         with lock:
             if not head:
                 counts[path] = counts.get(path, 0) + 1
@@ -107,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             data = bytes([data[0] ^ 0xFF]) + data[1:]
         self.send_response(200)
         self.cors()
-        self.send_header('Content-Type', 'model/gltf-binary')
+        self.send_header('Content-Type', 'application/octet-stream')
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'max-age=31536000')
         self.end_headers()
@@ -124,5 +114,5 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
 
-print(f'storage stand-in on http://localhost:{args.port}{PREFIX}{bucket}/ ({len(by_path)} models from {args.ref})', flush=True)
+print(f'model stand-in on http://localhost:{args.port}/ (files from {folder})', flush=True)
 ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()

@@ -12,8 +12,8 @@ export const FIELD_OF_VIEW = 30;
 export const SCENE_BACKGROUND = '#121212';
 
 /** A soft sky light and one key light, so the clay body reads clearly on the dark background. */
-export const SKY_LIGHT = { sky: 0xffffff, ground: 0x3a3a3a, intensity: 2.2 };
-export const KEY_LIGHT = { intensity: 2.4, position: [1, 2, 1.5] as [number, number, number] };
+export const SKY_LIGHT = { sky: 0xffffff, ground: 0x8f8c86, intensity: 1.5 };
+export const KEY_LIGHT = { intensity: 2.1, position: [2.2, 4, 2] as [number, number, number] };
 
 type Camera = {
   fov: number;
@@ -29,7 +29,7 @@ type Camera = {
  * Puts the camera on the angle, as close as it can be with the box around the whole movement in view, so it never
  * needs to move while the animation plays. Yaw and pitch are in degrees, as in the library.
  */
-export function placeCamera(camera: Camera, frame: ModelFrame, view: ViewAngle, aspect: number) {
+export function placeCamera(camera: Camera, frame: ModelFrame, view: ViewAngle, aspect: number, width?: number) {
   const center = [0, 1, 2].map((i) => (frame.min[i] + frame.max[i]) / 2);
   const yaw = view.yaw * DEG;
   const pitch = view.pitch * DEG;
@@ -52,6 +52,11 @@ export function placeCamera(camera: Camera, frame: ModelFrame, view: ViewAngle, 
     distance = Math.max(distance, z + Math.abs(dot(p, right)) / tanH, z + Math.abs(dot(p, up)) / tanV);
   }
   distance *= 1.06;
+  if (frame.fit) {
+    // The new-style models: the same framing as the demo page, far enough to fit the height and this angle's width.
+    distance = Math.max((frame.fit.height + 0.35) / 2 / tanV, (width ?? frame.fit.width.front) / 2 / tanH) + 0.6;
+    frame.fit.center.forEach((at, i) => (center[i] = at));
+  }
   camera.fov = FIELD_OF_VIEW;
   camera.aspect = aspect;
   camera.near = distance / 50;

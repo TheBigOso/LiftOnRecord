@@ -239,11 +239,11 @@ async def run(size, reps):
             await go(pg, '/pick-exercises', '?selected=Legs&step=exercises&noAds=1')
             n1 = len(await rows(pg)); await tap(pg, 'show-more'); n2 = len(await rows(pg))
             ok(n1 == 40 and n2 == 80, f'{size} show more {n1} then {n2}')
-            # coming soon
+            # Cardio and Stretching have their own lists (GYM-417)
             await go(pg, '/pick-exercises', '?selected=Cardio&step=exercises&noAds=1')
-            ok(await shown(pg, 'coming-soon') and len(await rows(pg)) == 0 and await off(pg, 'lets-go'), f'{size} Cardio only')
+            ok(not await shown(pg, 'coming-soon') and len(await rows(pg)) == 40 and await off(pg, 'lets-go'), f'{size} Cardio only')
             await go(pg, '/pick-exercises', '?selected=Core,Stretching&step=exercises&noAds=1')
-            ok(await shown(pg, 'coming-soon') and len(await rows(pg)) > 0, f'{size} Core and Stretching')
+            ok(not await shown(pg, 'coming-soon') and len(await rows(pg)) == 40, f'{size} Core and Stretching')
             # how to do it opens the workout screen without picking
             hid = (await rows(pg))[0]['id']
             await tap(pg, f'ex-how-{hid}')

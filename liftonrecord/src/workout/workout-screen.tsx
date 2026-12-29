@@ -339,7 +339,7 @@ export function WorkoutScreen() {
       onChangeGroups={() => toPick('groups')}
     />
   );
-  // Save for offline (GYM-241): only in builds that download models; renders nothing in test builds.
+  // Save for offline (GYM-241).
   const saveOffline = !viewing && picks.length > 0 ? <SaveOffline ids={picks} /> : null;
   // Off the page for now (Ryan, 2026-12-23, GYM-357): Today: Shoulders sits in its place.
   const tiles = !viewing && picks.length > 0 && !areaHidden('exercisePicked') ? (
@@ -347,7 +347,7 @@ export function WorkoutScreen() {
   ) : null;
   const howTo = (
     <View ref={howRef}>
-      <HowTo name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
+      <HowTo id={current} name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
     </View>
   );
   const nextId = index >= 0 && index < picks.length - 1 ? picks[index + 1] : undefined;

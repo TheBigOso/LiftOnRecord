@@ -180,7 +180,7 @@ async def sheet_checks(pg, size):
         ok(not await el(pg, '', 'bottom-bar'), f'{size} bottom bar shows over the sheet')
     else:
         ok(await shown(pg, '', 'frame-covered'), f'{size} frame not covered')
-    ok(await text(pg, SA, 'sa-label') == 'Search all 2,868 exercises', f'{size} label {await text(pg, SA, "sa-label")}')
+    ok(await text(pg, SA, 'sa-label') == 'Search all 12,031 exercises', f'{size} label {await text(pg, SA, "sa-label")}')
     ok(await text(pg, SA, 'sa-groups-text') == 'Chest, Back', f'{size} drop-down text {await text(pg, SA, "sa-groups-text")}')
     # 10 drop-down: All, today's groups first and tagged, others unchecked
     await open_groups(pg)
@@ -198,7 +198,7 @@ async def sheet_checks(pg, size):
     ok(names and names[0].lower() <= names[-1].lower(), f'{size} A to Z not in order {names[:1]} {names[-1:]}')
     ok(len(rest) == 50 and not {r['id'] for r in rest} & {r['id'] for r in star + rec}, f'{size} A to Z page {len(rest)}')
     head = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4a"] [data-testid="sa-all"] [role=heading]');return e?e.innerText:null}""")
-    ok(head == 'All 2,868 exercises, A to Z', f'{size} A to Z heading {head}')
+    ok(head == 'All 12,031 exercises, A to Z', f'{size} A to Z heading {head}')
     await tap(pg, SA, 'sa-show-more'); ok(len(await sheet_rows(pg, 'sa-all')) == 100, f'{size} show more')
     # 12 All checks every group; unchecking it empties the list; checking each group checks All again
     await open_groups(pg); await tap(pg, SA, 'sa-group-all')
@@ -226,7 +226,7 @@ async def sheet_checks(pg, size):
     await type_search(pg, 'bench press')
     rows = await sheet_rows(pg)
     ok(rows and all('bench' in r['label'].lower() or 'press' in r['label'].lower() for r in rows), f'{size} search bench press rows {rows[:3]}')
-    ok(await text(pg, SA, 'sa-label') == 'Search all 2,868 exercises', f'{size} label changed while searching')
+    ok(await text(pg, SA, 'sa-label') == 'Search all 12,031 exercises', f'{size} label changed while searching')
     await type_search(pg, 'pecs')
     groups = {await group_of(r['label']) for r in await sheet_rows(pg)}
     ok('Chest' in groups, f'{size} pecs found {groups}')
@@ -272,15 +272,10 @@ async def sheet_checks(pg, size):
     ok(marked and await tap(pg, SA, f'sa-pick-{marked[-1]}') and (await text(pg, SA, 'sa-count')).startswith('1 '), f'{size} unpick after reopen {await text(pg, SA, "sa-count")}')
     await tap(pg, SA, 'sheet-close')
     ok(await on(pg, '/pick-exercises') and await text(pg, S4, 'picked-count') == '1 exercise picked', f'{size} Close {await text(pg, S4, "picked-count")}')
-    # 17b Cardio and Stretching say they are coming soon (Ryan, 2026-12-07)
-    await go(pg, '/search-exercises', '?selected=Cardio')
-    ok(await text(pg, SA, 'sa-coming-soon') == 'Cardio is coming soon.' and not await el(pg, SA, 'sa-empty') and not await sheet_rows(pg), f'{size} Cardio only: {await text(pg, SA, "sa-coming-soon")}')
-    await go(pg, '/search-exercises', '?selected=Stretching,Chest')
-    ok(await text(pg, SA, 'sa-coming-soon') == 'Stretching is coming soon.' and len(await sheet_rows(pg)) > 0, f'{size} Stretching and Chest: {await text(pg, SA, "sa-coming-soon")}')
-    await open_groups(pg); await tap(pg, SA, 'sa-group-Cardio')
-    ok(await text(pg, SA, 'sa-coming-soon') == 'Cardio and Stretching are coming soon.', f'{size} both: {await text(pg, SA, "sa-coming-soon")}')
-    await tap(pg, SA, 'sa-group-Cardio'); await tap(pg, SA, 'sa-group-Stretching')
-    ok(not await el(pg, SA, 'sa-coming-soon'), f'{size} coming soon stays after unchecking')
+    # 17b Cardio and Stretching have their own lists (GYM-417)
+    for group in ('Cardio', 'Stretching'):
+        await go(pg, '/search-exercises', f'?selected={group}')
+        ok(len(await sheet_rows(pg)) > 0 and not await el(pg, SA, 'sa-empty'), f'{size} {group}: {len(await sheet_rows(pg))} rows')
     # 19 Escape closes the sheet like Close, picks kept
     await go(pg, '/pick-exercises', '?selected=Chest&step=exercises&noAds=1')
     await tap(pg, S4, 'filters-toggle'); await tap(pg, S4, 'search-all'); await on(pg, '/search-exercises'); await shown(pg, '', 'screen-4a'); await pg.wait_for_timeout(500)

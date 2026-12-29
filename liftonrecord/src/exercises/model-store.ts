@@ -2,7 +2,8 @@
  * Saved exercise models on phones (GYM-241), with expo-file-system (approved by Ryan on 2026-12-09).
  * The browser keeps its own copies instead (model-store.web.ts).
  *
- * Files live in <document folder>/exercise-models/<slug>-<first 12 of sha256>.glb. A download goes first to the cache
+ * Files live in <document folder>/exercise-models/<slug>-<first 12 of sha256>.glb, two for each exercise
+ * (the second one's slug ends in ".mask"). A download goes first to the cache
  * folder, is checked by size and sha256, and only then is moved in, so a saved file is never half a file (airplane
  * mode in the middle of a download leaves only a temporary file, which the next try replaces). Saved files are checked
  * by size each time they are used; a file of the wrong size is removed and downloaded again.
@@ -72,16 +73,18 @@ export const modelStore: ModelStore = {
     return { kind: 'uri', uri: final.uri };
   },
 
-  async usage(known) {
+  read: (file) => (file.kind === 'uri' ? new File(file.uri).arrayBuffer() : Promise.resolve(file.data)),
+
+  async usage(find) {
     const dir = folder();
     if (!dir.exists) return { count: 0, bytes: 0, counted: true };
-    const names = new Set(known.map(nameFor));
     let count = 0;
     let bytes = 0;
     for (const item of dir.list()) {
       if (!(item instanceof File)) continue;
       bytes += item.size ?? 0;
-      if (names.has(item.name)) count += 1;
+      const entry = find(item.name.slice(0, -'-123456789012.glb'.length));
+      if (entry && nameFor(entry) === item.name) count += 1;
     }
     return { count, bytes, counted: true };
   },

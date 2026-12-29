@@ -5,6 +5,7 @@
  * The server catalog (GYM-18, GYM-54) replaces it.
  */
 
+import { isOtherName, otherNames } from '@/exercises/other-names';
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 
@@ -35,7 +36,7 @@ function load() {
     index = entries.filter(([id]) => !hiddenCopies[id]).map(([id, name, aliases]) => {
       const shown = nextDisplayName(id) ?? name;
       const entry: Entry = [id, shown, shown === name ? aliases : [name, ...aliases]];
-      return { entry, text: ` ${words([entry[1], ...entry[2], oldSpellings[id] ?? ''].join(' ')).join(' ')}` };
+      return { entry, text: ` ${words([entry[1], ...entry[2], ...otherNames(id), oldSpellings[id] ?? ''].join(' ')).join(' ')}` };
     });
   }
   return index;
@@ -67,11 +68,11 @@ export function search(raw: string): SearchResults {
 
   // An exercise matches when every typed word starts a word of its name or an alias.
   const found = load().filter(({ text }) => typed.every((word) => text.includes(` ${word}`)));
-  // Best first: the name starts with what was typed, then the name has every word,
+  // Best first: the name starts with what was typed, or it is exactly another name of the exercise (GYM-415), then the name has every word,
   // then only an alias matches. Shorter names come before longer ones.
   const rank = ({ entry }: { entry: Entry }) => {
     const name = ` ${words(entry[1]).join(' ')}`;
-    if (name.startsWith(` ${joined}`)) return 0;
+    if (name.startsWith(` ${joined}`) || isOtherName(entry[0], raw)) return 0;
     return typed.every((word) => name.includes(` ${word}`)) ? 1 : 2;
   };
   found.sort((a, b) => rank(a) - rank(b) || a.entry[1].length - b.entry[1].length);

@@ -3,24 +3,27 @@
  * tested with fakes (model-source.test.ts). model-source.ts wires it to the real manifest, the bundled models and the
  * platform store (model-store.ts on phones with expo-file-system, model-store.web.ts in the browser cache).
  *
- * The order, for one exercise:
- * 1. Bundled with the app (test builds and builds with no server): play the bundled file.
- * 2. Saved on this device before, and still the right size: play the saved copy, with no network.
- * 3. Otherwise download <server>/storage/v1/object/public/exercise-models/<path>, check its size and sha256 and only
- *    then save it. A file that arrives broken (wrong size or sha256) is fetched once more; broken twice is an error.
- * 4. No connection and not saved: a clear error that says so, with Try again in the player.
+ * Since GYM-417 each exercise is two files: the movement with the equipment, and its mask, the picture that says where
+ * the skin turns red. For each of the two:
+ * 1. Saved on this device before, and still the right size: play the saved copy, with no network.
+ * 2. Otherwise download <address>/<path>, check its size and sha256 and only then save it. A file that arrives broken
+ *    (wrong size or sha256) is fetched once more; broken twice is an error.
+ * 3. No connection and not saved: a clear error that says so, with Try again in the player.
  */
 
-/** One model in src/data/model-manifest.json. */
+/** One file to download. `sha256` may be only its first letters (the app's list keeps 12). */
 export type ModelEntry = { slug: string; path: string; bytes: number; sha256: string };
-export type Manifest = { version: number; bucket: string; models: ModelEntry[] };
+/** An exercise's two files. The mask's slug ends in ".mask". */
+export type ExerciseFiles = { model: ModelEntry; mask: ModelEntry };
 
-/** What the player loads: a bundled module, a saved file's address, or the bytes themselves (web). */
-export type ModelFile = { kind: 'module'; module: number } | { kind: 'uri'; uri: string } | { kind: 'bytes'; data: ArrayBuffer };
+/** A file ready to read: a saved file's address (phones), or the bytes themselves (web). */
+export type ModelFile = { kind: 'uri'; uri: string } | { kind: 'bytes'; data: ArrayBuffer };
+/** What the player loads. */
+export type PlayFiles = { model: ModelFile; mask: ModelFile };
 
 export type Progress = { received: number; total: number };
 
-export type ModelErrorKind = 'offline' | 'broken' | 'server' | 'missing' | 'not-set-up';
+export type ModelErrorKind = 'offline' | 'broken' | 'server' | 'missing';
 
 export class ModelError extends Error {
   kind: ModelErrorKind;
@@ -61,8 +64,10 @@ export interface ModelStore {
    * on the way (the browser's) must be skipped.
    */
   download(url: string, entry: ModelEntry, onProgress: (p: Progress) => void, signal?: AbortSignal, again?: boolean): Promise<ModelFile>;
-  /** What is saved now: the number of models and their bytes. `counted` is false where the store cannot tell. */
-  usage(known: ModelEntry[]): Promise<{ count: number; bytes: number; counted: boolean }>;
+  /** The bytes of a file this store handed out. */
+  read(file: ModelFile): Promise<ArrayBuffer>;
+  /** What is saved now: the number of exercises (`find` gives the file a slug has now) and the bytes of everything. `counted` is false where the store cannot tell. */
+  usage(find: (slug: string) => ModelEntry | undefined): Promise<{ count: number; bytes: number; counted: boolean }>;
   /** Removes every saved model. */
   clear(): Promise<void>;
 }
@@ -72,43 +77,45 @@ export const MESSAGES = {
   broken: 'The 3D animation arrived broken twice. Press Try again in a moment.',
   server: 'The server could not send the 3D animation right now. Press Try again in a moment.',
   missing: 'This exercise has no 3D animation yet.',
-  notSetUp: 'This build has no server address, so the 3D animation cannot be downloaded.',
 } as const;
 
 export type ModelSourceDeps = {
-  manifest: Manifest;
-  /** Bundled models by slug, or null when the build bundles none. */
-  bundled: Record<string, number> | null;
-  /** The Supabase project address, for example https://abc.supabase.co, or '' when the build has none. */
-  serverUrl: string;
+  /** The files of an exercise, or undefined when it has no model. */
+  find: (slug: string) => ExerciseFiles | undefined;
+  /** The address the paths are under. */
+  address: string;
   store: ModelStore;
 };
 
-/** The public address of a model in the bucket. */
-export function modelUrl(serverUrl: string, bucket: string, path: string): string {
-  return `${serverUrl.replace(/\/+$/, '')}/storage/v1/object/public/${bucket}/${path.split('/').map(encodeURIComponent).join('/')}`;
+/** The public address of a file. */
+export function modelUrl(address: string, path: string): string {
+  return `${address.replace(/\/+$/, '')}/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-export function createModelSource({ manifest, bundled, serverUrl, store }: ModelSourceDeps) {
-  const entries = new Map(manifest.models.map((entry) => [entry.slug, entry]));
+export function createModelSource({ find, address, store }: ModelSourceDeps) {
   // One download per model at a time: opening an exercise while Save for offline fetches it shares the same download.
-  const running = new Map<string, { promise: Promise<ModelFile>; listeners: Set<(p: Progress) => void> }>();
+  const running = new Map<string, { promise: Promise<PlayFiles>; listeners: Set<(p: Progress) => void> }>();
 
-  /** True when this exercise can show a model in this build: bundled, or in the manifest with a server to ask. */
+  /** True when this exercise has a model. */
   function has(slug: string): boolean {
-    if (bundled?.[slug] !== undefined) return true;
-    return entries.has(slug) && serverUrl !== '';
+    return find(slug) !== undefined;
   }
 
-  /** True when the model plays with no network: bundled, or saved before. */
+  /** Both files when both are saved, else null. */
+  async function savedFiles({ model, mask }: ExerciseFiles): Promise<PlayFiles | null> {
+    const first = await store.saved(model);
+    const second = first && (await store.saved(mask));
+    return first && second ? { model: first, mask: second } : null;
+  }
+
+  /** True when the model plays with no network. */
   async function isSaved(slug: string): Promise<boolean> {
-    if (bundled?.[slug] !== undefined) return true;
-    const entry = entries.get(slug);
-    return entry ? (await store.saved(entry)) !== null : false;
+    const files = find(slug);
+    return files ? (await savedFiles(files)) !== null : false;
   }
 
   async function fetchChecked(entry: ModelEntry, tell: (p: Progress) => void, signal?: AbortSignal): Promise<ModelFile> {
-    const url = modelUrl(serverUrl, manifest.bucket, entry.path);
+    const url = modelUrl(address, entry.path);
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         tell({ received: 0, total: entry.bytes });
@@ -123,17 +130,22 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
     throw new ModelError('broken', MESSAGES.broken);
   }
 
+  /** Downloads whichever of the two files is not saved yet. The progress is of both together. */
+  async function fetchBoth({ model, mask }: ExerciseFiles, tell: (p: Progress) => void, signal?: AbortSignal): Promise<PlayFiles> {
+    const total = model.bytes + mask.bytes;
+    const one = async (entry: ModelEntry, before: number) =>
+      (await store.saved(entry)) ?? (await fetchChecked(entry, (p) => tell({ received: before + p.received, total }), signal));
+    return { model: await one(model, 0), mask: await one(mask, model.bytes) };
+  }
+
   /**
-   * The model to play for this exercise. `onProgress` hears about a download (none for a bundled or saved model).
+   * The files to play for this exercise. `onProgress` hears about a download (none for a saved model).
    * Throws a ModelError with a message to show.
    */
-  async function get(slug: string, onProgress?: (p: Progress) => void, signal?: AbortSignal): Promise<ModelFile> {
-    const module = bundled?.[slug];
-    if (module !== undefined) return { kind: 'module', module };
-    const entry = entries.get(slug);
-    if (!entry) throw new ModelError('missing', MESSAGES.missing);
-    if (!serverUrl) throw new ModelError('not-set-up', MESSAGES.notSetUp);
-    const saved = await store.saved(entry);
+  async function get(slug: string, onProgress?: (p: Progress) => void, signal?: AbortSignal): Promise<PlayFiles> {
+    const files = find(slug);
+    if (!files) throw new ModelError('missing', MESSAGES.missing);
+    const saved = await savedFiles(files);
     if (saved) return saved;
 
     const shared = running.get(slug);
@@ -147,20 +159,20 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
     }
     const listeners = new Set<(p: Progress) => void>(onProgress ? [onProgress] : []);
     const tell = (p: Progress) => listeners.forEach((listen) => listen(p));
-    const promise = fetchChecked(entry, tell, signal).finally(() => running.delete(slug));
+    const promise = fetchBoth(files, tell, signal).finally(() => running.delete(slug));
     running.set(slug, { promise, listeners });
     return promise;
   }
 
   /**
-   * Saves every listed model that is not bundled or saved yet, one after another (Save for offline, Ryan's plan for
+   * Saves every listed model that is not saved yet, one after another (Save for offline, Ryan's plan for
    * gyms with no signal). Reports after each model; stops at the first error and returns how far it got.
    */
   async function saveAll(
     slugs: string[],
     onStep: (step: { done: number; total: number; slug: string; progress?: Progress }) => void
   ): Promise<{ saved: number; total: number; error?: ModelError }> {
-    const wanted = slugs.filter((slug) => bundled?.[slug] === undefined && entries.has(slug));
+    const wanted = slugs.filter(has);
     let done = 0;
     for (const slug of wanted) {
       try {
@@ -179,8 +191,7 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
   async function notSaved(slugs: string[]): Promise<string[]> {
     const out: string[] = [];
     for (const slug of slugs) {
-      if (bundled?.[slug] !== undefined || !entries.has(slug)) continue;
-      if (!(await isSaved(slug))) out.push(slug);
+      if (has(slug) && !(await isSaved(slug))) out.push(slug);
     }
     return out;
   }
@@ -191,10 +202,9 @@ export function createModelSource({ manifest, bundled, serverUrl, store }: Model
     get,
     saveAll,
     notSaved,
-    usage: () => store.usage(manifest.models),
+    read: (file: ModelFile) => store.read(file),
+    usage: () => store.usage((slug) => find(slug)?.model),
     clear: () => store.clear(),
-    /** True when this build downloads models (no bundled models, and a server address). */
-    downloads: bundled === null && serverUrl !== '',
   };
 }
 
@@ -207,8 +217,8 @@ export function sizeText(bytes: number): string {
   return mb < 0.1 ? '0.1 MB' : `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
 }
 
-/** Checks a downloaded file against its manifest line. Used by both stores. Throws BrokenDownload. */
+/** Checks a downloaded file against its line in the list. Used by both stores. Throws BrokenDownload. */
 export function checkFile(entry: ModelEntry, size: number, sha256: string | null): void {
   if (size !== entry.bytes) throw new BrokenDownload(`${entry.slug}: ${size} bytes, expected ${entry.bytes}.`);
-  if (sha256 !== null && sha256.toLowerCase() !== entry.sha256) throw new BrokenDownload(`${entry.slug}: the sha256 does not match.`);
+  if (sha256 !== null && !sha256.toLowerCase().startsWith(entry.sha256.toLowerCase())) throw new BrokenDownload(`${entry.slug}: the sha256 does not match.`);
 }

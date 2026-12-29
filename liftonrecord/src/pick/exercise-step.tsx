@@ -28,7 +28,7 @@ import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
 
 import { Dropdown } from './dropdown';
 import { FindBox } from './find-box';
-import { comingSoonNames, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
+import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { setPicked, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
@@ -149,8 +149,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   const phone = useScreenSize() === 'phone';
   const inUse = [group !== 'all' && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly, finding].filter(Boolean).length;
 
-  const listable = useMemo(() => session.selectedGroups.filter((name) => !comingSoonNames.includes(name)), [session.selectedGroups]);
-  const soon = session.selectedGroups.filter((name) => comingSoonNames.includes(name));
+  const listable = session.selectedGroups;
   const filtered = useMemo(() => {
     let list: Exercise[];
     if (pickedOnly) {
@@ -240,19 +239,12 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
       <BannerAd />
 
-      {soon.length > 0 && !pickedOnly && !finding ? (
-        <View style={styles.soon} testID="coming-soon">
-          <Text style={type.small}>{soon.join(' and ')} {soon.length === 1 ? 'is' : 'are'} coming soon.</Text>
-        </View>
-      ) : null}
       {session.selectedGroups.length === 0 && !pickedOnly && !finding ? (
         <Text style={type.small} testID="no-groups">Pick a muscle group first to see its exercises.</Text>
       ) : filtered.length === 0 ? (
-        listable.length === 0 && !pickedOnly && !finding ? null : (
-          <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
-            {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
-          </Text>
-        )
+        <Text accessibilityLiveRegion="polite" style={styles.none} testID="nothing-matches">
+          {finding ? `No exercises match “${find.trim()}”.` : pickedOnly ? 'Nothing picked yet.' : 'No exercises match these filters.'}
+        </Text>
       ) : (
         <View style={styles.list} testID="exercise-list">
           {filtered.slice(0, shown).map((exercise) => (
@@ -373,7 +365,6 @@ const styles = StyleSheet.create({
   },
   filtersToggleText: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
   caret: { fontSize: 12, color: colors.textMuted },
-  soon: { padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },
   list: { gap: spacing.sm },
   row: {

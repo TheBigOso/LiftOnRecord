@@ -29,12 +29,9 @@ export function pickedCount(picked: Record<string, number>): number {
   return Object.values(picked).reduce((sum, n) => sum + n, 0);
 }
 
-/** Cardio and Stretching have no exercise lists yet (GYM-34, GYM-36), so they are never asked about. */
-export const comingSoonGroups: string[] = ['Cardio', 'Stretching'];
-
 /** The selected groups that have no exercise picked today. */
 export function groupsWithoutPicks(selected: string[], picked: Record<string, number>): string[] {
-  return selected.filter((group) => !comingSoonGroups.includes(group) && !(picked[group] > 0));
+  return selected.filter((group) => !(picked[group] > 0));
 }
 
 /** "Chest and Back: 3 exercises". */
