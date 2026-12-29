@@ -211,11 +211,19 @@ async def run(size, reps, shots):
             # GYM-344: the name is the workout's own, so the box stays after saving
             box = await el(pg, 'stats-save-name', S)
             ok(box is not None and await box.input_value() == name, f'{size} the name box went away or changed after saving')
+            # GYM-416: a name changed after saving also renames the saved copy, and there is still only one copy
+            first, name = name, f'Renamed {size} {rep}'
+            if box:
+                await box.fill(name); await pg.wait_for_timeout(150)
+            saved = await text(pg, 'stats-saved-message', S) or ''
+            ok(saved == f'Saved as {name}', f'{size} after a rename the saved message is {saved!r}')
+            if shots and rep == 0: await pg.screenshot(path=os.path.join(shots, f'{size}-2b-renamed.png'))
             await tap(pg, 'stats-open-saved', S)
             ok(await on(pg, '/'), f'{size} Open Saved workouts went to {await path(pg)}')
             # GYM-362: Home lists it, and its row opens in place
             row = pg.locator('[data-testid^="home-saved-saved-"]:visible', has_text=name).first
             ok(await row.count() == 1, f'{size} the saved workout is not in Saved workouts')
+            ok(await pg.locator('[data-testid^="home-saved-saved-"]:visible', has_text=first).count() == 0, f'{size} the saved workout still has its old name')
             if await row.count():
                 await row.click(); await pg.wait_for_timeout(300)
                 ok(await pg.locator('[data-testid="saved-open-load"]:visible').count() == 1, f'{size} its row does not open')

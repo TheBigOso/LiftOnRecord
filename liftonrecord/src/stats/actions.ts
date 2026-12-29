@@ -4,12 +4,12 @@
  */
 
 import { setPicked } from '@/pick/picks';
-import { addSaved } from '@/pick/saved/saved-store';
+import { addSaved, findSaved, renameSaved } from '@/pick/saved/saved-store';
 import { setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
-import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, restoreRemoved } from '@/workout/store';
+import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, restoreRemoved } from '@/workout/store';
 
-import type { StatsWorkout } from './data';
+import { workoutName, type StatsWorkout } from './data';
 import { getStats, setStats } from './store';
 
 /**
@@ -59,15 +59,16 @@ export function undoFinish(picked: string[], unfinishedId?: string): boolean {
  */
 export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
   if (getStats().savedAs[workout.key]) return;
-  const name = saveCopy(workout, units);
-  setStats({ savedAs: { ...getStats().savedAs, [workout.key]: name || workout.name } });
+  const { name, id } = saveCopy(workout, units);
+  const { savedAs, savedIds } = getStats();
+  setStats({ savedAs: { ...savedAs, [workout.key]: name || workout.name }, savedIds: { ...savedIds, [workout.key]: id } });
 }
 
-/** Puts a copy of a finished workout in Saved workouts, and gives back the name it was saved with ('' without one). */
-export function saveCopy(workout: StatsWorkout, units: 'lb' | 'kg'): string {
+/** Puts a copy of a finished workout in Saved workouts, and gives back its id and the name it was saved with ('' without one). */
+export function saveCopy(workout: StatsWorkout, units: 'lb' | 'kg'): { name: string; id: string } {
   // The box on the page after Finish names the workout itself (GYM-344), so its name is the one to save.
   const name = workout.today ? workout.today.name.trim() : (workout.typedName ?? workout.name);
-  addSaved({
+  const saved = addSaved({
     name,
     groups: workout.groups,
     units,
@@ -76,7 +77,22 @@ export function saveCopy(workout: StatsWorkout, units: 'lb' | 'kg'): string {
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
     })),
   });
-  return name;
+  return { name, id: saved.id };
+}
+
+/**
+ * The name box after Finish (GYM-344). Once the workout is saved, its saved copy takes the new name too (GYM-416),
+ * unless the copy was given a name of its own on Saved workouts, or was removed.
+ */
+export function renameWorkout(workout: StatsWorkout, name: string) {
+  const { today, key } = workout;
+  if (!today) return;
+  renameFinished(today, name);
+  const { savedAs, savedIds } = getStats();
+  const copy = savedIds[key] ? findSaved(savedIds[key]) : null;
+  if (!copy || copy.name !== today.name.trim()) return;
+  renameSaved(copy.id, name);
+  setStats({ savedAs: { ...savedAs, [key]: name.trim() || workoutName('', workout.groups, workout.daysAgo) } });
 }
 
 /**
