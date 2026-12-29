@@ -7,7 +7,7 @@
 
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
-import { muscleGroups } from '@/home/groups';
+import { extraCategories, muscleGroups } from '@/home/groups';
 
 type Entry = [id: string, name: string, aliases: string[]];
 export type Exercise = { id: string; name: string; group: string; equipment: number };
@@ -40,14 +40,33 @@ function load(): Exercise[] {
   return all;
 }
 
+let extras: Map<string, string[]> | null = null;
+
+/** The extra categories an exercise is in, beside its muscle group (GYM-418). Made by scripts/make-exercise-categories.py. */
+export function extrasOf(id: string): string[] {
+  if (!extras) {
+    extras = new Map();
+    const lists = require('@/data/exercise-categories.json') as Record<string, string[]>;
+    for (const category of extraCategories) {
+      for (const each of lists[category]) extras.set(each, [...(extras.get(each) ?? []), category]);
+    }
+  }
+  return extras.get(id) ?? [];
+}
+
+/** Whether the exercise belongs to one of these muscle groups or extra categories. */
+export function isIn(exercise: Exercise, groups: readonly string[]): boolean {
+  return groups.includes(exercise.group) || extrasOf(exercise.id).some((category) => groups.includes(category));
+}
+
 export function exerciseById(id: string): Exercise | undefined {
   load();
   return byId!.get(id);
 }
 
-/** Every exercise in the given muscle groups, A to Z, without the hidden copies (GYM-399). */
+/** Every exercise in the given muscle groups or extra categories, A to Z, without the hidden copies (GYM-399). */
 export function exercisesIn(groups: readonly string[]): Exercise[] {
-  return load().filter((exercise) => groups.includes(exercise.group) && !hiddenCopies[exercise.id]);
+  return load().filter((exercise) => isIn(exercise, groups) && !hiddenCopies[exercise.id]);
 }
 
 /** The exercise with this exact name, case ignored (a friend's shared workout names its exercises). */

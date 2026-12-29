@@ -1,5 +1,5 @@
 /**
- * The nine muscle group tiles on Home (GYM-86, GYM-87, GYM-123, GYM-92):
+ * The nine muscle group tiles, and the seven extra categories behind More categories (GYM-418) (GYM-86, GYM-87, GYM-123, GYM-92):
  * tap to select, tap again to unselect, star to move a group to the top. Nothing opens until Next.
  * Each tile shows its group's picture (GYM-236): an original body outline with the group's area in orange.
  */
@@ -8,6 +8,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { setSession, useSession } from '@/state/session';
@@ -35,7 +36,8 @@ const minTileWidth = 120;
 
 export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
   const session = useSession();
-  const groups = orderedGroups(session.starredGroups);
+  const [more, setMore] = useState(false);
+  const { tiles: groups, folded } = orderedGroups(session.starredGroups, session.selectedGroups, more);
   // Two or three tiles per row, as many as fit at the narrowest width. Each tile is the measured width, less the gaps, divided by the columns.
   const [width, setWidth] = useState(0);
   const columns = width > 0 ? Math.max(2, Math.min(maxColumns, Math.floor((width + spacing.md) / (minTileWidth + spacing.md)))) : maxColumns;
@@ -91,6 +93,9 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
           );
         })}
       </View>
+      {folded.length > 0 ? (
+        <Button label={more ? 'Fewer categories' : `More categories (${folded.length})`} variant="secondary" testID="more-categories" onPress={() => setMore(!more)} />
+      ) : null}
     </View>
   );
 }

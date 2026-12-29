@@ -1,4 +1,4 @@
-"""Draws the nine muscle group pictures (GYM-236) as small SVG files in assets/groups/<group>.svg.
+"""Draws the nine muscle group pictures (GYM-236) and the seven extra category pictures (GYM-418) as small SVG files in assets/groups/<group>.svg.
 
 Original drawings made for this app: a plain, rounded body outline (front or back view, whichever shows the group)
 in grey, with the group's area in the app's orange (#FF7A1A). Cardio is a running figure with a heart, Stretching a
@@ -109,6 +109,56 @@ def stretching():
     return p
 
 
+def head(x, y): return f'<circle cx="{x}" cy="{y}" r="9" fill="{BODY}"/>'
+def ball(x, y, r): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{HI}"/>'
+def path(d, w, color=HI): return f'<path d="{d}" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+
+
+def strongman():
+    """Holding a big round stone against the chest."""
+    return [limb(42, 96, 37, 124, 13), limb(37, 126, 38, 150, 9.5), limb(58, 96, 63, 124, 13), limb(63, 126, 62, 150, 9.5),
+            f'<path d="M32 32 Q50 24 68 32 L64 90 Q50 98 36 90 Z" fill="{BODY}"/>', head(50, 13), ball(50, 58, 20),
+            limb(30, 38, 24, 60, 9), limb(24, 60, 42, 73, 7.5), limb(70, 38, 76, 60, 9), limb(76, 60, 58, 73, 7.5)]
+
+
+def calisthenics():
+    """A pull-up on a bar."""
+    return [path('M8 4 L92 4', 5), limb(36, 42, 24, 24, 8), limb(24, 24, 28, 6, 7), limb(64, 42, 76, 24, 8), limb(76, 24, 72, 6, 7), head(50, 20),
+            f'<path d="M34 38 Q50 32 66 38 L61 86 L39 86 Z" fill="{BODY}"/>', limb(44, 92, 43, 118, 11.5), limb(43, 120, 47, 144, 8.5), limb(56, 92, 57, 118, 11.5), limb(57, 120, 53, 144, 8.5)]
+
+
+def jump_rope():
+    """In the air inside the turning rope."""
+    return [path('M25 74 C-14 10 20 -5 50 -5 C80 -5 114 10 75 74', 3), limb(45, 88, 43, 112, 11), limb(43, 114, 46, 134, 8), limb(55, 88, 57, 112, 11), limb(57, 114, 54, 134, 8),
+            f'<path d="M35 34 Q50 29 65 34 L61 84 L39 84 Z" fill="{BODY}"/>', head(50, 18), limb(34, 40, 29, 58, 7.5), limb(29, 58, 25, 72, 6), limb(66, 40, 71, 58, 7.5), limb(71, 58, 75, 72, 6),
+            path('M34 152 L66 152', 3, LINE)]
+
+
+def olympic_lifts():
+    """A barbell held overhead in a split."""
+    plate = lambda x: f'<rect x="{x}" y="-7" width="8" height="28" rx="3" fill="{HI}"/>'
+    return [path('M4 7 L96 7', 3.5), plate(7), plate(85), limb(36, 46, 27, 28, 8), limb(27, 28, 26, 10, 6.5), limb(64, 46, 73, 28, 8), limb(73, 28, 74, 10, 6.5), head(50, 28),
+            f'<path d="M34 43 Q50 38 66 43 L61 90 L39 90 Z" fill="{BODY}"/>', limb(44, 95, 28, 116, 11.5), limb(28, 118, 28, 146, 8.5), limb(56, 95, 72, 122, 11.5), limb(72, 124, 84, 146, 8.5)]
+
+
+def plyometrics():
+    """A tuck jump over a box."""
+    return [f'<rect x="24" y="126" width="52" height="28" rx="4" fill="{HI}"/>', limb(48, 78, 70, 70, 12), limb(70, 72, 64, 96, 8.5), limb(44, 80, 62, 84, 12), limb(62, 86, 54, 106, 8.5),
+            f'<path d="M34 34 Q46 28 58 34 L56 80 L38 82 Z" fill="{BODY}"/>', head(50, 17), limb(38, 40, 24, 28, 7.5), limb(24, 28, 20, 10, 6), limb(56, 40, 72, 34, 7.5), limb(72, 34, 82, 18, 6)]
+
+
+def yoga():
+    """The tree pose."""
+    return [limb(48, 92, 48, 122, 12), limb(48, 124, 48, 150, 9), f'<ellipse cx="50" cy="154" rx="6" ry="2.6" fill="{BODY}"/>', limb(56, 92, 78, 106, 11, HI), limb(78, 106, 55, 116, 8, HI),
+            f'<path d="M34 36 Q50 31 66 36 L62 90 L38 90 Z" fill="{BODY}"/>', head(50, 20), limb(35, 40, 28, 18, 7.5), limb(28, 18, 47, -3, 6), limb(65, 40, 72, 18, 7.5), limb(72, 18, 53, -3, 6)]
+
+
+def agility():
+    """A runner between cones."""
+    cone = lambda x: f'<path d="M{x} 128 L{x + 9} 154 L{x - 9} 154 Z" fill="{HI}"/>'
+    return [f'<g transform="translate(4 -8) scale(0.92)">{"".join(running()).replace(HI, BODY)}</g>', cone(14), cone(86), cone(50)]
+
+
 PICTURES = {
     'Chest': standing({'chest'}),
     'Back': standing({'back'}, back=True),
@@ -119,16 +169,25 @@ PICTURES = {
     'Core': standing({'core'}),
     'Cardio': running(),
     'Stretching': stretching(),
+    'Strongman': strongman(),
+    'Calisthenics': calisthenics(),
+    'Jump rope': jump_rope(),
+    'Olympic lifts': olympic_lifts(),
+    'Plyometrics': plyometrics(),
+    'Yoga': yoga(),
+    'Agility and speed': agility(),
 }
+
+EXTRA = {'Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed'}
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, parts in PICTURES.items():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 100 168" width="100" height="168">'
-               f'<!-- Lift On Record muscle group picture: {name} (GYM-236), drawn by scripts/make-group-pictures.py -->'
+               f'<!-- Lift On Record muscle group picture: {name} ({"GYM-418" if name in EXTRA else "GYM-236"}), drawn by scripts/make-group-pictures.py -->'
                + ''.join(parts) + '</svg>\n')
-        with open(os.path.join(OUT, f'{name.lower()}.svg'), 'w') as f:
+        with open(os.path.join(OUT, f'{name.lower().replace(" ", "-")}.svg'), 'w') as f:
             f.write(svg)
     print(f'wrote {len(PICTURES)} pictures to assets/groups')
 

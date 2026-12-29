@@ -7,9 +7,9 @@
 
 import { otherNames } from '@/exercises/other-names';
 import { oldSpellings } from '@/exercises/spelling';
-import { muscleGroups } from '@/home/groups';
+import { extraCategoryWords, muscleGroups } from '@/home/groups';
 import type { HistoryEntry } from '@/home/history';
-import { exercisesIn, type Exercise } from '@/pick/library';
+import { exercisesIn, extrasOf, type Exercise } from '@/pick/library';
 
 type Entry = [id: string, name: string, aliases: string[]];
 
@@ -43,7 +43,7 @@ function searchText(): Map<string, string> {
     index = new Map(
       libraryAll().map((exercise) => [
         exercise.id,
-        ` ${words([exercise.name, ...(aliases.get(exercise.id) ?? []), ...otherNames(exercise.id), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group].join(' ')).join(' ')}`,
+        ` ${words([exercise.name, ...(aliases.get(exercise.id) ?? []), ...otherNames(exercise.id), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group, ...extrasOf(exercise.id).map((category) => extraCategoryWords[category as keyof typeof extraCategoryWords])].join(' ')).join(' ')}`,
       ])
     );
   }
