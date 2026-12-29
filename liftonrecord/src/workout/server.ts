@@ -43,6 +43,7 @@ import {
 } from '@/sync';
 import { newId } from '@/sync/ids';
 import { fillLastTimes, refreshHistory, resetHistory } from '@/home/server';
+import { muscleGroups } from '@/home/groups';
 import { exerciseById } from '@/pick/library';
 import { setPicked } from '@/pick/picks';
 import { loadPicks, loadStars, savePicks, saveStars } from '@/pick/server';
@@ -174,11 +175,14 @@ async function signedIn(id: string) {
 
 // ---- mirroring changes -------------------------------------------------------------------------------------------
 
+const onServer = (groups: string[]) => groups.filter((group) => (muscleGroups as readonly string[]).includes(group));
+
 function onSession(before: Session, now: Session) {
   const id = userId;
   if (!id) return;
   if (!sameList(before.pickedExercises, now.pickedExercises) || !sameList(before.selectedGroups, now.selectedGroups)) {
-    const groups = now.selectedGroups;
+    // The server knows the nine muscle groups only, not the extra categories (GYM-418).
+    const groups = onServer(now.selectedGroups);
     const picks = now.pickedExercises;
     void run(() => savePicks(id, groups, picks));
     const fresh = picks.filter((p) => !before.pickedExercises.includes(p));
@@ -271,7 +275,7 @@ async function saveSnapshot({ session, today, swappedOut }: Snapshot) {
     id: sessionId,
     day: localDay(today.startedAt),
     name: today.name,
-    groups: groups.length ? groups : session.selectedGroups,
+    groups: groups.length ? groups : onServer(session.selectedGroups),
     startedAt: today.startedAt,
     currentExercise: today.currentExercise,
     sets,

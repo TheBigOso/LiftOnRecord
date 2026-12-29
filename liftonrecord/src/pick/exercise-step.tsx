@@ -17,7 +17,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { dayAfterChecks, joinGroups, muscleGroups } from '@/home/groups';
+import { allCategories, dayAfterChecks, joinGroups } from '@/home/groups';
 import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
 import { open, useGoBack } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
@@ -31,8 +31,8 @@ import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
 import { pickFirstPage } from './first-page-switch';
-import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
-import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
+import { equipmentNames, exerciseById, exercisesIn, isIn, type Exercise } from './library';
+import { clearPicks, countWithExtras, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
@@ -47,8 +47,8 @@ function order(id: string): number {
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-/** The muscle groups that have exercises to list. */
-const listedGroups = muscleGroups;
+/** The muscle groups and extra categories (GYM-418) that have exercises to list. */
+const listedGroups = allCategories;
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
@@ -192,7 +192,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
     }
     // Search results: matches in the name before matches in a nickname, and today's muscle groups first in each.
     if (finding && !pickedOnly) {
-      const rank = new Map(list.map((e) => [e.id, (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
+      const rank = new Map(list.map((e) => [e.id, (nameMatches(e, find) ? 0 : 2) + (isIn(e, listable) ? 0 : 1)]));
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;
@@ -209,7 +209,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   // Unchecking a muscle takes it off the day, unless one of its exercises is picked (GYM-372).
   const changeChecks = (next: string[]) => {
-    const day = dayAfterChecks(session.selectedGroups, checked, next, takenOff, session.pickedToday);
+    const day = dayAfterChecks(session.selectedGroups, checked, next, takenOff, countWithExtras(session.pickedExercises));
     setSession({ selectedGroups: day.selected });
     setTakenOff(day.takenOff);
     setOwnChecks(next);

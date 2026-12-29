@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
-import { muscleGroups } from '@/home/groups';
+import { allCategories, muscleGroups } from '@/home/groups';
 
 /** On the web a checkbox ticks with Space; react-native-web presses on Enter already. */
 function spaceTicks(toggle: () => void) {
@@ -50,7 +50,7 @@ function Check({ label, checked, onToggle, testID, tag }: { label: string; check
 }
 
 /** What the drop-down button says: the checked groups, All muscle groups, or No muscle group checked. */
-export function groupsText(checked: readonly string[], groups: readonly string[] = muscleGroups): string {
+export function groupsText(checked: readonly string[], groups: readonly string[] = allCategories): string {
   if (checked.length === 0) return 'No muscle group checked';
   if (groups.every((group) => checked.includes(group))) return 'All muscle groups';
   return groups.filter((group) => checked.includes(group)).join(', ');
@@ -60,7 +60,7 @@ export function GroupFilter({
   checked,
   today,
   onChange,
-  groups = muscleGroups,
+  groups = allCategories,
   testID = 'sa-group',
   inRow = false,
   noneIsAll = false,
@@ -81,7 +81,13 @@ export function GroupFilter({
   const all = none || groups.every((group) => checked.includes(group));
   const ordered = [...groups.filter((group) => today.includes(group)), ...groups.filter((group) => !today.includes(group))];
   const text = none ? 'All muscle groups' : groupsText(checked, groups);
-  const toggle = (group: string) => onChange(checked.includes(group) ? checked.filter((item) => item !== group) : [...checked, group]);
+  const toggle = (group: string) => {
+    if (!checked.includes(group)) return onChange([...checked, group]);
+    const left = checked.filter((item) => item !== group);
+    // Everything but Chest: the extra categories go too, or its push-ups would stay listed under Calisthenics (GYM-418).
+    const isMuscle = (item: string) => (muscleGroups as readonly string[]).includes(item);
+    onChange(all && isMuscle(group) ? left.filter(isMuscle) : left);
+  };
   return (
     <View style={[styles.wrap, inRow && styles.inRow, inRow && open && styles.inRowOpen]}>
       <Text style={inRow ? type.fieldLabel : type.label}>Muscle groups</Text>

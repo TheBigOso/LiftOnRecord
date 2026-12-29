@@ -14,7 +14,8 @@ from playwright.async_api import async_playwright
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8103')
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
 # tablet820: the away-brief tablet size (820x1180); 'tablet' keeps the script's own 1024x768.
-ALL = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching']
+ALL = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching',
+       'Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed']
 fails = []; checks = 0
 
 def ok(c, msg):
@@ -186,7 +187,7 @@ async def sheet_checks(pg, size):
     # 10 drop-down: All, today's groups first and tagged, others unchecked
     await open_groups(pg)
     cg = await checked_groups(pg)
-    ok([g for g, _ in cg] == ['all', 'Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core', 'Cardio', 'Stretching'], f'{size} group order {cg}')
+    ok([g for g, _ in cg] == ['all', *ALL], f'{size} group order {cg}')
     ok(dict(cg) == {'all': False, 'Chest': True, 'Back': True, **{g: False for g in ALL[2:]}}, f'{size} starting checks {cg}')
     tag = await attr(pg, SA, 'sa-group-Chest', 'aria-label'); ok(tag == 'Chest, Picked for today', f'{size} today tag {tag}')
     # 11 the three parts
