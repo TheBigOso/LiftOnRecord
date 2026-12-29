@@ -63,6 +63,8 @@ async def goto(pg,p,q='',free=False,slim_off=False):
     # The slim app (GYM-314) hides whole areas. slim_off=True puts that switch aside for this page, so the
     # screens of a hidden area still open and their frame is still checked (test builds only).
     if slim_off and 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    q+=('&' if '?' in p+q else '?')+'pickFirst=on'
     await pg.goto(BASE+p+q,wait_until='networkidle'); await pg.wait_for_timeout(900)
 
 

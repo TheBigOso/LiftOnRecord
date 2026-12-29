@@ -34,13 +34,15 @@ import os
 import sys
 
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8321')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 FRAME = {'phone': 'bottom-bar', 'tablet': 'rail', 'desktop': 'side-menu'}
 
 # The three main buttons of the slim app, in Ryan's order.
-BUTTONS = [('main-home', 'Home', '/'), ('main-muscle', 'Muscle group', '/muscle-group'), ('main-workout', 'Workout', '/pick-exercises')]
+# Workout opens the Muscle group page while the first page of Pick exercises is hidden (GYM-362).
+BUTTONS = [('main-home', 'Home', '/'), ('main-muscle', 'Muscle group', '/muscle-group'), ('main-workout', 'Workout', '/muscle-group')]
 # The main buttons GYM-307 recorded that GYM-314 switches off. Their code stays; the bar must not show them.
 GONE_BUTTONS = ['main-leaderboard', 'main-coach', 'main-social']
 # The Menu lines of the slim app, in order, and the ones switched off.
@@ -96,6 +98,7 @@ async def el(pg, sel, wait=3000):
 
 
 async def tap(pg, sel, wait=3000):
+    if 'finish-workout' in sel: await to_last_exercise(pg)
     e = await el(pg, sel, wait)
     if not e:
         return False
@@ -228,7 +231,7 @@ async def run(size, reps):
                 ok(await tap(pg, S(tid, frame)), f'{size} 1 could not press {tid}')
                 ok(await on(pg, p), f'{size} 1 {tid} opened {await path(pg)}, not {p}')
                 lit = [x['id'] for x in await main_buttons(pg, frame) if x['lit']]
-                ok(lit == [tid], f'{size} 1 on {p} the lit button is {lit}')
+                ok(lit == ['main-muscle' if p == '/muscle-group' else tid], f'{size} 1 on {p} the lit button is {lit}')
 
             # 2 the Menu lines
             await go(pg, '/')
@@ -314,7 +317,7 @@ async def run(size, reps):
             ok(await tap(pg, S('set-1', 'screen-5')), f'{size} 6 set 1 of the second exercise did not open')
             ok(await tap(pg, S('set-done-1', 'screen-5')), f'{size} 6 no done button on the second exercise')
             # Finish and the summary
-            ok(await tap(pg, S('sets-finish', 'screen-5')) or await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
+            ok(await tap(pg, S('finish-workout', 'screen-5')), f'{size} 6 no Finish')
             ok(await on(pg, '/stats') and await shown(pg, S('screen-6')), f'{size} 6 Finish went to {await path(pg)}')
             await shot(pg, size, '08-summary', rep)
             # GYM-335 to GYM-339: five parts are off the page after Finish; Save as a workout and its name box stay

@@ -9,7 +9,7 @@ What it checks (stand-in data: ?plan=pro&finished=some gives Barbell Bench Press
 - One exercise over the last 7 days: two bars, the older grey and the newest (today, on the right) bright orange,
   the newest value and label white, the legend shows a grey square for the bars and an orange "Orange: newest session",
   the newest bar says "newest" to a screen reader and the chart summary names it.
-- The "Weight moved, by exercise" chart is not a chart over time, so every bar there stays orange and there is no
+- The "Weight moved, by exercise" chart (hidden since GYM-359, so the check opens with ?slim=off) is not a chart over time, so every bar there stays orange and there is no
   newest legend.
 - A single session (1 day) keeps its one bar orange with no newest legend.
 Prints the number of checks and every failure.
@@ -48,7 +48,7 @@ async def run(size, reps):
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         for rep in range(reps):
-            await pg.goto(BASE + '/stats?plan=pro&finished=some', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            await pg.goto(BASE + '/stats?plan=pro&finished=some&slim=off', wait_until='networkidle'); await pg.wait_for_timeout(700)
             # total workout: not over time, every bar orange, no newest legend
             fills = await visible_all(pg, 'stats-chart-bar-fill')
             ok(len(fills) >= 2 and all(f['bg'] == ORANGE for f in fills), f'{size} total chart bars not all orange {[f["bg"] for f in fills]}')

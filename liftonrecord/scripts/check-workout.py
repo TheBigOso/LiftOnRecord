@@ -12,6 +12,7 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
 SIZES = {'phone': (390, 844), 'narrow': (360, 740), 'tablet': (1024, 768), 'desktop': (1440, 900), 'tablet820': (820, 1180)}
@@ -38,6 +39,7 @@ async def shown(pg, tid, wait=2500, root=True):
         await pg.wait_for_timeout(120); waited += 120
 
 async def tap(pg, tid, root=True):
+    if 'finish-workout' in tid: await to_last_exercise(pg)
     if not await shown(pg, tid, root=root): return False
     sel = f'{ROOT} [data-testid="{tid}"]' if root else f'[data-testid="{tid}"]'
     for e in reversed(await pg.query_selector_all(sel)):
@@ -131,7 +133,7 @@ async def run(size, reps):
             await go(pg, '/workout')
             ok(await shown(pg, 'workout-empty'), f'{size} no empty card with nothing picked')
             ok(await shown(pg, 'open-6'), f'{size} no test-only open-6')
-            await tap(pg, 'empty-pick'); ok(await on(pg, '/pick-exercises'), f'{size} empty Pick went to {await path(pg)}')
+            await tap(pg, 'empty-pick'); ok(await on(pg, '/muscle-group'), f'{size} empty Pick went to {await path(pg)}')
             await go(pg, '/workout', '?workout=1')
             ok(await shown(pg, 'empty-finish'), f'{size} no Finish on an empty workout in progress')
             await tap(pg, 'empty-finish'); ok(await on(pg, '/stats'), f'{size} empty Finish went to {await path(pg)}')
@@ -142,17 +144,17 @@ async def run(size, reps):
             await tap(pg, 'next-pick', root=False); await tap(pg, 'open-5', root=False)
             ok(await on(pg, '/workout'), f'{size} did not reach workout: {await path(pg)}')
             ok(await shown(pg, 'start-card'), f'{size} no Start card before a workout')
-            ok(not await shown(pg, 'finish-workout', 300), f'{size} floating Finish before a workout')
+            ok(not await workout_going(pg), f'{size} floating Finish before a workout')
             ok(await text(pg, 'strip-count') == 'Exercise 1 of 3', f'{size} strip count {await text(pg,"strip-count")!r}')
             ok(await checked_count(pg) == 0, f'{size} a set starts checked')
             ok(await shown(pg, 'set-up-next-1'), f'{size} set 1 not up next')
             # validation GYM-88: no Finish on the last exercise before the workout starts
-            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-finish', 300), f'{size} Finish: see your stats shown with no workout going')
+            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-add', 300), f'{size} Add workout shown with no workout going')
             await tap(pg, f'tile-{ids[0]}')
             ok(await text(pg, 'sets-summary') == 'No sets done yet.', f'{size} summary {await text(pg,"sets-summary")!r}')
             await tap(pg, 'workout-start')
             ok(await text(pg, 'workout-message') == 'Workout started.', f'{size} start message')
-            ok(await shown(pg, 'finish-workout'), f'{size} no floating Finish after start')
+            ok(await workout_going(pg), f'{size} no floating Finish after start')
             ok(not await shown(pg, 'strip-finish', 300), f'{size} Finish is back in the Previous and Next row (GYM-352)')
 
             # 3 strip: Next and Previous go in a circle, tiles switch and move Now
@@ -267,7 +269,7 @@ async def run(size, reps):
             await tap(pg, 'set-2'); await typein(pg, 'set-weight-2', '60'); await tap(pg, 'set-done-2')
             # validation GYM-88: after Set done the keyboard focus moves on, not to the page body
             act = await pg.evaluate("()=>{const a=document.activeElement;return a?(a.dataset.testid||a.tagName):null}")
-            ok(act in ('set-3', 'sets-next', 'sets-finish'), f'{size} focus after Set done went to {act}')
+            ok(act in ('set-3', 'sets-next', 'sets-add'), f'{size} focus after Set done went to {act}')
             hit = await pg.evaluate("""()=>{const m=[...document.querySelectorAll('[data-testid="screen-5"] [data-testid="sets-message"]')].find(e=>e.getBoundingClientRect().height>0);if(!m)return null;const p=m.closest('[role="button"]')||m;return p.getBoundingClientRect().height}""")
             ok(hit is None or hit >= 44, f'{size} tap-to-close message is {hit} px tall')
             await tap(pg, 'sets-fewer'); await tap(pg, 'sets-more')
@@ -290,18 +292,18 @@ async def run(size, reps):
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise
             await tap(pg, f'tile-{ids[1]}'); await tap(pg, f'tile-{ids[0]}')
             ok(await checked_count(pg) == 1, f'{size} checked sets lost after switching')
-            # GYM-356: Next: (name) and Finish: see your stats wait for every set; check-workout-top.py checks them all off
+            # GYM-356: Next: (name) and Add workout wait for every set; check-workout-top.py checks them all off
             ok(not await shown(pg, 'sets-next', 300), f'{size} Next: shown with sets left')
             await tap(pg, 'strip-next'); ok(await text(pg, 'strip-count') == 'Exercise 2 of 3', f'{size} Next did not go on')
-            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-finish', 300), f'{size} Finish: see your stats shown with sets left')
+            await tap(pg, f'tile-{ids[2]}'); ok(not await shown(pg, 'sets-add', 300), f'{size} Add workout shown with sets left')
             # Ryan 2026-12-08: Finish can be undone on Stats; Undo reopens the workout as it was
             before = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
-            ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish: see your stats')
+            ok(await shown(pg, 'stats-undo-bar', root=False) and 'unfinished' in (await text_any(pg, 'stats-undo-bar') or ''), f'{size} no unfinished sets bar after Finish workout')
             await tap(pg, 'stats-undo', root=False); ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
             after = (await checked_count(pg), await text(pg, 'strip-count'), len(await rows_text(pg)))
             ok(after == before, f'{size} Undo did not reopen the workout as it was: {before} then {after}')
-            ok(await shown(pg, 'finish-workout'), f'{size} workout not in progress after Undo')
+            ok(await workout_going(pg), f'{size} workout not in progress after Undo')
             # validation GYM-144: keyboard focus lands on the reopened workout's first set
             await pg.wait_for_timeout(600)
             fid = await pg.evaluate("document.activeElement&&document.activeElement.closest('[data-testid=\"screen-5\"]')?document.activeElement.dataset.testid:null")
@@ -473,7 +475,7 @@ async def run(size, reps):
             # Free sees the coach's locked card (no message box); check-joining.py checks the About text on Pro.
             ok(box is None or box.startswith('About '), f'{size} Ask the coach did not start the message with About: {box!r}')
             await tap(pg, 'workout-sheet-close', root=False); ok(not await shown(pg, 'workout-sheet-coach', 300, root=False), f'{size} coach sheet did not close')
-            await tap(pg, 'change-groups'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'next-bar', root=False), f'{size} Change groups went to {await path(pg)}')
+            await tap(pg, 'change-groups'); ok(await on(pg, '/muscle-group') and await shown(pg, 'next-bar', root=False), f'{size} Change groups went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             await tap(pg, 'tiles-edit'); ok(await on(pg, '/pick-exercises') and await shown(pg, 'pick-exercises-step', root=False), f'{size} Edit did not open the exercise step')
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
@@ -485,6 +487,7 @@ async def run(size, reps):
             await tap(pg, 'main-workout', root=False); await on(pg, '/workout')
             # 15 Finish: Stats opens, the workout ends, the next one starts unchecked
             # Ryan 2026-12-08: the floating Finish can be undone too, the swapped-out exercise stays out
+            await to_last_exercise(pg)
             before = (await checked_count(pg), await text(pg, 'strip-count'))
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
             ok(await shown(pg, 'stats-undo', root=False), f'{size} no Undo after the floating Finish')
@@ -492,7 +495,7 @@ async def run(size, reps):
             ok((await checked_count(pg), await text(pg, 'strip-count')) == before, f'{size} Undo after the floating Finish changed the workout')
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish after Undo went to {await path(pg)}')
             await tap(pg, 'main-workout', root=False)
-            ok(await on(pg, '/pick-exercises'), f'{size} after Finish the Workout button went to {await path(pg)}')
+            ok(await on(pg, '/muscle-group'), f'{size} after Finish the Workout button went to {await path(pg)}')
             ok(await start_from_home(pg), f'{size} Home Start workout did not open the workout')
             ok(await checked_count(pg) == 0, f'{size} new workout starts with checked sets')
             # Ryan 2026-12-07: the swapped-out exercise's checked sets count in the finished workout
@@ -500,18 +503,18 @@ async def run(size, reps):
             ok(f'{ids[0]}:1/1' in saved.split(), f'{size} swapped-out checked set not in the finished workout: {saved!r}')
             await tap(pg, 'finish-workout'); ok(await on(pg, '/stats'), f'{size} Finish went to {await path(pg)}')
 
-            # 16 an exercise opened from How to do it, not picked: view only, Add it
+            # 16 an exercise opened to look at (Home search), not picked: view only, Add it
             await go(pg, '/pick-exercises', '?selected=Back&step=exercises&noAds=1')
-            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
-            el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click()
+            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-pick-"]');return e&&e.dataset.testid.slice(8)}""")
+            await go(pg, '/workout', f'?opened={hid}&noAds=1')
             ok(await on(pg, '/workout'), f'{size} How to do it went to {await path(pg)}')
             ok(await shown(pg, 'view-card') and await shown(pg, 'strip-viewing'), f'{size} not a view-only page')
             ok(not await shown(pg, 'sets-card', 200), f'{size} sets card on a view-only page')
             await tap(pg, 'view-add'); ok(await text(pg, 'strip-count') == 'Exercise 1 of 1' and await shown(pg, 'sets-card'), f'{size} Add it to today did not add')
             # Pro sees the stats
             await go(pg, '/pick-exercises', '?selected=Chest&step=exercises&noAds=1&plan=pro')
-            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-how-"]');return e&&e.dataset.testid.slice(7)}""")
-            el = await pg.query_selector(f'[data-testid="screen-4"] [data-testid="ex-how-{hid}"]'); await el.click(); await on(pg, '/workout')
+            hid = await pg.evaluate("""()=>{const e=document.querySelector('[data-testid="screen-4"] [data-testid^="ex-pick-"]');return e&&e.dataset.testid.slice(8)}""")
+            await go(pg, '/workout', f'?opened={hid}&noAds=1&plan=pro'); await on(pg, '/workout')
             ok(await shown(pg, 'stats-numbers') and not await shown(pg, 'stats-locked', 200), f'{size} Pro stats')
             # GYM-61, GYM-65.5: the shared eleven-stop slider opens on 7 days (GYM-358); a tap moves it
             ok(await attr(pg, 'range-slider', 'aria-valuetext') == 'Last 7 days', f'{size} Your stats does not open on 7 days')

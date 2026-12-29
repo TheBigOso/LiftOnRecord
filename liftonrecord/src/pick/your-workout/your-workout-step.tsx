@@ -19,6 +19,7 @@ import { setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 
 import { exerciseById } from '../library';
 import { StartAsk } from '../start-ask';
+import { picksToAdd } from '../picks';
 import { addToWorkout, startNewWorkout, startWorkout } from './actions';
 import { ExerciseCard } from './exercise-card';
 import { StandardPanel } from './standard-panel';
@@ -122,7 +123,7 @@ export function YourWorkoutBar() {
         <StartAsk
           onAdd={() => {
             setAsking(false);
-            addToWorkout(picks, session.history);
+            addToWorkout(picks, session.history, picksToAdd(session));
           }}
           onNew={() => {
             setAsking(false);

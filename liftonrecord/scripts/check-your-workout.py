@@ -11,6 +11,7 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+from last_exercise import workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -384,7 +385,7 @@ async def run(size, reps):
             saved = (await txt(pg, 'test-last-finished', W) or '').split()
             ok(len(saved) == 1 and saved[0].startswith(f'{BENCH}:1/'), f'{size} Start new did not save the old workout first: {saved}')
             count = await txt(pg, 'strip-count', W) or ''
-            ok(count == f'Exercise 1 of {len(picks)}' and await present(pg, 'finish-workout', W), f'{size} Start new did not start with every pick: {count!r}')
+            ok(count == f'Exercise 1 of {len(picks)}' and await workout_going(pg), f'{size} Start new did not start with every pick: {count!r}')
 
         # 10 layout: no sideways scroll, touch targets, at every width with a card and an editor open
         for rw in (320, 390, 480, 600, 768, 1024, 1280, 1440):

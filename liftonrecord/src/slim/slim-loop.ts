@@ -38,12 +38,15 @@ export type SlimArea =
   | 'exerciseComments'
   | 'exercisePicked'
   | 'exerciseLogBar'
+  | 'exerciseCloseSet'
   | 'finishRecords'
   | 'finishNote'
   | 'finishShare'
   | 'finishLeftOff'
   | 'finishNotTrained'
-  | 'finishCloseEmpty';
+  | 'finishCloseEmpty'
+  | 'homeSearch'
+  | 'statsMovedBars';
 
 /**
  * One line per area: true hides it, false brings it back on its own (Ryan, 2026-12-19, GYM-314).
@@ -84,6 +87,8 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   exercisePicked: true,
   /** The phone's bar that came up while scrolling: Log set, "All 4 sets done" and Next (GYM-355). */
   exerciseLogBar: true,
+  /** "Close set 5" on an open set: tapping away closes it (Ryan, 2026-12-26, GYM-382). */
+  exerciseCloseSet: true,
   // Five parts of the page after Finish (Ryan, 2026-12-21: "ok remove these items for now"). Each has its own backlog
   // ticket. Stats opened any other way keeps Where you left off and Not trained lately.
   /** Records: the new bests this workout set (GYM-335). */
@@ -98,6 +103,10 @@ const hiddenAreas: Record<SlimArea, boolean> = {
   finishNotTrained: true,
   /** "Close without saving" on Nothing logged yet: Done under the card does the same (2026-12-21). */
   finishCloseEmpty: true,
+  /** The search box on Home, in the page on a phone and in the top bar on tablet and computer (GYM-346, Ryan, 2026-12-23). */
+  homeSearch: true,
+  /** Stats, Total workout: the "Weight moved, by exercise" bars. The progress lines took their place (GYM-359). */
+  statsMovedBars: true,
 };
 
 /**

@@ -14,6 +14,7 @@ Prints the number of checks and every failure.
 """
 import asyncio, json, os, sys, re
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -29,6 +30,7 @@ async def shown(pg, sel, wait=2500):
     try: await pg.wait_for_selector(sel, state='visible', timeout=wait); return True
     except Exception: return False
 async def tap(pg, sel):
+    if 'finish-workout' in sel: await to_last_exercise(pg)
     if not await shown(pg, sel): fails.append(f'not there to tap: {sel}'); return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
     if re.search(r'"set-\d+"\]$', sel) and await pg.get_attribute(sel, 'aria-expanded') == 'true': return True
@@ -38,7 +40,8 @@ async def on(pg, p):
     try: await pg.wait_for_function('p=>location.pathname===p', arg=p, timeout=4000); return True
     except Exception: return False
 async def go(pg, q='', path='/pick-exercises'):
-    await pg.goto(BASE + path + q, wait_until='networkidle'); await pg.wait_for_timeout(500)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + path + q + ('&' if '?' in path + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(500)
 async def text(pg, sel):
     e = await pg.query_selector(sel); return (await e.inner_text()).strip() if e else ''
 async def shot(pg, name, size):
@@ -49,13 +52,13 @@ async def pick(pg, ids):
     for i in ids: await tap(pg, S(f'ex-pick-{i}', 4))
 async def ids_listed(pg):
     return await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.dataset.testid.slice(8))""")
-async def started(pg): return await shown(pg, S('finish-workout', 5), 1500)
+async def started(pg): return await shown(pg, S('sets-card', 5), 1500) and await workout_going(pg)
 async def count(pg): return await text(pg, S('strip-count', 5))
 
 async def not_started(pg, size, what):
     ok(await on(pg, '/workout'), f'{size} {what}: not on the Workout page')
     ok(await shown(pg, S('workout-start', 5)), f'{size} {what}: no Start workout button')
-    ok(not await shown(pg, S('finish-workout', 5), 300), f'{size} {what}: already started')
+    ok(not await workout_going(pg), f'{size} {what}: already started')
     box = await (await pg.query_selector(S('workout-start', 5))).bounding_box()
     ok(box and box['y'] + box['height'] <= pg.viewport_size['height'], f'{size} {what}: Start workout is out of sight {box}')
 
@@ -83,13 +86,29 @@ async def one(pg, size):
     await pick(pg, three[2:3]); await tap(pg, S('lets-go', 4))
     ok(await shown(pg, S('start-ask', 4)), f'{size} no question with a workout going')
     await shot(pg, '3-already-in-a-workout', size)
-    await tap(pg, S('start-ask-cancel', 4))
-    ok(not await shown(pg, S('start-ask', 4), 300) and await on(pg, '/pick-exercises'), f'{size} Cancel')
-    await tap(pg, S('lets-go', 4)); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    # unchecking is the cancel (GYM-386): the question goes, and the button goes back with nothing added
+    ok(await pg.locator(S('start-ask-cancel', 4)).count() == 0, f'{size} the question still has a Cancel button')
+    ok(await text(pg, S('lets-go', 4)) == 'Add exercise', f'{size} button with a new pick: {await text(pg, S("lets-go", 4))!r}')
+    await pick(pg, three[2:3])
+    ok(not await shown(pg, S('start-ask', 4), 300) and await text(pg, S('lets-go', 4)) == 'Back to workout', f'{size} unchecking did not cancel: {await text(pg, S("lets-go", 4))!r}')
+    await shot(pg, '3b-unchecked', size)
+    await tap(pg, S('lets-go', 4))
+    ok(await on(pg, '/workout') and await started(pg) and await count(pg) == 'Exercise 1 of 2', f'{size} Back to workout: {await count(pg)!r}')
+    # leave off on exercise 2, with a set done
+    await tap(pg, S('strip-next', 5)); await tap(pg, S('set-1', 5)); await tap(pg, S('set-done-1', 5))
+    ok(await count(pg) == 'Exercise 2 of 2', f'{size} could not move to exercise 2: {await count(pg)!r}')
+    await pg.go_back(); await pg.wait_for_timeout(500)
+    ok(await text(pg, S('lets-go', 4)) == 'Back to workout', f'{size} back on the list: {await text(pg, S("lets-go", 4))!r}')
+    await tap(pg, S('lets-go', 4))
+    ok(await count(pg) == 'Exercise 2 of 2', f'{size} nothing added did not open where it was left: {await count(pg)!r}')
+    await pg.go_back(); await pg.wait_for_timeout(500)
+    await pick(pg, three[2:3]); await tap(pg, S('lets-go', 4)); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
     ok(not await shown(pg, S('start-ask', 4), 300), f'{size} Escape does not cancel')
     await tap(pg, S('lets-go', 4)); await tap(pg, S('start-ask-add', 4))
-    ok(await on(pg, '/workout') and await started(pg) and await count(pg) == 'Exercise 1 of 3', f'{size} Add: {await count(pg)!r}')
+    ok(await on(pg, '/workout') and await started(pg) and await count(pg) == 'Exercise 3 of 3', f'{size} Add did not open the new exercise (GYM-387): {await count(pg)!r}')
+    await shot(pg, '3c-opened-on-the-new-one', size)
     await pg.go_back(); await pg.wait_for_timeout(500)
+    await pick(pg, (await ids_listed(pg))[3:4])
     await tap(pg, S('lets-go', 4)); await tap(pg, S('start-ask-new', 4))
     ok(await on(pg, '/workout') and await started(pg), f'{size} Start new did not start')
     ok(await text(pg, S('test-last-finished', 5)) != '', f'{size} Start new did not save the old workout')

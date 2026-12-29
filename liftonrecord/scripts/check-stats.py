@@ -139,6 +139,23 @@ async def run(size, reps):
             for t in ('open-7', 'leaderboard-locked', 'stats-share'):
                 ok(await absent(pg, t), f'{size} the slim app still shows {t} on Stats')
             ok((await text(pg, 'stats-done')) == 'Done', f'{size} the summary Done reads {await text(pg, "stats-done")!r}')
+            # 0c GYM-359: Total workout shows a line for each exercise, a dot for each time in the range, in its own color
+            ok(await shown(pg, 'stats-lines') and await absent(pg, 'stats-chart'), f'{size} the progress lines did not replace the bars')
+            async def dots():
+                return await pg.evaluate("""()=>{const o={};for(const e of document.querySelectorAll('[data-testid="screen-6"] [data-testid^="stats-lines-dot-"]')){if(!e.getBoundingClientRect().width)continue;const k=e.dataset.testid.slice(16);(o[k]??=[]).push(getComputedStyle(e).backgroundColor)}return o}""")
+            d1 = await dots()
+            ok({k: len(v) for k, v in d1.items()} == {'barbell-bench-press': 1, 'dumbbell-bench-press': 1}, f'{size} 1d dots {d1}')
+            ok('Bodyweight' in (await text(pg, 'stats-lines-legend-push-up') or ''), f'{size} push-up is not named as bodyweight')
+            ok('Done once, 165 lb' in (await text(pg, 'stats-lines-legend-barbell-bench-press') or ''), f'{size} bench 1d reads {await text(pg, "stats-lines-legend-barbell-bench-press")!r}')
+            counts = []
+            for s in ('7d', '30d', '90d', '5y'):
+                await click(pg, f'stats-stop-{s}'); d = await dots(); counts.append(len(d.get('barbell-bench-press', [])))
+                ok(len({c for v in d.values() for c in v}) == len(d), f'{size} {s} lines share a color {d}')
+                ok(d['barbell-bench-press'][0] == d1['barbell-bench-press'][0], f'{size} {s} bench changed color')
+                ok(f'Done {counts[-1]} times' in (await text(pg, 'stats-lines-legend-barbell-bench-press') or ''), f'{size} {s} dots and words differ: {counts[-1]}')
+            ok(counts[0] >= 2 and counts == sorted(counts), f'{size} bench dots by range {counts}')
+            await layout(pg, f'{size} progress lines')
+            await click(pg, 'stats-stop-1d')
             await click(pg, 'stats-done'); ok(await on(pg, '/'), f'{size} the slim app Done went to {await path(pg)} not Home')
             await go(pg, '?plan=free&finished=some&from=finish', slim_off=False)
             ok(await absent(pg, 'leaderboard-locked'), f'{size} the slim app still shows the Leaderboard lock on the Free summary')

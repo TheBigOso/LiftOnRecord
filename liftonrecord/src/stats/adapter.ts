@@ -44,7 +44,8 @@ export type LiveExercise = {
   sessions: number;
   oneRepMax: number;
   moved: number;
-  bars: { key: string; label: string; top: number; reps: number }[];
+  /** `day` is YYYY-MM-DD. */
+  bars: { key: string; day: string; label: string; top: number; reps: number }[];
 };
 
 export type Period = 'week' | 'month' | 'quarter' | 'year';
@@ -119,7 +120,7 @@ export async function exerciseStats(
   labelOf: (day: string) => string
 ): Promise<LiveExercise> {
   const rows = await call(client, 'stats_exercise', { p_exercise_id: query.exerciseId, p_days: query.days, p_unit: query.unit, p_today: query.today });
-  const bars = rows.map((row) => ({ key: String(row.session_id), label: labelOf(String(row.day).slice(0, 10)), top: num(row.top_weight), reps: num(row.top_reps) }));
+  const bars = rows.map((row) => ({ key: String(row.session_id), day: String(row.day).slice(0, 10), label: labelOf(String(row.day).slice(0, 10)), top: num(row.top_weight), reps: num(row.top_reps) }));
   return {
     top: bars.reduce((best, bar) => Math.max(best, bar.top), 0),
     change: bars.length > 1 ? bars[bars.length - 1].top - bars[0].top : null,

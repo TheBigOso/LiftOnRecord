@@ -708,3 +708,19 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Ryan, by voice: "I'd like everything added to the app. All the exercises added to the app and make sure they're searchable." On the card "Start adding all 12,034 exercises to the app and GitHub?" he tapped "Yes, download each when opened": the app stays small, and a model needs internet the first time it is opened. (GYM-417, issue 1166)
 - The models download from the project's public GitHub folder `new-models/`, because the server is paused. If many people use the app, GitHub may slow the downloads down; `EXPO_PUBLIC_MODELS_URL` moves them to another place without other changes.
 - Nothing older is deleted. The older models are only no longer packed into the app.
+## 2026-12-26 (chat, trying build 1.3 on his Pixel: the Workout page)
+- "Finish see stats should change to add workout we already have a finish button." The orange button after the last set says Add workout and opens the exercise list for the same workout. (GYM-373)
+- "The finish button should be shown at the last workout". Our reading: the white Finish workout button shows on the last exercise only. This replaces the part of GYM-355 that kept it on every exercise. (GYM-374)
+- "When you select the lower set the button and sets get covered". The open set and its button move above the keyboard. (GYM-375)
+- "It should remember my lift weights and number of reps". Each set starts with its own weight and reps from last time. With no last time, Ryan: "it should take the weight of the first set and add 5 and it should copy the number or reps from the previous rep unless they have data set on the workout". Our reading: the set just done, plus 5 lb. (GYM-376, GYM-392)
+- "When I click away from the expansed set it should collapse and when I click it again it will expand". (GYM-377) So there is no Close set button: "there should be a closed set button just clock away", read as "shouldn't". (GYM-382)
+- "When I pick a set it should put me on the weight with the key board opened ready to type in a weight". The keyboard stays closed when the page opens. (GYM-378)
+- "When I tape the 3d rendering it should start playing. There should be a setting to turn this off this is two separate tickets". Claude's call: a second tap pauses, and the switch is in Workout settings, on to begin with. (GYM-379, GYM-380)
+- "Sometimes I try to swipe and nothing happens. I need to swipe a few times to get it to work. It should be more sensitive". (GYM-381)
+- "I might want to add another set can we add a button to the bottom set indicating to add a set". The plus at the top stays. (GYM-383)
+- "i need some separation or indicator to tell me that's set and not rep". The words, the box and the round white buttons are our proposal. (GYM-384)
+- "when I hit set done it should close the keyboard and set and move me to the next set", then "When I close a set it should bring me to the next set with the keyboard up asking what is my desired weight". After the last set the keyboard closes: our reading. (GYM-388)
+- "I typed in 230 and I got 30 on display": every digit counts. (GYM-390)
+- "after changing the weight I want to increase the reps by 1 but I need to click on the + button twice". "It should just add a rep and close the keyboard". (GYM-391)
+- About "Workouts that day" on the calendar: "we should give the user the ability to press save workout". Claude's call: the same button on the day card in Workout history. (GYM-395)
+- "Make all these into tickets", with the GitHub number shown to him, then "Start working on these tickets I'm giving you".

@@ -22,6 +22,7 @@ import os
 import sys
 
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8130')
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -50,6 +51,7 @@ async def el(pg, sel, wait=3000):
 
 
 async def tap(pg, sel, wait=3000):
+    if 'finish-workout' in sel: await to_last_exercise(pg)
     e = await el(pg, sel, wait)
     if not e: return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
@@ -95,7 +97,8 @@ async def go(pg, p, q='', free=False):
     # A check written for the Free plan asks for it: free=True, or ?plan=free in the address (#936).
     if free and 'plan=' not in p + q and 'proEnds=' not in p + q: q += ('&' if '?' in p + q else '?') + 'plan=free'
     if SLIM_OFF not in p + q: q += ('&' if '?' in p + q else '?') + SLIM_OFF
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(800)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(800)
 
 
 async def open_menu(pg, size):
@@ -130,8 +133,10 @@ async def run(size, reps):
             ok('unfinished' in bar and 'Back to the workout' in bar, f'{size} no unfinished sets and Back to the workout on Stats: {bar!r}')
             ok(await tap(pg, S('stats-undo', 'screen-6')), f'{size} no Undo on Stats')
             ok(await on(pg, '/workout'), f'{size} Undo went to {await path(pg)}')
+            # Finish is pressed on the last exercise, and that is the one it opens again (GYM-374)
+            await tap(pg, S('strip-previous', 'screen-5'))
             done_marks = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-5"] [data-testid^="set-row-"]')].filter(e=>e.getBoundingClientRect().height>0&&e.innerText.includes('\u2713')).length""")
-            ok(done_marks == 1 and await shown(pg, S('finish-workout', 'screen-5')), f'{size} Undo did not reopen the workout with its checked set: {done_marks}')
+            ok(done_marks == 1 and await workout_going(pg), f'{size} Undo did not reopen the workout with its checked set: {done_marks}')
             ok(await tap(pg, S('finish-workout', 'screen-5')), f'{size} no Finish workout after Undo')
             ok(await on(pg, '/stats'), f'{size} Finish after Undo went to {await path(pg)}')
             time_tile = await text(pg, S('stats-tile-time', 'screen-6')) or ''
@@ -288,7 +293,7 @@ async def run(size, reps):
             ok(await tap(pg, S('stats-back-to-workout', 'screen-6')) and await on(pg, '/workout'), f'{size} Free: Back to the workout went to {await path(pg)}')
             await tap(pg, S('finish-workout', 'screen-5')); await on(pg, '/stats')
             ok(await tap(pg, S('stats-undo', 'screen-6')) and await on(pg, '/workout'), f'{size} Free: Undo went to {await path(pg)}')
-            ok(await shown(pg, S('finish-workout', 'screen-5')), f'{size} Free: workout not in progress after Undo')
+            ok(await workout_going(pg), f'{size} Free: workout not in progress after Undo')
             await tap(pg, S('finish-workout', 'screen-5')); await on(pg, '/stats')
             ok(await shown(pg, S('stats-undo', 'screen-6')), f'{size} Free: no Undo after the second Finish')
             await tap(pg, S('main-home')); await on(pg, '/')

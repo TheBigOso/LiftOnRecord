@@ -3,6 +3,7 @@
  * Everything here is a STAND-IN kept in memory on the device and reset on reload, like the rest of the app.
  * No server exists yet: nothing is sent anywhere, no photo is taken or uploaded, and no AI service is called.
  * The server (GYM-11, GYM-12, GYM-20, GYM-66, GYM-175, GYM-201) replaces it.
+ * The one part kept on the device is the body weight log: src/save/saved-loop.ts writes it and reads it back (GYM-361).
  * The profile name and goal are not kept here: they stay in the session (`profileName`, `goal`).
  * The weight unit is not kept here either: it is `units` in today's workout, so every screen shows the same one.
  * On the web a test can set the starting values in the address:
@@ -37,6 +38,9 @@ const live: typeof import('./server') | null =
 export function liveProfile(): typeof import('./server') | null {
   return live && live.isLive() ? live : null;
 }
+
+/** Builds for the check scripts only. The sample weigh-ins never reach a build a person uses (GYM-361). */
+const builtForChecks = process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
 export type Pose = 'front' | 'side' | 'back' | 'flexed';
 export const poses: { key: Pose; label: string }[] = [
@@ -134,7 +138,7 @@ function start(): Profile {
     phone: '',
     birthYear: '',
     height: { unit: 'in', value: 71 },
-    weighIns: [
+    weighIns: !builtForChecks ? [] : [
       { day: day - 42, weight: { unit: 'lb', value: 212 } },
       { day: day - 35, weight: { unit: 'lb', value: 210.5 } },
       { day: day - 28, weight: { unit: 'lb', value: 209 } },
@@ -189,7 +193,7 @@ export function getProfile(): Profile {
   return current;
 }
 
-function subscribe(listener: () => void) {
+export function subscribeProfile(listener: () => void) {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
@@ -198,7 +202,7 @@ function subscribe(listener: () => void) {
 
 export function useProfile(): Profile {
   return useSyncExternalStore(
-    subscribe,
+    subscribeProfile,
     () => current,
     () => current
   );

@@ -9,6 +9,7 @@
  *   remembers in `pickStepLeft` the step it was left on, so Back returns to that step and names it.
  */
 
+import { pickFirstPage } from '@/pick/first-page-switch';
 import type { Session } from '@/state/session';
 
 import { screenForPath, screens, type ScreenInfo } from './routes';
@@ -90,6 +91,8 @@ export function muscleGroupBack(startWorkoutFlow: boolean): BackTarget | undefin
  * that page is the screen before Pick exercises on the trail (GYM-308, GYM-309). Otherwise it is the Muscle groups step.
  */
 export function exercisesBackToMuscleGroup(exercisesFrom: Session['exercisesFrom'], trail: string[]): boolean {
+  // With the first page hidden there is no Muscle groups step to go back to (GYM-362).
+  if (!pickFirstPage()) return true;
   if (exercisesFrom !== 'muscle-group') return false;
   const at = trail.lastIndexOf(screens.pickExercises.path);
   return at > 0 && trail[at - 1] === screens.muscleGroup.path;

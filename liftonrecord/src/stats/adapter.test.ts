@@ -94,8 +94,8 @@ test('one exercise: a bar per session, change from the oldest to the newest, bes
   assert.equal(stats.oneRepMax, 198);
   assert.equal(stats.moved, 9300);
   assert.deepEqual(stats.bars, [
-    { key: 's1', label: 'on 2026-11-20', top: 155, reps: 8 },
-    { key: 's2', label: 'on 2026-12-01', top: 165, reps: 6 },
+    { key: 's1', day: '2026-11-20', label: 'on 2026-11-20', top: 155, reps: 8 },
+    { key: 's2', day: '2026-12-01', label: 'on 2026-12-01', top: 165, reps: 6 },
   ]);
   client.answers.stats_exercise = ok([{ session_id: 's1', day: '2026-11-20', top_weight: 0, top_reps: 15, moved: 0, one_rep_max: 0 }]);
   const one = await exerciseStats(client, { exerciseId: 'push-up', days: 30, unit: 'lb', today: '2026-12-08' }, String);

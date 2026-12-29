@@ -25,8 +25,8 @@ SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 # The decided order (GYM-188, GYM-190, GYM-95, GYM-02). Social is a line since it left the bottom bar (GYM-307). Developer panel shows for developer accounts (test default).
 WANT = ['plan', 'exercises', 'profile', 'workout-settings', 'saved-workouts', 'coach', 'social', 'friends', 'stats',
         'settings', 'privacy', 'developer', 'sign-out']
-WANT_PLACE = {'plan': '/go-pro', 'exercises': '/pick-exercises', 'profile': '/profile',
-              'workout-settings': '/workout-settings', 'saved-workouts': '/pick-exercises', 'coach': '/ai-coach',
+WANT_PLACE = {'plan': '/go-pro', 'exercises': '/muscle-group', 'profile': '/profile',
+              'workout-settings': '/workout-settings', 'saved-workouts': '/', 'coach': '/ai-coach',
               'social': '/social', 'friends': '/social', 'stats': '/stats', 'settings': '/profile?part=settings',
               'privacy': '/profile?part=privacy', 'developer': '/developer', 'sign-out': '/sign-in'}
 # The one lit control per screen. Computer: the main button when the screen is one of the five places, else its line.

@@ -20,6 +20,7 @@ import { Chip } from '@/workout/ui';
 
 import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
 import { joinGroups, muscleGroups } from './groups';
+import { SaveWorkoutButton } from './save-workout';
 
 /** The groups a day can be planned with: the nine on Home. */
 const plannable = muscleGroups;
@@ -185,6 +186,7 @@ export function DayDetail({
               {movedText(workoutMoved(workout), units)}
               {workout.minutes > 0 ? ` · ${workout.minutes} min` : ''}
             </Text>
+            <SaveWorkoutButton workout={workout} units={units} index={index} />
           </View>
         ))
       )}

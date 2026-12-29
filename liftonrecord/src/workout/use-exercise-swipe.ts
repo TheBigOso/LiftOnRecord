@@ -5,16 +5,28 @@
  */
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { AccessibilityInfo, Animated, Keyboard, PanResponder, Platform, type View } from 'react-native';
+import { AccessibilityInfo, Animated, Keyboard, PanResponder, Platform, type GestureResponderEvent, type View } from 'react-native';
 
-import { swipeOffset, swipeStarts, swipeStep } from './swipe-exercise';
+import { swipeOffset, swipeStarts, swipeStep, swipeTaken } from './swipe-exercise';
 
 const useNativeDriver = Platform.OS !== 'web';
 /** On the web: parts of the page with a sideways drag of their own. */
 const ownDrag = '[data-testid="model-drag"], [data-testid="jump-chips"], [role="slider"], input, textarea, iframe';
 
+/** Phones: on a part of the page with a sideways drag of its own. Its touch start comes before the page's. */
+let ownTouch = false;
+export const hasOwnDrag: { onTouchStart?: () => void } =
+  Platform.OS === 'web'
+    ? {}
+    : {
+        onTouchStart: () => {
+          ownTouch = true;
+        },
+      };
+
 export function useExerciseSwipe({
   page,
+  frame,
   index,
   count,
   width,
@@ -22,6 +34,8 @@ export function useExerciseSwipe({
 }: {
   /** The part of the page that moves. */
   page: RefObject<React.ComponentRef<typeof View> | null>;
+  /** The box the page scrolls in, at the same place as the scroll view. */
+  frame: RefObject<React.ComponentRef<typeof View> | null>;
   /** The exercise on screen among today's picks; -1 when it is not one of them, and then nothing swipes. */
   index: number;
   count: number;
@@ -48,8 +62,15 @@ export function useExerciseSwipe({
     // A number still being typed is kept before the page changes.
     begin: () => Keyboard.dismiss(),
     move: (dx: number) => x.setValue(swipeOffset(dx, index, count)),
-    end: (dx: number, speed: number) => {
-      const step = swipeStep(dx, speed, width, index, count);
+    end: (dx: number, speed: number) => actions.land(swipeStep(dx, speed, width, index, count)),
+    /** The page took the finger to scroll. */
+    taken: (dx: number, dy: number) => {
+      const step = leaving.current ? 0 : swipeTaken(dx, dy, index, count);
+      if (step === 0) return actions.cancel();
+      Keyboard.dismiss();
+      actions.land(step);
+    },
+    land: (step: 1 | -1 | 0) => {
       if (step === 0) return settle();
       if (stillMotion) {
         x.setValue(0);
@@ -63,7 +84,9 @@ export function useExerciseSwipe({
         Animated.timing(x, { toValue: 0, duration: 170, useNativeDriver }).start();
       });
     },
-    cancel: settle,
+    cancel: () => {
+      if (!leaving.current) settle();
+    },
   };
   const latest = useRef(actions);
   useEffect(() => {
@@ -79,10 +102,32 @@ export function useExerciseSwipe({
       onPanResponderGrant: () => latest.current.begin(),
       onPanResponderMove: (_event, g) => latest.current.move(g.dx),
       onPanResponderRelease: (_event, g) => latest.current.end(g.dx, g.vx),
+      // Taken over by the page's own scrolling; onTouchCancel below decides (GYM-381).
       onPanResponderTerminate: () => latest.current.cancel(),
       onPanResponderTerminationRequest: () => false,
     })
   );
+
+  // When Android's scrolling takes the finger, the touch is cancelled at the spot where that happened. The responder is
+  // often not asked before that, and never told the spot. Android counts that spot from the corner of the scroll view
+  // and every other touch from the corner of the app, so the corner of the scroll view is added.
+  const corner = useRef({ x: 0, y: 0 });
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const touches: { onTouchStart?: (e: GestureResponderEvent) => void; onTouchCancel?: (e: GestureResponderEvent) => void } =
+    Platform.OS === 'web'
+      ? {}
+      : {
+          onTouchStart: (e: GestureResponderEvent) => {
+            touch.current = ownTouch || e.nativeEvent.touches.length > 1 ? null : { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
+            ownTouch = false;
+            if (Platform.OS === 'android') frame.current?.measureInWindow((left, top) => (corner.current = { x: left, y: top }));
+          },
+          onTouchCancel: (e: GestureResponderEvent) => {
+            const from = touch.current;
+            touch.current = null;
+            if (from) latest.current.taken(e.nativeEvent.pageX + corner.current.x - from.x, e.nativeEvent.pageY + corner.current.y - from.y);
+          },
+        };
 
   // On the web pointer listeners do it, for touch, pens and the mouse (the same as the 3D figure, model-player.tsx).
   const active = index >= 0;
@@ -142,5 +187,5 @@ export function useExerciseSwipe({
     };
   }, [active, page]);
 
-  return { x, handlers: Platform.OS === 'web' ? {} : responder.panHandlers };
+  return { x, handlers: Platform.OS === 'web' ? touches : { ...responder.panHandlers, ...touches } };
 }

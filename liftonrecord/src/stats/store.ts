@@ -18,6 +18,7 @@ import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/
 
 import type { LiveExercise, LiveTotal } from './adapter';
 import { convert, daysSince, shortDate, standInBodyWeightKg, type Units } from './data';
+import type { LinePoint } from './lines';
 
 // The switch is read here, not through serverBuild from @/server/gate: the build inlines this exact expression, so
 // with the switch off the condition is a constant and the require (with all the server code behind it) is dropped
@@ -172,6 +173,23 @@ export function useLiveExercise(query: LiveQuery | null, exerciseId: string | un
   const on = !!query && !!exerciseId && !!live?.isLive();
   const key = on && query ? `exercise/${exerciseId}/${query.today}/${query.days}/${query.unit}/${query.version}` : null;
   return useAnswer(key, () => (live && query && exerciseId ? live.exercise({ ...query, exerciseId }, labelOf) : Promise.resolve(null)));
+}
+
+/** Each exercise's times in the range from the server, for the progress lines (GYM-359), or null (see useLiveTotal). */
+export function useLiveTimes(query: LiveQuery | null, ids: string[]): Record<string, LinePoint[]> | null {
+  const on = !!query && ids.length > 0 && !!live?.isLive();
+  const key = on && query ? `times/${ids.join(',')}/${query.today}/${query.days}/${query.unit}/${query.version}` : null;
+  return useAnswer(key, async () => {
+    if (!live || !query) return null;
+    const server = live;
+    const answered = await Promise.all(ids.map((exerciseId) => server.exercise({ ...query, exerciseId }, labelOf)));
+    const times: Record<string, LinePoint[]> = {};
+    for (const [index, exercise] of answered.entries()) {
+      if (!exercise) return null;
+      times[ids[index]] = exercise.bars.map((bar) => ({ key: bar.key, daysAgo: daysSince(new Date(`${bar.day}T00:00:00`).getTime()), weight: bar.top, reps: bar.reps }));
+    }
+    return times;
+  });
 }
 
 /**

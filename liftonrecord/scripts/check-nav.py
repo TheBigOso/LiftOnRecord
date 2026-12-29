@@ -105,7 +105,8 @@ async def on(pg, p, wait=3000):
 # checks the other side of it: that none of the hidden areas is reachable while the switch is on.
 async def go(pg, p, q=''):
     if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
-    await pg.goto(BASE + p + q, wait_until='networkidle')
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle')
     await pg.wait_for_timeout(900)
 
 
@@ -233,14 +234,15 @@ async def run(size, reps):
             # the "how long since you trained it" card that sat with Home's picker
             ok(await shown(pg, S('not-trained', 'screen-14')), f'{size} 3 no Not trained lately card')
             await shot(pg, size, '03-muscle-group-page', rep)
-            # Next with none picked asks for a group and stays
+            # Next with none picked shows every exercise (GYM-372), and Muscles comes back here
             ok(await text(pg, S('groups-count', 'screen-14')) == '0 muscle groups picked', f'{size} 3 count {await text(pg, S("groups-count", "screen-14"))!r}')
             await tap(pg, S('next-pick', 'screen-14'))
-            ok(await path(pg) == '/muscle-group' and await text(pg, S('muscle-group-message')) == 'Pick a muscle group first.', f'{size} 3 Next with none picked: {await path(pg)}')
-            # pick one: it is ticked, the message goes, Next opens its exercises
+            ok(await path(pg) == '/pick-exercises' and await text(pg, S('today-bar-line')) == 'All muscle groups', f'{size} 3 Next with none picked: {await path(pg)}')
+            await tap(pg, S('today-bar-back'))
+            ok(await path(pg) == '/muscle-group', f'{size} 3 Muscles did not come back: {await path(pg)}')
+            # pick one: it is ticked, Next opens its exercises
             await tap(pg, S('group-Chest', 'screen-14'))
             ok(await attr(pg, S('group-Chest', 'screen-14'), 'aria-checked') == 'true', f'{size} 3 Chest not ticked')
-            ok(not await shown(pg, S('muscle-group-message'), 300), f'{size} 3 the message stays after a pick')
             # several can be picked, as on Home
             await tap(pg, S('group-Back', 'screen-14'))
             ok(await text(pg, S('groups-count', 'screen-14')) == '2 muscle groups picked', f'{size} 3 two picked reads {await text(pg, S("groups-count", "screen-14"))!r}')

@@ -50,7 +50,8 @@ async def on(pg, p, wait=2500):
     return True
 
 async def go(pg, p, q=''):
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(700)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(700)
 async def selected(pg, tab):
     part = {'groups': 'muscle-groups', 'exercises': 'pick-exercises-step'}[tab]
     if not await shown(pg, part, 800): return 'false'
@@ -93,9 +94,11 @@ async def run(size, reps):
             ok(order == GROUPS, f'{size} tile order {order}')
             ok(await boxes(pg) == 1, f'{size} search boxes shown: {await boxes(pg)}')
             ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count {await text(pg,"groups-count")!r}')
-            # 2 Next with nothing picked
+            # 2 Next with nothing picked shows every exercise (GYM-372)
+            ok(await text(pg, 'groups-none') == 'Next shows every exercise', f'{size} no word on what Next does with none')
             await click(pg, 'next-pick')
-            ok(await text(pg, 'pick-message') == 'Pick a muscle group first.' and await selected(pg, 'groups') == 'true', f'{size} Next with none: {await text(pg,"pick-message")!r}')
+            ok(await selected(pg, 'exercises') == 'true' and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await text(pg,"today-bar-line")!r}')
+            await click(pg, 'today-bar-back')
             # 3 select, star, clear
             await click(pg, 'group-Legs'); await click(pg, 'group-Core')
             ok(await checked(pg, 'Legs') == 'true' and await checked(pg, 'Core') == 'true', f'{size} select')
@@ -133,14 +136,13 @@ async def run(size, reps):
             await on(pg, '/'); await click(pg, 'main-workout')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'groups') == 'true', f'{size} Workout button did not open the first step')
             ok(await checked(pg, 'Legs') == 'true', f'{size} group lost after leaving')
-            # 8 Next with no group stays on the Muscle group page and asks for one (GYM-308; Home's own Next bar
+            # 8 Next with no group on the Muscle group page shows every exercise (GYM-372; Home's own Next bar
             # went with the picker in GYM-302). Search and Add exercises still open the exercise step.
             await go(pg, '/muscle-group')
             await click(pg, 'next-pick')
-            msg = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('[data-testid="muscle-group-message"]')].find(n=>n.getBoundingClientRect().height>0);return e?e.innerText.trim():null}""")
-            ok(await on(pg, '/muscle-group') and 'Pick a muscle group first' in (msg or ''), f'{size} Next with none: {await path(pg)} {msg!r}')
-            await go(pg, '/', '?selected=Chest')
-            await pg.fill('[data-testid="home-search"]', 'back'); await click(pg, 'result-group-Back')
+            ok(await on(pg, '/pick-exercises') and await shown(pg, 'today-bar-line') and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await path(pg)} {await text(pg, "today-bar-line")!r}')
+            await go(pg, '/pick-exercises', '?selected=Chest')
+            await pg.fill('[data-testid="screen-4"] [data-testid="home-search"], [data-testid="top-bar"] [data-testid="home-search"]', 'back'); await click(pg, 'result-group-Back')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} group result did not open the exercise step')
             await click(pg, 'today-bar-back')
             ok(await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} group result replaced groups')
@@ -161,6 +163,11 @@ async def run(size, reps):
             ok(await shown(pg, 'search-results'), f'{size} no results on Pick')
             await pg.keyboard.press('Escape')
             ok(not await shown(pg, 'search-results', 300), f'{size} Escape on Pick')
+            # An exercise result opens that exercise (this was checked on Home until GYM-346 took its search box off).
+            await pg.fill('[data-testid="screen-4"] [data-testid="home-search"], [data-testid="top-bar"] [data-testid="home-search"]', 'curl')
+            await (await pg.query_selector('[data-testid^="result-exercise-"]')).click(); await pg.wait_for_timeout(400)
+            ok(await on(pg, '/workout'), f'{size} an exercise result went to {await path(pg)}')
+            await go(pg, '/pick-exercises')
             ok(not await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'), f'{size} sideways scroll')
             # 10 the exercise list (slice 2)
             await go(pg, '/pick-exercises', '?selected=Chest,Back&step=exercises&noAds=1')
@@ -168,6 +175,7 @@ async def run(size, reps):
             ok(len(r) == 40, f'{size} first page rows {len(r)}')
             ok(await inner(pg, 'picked-count') == '0 exercises picked', f'{size} count {await inner(pg,"picked-count")!r}')
             ok(await off(pg, 'lets-go'), f'{size} Lets go enabled with nothing picked')
+            ok(await inner(pg, 'lets-go') == 'Add exercise', f'{size} button says {await inner(pg, "lets-go")!r} (GYM-385)')
             try: await (await pg.query_selector('[data-testid="screen-4"] [data-testid="lets-go"]')).click(force=True, timeout=1500)
             except Exception: pass
             ok(await shown(pg, 'exercise-bar') and not await shown(pg, 'pick-workout-step', 300), f'{size} Lets go worked with nothing picked')
@@ -206,15 +214,15 @@ async def run(size, reps):
             await tap(pg, 'picked-only')
             ids = [x['id'] for x in (await rows(pg))[:3]]
             for i in ids: await tap(pg, f'ex-pick-{i}')
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-Chest')
+            await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Back')  # leaves Chest checked (GYM-347)
             await tap(pg, 'picked-only')
             got = [x['id'] for x in await rows(pg)]
             ok(sorted(got) == sorted(ids), f'{size} picked only shows {len(got)} not 3 (group filter must not hide picks)')
             await tap(pg, 'picked-only')
             # group filter
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-Back')
+            await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Back'); await tap(pg, 'filter-group-Chest')
             ok(all('Back' in x['label'] for x in await rows(pg)) and len(await rows(pg)) > 0, f'{size} group filter')
-            await tap(pg, 'filter-group'); await tap(pg, 'filter-group-all')
+            await tap(pg, 'filter-group-Chest'); await tap(pg, 'filter-groups')
             # equipment filter
             await tap(pg, 'filter-equipment'); await tap(pg, 'filter-equipment-0')
             rr = await rows(pg)
@@ -244,11 +252,11 @@ async def run(size, reps):
             ok(not await shown(pg, 'coming-soon') and len(await rows(pg)) == 40 and await off(pg, 'lets-go'), f'{size} Cardio only')
             await go(pg, '/pick-exercises', '?selected=Core,Stretching&step=exercises&noAds=1')
             ok(not await shown(pg, 'coming-soon') and len(await rows(pg)) == 40, f'{size} Core and Stretching')
-            # how to do it opens the workout screen without picking
+            # Details opens over the list without picking (GYM-389); check-exercise-details.py looks inside it
             hid = (await rows(pg))[0]['id']
-            await tap(pg, f'ex-how-{hid}')
-            ok(await on(pg, '/workout'), f'{size} How to do it went to {await path(pg)}')
-            await pg.go_back(); await pg.wait_for_timeout(500)
+            await tap(pg, f'ex-details-{hid}')
+            ok(await pg.locator('[data-testid="exercise-details"]').is_visible() and await on(pg, '/pick-exercises'), f'{size} Details did not open over the list: {await path(pg)}')
+            await pg.click('[data-testid="details-close"]'); await pg.wait_for_timeout(500)
             # picks stay after leaving and coming back
             await go(pg, '/pick-exercises', '?selected=Arms&step=exercises&noAds=1')
             pid = (await rows(pg))[0]['id']; await tap(pg, f'ex-pick-{pid}')

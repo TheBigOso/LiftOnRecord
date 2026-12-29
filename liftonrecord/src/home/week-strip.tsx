@@ -5,7 +5,7 @@
  * history goes and one week ahead. Tapping a day opens it; tapping the title opens the Workout history
  * calendar (mockup C).
  * GYM-280 (Ryan, 2026-12-11): today and days still to come can be planned (an orange ring marks a planned day) and
- * yesterday and today sit under the strip (GYM-340). The strip's state lives in useWeek on Home.
+ * the Yesterday and Today cards (RecentDays) sit under Stats (GYM-340, GYM-345). The strip's state lives in useWeek on Home.
  * GYM-303 (Ryan, 2026-12-14): Home no longer shows the picked day in a section under the calendar. The planned days
  * (session.plannedDays, togglePlan) are kept.
  * GYM-306 (Ryan, 2026-12-14): tapping a day, or the Yesterday or Today card, opens that day in a sheet over Home.
@@ -142,7 +142,7 @@ export function useWeek() {
     setPicked(key);
     setOpened(key);
   };
-  /** Shows a day: pages to its week and picks it (the Yesterday and Today cards under the strip). */
+  /** Shows a day: pages to its week and picks it (the Yesterday and Today cards). */
   const show = (key: string) => {
     setOffset(Math.min(planAheadWeeks, Math.max(earliest, weekOffsetOf(key, today))));
     setPicked(key);
@@ -174,7 +174,7 @@ export function useWeek() {
 }
 
 export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<ViewStyle> }) {
-  const { today, days, offset, earliest, keys, selected, plan, planSaved, pick, page, show } = week;
+  const { today, days, offset, earliest, keys, selected, plan, planSaved, pick, page } = week;
   const goTo = useGoTo();
   const count = countOn(days, keys);
   const last = newestTrained(days, keys, today);
@@ -301,31 +301,38 @@ export function WeekStrip({ week, style }: { week: WeekState; style?: StyleProp<
           {last ? ` · last: ${weekdayName(last)}${lastGroups ? `, ${lastGroups}` : ''}` : ''}
         </Text>
       </View>
-      <View style={styles.recent} testID="recent-days">
-        {lastTwoDays(today).map((key, index) => {
-          const groups = dayGroups(days.get(key) ?? []);
-          // Today is not a rest day until it is over (GYM-340).
-          const what = groups || (days.has(key) ? 'Workout' : key === today ? 'Nothing yet' : 'Rest day');
-          return (
-            <Pressable
-              key={key}
-              accessibilityRole="button"
-              accessibilityLabel={`${recentDayName(key, today)}, ${what}. Show that day`}
-              accessibilityState={{ selected: key === selected }}
-              aria-selected={key === selected}
-              testID={`recent-day-${index}`}
-              onPress={() => show(key)}
-              style={({ pressed }) => [styles.recentDay, key === selected && styles.recentOn, pressed && styles.pressed]}>
-              <Text style={styles.recentName} numberOfLines={1}>
-                {recentDayName(key, today)}
-              </Text>
-              <Text style={[styles.recentWhat, days.has(key) && styles.recentTrained]} numberOfLines={1}>
-                {what}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+    </View>
+  );
+}
+
+/** The Yesterday and Today cards, under Stats on Home (GYM-340, moved from under the strip in GYM-345). */
+export function RecentDays({ week }: { week: WeekState }) {
+  const { today, days, selected, show } = week;
+  return (
+    <View style={styles.recent} testID="recent-days">
+      {lastTwoDays(today).map((key, index) => {
+        const groups = dayGroups(days.get(key) ?? []);
+        // Today is not a rest day until it is over (GYM-340).
+        const what = groups || (days.has(key) ? 'Workout' : key === today ? 'Nothing yet' : 'Rest day');
+        return (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            accessibilityLabel={`${recentDayName(key, today)}, ${what}. Show that day`}
+            accessibilityState={{ selected: key === selected }}
+            aria-selected={key === selected}
+            testID={`recent-day-${index}`}
+            onPress={() => show(key)}
+            style={({ pressed }) => [styles.recentDay, key === selected && styles.recentOn, pressed && styles.pressed]}>
+            <Text style={styles.recentName} numberOfLines={1}>
+              {recentDayName(key, today)}
+            </Text>
+            <Text style={[styles.recentWhat, days.has(key) && styles.recentTrained]} numberOfLines={1}>
+              {what}
+            </Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

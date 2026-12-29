@@ -82,7 +82,8 @@ async def on(pg, p, wait=3000):
 # screen. scripts/check-slim.py checks that none of those screens is reachable while the switch is on.
 async def go(pg, p, q=''):
     if 'slim=' not in p + q: q += ('&' if '?' in p + q else '?') + 'slim=off'
-    await pg.goto(BASE + p + q, wait_until='networkidle'); await pg.wait_for_timeout(900)
+    # The first page of Pick exercises is hidden (GYM-362); this keeps its checks running until it is removed.
+    await pg.goto(BASE + p + q + ('&' if '?' in p + q else '?') + 'pickFirst=on', wait_until='networkidle'); await pg.wait_for_timeout(900)
 
 
 async def menu_line(pg, size, line):
@@ -158,18 +159,16 @@ async def run(size, reps):
             await go(pg, '/search-exercises'); await tap(pg, S('sheet-close'))
             ok(await on(pg, '/pick-exercises'), f'{size} fresh Search all Close went to {await path(pg)}')
 
-            # 2 How to do it -> Back lands on the exercise list (the app tester's bug), with the button and the browser
+            # 2 Details (it was How to do it before GYM-389) -> Close and Escape land on the exercise list (the app tester's bug), with the button and the browser
             ok(await to_exercise_list(pg), f'{size} could not reach the exercise list')
-            how = await first_visible(pg, 'ex-how-')
-            ok(how is not None and await tap(pg, S(how, 'screen-4')), f'{size} no How to do it on the exercise list')
-            ok(await on(pg, '/workout'), f'{size} How to do it went to {await path(pg)}')
-            await back_is(pg, size, 'How to do it', 'Exercises', '/pick-exercises', S('pick-exercises-step', 'screen-4'), name='how-to-back' if rep == 0 else None)
-            if rep == 0: await shot(pg, size, 'how-to-landed')
-            ok(not await shown(pg, S('next-bar', 'screen-4'), 300), f'{size} How to do it Back landed on Muscle groups')
-            how = await first_visible(pg, 'ex-how-')
-            await tap(pg, S(how, 'screen-4')); await on(pg, '/workout')
-            await pg.go_back(); await on(pg, '/pick-exercises')
-            ok(await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} browser back from How to do it did not land on the exercise list')
+            for way in ('Close', 'Escape'):
+                details = await first_visible(pg, 'ex-details-')
+                ok(details is not None and await tap(pg, S(details, 'screen-4')), f'{size} no Details on the exercise list')
+                ok(await shown(pg, '[data-testid="exercise-details"]'), f'{size} Details did not open')
+                if way == 'Close': await tap(pg, '[data-testid="details-close"]')
+                else: await pg.keyboard.press('Escape')
+                await pg.wait_for_timeout(500)
+                ok(await pg.locator('[data-testid="exercise-details"]').count() == 0 and await shown(pg, S('pick-exercises-step', 'screen-4')), f'{size} {way} on Details did not land on the exercise list')
 
             # 3 Let's go starts the workout -> Back says Add more exercises (GYM-350) and lands on the exercise step (GYM-327)
             pick = await first_visible(pg, 'ex-pick-')

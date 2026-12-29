@@ -15,23 +15,25 @@
  * left unfinished, it sits under the calendar with Resume and Stop or Finish (the Resume bar of the frame is
  * hidden on Home because Home has its own Resume, GYM-92). At any other time it is not on Home.
  *
- * The search box sits above everything on a phone (in the top bar on tablet and computer).
+ * GYM-345 and GYM-346 (Ryan, 2026-12-23): the Yesterday and Today cards sit between Stats and Saved workouts, and Home's
+ * search box is hidden, not deleted: `homeSearch` in src/slim/slim-loop.ts brings it back. Pick exercises keeps its own.
  */
 
-import { useFocusEffect, usePathname } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams, usePathname } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { DaySheet } from '@/home/day-sheet';
-import { RecentWorkouts, SavedOnHome } from '@/home/exercise-lists';
+import { RecentWorkouts } from '@/home/exercise-lists';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
+import { SavedOnHome } from '@/home/saved-on-home';
 import { TodayCard } from '@/home/today-card';
-import { useWeek, WeekStrip } from '@/home/week-strip';
+import { RecentDays, useWeek, WeekStrip } from '@/home/week-strip';
 import { homeLayout } from '@/home/home-layout';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useGoTo } from '@/shell/navigate';
@@ -41,7 +43,7 @@ import { screens } from '@/shell/routes';
 
 export default function Screen() {
   const size = useScreenSize();
-  // Leaving Home empties the search box, so coming back shows the normal Home. It also clears Home's short
+  // Leaving Home empties the search text the other screens' search box shares. It also clears Home's short
   // message (what a stop saved, Workout settings saved): with the picker gone nothing else would clear it (GYM-302).
   useFocusEffect(
     useCallback(() => () => setSession({ searchText: '', todayMessage: '' }), [])
@@ -53,6 +55,16 @@ export default function Screen() {
     if (pathname !== screens.home.path) setSession({ todayMessage: '' });
   }, [pathname]);
   const [width, setWidth] = useState(0);
+  // Saved workouts in the Menu and on the page after Finish open Home scrolled to them (GYM-362). The part then leaves
+  // the address, so the same line works again.
+  const { part } = useLocalSearchParams<{ part?: string }>();
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [listsTop, setListsTop] = useState(0);
+  useEffect(() => {
+    if (part !== 'saved' || listsTop === 0) return;
+    scroller.current?.scrollTo({ y: listsTop, animated: false });
+    router.setParams({ part: undefined });
+  }, [part, listsTop]);
   const wide = size !== 'phone';
   const { twoColumns } = homeLayout(size, width);
   const week = useWeek();
@@ -98,21 +110,23 @@ export default function Screen() {
   // its own empty line, so the order never changes from person to person. Side by side on a tablet and a computer,
   // one column on a phone. Stars still work; starred exercises are found in Pick exercises and the search.
   const lists = (
-    <View style={twoColumns ? styles.row : styles.section} testID="home-lists">
+    <View style={twoColumns ? styles.row : styles.section} testID="home-lists" onLayout={(event) => setListsTop(event.nativeEvent.layout.y)}>
       <View style={twoColumns ? styles.part : undefined}><SavedOnHome /></View>
       <View style={twoColumns ? styles.part : undefined}><RecentWorkouts onOpenDay={week.show} /></View>
     </View>
   );
 
-  // The order, top to bottom: week calendar, Build a workout, small Stats, small Leaderboards, Saved workouts,
-  // Recent workouts. The Resume card only shows while there is a workout to resume. The banner ad (Free plan only) and
-  // the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come after everything.
+  // The order, top to bottom: week calendar, Build a workout, small Stats, small Leaderboards, Yesterday and Today,
+  // Saved workouts, Recent workouts. The Resume card only shows while there is a workout to resume. The banner ad
+  // (Free plan only) and the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come
+  // after everything.
   const body = (
     <>
       {top}
       <Button label="Build a workout" variant="primary" testID="home-start-workout" onPress={startWorkout} />
       <TodayCard wide={twoColumns} resumeOnly />
       {glances}
+      <RecentDays week={week} />
       {lists}
       <BannerAd />
       <ProEndsCard />
@@ -124,9 +138,9 @@ export default function Screen() {
       style={styles.root}
       testID={`screen-${screens.home.number}`}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      <ScrollView contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
+      <ScrollView ref={scroller} contentContainerStyle={[styles.body, wide && styles.bodyWide]}>
         <View style={styles.stack}>
-          {size === 'phone' ? <SearchBox /> : null}
+          {size === 'phone' && !areaHidden('homeSearch') ? <SearchBox /> : null}
           {body}
         </View>
       </ScrollView>

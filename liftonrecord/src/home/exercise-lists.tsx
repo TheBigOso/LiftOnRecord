@@ -1,11 +1,11 @@
 /**
- * Favorites, Recent workouts and Saved workouts on Home (GYM-86, GYM-14, GYM-87, GYM-143, GYM-05, GYM-254).
+ * Favorites and Recent workouts on Home (GYM-86, GYM-14, GYM-87, GYM-143, GYM-05, GYM-254). Saved workouts is in
+ * ./saved-on-home.tsx (GYM-362).
  * GYM-305 (Ryan, 2026-12-14): they are the bottom of Home, in that order. Each lists three rows at most and has
  * See all when it holds more: Favorites opens out in place (there is no Favorites screen), Recent workouts opens
- * Workout history, Saved workouts opens the Saved workouts list. Each has its own empty line.
+ * Workout history. Each has its own empty line.
  * A favorite opens that exercise on the Workout screen. Its star stars or unstars it and never opens it.
  * A recent workout opens its day in the sheet over Home (GYM-344).
- * A saved workout row opens the Saved workouts list on Pick exercises, where loading it asks first (GYM-125).
  */
 
 import { useState } from 'react';
@@ -20,11 +20,9 @@ import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 
-import { savedTitle, useSaved } from '@/pick/saved/saved-store';
-
 import { daysFrom } from './calendar';
 import { useWorkoutDays } from './day-workouts';
-import { hasMore, recentLine, savedLine, savedOnHomeRows, shownRows } from './home-layout';
+import { hasMore, recentLine, shownRows } from './home-layout';
 
 import { favoriteLine, standInNames, whenDone } from './history';
 
@@ -193,64 +191,6 @@ export function RecentWorkouts({ onOpenDay }: { onOpenDay: (day: string) => void
                 </View>
                 {workout.groups.length > 0 ? <BodyPicture groups={workout.groups} height={44} testID={`recent-row-${index}-body`} /> : null}
               </View>
-            </Pressable>
-          );
-        })
-      )}
-    </View>
-  );
-}
-
-export function SavedOnHome() {
-  const session = useSession();
-  const store = useSaved();
-  const goTo = useGoTo();
-  const rows = savedOnHomeRows(store);
-  const total = store.saved.length + (store.coachWorkout ? 1 : 0);
-  // The Saved workouts list sits at the top of the muscle groups step of Pick exercises, like the menu line.
-  const openList = () => {
-    if (session.pickStep !== 'groups') setSession({ pickStep: 'groups' });
-    goTo(screens.pickExercises.path);
-  };
-  return (
-    <View style={styles.section} testID="home-saved">
-      <View style={styles.headRow}>
-        <Text accessibilityRole="header" style={type.title}>
-          Saved workouts
-        </Text>
-        {hasMore(total) ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="See all saved workouts"
-            testID="home-saved-all"
-            onPress={openList}
-            style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
-            <Text style={styles.linkText}>See all</Text>
-          </Pressable>
-        ) : null}
-      </View>
-      {rows.length === 0 ? (
-        <Text style={type.small} testID="home-saved-empty">
-          Finish a workout and tap Save as a workout to keep it here.
-        </Text>
-      ) : (
-        rows.map((workout) => {
-          const title = savedTitle(workout);
-          const line = savedLine(workout);
-          return (
-            <Pressable
-              key={workout.id}
-              accessibilityRole="button"
-              accessibilityLabel={`${title}. ${line}. Opens Saved workouts`}
-              testID={`home-saved-${workout.id}`}
-              onPress={openList}
-              style={({ pressed }) => [styles.savedRow, pressed && styles.pressed]}>
-              <Text style={styles.rowName} numberOfLines={2}>
-                {title}
-              </Text>
-              <Text style={type.small} numberOfLines={2}>
-                {line}
-              </Text>
             </Pressable>
           );
         })

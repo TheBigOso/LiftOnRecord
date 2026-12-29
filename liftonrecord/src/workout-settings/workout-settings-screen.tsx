@@ -193,6 +193,21 @@ export function WorkoutSettingsScreen() {
             </View>
           </View>
 
+          <View style={styles.section} testID="model-section">
+            <Text accessibilityRole="header" style={type.heading}>
+              3D model
+            </Text>
+            <View style={styles.card}>
+              <SwitchRow
+                label="Tap the 3D model to play it"
+                hint="Tap again to pause. Off: only the Play button starts it. Changes right away."
+                on={session.tapToPlay}
+                onChange={(next) => setSession({ tapToPlay: next })}
+                testID="tap-to-play-switch"
+              />
+            </View>
+          </View>
+
           {!wide && saveBlock}
         </View>
         {wide && (

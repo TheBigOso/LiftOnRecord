@@ -44,6 +44,8 @@ export type Session = {
   noAdsToday: boolean;
   /** Muscle groups ticked on Home today (GYM-86). Kept while the person moves between screens. */
   selectedGroups: string[];
+  /** Those of `selectedGroups` that joined because an exercise was picked, not chosen by the person (GYM-348). */
+  groupsFromPicks: string[];
   /** Muscle groups starred on Home (GYM-87). Starred groups come first. */
   starredGroups: string[];
   /**
@@ -53,6 +55,13 @@ export type Session = {
   pickedToday: Record<string, number>;
   /** The exercises picked today, in the order picked (GYM-44, GYM-83). `pickedToday` is kept in step with it. */
   pickedExercises: string[];
+  /** The exercises of the saved workout last loaded, in its order: the exercise list shows them first (GYM-362). */
+  loadedExercises: string[];
+  /**
+   * What was picked before the first change by hand during a workout, so the new picks can be told from the workout's
+   * own (GYM-386). Null until then, and again once the Workout page has been open.
+   */
+  picksBefore: string[] | null;
   /** Home's two questions and its short message live here so a resized window does not lose them. */
   addExercisesAsk: boolean;
   resumeOrStopAsk: boolean;
@@ -102,6 +111,8 @@ export type Session = {
   exercisesFrom: 'groups' | 'muscle-group';
   /** Workout settings: show Push, Pull, Legs tags on workouts (GYM-933). Off by default; kept on sign out. */
   showPplTags: boolean;
+  /** Workout settings: tapping the 3D model plays or pauses it (GYM-379, GYM-380). Kept on the device. */
+  tapToPlay: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
   /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
@@ -151,10 +162,13 @@ function startingSession(): Session {
     goal: 'muscle size',
     noAdsToday: false,
     selectedGroups: [],
+    groupsFromPicks: [],
     // Sample stars are for the check scripts only, the same as starredExercises below (GYM-341).
     starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
     pickedToday: {},
     pickedExercises: [],
+    loadedExercises: [],
+    picksBefore: null,
     addExercisesAsk: false,
     resumeOrStopAsk: false,
     todayMessage: '',
@@ -176,6 +190,7 @@ function startingSession(): Session {
     startWorkoutFlow: false,
     exercisesFrom: 'groups',
     showPplTags: false,
+    tapToPlay: true,
     plannedDays: {},
     plannedSaved: {},
   };
@@ -215,6 +230,9 @@ function startingSession(): Session {
     // ?exercises=id,id picks those library exercises for today, in that order (proof pictures, GYM-56).
     const exercises = query.get('exercises');
     if (exercises) session.pickedExercises = exercises.split(',').filter(Boolean);
+    // ?opened=id looks at that exercise on the Workout page without picking it (check scripts, GYM-389).
+    const opened = query.get('opened');
+    if (opened) session.openedExercise = opened;
     if (query.get('history') === '0') {
       session.history = [];
       session.starredExercises = [];
@@ -299,8 +317,11 @@ if (fromServer && live) {
         signedIn: userId !== null && snap.stage === 'ready',
         workoutInProgress: false,
         selectedGroups: [],
+        groupsFromPicks: [],
         pickedToday: {},
         pickedExercises: [],
+        loadedExercises: [],
+        picksBefore: null,
         unfinishedEarlier: false,
         lastScreen: '',
         trail: [],

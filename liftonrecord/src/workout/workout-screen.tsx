@@ -9,7 +9,7 @@
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type GestureResponderEvent } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
@@ -22,7 +22,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { exerciseById } from '@/pick/library';
 import { StandardPanel } from '@/pick/your-workout/standard-panel';
 import { setPicked, toggleStarred } from '@/pick/picks';
-import { open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
+import { backToExerciseList, open, openAfterFinish, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { areaHidden } from '@/slim/slim-loop';
@@ -40,6 +40,7 @@ import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
 import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
+import { tapAwayArea } from './tap-away';
 import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
 import { TodayPlan } from './today-plan';
 import { todayPlanLine } from './today-plan-line';
@@ -111,7 +112,8 @@ export function WorkoutScreen() {
   useFocusEffect(
     useCallback(
       () => () => {
-        setSession({ openedExercise: '' });
+        // What is picked from here on is new to this workout (GYM-386).
+        setSession({ openedExercise: '', picksBefore: null });
         setHowOpen(false);
       },
       []
@@ -132,9 +134,11 @@ export function WorkoutScreen() {
     return () => clearInterval(timer);
   }, [model.playing, standIn]);
   const index = picks.indexOf(current);
+  // Finish workout shows on the last exercise only (Ryan, 2026-12-26, GYM-374). With no exercises left it still shows.
+  const canFinish = inProgress && index === picks.length - 1;
   const exercise = current ? exerciseById(current) : undefined;
   const name = current ? exerciseName(current) : '';
-  const last = current ? lastTime(session, current, today.units) : undefined;
+  const last = current ? lastTime(session, current, today.units, today.finished) : undefined;
   const rows = current ? setsFor(current, last, today) : [];
   // The suggested weight beside the suggested reps for each set (GYM-282): the reps of the saved style and a
   // weight worked out from last time for those reps and the goal's effort, so the goal and style both change it.
@@ -150,13 +154,33 @@ export function WorkoutScreen() {
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
   const { width } = useWindowDimensions();
+  // Scrolls the open set, with its buttons, up above Android's keyboard (GYM-375). Android itself only brings the box
+  // being typed in into view.
+  const frame = useRef<React.ComponentRef<typeof View>>(null);
+  const reveal = (row: React.ComponentRef<typeof View>) => {
+    const keyboard = Keyboard.metrics();
+    if (!keyboard) return;
+    row.measureInWindow((_x, y, _w, rowHeight) => {
+      const hidden = y + rowHeight + spacing.md - keyboard.screenY;
+      if (hidden > 0) scroll.current?.scrollTo({ y: geo.current.scrollY + hidden, animated: true });
+    });
+  };
   const swipe = useExerciseSwipe({
     page: content,
+    frame,
     index: viewing ? -1 : index,
     count: picks.length,
     width,
     onStep: (direction) => show(picks[index + direction]),
   });
+  // Both the swipe and tapping away need to know where a finger comes down.
+  const onTouchStart =
+    Platform.OS === 'web'
+      ? undefined
+      : (e: GestureResponderEvent) => {
+          swipe.handlers.onTouchStart?.(e);
+          tapAwayArea.onTouchStart?.(e);
+        };
   const step = (direction: 1 | -1) => {
     if (picks.length === 0) return;
     const at = index < 0 ? 0 : (index + direction + picks.length) % picks.length;
@@ -164,7 +188,7 @@ export function WorkoutScreen() {
   };
   // Stats reads the newest finished workout and can reopen it (reopenWorkout in src/stats/actions.ts).
   const finish = () => {
-    // Every Finish here (floating Finish, Finish: see your stats) can be undone on Stats (Ryan, 2026-12-08).
+    // Finish can be undone on Stats (Ryan, 2026-12-08).
     if (!finishWorkout(session, { undo: true })) return;
     // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
     openAfterFinish(`${screens.stats.path}?from=finish`);
@@ -212,7 +236,7 @@ export function WorkoutScreen() {
   const doneCounts: Record<string, string> = {};
   const names: Record<string, string> = {};
   for (const id of picks) {
-    const list = setsFor(id, lastTime(session, id, today.units), today);
+    const list = setsFor(id, lastTime(session, id, today.units, today.finished), today);
     names[id] = exerciseName(id);
     doneCounts[id] = `${list.filter((row) => row.done).length} of ${list.length} sets done`;
   }
@@ -336,6 +360,7 @@ export function WorkoutScreen() {
       group={exercise?.group}
       model={model}
       onModel={(change) => setModel((m) => ({ ...m, ...change }))}
+      onTap={session.tapToPlay ? () => setModel((m) => ({ ...m, playing: !m.playing })) : undefined}
       onChangeGroups={() => toPick('groups')}
     />
   );
@@ -364,12 +389,14 @@ export function WorkoutScreen() {
           rows={rows}
           units={today.units}
           last={last}
+          carry={today.useLastTime && last ? undefined : today.standardRepsPerSet ? 'weight' : 'both'}
+          onReveal={reveal}
           nextName={nextId ? exerciseName(nextId) : undefined}
           onBeforeLog={() => {
             if (!session.workoutInProgress) startWorkout();
           }}
           onNext={() => nextId && show(nextId)}
-          onFinish={finish}
+          onAddWorkout={() => backToExerciseList(screens.workout.path)}
           inProgress={session.workoutInProgress}
           onGear={() => setGear(true)}
           // The coach's message box starts with "About (exercise name): " (GYM-133).
@@ -500,17 +527,23 @@ export function WorkoutScreen() {
   }
 
   return (
-    <View style={styles.root} testID={`screen-${screens.workout.number}`}>
+    <View ref={frame} style={styles.root} testID={`screen-${screens.workout.number}`}>
       <ScrollView
         ref={scroll}
+        // One tap on a button works while the keyboard is up; a tap beside it closes the keyboard (GYM-375).
+        keyboardShouldPersistTaps="handled"
         scrollEventThrottle={32}
         onScroll={(e) => measure({ scrollY: e.nativeEvent.contentOffset.y })}
         onLayout={(e) => measure({ view: e.nativeEvent.layout.height })}
-        contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (inProgress || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
+        contentContainerStyle={[styles.body, wide ? styles.bodyWide : styles.bodyPhone, (canFinish || canStart) && styles.bodyWithFinish, showLogBar && styles.bodyWithLogBar]}>
         <Animated.View
           ref={content}
           testID="workout-swipe"
           {...swipe.handlers}
+          {...tapAwayArea}
+          onTouchStart={onTouchStart}
+          // A swipe can start in the margin at either side of the page too (GYM-381).
+          hitSlop={wide ? spacing.xl : spacing.lg}
           style={[styles.stack, !wide && styles.stackPhone, { transform: [{ translateX: swipe.x }] }]}
           onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {strip}
@@ -521,11 +554,11 @@ export function WorkoutScreen() {
         </Animated.View>
       </ScrollView>
       {logBar}
-      {(inProgress || canStart) && !keyboardOpen ? (
+      {(canFinish || canStart) && !keyboardOpen ? (
         <View
           style={wide ? styles.finishSlotWide : [styles.finishSlot, showLogBar && styles.finishSlotAboveLogBar]}
           pointerEvents="box-none">
-          {inProgress ? (
+          {canFinish ? (
             <Button label="Finish workout" variant="white" testID="finish-workout" onPress={finish} style={styles.finishButton} />
           ) : (
             <Button

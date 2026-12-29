@@ -58,10 +58,15 @@ export function undoFinish(picked: string[], unfinishedId?: string): boolean {
  * then reads Saved. The name is the workout's own (GYM-344), else the list shows its muscle groups and date.
  */
 export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
-  const state = getStats();
-  if (state.savedAs[workout.key]) return;
+  if (getStats().savedAs[workout.key]) return;
+  const name = saveCopy(workout, units);
+  setStats({ savedAs: { ...getStats().savedAs, [workout.key]: name || workout.name } });
+}
+
+/** Puts a copy of a finished workout in Saved workouts, and gives back the name it was saved with ('' without one). */
+export function saveCopy(workout: StatsWorkout, units: 'lb' | 'kg'): string {
   // The box on the page after Finish names the workout itself (GYM-344), so its name is the one to save.
-  const name = workout.today ? workout.today.name.trim() : workout.name;
+  const name = workout.today ? workout.today.name.trim() : (workout.typedName ?? workout.name);
   addSaved({
     name,
     groups: workout.groups,
@@ -71,7 +76,7 @@ export function saveAsWorkout(workout: StatsWorkout, units: 'lb' | 'kg') {
       sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
     })),
   });
-  setStats({ savedAs: { ...state.savedAs, [workout.key]: name || workout.name } });
+  return name;
 }
 
 /**

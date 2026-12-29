@@ -28,7 +28,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = ['sync/domain-saved.test.ts', 'stats/adapter.test.ts', 'workout-settings/adapter.test.ts', 'workout/records-text.test.ts', 'workout/your-stats.test.ts', 'stats/bar-tone.test.ts', 'workout/stop.test.ts', 'workout/suggestion-limit.test.ts', 'workout/comment-threads.test.ts', 'workout/log-bar-rules.test.ts', 'workout/sheet-rules.test.ts', 'workout/suggested.test.ts', 'stats/finish.test.ts']
+TESTS = ['sync/domain-saved.test.ts', 'stats/adapter.test.ts', 'workout-settings/adapter.test.ts', 'workout/records-text.test.ts', 'workout/your-stats.test.ts', 'stats/bar-tone.test.ts', 'workout/stop.test.ts', 'workout/suggestion-limit.test.ts', 'workout/comment-threads.test.ts', 'workout/log-bar-rules.test.ts', 'workout/sheet-rules.test.ts', 'workout/suggested.test.ts', 'stats/finish.test.ts', 'stats/lines.test.ts']
 checks = 0
 fails = []
 

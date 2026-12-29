@@ -9,6 +9,7 @@ import { screens } from '@/shell/routes';
 import { setPicked } from '@/pick/picks';
 import { getSession, setSession, type Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, setsFor, type PlannedSet, type TodayWorkout } from '@/state/today-workout';
+import { lastFinished } from '@/workout/sets';
 import { finishWorkout } from '@/workout/store';
 
 import { lastTimeFor, resize, toStandard } from './numbers';
@@ -19,7 +20,8 @@ import { getView, setView } from './store';
  * from useTodayWorkout, so the React Compiler sees the record as an input and does not keep an old answer.
  */
 export function rowsFor(id: string, history: HistoryEntry[], workout: TodayWorkout = getTodayWorkout()): PlannedSet[] {
-  return setsFor(id, lastTimeFor(history, id, workout.units), workout);
+  // The workouts finished on this device first, set by set (GYM-376), the same as the Workout page.
+  return setsFor(id, lastFinished(workout.finished, id) ?? lastTimeFor(history, id, workout.units), workout);
 }
 
 function writeRows(id: string, rows: PlannedSet[]) {
@@ -87,13 +89,14 @@ export function startWorkout(picks: string[], history: HistoryEntry[]) {
 /**
  * Start workout while a workout is going, "Add to my workout" (Ryan, 2026-12-08): the picks on Your workout join
  * the running workout. Sets already checked stay checked, new exercises bring the sets shown on their cards,
- * and the start time and the open exercise do not change. Then the Workout screen opens.
+ * and the start time does not change. Then the Workout screen opens on the first of the `added` exercises, or where
+ * the workout was left when nothing was added (GYM-387).
  */
-export function addToWorkout(picks: string[], history: HistoryEntry[]) {
+export function addToWorkout(picks: string[], history: HistoryEntry[], added: string[]) {
   if (picks.length === 0) return;
   const sets: Record<string, PlannedSet[]> = { ...getTodayWorkout().sets };
   for (const id of picks) sets[id] = rowsFor(id, history);
-  setTodayWorkout({ sets });
+  setTodayWorkout(added.length > 0 ? { sets, currentExercise: added[0] } : { sets });
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });
   open(screens.workout.path);
@@ -131,10 +134,11 @@ export function startNewWorkout(session: Session) {
  */
 export function addGivenToWorkout(given: string[], groups: string[]) {
   const session = getSession();
-  const picks = [...session.pickedExercises, ...given.filter((id) => !session.pickedExercises.includes(id))];
+  const added = given.filter((id) => !session.pickedExercises.includes(id));
+  const picks = [...session.pickedExercises, ...added];
   setPicked(picks);
   setSession({ selectedGroups: [...session.selectedGroups, ...groups.filter((group) => !session.selectedGroups.includes(group))] });
-  addToWorkout(picks, session.history);
+  addToWorkout(picks, session.history, added);
 }
 
 /** The same question, "Start new" (GYM-327): the running workout is finished and saved whole, then the given one starts. */

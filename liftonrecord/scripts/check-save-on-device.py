@@ -29,6 +29,7 @@ import sys
 import tempfile
 
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -142,6 +143,7 @@ async def absent(pg, tid, root=''):
 
 
 async def tap(pg, tid, root=''):
+    if 'finish-workout' in tid: await to_last_exercise(pg)
     e = await el(pg, tid, root)
     if not e:
         return False

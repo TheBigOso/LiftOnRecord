@@ -26,7 +26,8 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Profile name plus #tag, 1 to 9999, unique together (GYM-66).
 
 ## Home
-- Order: week calendar (the last two days, and future days can be planned), muscle groups, today, favorites, recents (GYM-280).
+- Order: week calendar (future days can be planned), Build a workout, Stats, Yesterday and Today, Saved workouts, Recent workouts (GYM-328, GYM-340, GYM-345). No Favorites list, no muscle group picker (GYM-302) and the search box is hidden, not deleted (GYM-346).
+- A finished workout can be saved from its day on the calendar, not only right after Finish (GYM-395).
 - Nine muscle groups: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio, Stretching. Several can be picked at once; tapping one only selects it (GYM-86).
 - The app never plans which muscle groups a day is for: no push, pull or leg days (GYM-118). The tag reads "Your goal: muscle size" with Change (GYM-195).
 - Nothing picked: "Build today's workout" and no Start button. Tiles ticked but not added: Start asks first (GYM-119).
@@ -34,9 +35,14 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Picking exercises
 - Favorites come first everywhere. Today's picks have a thin orange border. The star never covers the name (GYM-131).
+- On Pick exercises, Muscle group is a list of checkboxes with today's muscles checked (GYM-347). Picking an exercise adds its muscle to the day (GYM-348).
+- The search box on Pick exercises is always in sight; tapping it also opens the filters, and a button at its end closes them (GYM-371). Unchecking a muscle takes it off the day, and with none picked every exercise is listed (GYM-372).
+- The button there says "Add exercise" (GYM-385). During a workout, unchecking what was just picked is the cancel and the button says "Back to workout" (GYM-386); adding opens the exercise just added (GYM-387).
+- Details on each exercise of the list (in place of "How to do it") opens the 3D model, how to do it, articles, videos and my stats over the list; closing returns to the same place (GYM-389).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
-- A saved workout replaces today's picks after asking (GYM-125), then opens Your workout (GYM-126).
+- On Home, a saved workout opens in place and shows its exercises and sets. Load workout goes to the Muscle group page with its groups on, then Next shows its exercises, already picked (GYM-362). It replaces today's picks after asking (GYM-125).
+- The first page of Pick exercises (Give me a workout, Saved workouts, Workout ideas, muscle groups) is hidden and flagged for removal, not deleted (GYM-362, `gymbro/src/pick/first-page-switch.ts`). The exercise list stays.
 - No Download for offline button (GYM-124). Equipment types and My gym are not approved (#910).
 
 ## Sets, reps and weight
@@ -44,14 +50,16 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Steps: 5 lb or 2.5 kg, and 1 rep. Limits: 9,999 lb, 4,500 kg, 999 reps, 10 standard sets (GYM-137, GYM-138).
 - One decimal digit can be typed; it is a hidden feature with no hint. Sets are whole or end in .5, and the last row is then a "half set" (GYM-138).
 - The standard starts at 4 sets of 10. Six styles: Straight sets, Pyramid 10-8-6-4-2, Reverse pyramid, 5x5, Drop sets, Supersets (GYM-180).
-- Last time's numbers are remembered per set, from checked-off sets only (GYM-89, GYM-257). Each set shows a suggested weight (GYM-282).
+- Last time's numbers are remembered per set, from checked-off sets only (GYM-89, GYM-257, GYM-376). With no last time, a set just done fills in the ones after it, 5 lb up with the same reps (GYM-392). Each set shows a suggested weight (GYM-282).
 - Set checks start unchecked; checking the first one starts the workout (GYM-88).
 
 ## Exercise page
 - Order: sets and reps, today's muscles, the 3D model, how to, why it works, your stats (GYM-283, GYM-351). Picked for today is hidden (GYM-357). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
-- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). The big Finish workout button is white and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
-- The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356).
+- Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). A short, quick or slightly slanted swipe counts (GYM-381). The big Finish workout button is white, shows on the last exercise only (GYM-374) and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
+- The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356). On the last exercise that button is Add workout (GYM-373).
+- Tapping a set opens it with the cursor in its weight and the keyboard up (GYM-378), Set done does the same for the next set (GYM-388), and tapping away closes it (GYM-377), so there is no Close set button (GYM-382). Add a set sits under the last set (GYM-383). The count of sets says "Number of sets" (GYM-384).
+- Tapping the 3D model plays it, unless that is switched off in Workout settings (GYM-379, GYM-380).
 - Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
 - Videos play inside the page (GYM-56).

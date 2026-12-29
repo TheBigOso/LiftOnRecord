@@ -10,15 +10,14 @@ import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
-import { openPickExercises } from '@/pick/enter';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
 /**
  * On Home the bar opens Pick exercises. On Pick exercises (`onPick`) it moves to the exercise step instead.
- * `canOpen` is asked before Pick exercises opens; false keeps the person where they are (the Muscle group page, GYM-308).
+ * With no muscle group picked, Next lists every exercise (GYM-372).
  */
-export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: () => boolean }) {
+export function NextBar({ onPick }: { onPick?: () => void }) {
   const session = useSession();
   const goTo = useGoTo();
   const asking = !onPick && session.resumeOrStopAsk && session.workoutInProgress;
@@ -29,12 +28,11 @@ export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: ()
       onPick();
       return;
     }
-    if (canOpen && !canOpen()) return;
     if (session.workoutInProgress) {
       setSession({ resumeOrStopAsk: true });
       return;
     }
-    openPickExercises(session.selectedGroups);
+    setSession({ pickStep: 'exercises' });
     goTo(screens.pickExercises.path);
   };
 
@@ -49,7 +47,11 @@ export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: ()
             <Text numberOfLines={1} style={type.label} testID="groups-list">
               {session.selectedGroups.join(', ')}
             </Text>
-          ) : null}
+          ) : (
+            <Text style={type.label} testID="groups-none">
+              Next shows every exercise
+            </Text>
+          )}
         </View>
         <Button
           label="Clear"
@@ -80,7 +82,7 @@ export function NextBar({ onPick, canOpen }: { onPick?: () => void; canOpen?: ()
             onPress={() => {
               // The checked sets are saved to Stats before the workout ends (GYM-92.2).
               stopWorkout(session);
-              openPickExercises(session.selectedGroups);
+              setSession({ pickStep: 'exercises' });
               goTo(screens.pickExercises.path);
             }}
           />
