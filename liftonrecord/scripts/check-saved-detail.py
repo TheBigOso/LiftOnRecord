@@ -48,6 +48,10 @@ async def tap(pg, scope, tid):
     if not await shown(pg, scope, tid): return False
     e = await el(pg, scope, tid)
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
+async def day(pg):
+    """Today's muscles, as Change beside the title says them to a screen reader (GYM-424)."""
+    e = pg.locator('[data-testid="change-muscles"]:visible').last
+    return (await e.get_attribute('aria-label')).split('Today: ')[1] if await e.count() else None
 async def text(pg, scope, tid):
     e = await el(pg, scope, tid)
     return (await e.inner_text()).strip() if e else None
@@ -162,9 +166,9 @@ async def checks_once(pg, size, first):
     ok(await on(pg, '/workout'), f'{size} Start did not open the Workout page: {await path(pg)}')
     ok(await shown(pg, '[data-testid="screen-5"]', 'workout-start'), f'{size} no Start workout on the loaded workout')
     await tap(pg, '', 'main-workout'); await on(pg, '/pick-exercises'); await tap(pg, S4, 'next-pick')
-    await shown(pg, S4, 'today-bar-line')
-    ok(await text(pg, S4, 'today-bar-line') == 'Back, Legs and Glutes', f'{size} Start groups {await text(pg, S4, "today-bar-line")}')
-    await tap(pg, S4, 'today-bar-back')
+    await shown(pg, '', 'change-muscles')
+    ok(await day(pg) == 'Back, Legs and Glutes', f'{size} Start groups {await day(pg)}')
+    await tap(pg, '', 'change-muscles')
     ok(f'Last done {today_text}' in (await text(pg, S4, 'saved-row-saved-back-legs') or ''), f'{size} last done not today {await text(pg, S4, "saved-row-saved-back-legs")}')
     # 10 missing and empty states
     await go(pg, '/saved-workout', '?id=not-a-workout')

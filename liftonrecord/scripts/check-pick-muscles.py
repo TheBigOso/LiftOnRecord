@@ -33,7 +33,9 @@ async def listed(pg):
         if await pg.locator(T('show-more')).count(): await tap(pg, 'show-more')
     return set(await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-4"] [data-testid^="ex-pick-"]')].map(e=>e.getAttribute('aria-label').split('. ').pop().split(',')[0])"""))
 def row(group): return f'{P}[data-testid^="ex-pick-"][aria-label*=". {group},"]'
-async def day(pg): return (await pg.inner_text(T('today-bar-line'))).strip()
+# Change, in the top bar, says today's muscles to a screen reader (GYM-424).
+CHANGE = '[data-testid="change-muscles"]'
+async def day(pg): return (await pg.get_attribute(CHANGE, 'aria-label')).split('Today: ')[1]
 
 async def one(pg, size):
     await pg.goto(BASE + '/pick-exercises?pickFirst=on&noAds=1&step=exercises&selected=Shoulders', wait_until='networkidle'); await pg.wait_for_timeout(500)
@@ -57,14 +59,14 @@ async def one(pg, size):
     chest = pg.locator(row('Chest')).first
     await chest.click(); await pg.wait_for_timeout(250)
     ok(await day(pg) == 'Shoulders and Chest', f'{size} picking a chest exercise left the day at {await day(pg)}')
-    await pg.evaluate("document.querySelector('[data-testid=\"screen-4\"] [data-testid=\"today-bar\"]').scrollIntoView()"); await shot(pg, 'muscles-picked', size)
+    await pg.evaluate("document.querySelector('[data-testid=\"screen-4\"] [data-testid=\"find-box\"]').scrollIntoView()"); await shot(pg, 'muscles-picked', size)
     await chest.click(); await pg.wait_for_timeout(250)
     ok(await day(pg) == 'Shoulders', f'{size} taking it off left the day at {await day(pg)}')
     await chest.click(); await pg.locator(row('Shoulders')).first.click(); await pg.wait_for_timeout(250)
     await tap(pg, 'clear-picks'); ok(await day(pg) == 'Shoulders', f'{size} Clear left the day at {await day(pg)}')
     # unchecking takes a muscle off the day, checking it again puts it back; a picked one stays (GYM-372)
     await tap(pg, 'filter-groups'); await tap(pg, 'filter-group-Shoulders')
-    ok(await day(pg) == 'No muscle groups picked yet' and await listed(pg) == {'Chest'}, f'{size} unchecking Shoulders: day {await day(pg)}')
+    ok(await day(pg) == 'none picked' and await listed(pg) == {'Chest'}, f'{size} unchecking Shoulders: day {await day(pg)}')
     await tap(pg, 'filter-group-Shoulders'); ok(await day(pg) == 'Shoulders', f'{size} checking it again: day {await day(pg)}')
     await pg.locator(row('Shoulders')).first.click(); await tap(pg, 'filter-group-Shoulders')
     ok(await day(pg) == 'Shoulders', f'{size} a muscle with a picked exercise left the day')
@@ -72,13 +74,13 @@ async def one(pg, size):
     # nothing checked is everything
     await tap(pg, 'filter-group-Shoulders'); await tap(pg, 'filter-group-Shoulders'); await tap(pg, 'filter-group-Chest')
     ok(await checked(pg) == [] and await pg.get_attribute(T('filter-group-all'), 'aria-checked') == 'true', f'{size} nothing checked does not check All muscle groups')
-    ok(await day(pg) == 'All muscle groups' and await listed(pg) >= set(SEVEN), f'{size} nothing checked: day {await day(pg)}, lists {await listed(pg)}')
+    ok(await day(pg) == 'none picked' and await listed(pg) >= set(SEVEN), f'{size} nothing checked: day {await day(pg)}, lists {await listed(pg)}')
     await shot(pg, 'muscles-none', size)
     await tap(pg, 'filter-group-Back'); await tap(pg, 'filter-group-all')
     ok(await checked(pg) == [] and await listed(pg) >= set(SEVEN), f'{size} All muscle groups does not uncheck the rest')
     # with no muscle from the start, a pick names the day and the list stays whole
     await pg.goto(BASE + '/pick-exercises?noAds=1&step=exercises', wait_until='networkidle'); await pg.wait_for_timeout(500)
-    ok(await day(pg) == 'All muscle groups', f'{size} no muscle picked: day {await day(pg)}')
+    ok(await day(pg) == 'none picked', f'{size} no muscle picked: day {await day(pg)}')
     await shot(pg, 'muscles-everything', size)
     await pg.locator(row('Chest')).first.click(); await pg.wait_for_timeout(250)
     ok(await day(pg) == 'Chest' and await listed(pg) >= set(SEVEN), f'{size} a pick from everything: day {await day(pg)}')
@@ -95,7 +97,7 @@ async def one(pg, size):
     await tap(pg, 'filter-groups'); ok(await checked(pg) == ['Chest', 'Shoulders'], f'{size} Chest was not checked by the pick: {await checked(pg)}')
     await tap(pg, 'filter-groups'); await pg.locator(row('Shoulders')).first.click()
     # the Muscle groups step has both chosen
-    await tap(pg, 'today-bar-change')
+    await pg.click(CHANGE); await pg.wait_for_timeout(250)
     ok(await pg.get_attribute(T('group-Chest'), 'aria-checked') == 'true' or await pg.get_attribute(T('group-Chest'), 'aria-pressed') == 'true', f'{size} Chest is not chosen on Muscle groups')
     await tap(pg, 'next-pick')
     # recorded under both

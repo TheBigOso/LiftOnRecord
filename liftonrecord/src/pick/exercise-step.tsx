@@ -5,23 +5,17 @@
  * the rest after them. Every exercise has its picture (GYM-446), with the state of its download on it (GYM-435).
  */
 
-import { Image } from 'expo-image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { DayRow } from '@/components/day-row';
-import { Icon, Star } from '@/components/icon';
-import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { useDownload } from '@/exercises/model-source';
-import { usePictureState } from '@/exercises/stills';
 import { topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { dayAfterChecks, joinGroups, muscleGroups } from '@/home/groups';
-import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
-import { open, useGoBack } from '@/shell/navigate';
+import { dayAfterChecks, muscleGroups } from '@/home/groups';
+import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -31,11 +25,12 @@ import { GroupFilter } from '@/search-all/group-filter';
 
 import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
+import { ExerciseRow, ExerciseTile } from './exercise-row';
 import { FindBox } from './find-box';
-import { pickFirstPage } from './first-page-switch';
 import { keyboardStays } from './keyboard-away';
-import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
-import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
+import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
+import { listSizeFor, tileLines } from './list-size';
+import { clearPicks, picksToAdd } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
@@ -55,81 +50,6 @@ const listedGroups = muscleGroups;
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
-
-function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
-  const session = useSession();
-  // Picking puts the keyboard away, so the rest of the results can be seen and scrolled (GYM-428).
-  const toggle = () => {
-    Keyboard.dismiss();
-    togglePick(session.pickedExercises, exercise.id);
-  };
-  const picture = usePictureState(exercise.id);
-  const { state, percent } = useDownload(exercise.id);
-  const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : '';
-  return (
-    <View style={[styles.row, picked && styles.rowPicked]} testID={`ex-row-${exercise.id}`}>
-      <Pressable
-        accessibilityRole="checkbox"
-        accessibilityLabel={`${exercise.name}. ${exercise.group}, ${equipmentNames[exercise.equipment]}`}
-        accessibilityState={{ checked: picked }}
-        aria-checked={picked}
-        testID={`ex-pick-${exercise.id}`}
-        onPress={toggle}
-        // react-native-web presses on Enter already; Space needs to be handled here.
-        {...({
-          onKeyDown: (event: { key: string; preventDefault: () => void }) => {
-            if (event.key === ' ') {
-              event.preventDefault();
-              toggle();
-            }
-          },
-        } as object)}
-        style={({ pressed }) => [styles.main, pressed && styles.pressed]}>
-        <View aria-hidden style={styles.picture} testID={`ex-picture-${exercise.id}`}>
-          {picture ? <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} /> : null}
-          {picture === null ? <Text style={[type.small, styles.noPicture]}>Icon</Text> : null}
-          {status ? (
-            <Text numberOfLines={1} style={styles.status} testID={`ex-status-${exercise.id}`}>
-              {status}
-            </Text>
-          ) : null}
-        </View>
-        <View style={styles.words}>
-          {picked ? (
-            <View style={styles.band}>
-              <Text style={styles.bandText}>Picked for today</Text>
-            </View>
-          ) : null}
-          <Text numberOfLines={2} style={styles.name}>
-            {exercise.name}
-          </Text>
-          <Text numberOfLines={1} style={type.small}>
-            {exercise.group} · {equipmentNames[exercise.equipment]}
-          </Text>
-        </View>
-      </Pressable>
-      <View style={styles.side}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={starred ? `Remove ${exercise.name} from favorites` : `Add ${exercise.name} to favorites`}
-          testID={`ex-star-${exercise.id}`}
-          onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, exercise.id) })}
-          style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-          <Star on={starred} size={22} />
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Details of ${exercise.name}`}
-          testID={`ex-details-${exercise.id}`}
-          onPress={() => onDetails(exercise)}
-          style={({ pressed }) => [styles.how, pressed && styles.pressed]}>
-          <Icon name="expand" size={18} color={colors.accent} />
-          <Text style={styles.howText}>Details</Text>
-        </Pressable>
-      </View>
-    </View>
-  );
-}
 
 /** Picked only and Starred only: on is orange. */
 function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; testID: string; onPress: () => void }) {
@@ -151,7 +71,6 @@ function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; 
 
 export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: string) => void }) {
   const session = useSession();
-  const goBack = useGoBack();
   // The muscle groups checked in the filter (GYM-347). Until the person changes them (null) they follow today's.
   // None checked means every exercise (GYM-372), which is also how the step starts with no muscle group picked.
   const [ownChecks, setOwnChecks] = useState<string[] | null>(() => (session.selectedGroups.length === 0 ? [] : null));
@@ -173,7 +92,11 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
     setDetails(exercise);
   }, []);
   const closeDetails = useCallback(() => setDetails(null), []);
-  const phone = useScreenSize() === 'phone';
+  const screen = useScreenSize();
+  const phone = screen === 'phone';
+  // How big the exercises are: Workout settings (GYM-448).
+  const listSize = listSizeFor(session.exerciseListSize);
+  const across = phone ? 2 : screen === 'tablet' ? 4 : 5;
   const listable = session.selectedGroups;
   const checked = ownChecks ?? (finding ? [] : listable);
   const everything = ownChecks ? ownChecks.length === 0 : finding;
@@ -192,7 +115,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       }
     }
     if (finding) list = list.filter(matcher(find));
-    if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
+    if (equipment !== 'all') list = list.filter((exercise) => exercise.uses.includes(Number(equipment)));
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
       // The top 250 first, most common first (the sort keeps the A to Z order of the rest), then starred ones above all.
@@ -213,7 +136,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   const equipmentOptions = [
     { key: 'all', label: 'All equipment' },
-    ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
+    ...equipmentFilters.map((name) => ({ key: String(equipmentNames.indexOf(name)), label: name })),
   ];
   const reset = (change: () => void) => {
     change();
@@ -230,15 +153,6 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   return (
     <View style={styles.step} testID="pick-exercises-step">
-      {/* One row (Ryan, 2026-12-22, GYM-341): today's muscles, Change, and the way back to the muscles. */}
-      {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
-      <DayRow
-        testID="today-bar"
-        line={joinGroups(session.selectedGroups) || (everything ? 'All muscle groups' : '')}
-        onChange={() => (pickFirstPage() ? setSession({ pickStep: 'groups' }) : goBack(screens.muscleGroup.path))}
-        onBack={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
-      />
-
       {/* The filters start closed, so starred exercises are near the top. Closing them keeps what is set. */}
       <View {...keyboardStays}>
         <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
@@ -287,15 +201,32 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
         )
       ) : (
         <View style={styles.list} testID="exercise-list">
-          {filtered.slice(0, shown).map((exercise) => (
-            <Row
-              key={exercise.id}
-              exercise={exercise}
-              picked={session.pickedExercises.includes(exercise.id)}
-              starred={session.starredExercises.includes(exercise.id)}
-              onDetails={openDetails}
-            />
-          ))}
+          {listSize === 'tiles'
+            ? tileLines(filtered.slice(0, shown), across).map((line) => (
+                <View key={line[0].id} style={styles.tiles}>
+                  {line.map((exercise) => (
+                    <ExerciseTile
+                      key={exercise.id}
+                      exercise={exercise}
+                      picked={session.pickedExercises.includes(exercise.id)}
+                      starred={session.starredExercises.includes(exercise.id)}
+                      onDetails={openDetails}
+                    />
+                  ))}
+                  {/* Keeps the tiles of a line that is not full as wide as the others. */}
+                  {line.length < across ? <View style={{ flex: across - line.length, marginLeft: spacing.sm * (across - line.length - 1) }} /> : null}
+                </View>
+              ))
+            : filtered.slice(0, shown).map((exercise) => (
+                <ExerciseRow
+                  key={exercise.id}
+                  size={listSize}
+                  exercise={exercise}
+                  picked={session.pickedExercises.includes(exercise.id)}
+                  starred={session.starredExercises.includes(exercise.id)}
+                  onDetails={openDetails}
+                />
+              ))}
           {filtered.length > shown ? (
             <Button
               label={`Show more (${filtered.length - shown} left)`}
@@ -404,29 +335,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },
   list: { gap: spacing.sm },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    overflow: 'hidden',
-  },
-  rowPicked: { borderColor: colors.accent, borderWidth: 2 },
-  main: { flex: 1, minWidth: 0, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingRight: spacing.md, paddingLeft: spacing.sm },
-  picture: { width: 64, height: 64, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
-  noPicture: { textAlign: 'center', lineHeight: 64 },
-  status: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 1, textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.text, backgroundColor: 'rgba(10, 10, 10, 0.75)' },
-  pictureImage: { width: '100%', height: '100%' },
-  words: { flex: 1, minWidth: 0, gap: 2 },
-  band: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },
-  bandText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },
-  name: { fontFamily: fonts.bodySemiBold, fontSize: 16, color: colors.text },
-  side: { alignItems: 'center', justifyContent: 'center', paddingRight: spacing.xs },
-  star: { width: touchTarget + 4, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  how: { flexDirection: 'row', gap: spacing.xs, minHeight: touchTarget, minWidth: touchTarget + 4, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xs },
-  howText: { fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.accent, textAlign: 'center' },
+  tiles: { flexDirection: 'row', gap: spacing.sm },
   pressed: { opacity: 0.7 },
   bar: {
     gap: spacing.sm,

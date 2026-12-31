@@ -733,3 +733,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-30 (chat, trying Pixel build 1.5)
 - About Save for offline on the Workout page: "I think this should be a button that has a down arrow. And not its own section. Since this has been downloaded the button should be gray". (GYM-434)
+
+## 2026-12-30 (voice, exercise list sizes)
+- A setting for the exercise bars: "a thin bar where there's no tiles", "a small bar, which it's currently at", medium and large with larger pictures, and "a tile version, where it's just tiles", "with the name on the tile". "When I favorite something, that the favorite shows up first." It sits in Workout settings and starts on Small: our reading. (GYM-448)

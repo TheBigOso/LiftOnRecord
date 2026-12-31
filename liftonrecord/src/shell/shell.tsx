@@ -27,9 +27,11 @@ import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
 import { keyboardAway } from '@/pick/keyboard-away';
 import { SaveWarning } from '@/save/save-warning';
 import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
+import { stepShown } from '@/pick/step-shown';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
 
+import { ChangeMuscles } from './change-muscles';
 import { useFrameCovered } from './frame-cover';
 import { KeyboardRoom } from './keyboard-room';
 import { MenuOverlay } from './menu-overlay';
@@ -247,6 +249,8 @@ function TopBar({ screen, size, covered }: FrameProps) {
   const titleBelow = size === 'phone' && back !== undefined && screen?.path === screens.workout.path;
   // Pick exercises has its search box on the page, so this bar is outside it; on a wide first step the box is in here (GYM-433).
   const closesKeyboard = screen?.path === screens.pickExercises.path && (size === 'phone' || pickStep !== 'groups');
+  // The exercise list of Pick exercises has Change right after its title (GYM-424).
+  const changeBeside = screen?.path === screens.pickExercises.path && stepShown(pickStep) === 'exercises';
   return (
     <Coverable covered={covered} style={styles.topBarLayer}>
       <View
@@ -271,10 +275,16 @@ function TopBar({ screen, size, covered }: FrameProps) {
           <Text
             accessibilityRole="header"
             numberOfLines={2}
-            style={[styles.title, size === 'phone' && back && styles.titleBesideBack]}>
+            style={[styles.title, size === 'phone' && (back || changeBeside) && styles.titleBesideBack, changeBeside && styles.titleBesideChange]}>
             {screen?.name ?? 'Lift On Record'}
           </Text>
         )}
+        {changeBeside ? (
+          <>
+            <ChangeMuscles />
+            <View style={styles.titleGap} />
+          </>
+        ) : null}
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {/* The exercise step of Pick exercises has its own search box above Search all exercises (GYM-329), so one is enough. */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && !(screen.number === screens.pickExercises.number && pickStep !== 'groups') && <SearchBox floating />}
@@ -380,6 +390,7 @@ const styles = StyleSheet.create({
   title: { ...type.title, flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0 },
   // On a phone the title shares the bar with the back button, so it is smaller and may wrap.
   titleBesideBack: { fontSize: 18, lineHeight: 21 },
+  titleBesideChange: { flexGrow: 0 },
   titleGap: { flex: 1 },
   titleBelow: { ...type.title, fontSize: 18, lineHeight: 21, paddingHorizontal: spacing.lg },
   backChipAction: { maxWidth: 220, flexShrink: 1, backgroundColor: colors.accent },

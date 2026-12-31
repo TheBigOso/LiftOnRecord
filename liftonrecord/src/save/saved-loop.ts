@@ -105,6 +105,7 @@ function snapshotNow(): SavedLoop {
       starredExercises: session.starredExercises,
       starredGroups: session.starredGroups,
       tapToPlay: session.tapToPlay,
+      exerciseListSize: session.exerciseListSize,
     },
     saved: { saved: saved.saved, removed: saved.removed, lastDone: saved.lastDone },
     weighIns: getProfile().weighIns,

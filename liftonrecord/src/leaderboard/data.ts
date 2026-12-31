@@ -175,7 +175,7 @@ export function liftsFor(lifter: Lifter, exerciseId: string): Lift[] {
   const random = seeded(hash(key));
   const exercise: Exercise | undefined = exerciseById(exerciseId);
   const bodyweightOnly = exercise?.equipment === 4;
-  const share = loadShare[exerciseId] ?? equipmentShare[exercise?.equipment ?? 5];
+  const share = loadShare[exerciseId] ?? equipmentShare[Math.min(exercise?.equipment ?? 5, 5)];
   const lifts: Lift[] = [];
   // About one lifter in five never does a given exercise. The signed in person does them all.
   if (lifter.id === 'me' || random() > 0.2) {

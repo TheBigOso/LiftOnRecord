@@ -42,6 +42,8 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   starredGroups?: string[];
   /** Tapping the 3D model plays it (GYM-380). Not in a copy written before then. */
   tapToPlay?: boolean;
+  /** How big the exercise list is (GYM-448). Not in a copy written before then. */
+  exerciseListSize?: Session['exerciseListSize'];
 };
 
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */

@@ -84,7 +84,7 @@ async def one(pg, size):
     got = await picks(pg)
     ok(got['rows'][:4] == PUSH and sorted(got['on']) == sorted(PUSH), f'{size} the exercise list starts {got}')
     # Muscles goes back to the Muscle group page. One off, one on: the saved exercises stay.
-    await tap(pg, 'today-bar-back')
+    await tap(pg, 'change-muscles')
     ok(path(pg) == '/muscle-group', f'{size} Muscles went to {path(pg)}')
     await tap(pg, 'group-Arms'); await tap(pg, 'group-Back'); await tap(pg, 'next-pick')
     got = await picks(pg)
@@ -133,7 +133,7 @@ async def one(pg, size):
             ok(0 <= top < SIZES[size][1] - 60, f'{size} the Menu line does not scroll to Saved workouts: {top}')
     await go(pg, '/pick-exercises?noAds=1')
     ok(await count(pg, 'start-workout-flow') == 0 and await count(pg, 'pick-exercises-step') == 1, f'{size} the address still shows the first page')
-    await tap(pg, 'today-bar-change'); ok(path(pg) == '/muscle-group', f'{size} Change went to {path(pg)}')
+    await tap(pg, 'change-muscles'); ok(path(pg) == '/muscle-group', f'{size} Change went to {path(pg)}')
     await go(pg, '/pick-exercises?noAds=1&pickFirst=on')
     ok(await count(pg, 'start-workout-flow') == 1 and await count(pg, 'saved-workouts') == 1, f'{size} ?pickFirst=on does not show the hidden page')
 

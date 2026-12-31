@@ -36,6 +36,10 @@ async def click(pg, tid):
             await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
     return False
 
+async def day(pg):
+    """Today's muscles, as Change beside the title says them to a screen reader (GYM-424)."""
+    e = pg.locator('[data-testid="change-muscles"]:visible').last
+    return (await e.get_attribute('aria-label')).split('Today: ')[1] if await e.count() else None
 async def text(pg, tid):
     for e in reversed(await pg.query_selector_all(f'[data-testid="{tid}"]')):
         if await e.is_visible(): return (await e.inner_text()).strip()
@@ -97,8 +101,8 @@ async def run(size, reps):
             # 2 Next with nothing picked shows every exercise (GYM-372)
             ok(await text(pg, 'groups-none') == 'Next shows every exercise', f'{size} no word on what Next does with none')
             await click(pg, 'next-pick')
-            ok(await selected(pg, 'exercises') == 'true' and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await text(pg,"today-bar-line")!r}')
-            await click(pg, 'today-bar-back')
+            ok(await selected(pg, 'exercises') == 'true' and await day(pg) == 'none picked', f'{size} Next with none: {await day(pg)!r}')
+            await click(pg, 'change-muscles')
             # 3 select, star, clear
             await click(pg, 'group-Legs'); await click(pg, 'group-Core')
             ok(await checked(pg, 'Legs') == 'true' and await checked(pg, 'Core') == 'true', f'{size} select')
@@ -115,12 +119,12 @@ async def run(size, reps):
             ok(await shown(pg, 'pick-exercises-step') and await selected(pg, 'exercises') == 'true', f'{size} Next did not open the exercise step')
             ok('Chest' in (await text(pg, 'pick-exercises-step') or '') and 'Back' in (await text(pg, 'pick-exercises-step') or ''), f'{size} step does not name groups')
             ok(not await pg.query_selector('[data-testid="screen-4"] [data-testid="next-pick"]'), f'{size} group bar still on exercise step')
-            await click(pg, 'today-bar-back')
+            await click(pg, 'change-muscles')
             ok(await selected(pg, 'groups') == 'true' and await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} Back to Muscle groups lost groups')
             # 5 Next and Back move freely
             await click(pg, 'next-pick')
             ok(await shown(pg, 'pick-exercises-step'), f'{size} back to exercises')
-            await click(pg, 'today-bar-back')
+            await click(pg, 'change-muscles')
             ok(await checked(pg, 'Chest') == 'true', f'{size} selection lost after steps')
             # 6 the stand-in buttons still open the sheet and the workout screen
             await click(pg, 'next-pick'); await click(pg, 'filters-toggle'); await click(pg, 'search-all')
@@ -140,11 +144,11 @@ async def run(size, reps):
             # went with the picker in GYM-302). Search and Add exercises still open the exercise step.
             await go(pg, '/muscle-group')
             await click(pg, 'next-pick')
-            ok(await on(pg, '/pick-exercises') and await shown(pg, 'today-bar-line') and await text(pg, 'today-bar-line') == 'All muscle groups', f'{size} Next with none: {await path(pg)} {await text(pg, "today-bar-line")!r}')
+            ok(await on(pg, '/pick-exercises') and await day(pg) == 'none picked', f'{size} Next with none: {await path(pg)} {await day(pg)!r}')
             await go(pg, '/pick-exercises', '?selected=Chest')
             await pg.fill('[data-testid="screen-4"] [data-testid="home-search"], [data-testid="top-bar"] [data-testid="home-search"]', 'back'); await click(pg, 'result-group-Back')
             ok(await on(pg, '/pick-exercises') and await selected(pg, 'exercises') == 'true', f'{size} group result did not open the exercise step')
-            await click(pg, 'today-bar-back')
+            await click(pg, 'change-muscles')
             ok(await checked(pg, 'Chest') == 'true' and await checked(pg, 'Back') == 'true', f'{size} group result replaced groups')
             # GYM-302 took Home's Today card down to the Resume card, and the "add exercises to the workout you
             # are doing" question (ask-add-exercises) went with it. Its code is still in src/home/today-card.tsx
@@ -180,7 +184,7 @@ async def run(size, reps):
             except Exception: pass
             ok(await shown(pg, 'exercise-bar') and not await shown(pg, 'pick-workout-step', 300), f'{size} Lets go worked with nothing picked')
             ok(all(('Chest' in x['label'] or 'Back' in x['label']) for x in r), f'{size} rows outside the groups')
-            ok(await inner(pg, 'today-bar-line') == 'Chest and Back', f'{size} today bar {await inner(pg,"today-bar-line")!r}')
+            ok(await day(pg) == 'Chest and Back', f'{size} today bar {await day(pg)!r}')
             # pick, unpick
             first = r[0]['id']
             await tap(pg, f'ex-pick-{first}')
@@ -242,7 +246,7 @@ async def run(size, reps):
             await pg.go_back(); await on(pg, '/pick-exercises'); await shown(pg, 'exercise-bar')
             ok(await inner(pg, 'picked-count') == '3 exercises picked', f'{size} picks lost going to the Workout page and back')
             await tap(pg, 'clear-picks')
-            ok(await inner(pg, 'picked-count') == '0 exercises picked' and await inner(pg, 'today-bar-line') == 'Chest and Back', f'{size} Clear picks')
+            ok(await inner(pg, 'picked-count') == '0 exercises picked' and await day(pg) == 'Chest and Back', f'{size} Clear picks')
             # show more
             await go(pg, '/pick-exercises', '?selected=Legs&step=exercises&noAds=1')
             n1 = len(await rows(pg)); await tap(pg, 'show-more'); n2 = len(await rows(pg))
