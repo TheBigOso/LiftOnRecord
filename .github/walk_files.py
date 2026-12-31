@@ -101,7 +101,7 @@ for kind, ending in (('json', 'json'), ('xml', 'xml'), ('excel', 'xlsx')):
     shot('exported-' + kind)
     new = sorted(set(files()) - before)
     need(len(new) == 1 and re.fullmatch(r'[\w-]+_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d\.' + ending, new[0]), f'{kind}: one new file with the right name: {new}')
-    need(any('Saved in Documents' in t and new[0] in t for t in texts() if t), f'{kind}: the app says where it went')
+    need(any(re.search('Saved in (primary:)?Documents', t) and new[0] in t for t in texts() if t), f'{kind}: the app says where it went')
     adb('pull', '/sdcard/Documents/' + new[0], 'proof/' + new[0], check=True)
     out[kind] = new[0]
     panel('export-close', must=False, scrolls=2)
