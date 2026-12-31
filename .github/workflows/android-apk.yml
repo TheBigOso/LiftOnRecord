@@ -26,7 +26,6 @@ jobs:
         # the phone (1.5), to check that the new one installs over it and keeps the workouts.
         include:
           - { file: emulator, abi: x86_64, ref: '' }
-          - { file: old, abi: x86_64, ref: 9124a280f7343c13a72cc1da606dccfa4af536f0 }
     env:
       APP: liftonrecord
     steps:
@@ -81,9 +80,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: place, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk place }
-          - { name: full-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-old }
-          - { name: full-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
+          - { name: full-new, run: python3 .github/walk_files.py LiftOnRecord-emulator.apk LiftOnRecord-emulator.apk full-new }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

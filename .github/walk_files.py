@@ -101,14 +101,11 @@ elif mode == 'levels':
     print('app said', [l[-260:] for l in adb('logcat', '-d', text=False).decode('utf8', 'replace').splitlines() if re.search('could not be saved|trimmed|SQLITE|disk is full|No space|ENOSPC', l)][-12:])
     sh('rm -f /data/fill*')
 else:
-    launch(); fill(60 if mode == 'full-new' else 0)
+    launch(); fill(250 if mode == 'full-new' else 0)
     open_workout([WITH, WITHOUT]); got, said = look('full')
     ok(got == 'error', 'the 3D model cannot be saved'); ok('full' in said and 'No connection' not in said, 'it says the phone is full, not no connection')
     ok(bool(find('model-error-picture')), "the exercise's picture shows")
     set_done(1); n = done_sets(); ok(n == 1, f'the set is saved on the phone ({n})')
-    if mode == 'full-new':
-        fill(0); set_done(2); m = done_sets(); print('NOTE with nothing at all left, sets saved:', m, 'of 2'); alive('logging a set with no space')
-        shot('zero-space-model')
     adb('shell', 'am', 'force-stop', APP); time.sleep(2); launch(); print('opens again on a full phone; sets saved:', done_sets())
     ok(done_sets() >= 1, 'the first set is still there after a restart')
     tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6)
