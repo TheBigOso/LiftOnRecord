@@ -31,6 +31,7 @@ import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
 import { pickFirstPage } from './first-page-switch';
+import { keyboardStays } from './keyboard-away';
 import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
@@ -231,7 +232,9 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       />
 
       {/* The filters start closed, so starred exercises are near the top. Closing them keeps what is set. */}
-      <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
+      <View {...keyboardStays}>
+        <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
+      </View>
       {filtersOpen ? (
         <View style={styles.step} testID="filters-area">
           <View style={styles.filters}>

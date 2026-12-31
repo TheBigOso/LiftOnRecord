@@ -24,6 +24,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
+import { keyboardAway } from '@/pick/keyboard-away';
 import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
@@ -242,10 +243,13 @@ function TopBar({ screen, size, covered }: FrameProps) {
   const pathname = usePathname();
   // On a phone the Workout page's name sits under the row: beside the back button it looked like a button (GYM-350).
   const titleBelow = size === 'phone' && back !== undefined && screen?.path === screens.workout.path;
+  // Pick exercises has its search box on the page, so this bar is outside it; on a wide first step the box is in here (GYM-433).
+  const closesKeyboard = screen?.path === screens.pickExercises.path && (size === 'phone' || pickStep !== 'groups');
   return (
     <Coverable covered={covered} style={styles.topBarLayer}>
       <View
         testID="top-bar"
+        {...(closesKeyboard ? keyboardAway : {})}
         style={[styles.topBar, { paddingTop: size === 'phone' ? insets.top : spacing.sm }]}>
         {size === 'phone' && <MenuButton />}
         {back && (

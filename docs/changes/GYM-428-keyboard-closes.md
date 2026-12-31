@@ -23,3 +23,27 @@ Not done yet.
 
 ## Not done / follow-ups
 - A real Android phone with its keyboard, tablet and desktop, the full 10 runs, screenshots, and the separate validation.
+
+---
+
+# GYM-433: Tapping outside the search box closes the keyboard
+
+**Ticket:** GYM-433 (issue #1183), same branch
+
+## What changed
+On Pick exercises, a tap anywhere outside the search box closes the keyboard: the page, a filter, a star, the list, the title bar. The button under the finger still works on that tap, and the typed word and results stay. Tapping the search box or its Clear keeps the keyboard. This replaces "The star leaves the keyboard open" above.
+
+## Why
+Ryan, 2026-12-30 (chat): "When I click outside the keyboard or on an excerise after looking it up it should minimize the keyboard".
+
+## How it was tested
+- `scripts/check-find-box.py`, phone size, one run: 37 checks pass. The build with only GYM-428 fails the five new "tap outside" checks.
+- `check-pick.py` (90), `check-exercise-details.py` (25) and `check-pick-muscles.py` (28) pass at phone size, one run each. Type check and lint pass.
+- `check-pick-top.py` stops waiting for a Finish button on the Workout page; the build without either change stops at the same place.
+
+## Files touched
+- `liftonrecord/src/pick/keyboard-away.ts` (new), `pick-screen.tsx`, `exercise-step.tsx`, `liftonrecord/src/shell/shell.tsx`
+- `liftonrecord/scripts/check-find-box.py`: checks it
+
+## Not done / follow-ups
+- The same list as GYM-428 above.
