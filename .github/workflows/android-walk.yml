@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: retry-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk retry-old }
-          - { mode: retry-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk retry-new }
+          - { mode: again-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk again-old }
+          - { mode: again-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk again-new }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }

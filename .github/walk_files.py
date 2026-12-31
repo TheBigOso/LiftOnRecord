@@ -64,7 +64,7 @@ def fill(leave):
 
 adb('root'); time.sleep(5); adb('wait-for-device')
 print('root:', sh('id')[:30], '| screen read:', len(nodes()))
-adb('install', NEW if mode in ('full-new', 'levels', 'retry-new', 'warn') else OLD, check=True)
+adb('install', NEW if mode in ('full-new', 'levels', 'retry-new', 'warn', 'again-new') else OLD, check=True)
 adb('logcat', '-b', 'all', '-c'); sh('settings put global hide_error_dialogs 1'); time.sleep(20)
 print('installed', version(), '| backup allowed:', 'ALLOW_BACKUP' in adb('shell', 'dumpsys', 'package', APP))
 
@@ -100,6 +100,14 @@ elif mode == 'warn':
     sh('rm -f /data/fill*'); time.sleep(10); print('room again, warning:', repr(warned()))
     adb('shell', 'am', 'force-stop', APP); time.sleep(3); launch(); ok(done_sets() == 2 and not warned(), 'after a restart with room both sets are there, no warning')
     tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6); shot('after-restart-model'); ok(any('2 of 4 sets done' in t for t in texts()), 'the workout page shows both')
+elif mode.startswith('again'):
+    # The case that closed the app once: Try again after the app was closed and opened with a workout going. Four times over.
+    for i, name in enumerate([WITH, WITHOUT, WITH, WITH]):
+        sh(f'pm clear {APP}'); net(True); launch(); net(False); open_workout([name, WITHOUT if name == WITH else WITH]); look(f'first-{i}'); set_done(1)
+        adb('shell', 'am', 'force-stop', APP); time.sleep(2); launch(); tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6)
+        ok(look(f'again-{i}')[0] == 'error', f'{i} {name}: an error after opening again'); net(True); tap('model-retry', scrolls=3, wait=1)
+        for _ in range(5): time.sleep(3); alive(f'Try again {i} {name}')
+        ok(look(f'after-{i}')[0] == 'plays', f'{i} {name}: Try again works after opening again')
 elif mode.startswith('retry'):
     # Try again after a failed download, once the connection is back, on several exercises.
     names = [WITH, WITHOUT, 'one-arm-dumbbell-row', 'double-under-jump-rope']
