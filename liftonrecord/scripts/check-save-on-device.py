@@ -33,7 +33,7 @@ from last_exercise import to_last_exercise
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = [os.path.join('save', 'saved-shape.test.ts')]
+TESTS = [os.path.join('save', name) for name in ('saved-shape.test.ts', 'saver.test.ts')]
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8341')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}

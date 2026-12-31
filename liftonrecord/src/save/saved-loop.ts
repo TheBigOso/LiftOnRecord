@@ -33,6 +33,7 @@ import type { LocalStore } from '@/sync/types';
 
 import { saveOnDeviceOn } from './save-on-device';
 import { packLoop, sessionAtStart, trimLoop, unpackLoop, weighInsAtStart, workoutAtStart, type SavedLoop } from './saved-shape';
+import { createSaver, type SaveStatus } from './saver';
 
 /** The one key the copy is kept under, inside this module's own area. */
 const KEY = 'loop';
@@ -47,13 +48,31 @@ let store: LocalStore | null = null;
 let ready = false;
 let started = false;
 let timer: ReturnType<typeof setTimeout> | null = null;
-let writing: Promise<void> | null = null;
-let lastWritten = '';
+let status: SaveStatus = 'ok';
+const statusListeners = new Set<() => void>();
 const readyListeners = new Set<() => void>();
 
 function tellReady() {
   ready = true;
   readyListeners.forEach((listener) => listener());
+}
+
+function setStatus(next: SaveStatus) {
+  if (next === status) return;
+  status = next;
+  statusListeners.forEach((listener) => listener());
+}
+
+/** Whether what is on the screen is also saved on the device (GYM-459), for save-warning.tsx. */
+export function useSaveStatus(): SaveStatus {
+  return useSyncExternalStore(
+    (listener) => {
+      statusListeners.add(listener);
+      return () => statusListeners.delete(listener);
+    },
+    () => status,
+    () => 'ok'
+  );
 }
 
 /** What the stores hold now, as the copy to write. */
@@ -92,27 +111,20 @@ function snapshotNow(): SavedLoop {
   });
 }
 
-/** Writes the copy now. A write that will not fit is tried once more with only the newest finished workouts. */
-async function write(): Promise<void> {
-  if (!store) return;
-  const loop = snapshotNow();
-  const text = JSON.stringify(loop);
-  // savedAt changes on every call, so compare everything but it: an unchanged loop is not written again.
-  const same = JSON.stringify({ ...loop, savedAt: 0 });
-  if (same === lastWritten) return;
-  try {
-    await store.setMeta(KEY, text);
-    lastWritten = same;
-  } catch (error) {
-    // Almost always the browser's storage limit. Keep the newest workouts rather than lose the one just finished.
-    try {
-      await store.setMeta(KEY, JSON.stringify(trimLoop(loop, keepWhenFull)));
-      console.warn('The workout history saved on this device was trimmed to the newest ' + keepWhenFull + ' workouts: the device would not hold all of it.', error);
-    } catch (second) {
-      console.warn('The loop could not be saved on this device.', second);
-    }
-  }
-}
+/** savedAt changes on every call, so compare everything but it: an unchanged loop is not written again. */
+const sameness = (loop: SavedLoop) => JSON.stringify({ ...loop, savedAt: 0 });
+
+const saver = createSaver({
+  put: (text) => (store ? store.setMeta(KEY, text) : Promise.resolve()),
+  copy: () => {
+    const loop = snapshotNow();
+    return { text: JSON.stringify(loop), same: sameness(loop) };
+  },
+  // The browser's storage limit: keep the newest workouts rather than lose the one just finished. A phone that is full can
+  // get room again, so there nothing is dropped (GYM-459).
+  shorter: Platform.OS === 'web' ? () => JSON.stringify(trimLoop(snapshotNow(), keepWhenFull)) : undefined,
+  onStatus: setStatus,
+});
 
 /** Writes after the changes settle. Calls while a write runs join the next one. */
 function writeSoon() {
@@ -120,7 +132,7 @@ function writeSoon() {
   if (timer !== null) clearTimeout(timer);
   timer = setTimeout(() => {
     timer = null;
-    writing = (writing ?? Promise.resolve()).then(write);
+    void saver.save();
   }, settleMs);
 }
 
@@ -130,7 +142,7 @@ function writeNow() {
     clearTimeout(timer);
     timer = null;
   }
-  if (store && ready) writing = (writing ?? Promise.resolve()).then(write);
+  if (store && ready) void saver.save();
 }
 
 function watchForLeaving() {
@@ -160,6 +172,9 @@ async function read(): Promise<void> {
     text = await store.getMeta(KEY);
   } catch (error) {
     console.warn('The loop saved on this device could not be read.', error);
+    // Never write over a copy that is there but could not be opened, as on a full phone (GYM-459).
+    store = null;
+    setStatus('unread');
     return;
   }
   const answer = unpackLoop(text, currentUserId() ?? '');
@@ -175,7 +190,7 @@ async function read(): Promise<void> {
   const weighIns = weighInsAtStart(answer.loop);
   if (weighIns) setProfile({ weighIns });
   // Written by the start, not by the person: do not write it straight back.
-  lastWritten = JSON.stringify({ ...answer.loop, savedAt: 0 });
+  saver.known(sameness(answer.loop));
 }
 
 /**
@@ -227,6 +242,6 @@ export function useSavedLoopReady(): boolean {
  * B), once the work has been merged into an account.
  */
 export async function forgetSavedLoop(): Promise<void> {
-  lastWritten = '';
+  saver.known('');
   if (store) await store.setMeta(KEY, '');
 }
