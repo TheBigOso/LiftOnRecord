@@ -39,6 +39,8 @@ import { muscleGroups } from '@/home/groups';
 import { DayCell } from '@/home/week-strip';
 import { screens } from '@/shell/routes';
 
+import { HistoryFiles } from './files/history-files';
+
 type Mode = 'weeks' | 'month' | 'year';
 
 const modes: { key: Mode; label: string }[] = [
@@ -237,13 +239,14 @@ export function HistoryScreen() {
 
   return (
     <View style={styles.root} testID={`screen-${screens.history.number}`} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      <ScrollView contentContainerStyle={[styles.body, width >= 600 && styles.bodyWide]}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body, width >= 600 && styles.bodyWide]}>
         {three ? (
           <View style={styles.columns}>
             <View style={styles.left}>
               {tabs}
               {calendar}
               {totals}
+              <HistoryFiles />
             </View>
             <View style={styles.middle}>{detail}</View>
             <View style={styles.right}>{groupsCard}</View>
@@ -254,6 +257,7 @@ export function HistoryScreen() {
               {tabs}
               {calendar}
               {totals}
+              <HistoryFiles />
             </View>
             <View style={styles.middle}>
               {detail}
@@ -265,6 +269,7 @@ export function HistoryScreen() {
             {tabs}
             {calendar}
             {totals}
+            <HistoryFiles />
             {detail}
             {groupsCard}
           </View>
