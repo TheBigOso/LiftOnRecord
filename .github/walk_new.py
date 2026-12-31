@@ -31,7 +31,9 @@ for i, (_, slug) in enumerate(picks):
     if i == 0:
         # Remove a set, Undo, remove again (GYM-441)
         rows = lambda: len([x for x in ids('set-row-')])
-        tap('set-1', must=False, wait=2); tap('set-remove-1', scrolls=4, wait=2, low=1900); hide_keys(); shot('model-set-removed')
+        
+        if not find('set-remove-1|set-done-1|set-weight-1'): tap('set-1', must=False, wait=2)  # a tap on the open set would close it
+        tap('set-remove-1', scrolls=4, wait=2, low=1900); hide_keys(); shot('model-set-removed')
         ok(find('set-undo'), 'a removed set can be undone'); tap('set-undo', scrolls=2, wait=2, low=1900); ok(not find('set-undo'), 'Undo brought it back'); hide_keys(); scroll(16, up=True)
     if i < len(picks) - 1: tap('strip-next', scrolls=0, wait=8)
 # Tiles (GYM-448)
