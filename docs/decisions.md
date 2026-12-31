@@ -730,3 +730,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (chat, trying Pixel build 1.4)
 - "On the 3D model I can't pitch up and down". Claude's call: any drag on the model moves the model, and the page scrolls from beside it. (GYM-398)
+
+## 2026-12-30 (chat, on Pixel build 1.5: the number keyboard)
+- "When I add another set and have the number keyboard up it should not minimize". Claude's reading: Set done, Add a set, and plus beside Number of sets. The cursor stays where it is, or goes to the weight of the set that opens. It replaces GYM-391 for that plus only. (GYM-440)
