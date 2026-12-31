@@ -6480,3 +6480,8 @@ GitHub issue 1212 has the full ticket. Built on `claude/gym-461-workout-dates`. 
 GitHub issue 1213 has the full ticket. Built on `claude/gym-461-workout-dates`. Waits for Ryan's review.
 
 ---
+
+## GYM-468 Press the green check to make a set not done
+GitHub issue 1219 has the full ticket. Built on `claude/gym-468-uncheck-set`. Waits for Ryan's review.
+
+---

@@ -746,3 +746,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-31 (voice: workout dates)
 - "I forgot to close my workout yesterday": after finishing, the date can be changed. (GYM-461, issue 1212)
 - A workout left open for longer than 8 hours closes by itself. It ends at the last entry "plus 15 minutes". Counting the 8 hours from the last set was Claude's suggestion, and he said yes. (GYM-462, issue 1213)
+
+## 2026-12-31 (chat: unchecking a set)
+- "I want to be able to press the green check mark" and the set is not done again. Keeping the weight and reps, and opening the set, were Claude's choices. (GYM-468, issue 1219)
