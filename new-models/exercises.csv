@@ -9118,3 +9118,12 @@ Number,Name,File name,Type,Body part,Equipment
 10343,Machine Chest Press (plate loaded),machine-chest-press-plate-loaded,Machine,Chest,Plate loaded machine
 10344,Machine Chest Press (straight bar),machine-chest-press-straight-bar,Machine,Chest,Machine with square weights
 10345,"Machine Chest Press (plate loaded, straight bar)",machine-chest-press-plate-loaded-straight-bar,Machine,Chest,Plate loaded machine
+10346,Machine Shoulder Press (straight bar),machine-shoulder-press-straight-bar,Machine,Shoulders,Machine with square weights
+10347,"Machine Shoulder Press (plate loaded, straight bar)",machine-shoulder-press-plate-loaded-straight-bar,Machine,Shoulders,Plate loaded machine
+10348,Machine Incline Chest Press (straight bar),machine-incline-chest-press-straight-bar,Machine,Chest,Machine with square weights
+10349,"Machine Incline Chest Press (plate loaded, straight bar)",machine-incline-chest-press-plate-loaded-straight-bar,Machine,Chest,Plate loaded machine
+10350,Machine Decline Chest Press (straight bar),machine-decline-chest-press-straight-bar,Machine,Chest,Machine with square weights
+10351,"Machine Lying Chest Press (plate loaded, straight bar)",machine-lying-chest-press-plate-loaded-straight-bar,Machine,Chest,Plate loaded machine
+10352,"Machine Preacher Curl (plate loaded, straight bar)",machine-preacher-curl-plate-loaded-straight-bar,Machine,Arms,Plate loaded machine
+10353,Machine Triceps Extension (straight bar),machine-triceps-extension-straight-bar,Machine,Arms,Machine with square weights
+10354,"Machine Triceps Extension (plate loaded, straight bar)",machine-triceps-extension-plate-loaded-straight-bar,Machine,Arms,Plate loaded machine

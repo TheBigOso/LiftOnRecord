@@ -3,7 +3,7 @@
 The gray clay athlete, with the working muscles in red. The phone app downloads these files, one exercise at a time, when an exercise is opened.
 
 ## What is here
-- `models/`: the 9,119 new exercises.
+- `models/`: the 9,128 new exercises.
 - `library/`: the 2,918 exercises of the library (`src/exercises/`) in the same look. The library's own files in `src/exercises/` and `exports/` are not changed or replaced.
 - Each exercise is two files. `<file name>.glb` is the movement and the equipment. `<file name>.mask` is a gray picture (512 by 512, zlib) that says where the skin turns red. The first 3,200 also have the same picture as `.webp`.
 - `body.glb`, `clay.jpg`, `red.jpg`: the athlete and the two skins, shared by every exercise.

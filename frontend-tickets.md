@@ -5941,6 +5941,51 @@ GitHub issue 1194 has the full ticket. Built with GYM-443. Waits for Ryan's revi
 ---
 
 ## GYM-449 Check: which other machines need both a straight bar and individual handles
-GitHub issue 1199 has the list of nine and the estimate. Nothing built: waits for Ryan's go.
+GitHub issue 1199 has the list of nine and the estimate. Ryan tapped "Add all nine" 2026-12-30: GYM-450 to GYM-458.
+
+---
+
+## GYM-450 New exercise: Machine Shoulder Press (straight bar)
+GitHub issue 1200 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-451 New exercise: Machine Shoulder Press (plate loaded, straight bar)
+GitHub issue 1201 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-452 New exercise: Machine Incline Chest Press (straight bar)
+GitHub issue 1202 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-453 New exercise: Machine Incline Chest Press (plate loaded, straight bar)
+GitHub issue 1203 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-454 New exercise: Machine Decline Chest Press (straight bar)
+GitHub issue 1204 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-455 New exercise: Machine Lying Chest Press (plate loaded, straight bar)
+GitHub issue 1205 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-456 New exercise: Machine Preacher Curl (plate loaded, straight bar)
+GitHub issue 1206 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-457 New exercise: Machine Triceps Extension (straight bar)
+GitHub issue 1207 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-458 New exercise: Machine Triceps Extension (plate loaded, straight bar)
+GitHub issue 1208 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
 
 ---

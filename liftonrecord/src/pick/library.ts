@@ -1,7 +1,7 @@
 /**
  * The exercise library as Pick exercises sees it (GYM-06, GYM-83): every exercise with its muscle group and equipment.
  * Names come from the stand-in index (the top 250 list's reviewed name where GYM-242 changed it), groups and equipment
- * from a file made by scripts/make-exercise-groups.py. Since GYM-417 it also holds the 9,119 newer exercises.
+ * from a file made by scripts/make-exercise-groups.py. Since GYM-417 it also holds the 9,128 newer exercises.
  * The server catalog (GYM-18, GYM-54) replaces both.
  */
 
