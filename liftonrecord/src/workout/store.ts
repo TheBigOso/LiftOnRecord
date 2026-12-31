@@ -81,6 +81,14 @@ export function keepTaken(id: string, taken?: TakenAway & { last: boolean }) {
   if (taken || current.taken[id]) set({ taken: { ...current.taken, [id]: taken } });
 }
 
+/** The sets waiting for Plus or Undo go along when an exercise is changed (GYM-463). Gives back how to undo that. */
+export function moveWaitingSets(from: string, to: string): () => void {
+  const before = { removed: current.removed, taken: current.taken };
+  const { [from]: waiting, ...removed } = current.removed;
+  set({ removed: waiting ? { ...removed, [to]: [...(removed[to] ?? []), ...waiting] } : removed, taken: { ...current.taken, [from]: undefined, [to]: undefined } });
+  return () => set(before);
+}
+
 /** The exercises swapped out of the workout in progress (the server adapter keeps them in the session). */
 export function getSwappedOut(): string[] {
   return current.swappedOut;

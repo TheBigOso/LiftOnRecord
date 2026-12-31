@@ -13,7 +13,7 @@ import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, 
 
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
-import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { usePicture } from '@/exercises/stills';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
@@ -30,6 +30,8 @@ import { setSession, useSession } from '@/state/session';
 import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
 import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
+import { ChangedLine, ChangeExerciseSheet } from './change-exercise-sheet';
+import { changeInWorkout, useChangedInWorkout } from './change-exercise-store';
 import { clipLength, hasModel, ModelBox, startingModel, type ModelState } from './model-box';
 import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from './sections';
 import { LogBar } from './log-bar';
@@ -40,7 +42,7 @@ import { SetsCard } from './sets-card';
 import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { tapAwayArea } from './tap-away';
-import { exerciseName, finishWorkout, lastTime, markSwappedOut, startWorkout } from './store';
+import { exerciseName, finishWorkout, getSwappedOut, lastTime, markSwappedOut, startWorkout } from './store';
 import { TodayPlan } from './today-plan';
 import { todayPlanLine } from './today-plan-line';
 import { TodayTiles, HowTo } from './today-tiles';
@@ -92,6 +94,9 @@ export function WorkoutScreen() {
   // Coach or Stats open as a sheet over this page during a workout (GYM-251).
   const [sheet, setSheet] = useState<WorkoutSheetKind | null>(null);
   const closeSheet = useCallback(() => setSheet(null), []);
+  // Change exercise is open over the page (GYM-463).
+  const [changing, setChanging] = useState(false);
+  const changed = useChangedInWorkout();
 
   const picks = session.pickedExercises;
   const inProgress = session.workoutInProgress;
@@ -291,9 +296,24 @@ export function WorkoutScreen() {
           <Image source={picture} style={styles.headerPictureImage} contentFit="cover" accessible={false} />
         </View>
       ) : null}
-      <Text accessibilityRole="header" style={styles.name} testID="exercise-name">
-        {name}
-      </Text>
+      <View style={styles.nameSlot}>
+        <Text accessibilityRole="header" style={type.title} testID="exercise-name">
+          {name}
+        </Text>
+        {viewing ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Change ${name} to another exercise and keep its sets`}
+            testID="exercise-change"
+            onPress={() => {
+              Keyboard.dismiss();
+              setChanging(true);
+            }}
+            style={({ pressed }) => [styles.change, pressed && styles.pressed]}>
+            <Text style={styles.changeText}>Change exercise</Text>
+          </Pressable>
+        )}
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={starred ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
@@ -544,6 +564,7 @@ export function WorkoutScreen() {
           onLayout={(e) => measure({ contentY: e.nativeEvent.layout.y })}>
           {strip}
           {heading}
+          {changed && changed.to === current ? <ChangedLine changed={changed} testID="exercise-changed" /> : null}
           <Note text={message} testID="workout-message" onPress={() => setMessage('')} />
           {page}
           <TestButtons />
@@ -572,6 +593,17 @@ export function WorkoutScreen() {
       ) : null}
       {/* The one Standard sets and reps panel, shared with Your workout (stream 2). */}
       <StandardPanel visible={gear} onClose={() => setGear(false)} />
+      {changing && index >= 0 ? (
+        <ChangeExerciseSheet
+          from={current}
+          there={[...picks, ...getSwappedOut()]}
+          onClose={() => setChanging(false)}
+          onChange={(to) => {
+            setChanging(false);
+            changeInWorkout(current, to);
+          }}
+        />
+      ) : null}
       {sheet ? <WorkoutSheet kind={sheet} exercise={current} onClose={closeSheet} /> : null}
     </View>
   );
@@ -635,7 +667,10 @@ const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headerPicture: { width: 56, height: 56, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface },
   headerPictureImage: { width: '100%', height: '100%' },
-  name: { ...type.title, flex: 1, minWidth: 0 },
+  nameSlot: { flex: 1, minWidth: 0 },
+  // A full size target that takes no more height than its words need.
+  change: { alignSelf: 'flex-start', minHeight: touchTarget, marginVertical: -6, justifyContent: 'center' },
+  changeText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
   star: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
   chips: { gap: spacing.sm, paddingRight: spacing.lg },

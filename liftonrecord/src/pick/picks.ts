@@ -34,6 +34,11 @@ function pickByHand(ids: string[]) {
   const { workoutInProgress, picksBefore, pickedExercises } = getSession();
   setSession({ picksBefore: workoutInProgress ? (picksBefore ?? pickedExercises) : null });
   setPicked(ids);
+  updateDay();
+}
+
+/** The day's muscle groups after the picks changed (GYM-348). */
+export function updateDay() {
   const session = getSession();
   const day = dayAfterPicks(session.selectedGroups, session.groupsFromPicks, session.pickedToday);
   setSession({ selectedGroups: day.selected, groupsFromPicks: day.joined });

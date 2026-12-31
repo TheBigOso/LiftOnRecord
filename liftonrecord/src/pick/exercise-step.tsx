@@ -11,8 +11,6 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { topRank } from '@/exercises/top50';
-import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
 import { allCategories, dayAfterChecks } from '@/home/groups';
 import { open } from '@/shell/navigate';
@@ -30,18 +28,11 @@ import { FindBox } from './find-box';
 import { keyboardStays } from './keyboard-away';
 import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, isIn, type Exercise } from './library';
 import { listSizeFor, tileLines } from './list-size';
+import { order } from './order';
 import { clearPicks, countWithExtras, picksToAdd } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';
-
-/** Top 50 exercises sort by their rank, then the next 200 of the top 250 (GYM-240) by theirs; every other exercise after them. */
-function order(id: string): number {
-  const rank = topRank(id);
-  if (rank >= 0) return rank;
-  const next = nextRank(id);
-  return next < 0 ? Number.MAX_SAFE_INTEGER : 50 + next;
-}
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 

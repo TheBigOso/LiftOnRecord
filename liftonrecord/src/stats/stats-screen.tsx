@@ -28,6 +28,7 @@ import { PlaceholderButton } from '@/shell/placeholder';
 import { savedWorkoutsPath, screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { ChangeInFinished } from '@/workout/change-exercise-sheet';
 import { statsFocusKey } from '@/workout/sheet-rules';
 import { clearFinishUndo, getFinishUndo, undoMs } from '@/workout/store';
 import { NotTrainedCard } from '@/home/not-trained-card';
@@ -433,6 +434,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
               Saved on {longDate(shown.daysAgo)}
             </Text>
             <ChangeDay workout={shown.today} testID="stats-change-day" />
+            <ChangeInFinished workout={shown.today} testID="stats-change-exercise" />
           </View>
         ) : null}
         {/* Ryan, 2026-12-21: "we also need a cancle do not save workout button". It loses checked sets, so it asks once. */}

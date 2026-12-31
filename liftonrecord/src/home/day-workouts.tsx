@@ -17,6 +17,7 @@ import { useTodayWorkout } from '@/state/today-workout';
 import { ChangeDay } from '@/stats/change-day';
 import { allWorkouts, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
+import { ChangeInFinished } from '@/workout/change-exercise-sheet';
 import { Chip } from '@/workout/ui';
 
 import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
@@ -195,6 +196,7 @@ export function DayDetail({
             </Text>
             <SaveWorkoutButton workout={workout} units={units} index={index} />
             {workout.today ? <ChangeDay workout={workout.today} testID={`day-change-${index}`} onMoved={(to) => setMoved({ from: day, to })} /> : null}
+            {workout.today ? <ChangeInFinished workout={workout.today} testID={`day-change-exercise-${index}`} /> : null}
           </View>
         ))
       )}
