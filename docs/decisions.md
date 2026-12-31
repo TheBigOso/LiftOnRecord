@@ -743,3 +743,9 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "There is no way to remove a set". Claude's call: a Remove link inside the open set, for any set, with Undo in its place instead of a question. Minus beside Number of sets stays. (GYM-441, issue 1191)
 ## 2026-12-30 (chat, on Pixel build 1.5: the number keyboard)
 - "When I add another set and have the number keyboard up it should not minimize". Claude's reading: Set done, Add a set, and plus beside Number of sets. The cursor stays where it is, or goes to the weight of the set that opens. It replaces GYM-391 for that plus only. (GYM-440)
+## 2026-12-30 (voice and chat: export and import)
+- "I want to be able to export my whole history." "And import my whole history." JSON, XML or Excel, "with the import default being JSON". The file is named with "the user's username and the date and time", year first. (GYM-429, issue 1179)
+- "you can't import unless you have like the date and time of the workout, start and finish, the workout name, right, that matches our workout list, and then the number of sets, the number of reps, and the weight amount." "By default, it's always pounds, but you could also do kilos if you want." Imported workouts show in History, Stats and the calendar on Home. (GYM-430, issue 1180; GYM-432, issue 1182)
+- Instructions on the website, with the layout for each format. (GYM-431, issue 1181)
+- Claude's calls: a workout with a mistake is left out whole and listed, and the rest come in; an exercise name that isn't in the list is asked about, never guessed; 0 is bodyweight; saved workouts, stars and body weight are not in the file.
+- "Yeah, I want you to build everything that you can possibly build." (asked if build 1.6 should hold these too)

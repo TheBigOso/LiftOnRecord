@@ -6,7 +6,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Direction
 - Simplify the app, then build up from there (2026-12-21).
-- Hidden and in the backlog: Social, Leaderboard, AI coach, Coaches (real people to hire), Pro, payments and ads, progress photos, the Developer panel (GYM-314). Also in the backlog: comments, the suggestion box and user videos, AI team routines, Apple Health, history import and export, more ready-made workouts. Nothing hidden is deleted.
+- Hidden and in the backlog: Social, Leaderboard, AI coach, Coaches (real people to hire), Pro, payments and ads, progress photos, the Developer panel (GYM-314). Also in the backlog: comments, the suggestion box and user videos, AI team routines, Apple Health, import from Strong, Hevy and FitNotes files, more ready-made workouts. Nothing hidden is deleted.
 - Cardio and Stretching stay active work, and show "Coming soon" until their lists are built (GYM-123).
 - No Pro for now: everything is free, including history. The paid plan's code stays behind its switch (GYM-289).
 - Sign-in is required; there is no guest mode.
@@ -75,7 +75,8 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Stats from the menu opens on the last finished workout (GYM-144).
 
 ## Settings and data
-- Switching units converts past workouts too (GYM-202). Removed saved workouts stay 30 days in Recently removed (GYM-201).
+- Switching units converts past workouts too (GYM-202, GYM-432).
+- Workout history has Export and Import: JSON (already picked), XML or Excel. An import only adds, never changes or removes (GYM-429, GYM-430). Removed saved workouts stay 30 days in Recently removed (GYM-201).
 - "Erase everything on this phone" is in Settings, with a confirm step (GYM-257). Delete account asks twice (GYM-208).
 - Logging works offline and syncs later without duplicates. There are no offline downloads.
 
