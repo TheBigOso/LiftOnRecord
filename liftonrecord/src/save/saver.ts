@@ -64,8 +64,29 @@ export function createSaver({
     return writing;
   }
 
+  /**
+   * Writes a copy with something added to it, and only when that worked lets the app have it with `then` (GYM-430). A
+   * write that fails changes nothing: not the copy on the device, not what is on the screen, and nothing is shortened.
+   */
+  function addFirst(added: () => Copy, then: () => void): Promise<SaveStatus> {
+    const turn = writing.then(async (): Promise<SaveStatus> => {
+      const { text, same } = added();
+      try {
+        await put(text);
+      } catch (problem) {
+        return isFull(problem) ? 'full' : 'failing';
+      }
+      last = same;
+      then();
+      return 'ok';
+    });
+    writing = turn.then(() => undefined, () => undefined);
+    return turn;
+  }
+
   return {
     save,
+    addFirst,
     /** What was just read from the device: not written straight back. */
     known: (same: string) => {
       last = same;
