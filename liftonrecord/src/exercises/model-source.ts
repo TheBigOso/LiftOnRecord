@@ -7,20 +7,99 @@
  * opened"). EXPO_PUBLIC_MODELS_URL points a build at another place, for example a local copy while testing.
  */
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
-import { createModelSource, type ModelError } from './model-core';
+import { createModelSource, MESSAGES, type ModelError, type PlayFiles, type Progress } from './model-core';
 import { modelStore } from './model-store';
 import { filesFor } from './new-models';
 import { forgetStills } from './stills';
 
 const GITHUB = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models';
 
-export const models = createModelSource({
+const source = createModelSource({
   find: filesFor,
   address: (process.env.EXPO_PUBLIC_MODELS_URL ?? '').trim() || GITHUB,
   store: modelStore,
 });
+
+/** How the download of one exercise is going (GYM-435). `percent` counts while downloading; `message` says why it failed. */
+export type DownloadStatus = { state: 'none' | 'waiting' | 'downloading' | 'saved' | 'failed'; percent: number; message: string };
+const NONE: DownloadStatus = { state: 'none', percent: 0, message: '' };
+const statuses = new Map<string, DownloadStatus>();
+const statusListeners = new Set<() => void>();
+function setStatus(slug: string, state: DownloadStatus['state'], percent = 0, message = '') {
+  const old = statuses.get(slug);
+  if (old?.state === state && old.percent === percent && old.message === message) return;
+  statuses.set(slug, { state, percent, message });
+  statusListeners.forEach((listen) => listen());
+}
+function listenToStatus(listen: () => void) {
+  statusListeners.add(listen);
+  return () => statusListeners.delete(listen);
+}
+
+/** Every download goes through here, whoever asked for it, so its status is the same everywhere. */
+async function get(slug: string, onProgress?: (p: Progress) => void, signal?: AbortSignal): Promise<PlayFiles> {
+  try {
+    const files = await source.get(
+      slug,
+      (p) => {
+        setStatus(slug, 'downloading', p.total > 0 ? Math.min(99, Math.floor((p.received / p.total) * 100)) : 0);
+        onProgress?.(p);
+      },
+      signal
+    );
+    setStatus(slug, 'saved', 100);
+    return files;
+  } catch (problem) {
+    setStatus(slug, 'failed', 0, (problem as Error).message || MESSAGES.offline);
+    throw problem;
+  }
+}
+
+export const models = { ...source, get };
+
+/** The status of one exercise's download. It looks once whether the exercise was saved earlier. */
+export function useDownload(slug: string): DownloadStatus {
+  const status = useSyncExternalStore(listenToStatus, () => statuses.get(slug) ?? NONE, () => NONE);
+  useEffect(() => {
+    if (statuses.has(slug)) return;
+    source.isSaved(slug).then((saved) => saved && !statuses.has(slug) && setStatus(slug, 'saved', 100), () => undefined);
+  }, [slug]);
+  return status;
+}
+
+const queue: string[] = [];
+let working = false;
+
+/**
+ * Downloads these exercises one after another, without anything waiting for it (GYM-426, GYM-435): selecting an exercise
+ * calls it, Add exercise too, and it is also the Try again. An exercise already saved or under way is left alone.
+ */
+export function startDownloads(slugs: string[]): void {
+  for (const slug of slugs) {
+    if (!source.has(slug) || queue.includes(slug) || ['saved', 'downloading'].includes(statuses.get(slug)?.state ?? '')) continue;
+    queue.push(slug);
+    setStatus(slug, 'waiting');
+  }
+  if (!working) void work();
+}
+
+async function work() {
+  working = true;
+  for (let slug = queue[0]; slug; slug = queue[0]) {
+    try {
+      await get(slug);
+    } catch (problem) {
+      // No connection: the rest would only fail one by one, so they say so now.
+      const { kind, message } = problem as ModelError;
+      if (kind === 'offline' || kind === 'slow') queue.splice(1).forEach((other) => setStatus(other, 'failed', 0, message));
+    }
+    queue.shift();
+  }
+  working = false;
+  await refreshUsage();
+}
 
 /** The saved models line and the Save for offline progress, shared by the Workout screen and Profile. */
 export type DownloadsState = {
@@ -84,15 +163,11 @@ export async function saveForOffline(slugs: string[]): Promise<void> {
   await refreshUsage();
 }
 
-/** Add exercise (GYM-426): the picked exercises download right away, in order, so each opens with no wait. With no connection it stops; opening one tries again. */
-export async function downloadPicked(slugs: string[]): Promise<void> {
-  await models.saveAll(slugs, () => {});
-  await refreshUsage();
-}
-
 /** Clear: removes every saved model. Each one downloads again the next time its exercise is opened. */
 export async function clearDownloads(): Promise<void> {
   await models.clear();
+  statuses.clear();
+  statusListeners.forEach((listen) => listen());
   forgetStills();
   set({ note: 'Downloaded exercises cleared. Each one downloads again the next time you open it.', noteTone: 'info', noteFor: 'clear' });
   await refreshUsage();

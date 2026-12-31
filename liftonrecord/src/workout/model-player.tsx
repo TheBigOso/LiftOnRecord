@@ -60,7 +60,7 @@ type Props = {
 };
 
 /** Loads the exercise's two files with three.js and puts the athlete on them. */
-async function loadModel(slug: string, files: PlayFiles): Promise<Loaded> {
+export async function loadModel(slug: string, files: PlayFiles): Promise<Loaded> {
   const [model, mask, needsPicture] = await Promise.all([models.read(files.model), models.read(files.mask), needsStill(slug)]);
   const gltf = await loadNewModel(model, mask);
   seeThroughWalls(gltf.scene);
@@ -117,7 +117,7 @@ function seeThroughId(part: Part): string {
  * by scripts/render-thumbs.py: a cable tower in front, a pull-up upright or a barbell plate in the Side view) and every
  * other part solid again.
  */
-function showSeeThrough(scene: object, ids: readonly string[]) {
+export function showSeeThrough(scene: object, ids: readonly string[]) {
   (scene as Part).traverse((part) => {
     if (!part.isMesh || part.isSkinnedMesh || !part.material) return;
     const data = part.userData;
@@ -142,7 +142,7 @@ function showSeeThrough(scene: object, ids: readonly string[]) {
  * On the web the canvas's lost WebGL context frees them anyway; expo-gl on phones cannot force a lost context, so
  * without this every exercise opened would keep its model in GPU memory.
  */
-function disposeModel(scene: object) {
+export function disposeModel(scene: object) {
   type Disposable = { dispose?: () => void };
   const done = new Set<unknown>();
   const free = (thing: unknown) => {
@@ -166,7 +166,7 @@ function disposeModel(scene: object) {
 }
 
 /** Stops a drawing problem (for example no WebGL in this browser) from breaking the whole exercise page. */
-class DrawingError extends Component<{ onError: (message: string) => void; children: ReactNode }, { failed: boolean }> {
+export class DrawingError extends Component<{ onError: (message: string) => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };

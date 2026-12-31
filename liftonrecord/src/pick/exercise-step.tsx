@@ -14,7 +14,8 @@ import { DayRow } from '@/components/day-row';
 import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { usePicture } from '@/exercises/stills';
+import { useDownload } from '@/exercises/model-source';
+import { usePicture, wantStill } from '@/exercises/stills';
 import { topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
@@ -58,6 +59,13 @@ function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; pic
   const session = useSession();
   const toggle = () => togglePick(session.pickedExercises, exercise.id);
   const picture = usePicture(exercise.id);
+  const { state, percent } = useDownload(exercise.id);
+  // Downloaded without being opened: its picture is taken now (GYM-435).
+  const needsPicture = state === 'saved' && picture === undefined;
+  useEffect(() => {
+    if (needsPicture) wantStill(exercise.id);
+  }, [needsPicture, exercise.id]);
+  const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : 'Icon';
   return (
     <View style={[styles.row, picked && styles.rowPicked]} testID={`ex-row-${exercise.id}`}>
       <Pressable
@@ -82,9 +90,9 @@ function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; pic
             <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
           </View>
         ) : (
-          // Its picture comes here once the exercise has downloaded (GYM-425, GYM-420).
+          // Its picture comes here once the exercise has downloaded (GYM-425, GYM-420); until then how that is going (GYM-435).
           <View aria-hidden style={[styles.picture, styles.noPicture]} testID={`ex-no-picture-${exercise.id}`}>
-            <Text style={type.small}>Icon</Text>
+            <Text style={[type.small, styles.status]}>{status}</Text>
           </View>
         )}
         <View style={styles.words}>
@@ -407,6 +415,7 @@ const styles = StyleSheet.create({
   rowPicked: { borderColor: colors.accent, borderWidth: 2 },
   main: { flex: 1, minWidth: 0, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingRight: spacing.md, paddingLeft: spacing.sm },
   picture: { width: 64, height: 64, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
+  status: { textAlign: 'center' },
   noPicture: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
   pictureImage: { width: '100%', height: '100%' },
   words: { flex: 1, minWidth: 0, gap: 2 },

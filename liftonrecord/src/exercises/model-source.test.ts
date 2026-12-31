@@ -51,7 +51,7 @@ const size = (slug: string) => find(slug)!.model.bytes + find(slug)!.mask.bytes;
  * A store that keeps saved files in memory and downloads through a fake network. `answers` decides what each
  * request gets: the right file, a damaged one, no connection or an HTTP status.
  */
-type Answer = 'ok' | 'damaged' | 'short' | 'offline' | 404 | 500;
+type Answer = 'ok' | 'stuck' | 'damaged' | 'short' | 'offline' | 404 | 500;
 function fakeStore(answers: Answer[] = []) {
   const saved = new Map<string, Buffer>();
   const requests: string[] = [];
@@ -71,6 +71,8 @@ function fakeStore(answers: Answer[] = []) {
       requests.push(url);
       agains.push(Boolean(again));
       const answer = answers.shift() ?? (online ? 'ok' : 'offline');
+      // A dead connection: nothing arrives and it does not even hear that it should stop.
+      if (answer === 'stuck') return new Promise<ModelFile>(() => {});
       if (answer === 'offline') throw new TypeError('Network request failed');
       if (typeof answer === 'number') throw new ServerAnswer(answer);
       let data = files[e.slug];
@@ -279,4 +281,38 @@ test('the real list: every exercise of the lists has both files, a camera and st
     assert.ok(row.length >= 2 && row.length % 2 === 0, `${id} steps`);
     for (let i = 0; i < row.length; i += 2) assert.ok(typeof row[i] === 'number' && (row[i] as number) <= models[id][5] && typeof row[i + 1] === 'string', `${id} step ${i / 2 + 1}`);
   }
+});
+
+test('a stuck download gives up, and Try again starts afresh (GYM-435)', async () => {
+  const { store, requests } = fakeStore(['stuck']);
+  const source = createModelSource({ find, address: ADDRESS, store, stuckMs: 40 });
+  await assert.rejects(source.get('push-up'), (problem: ModelError) => problem.kind === 'slow' && problem.message === MESSAGES.slow);
+  assert.ok((await source.get('push-up')).mask);
+  assert.equal(requests.length, 3);
+});
+
+test('a slow download that keeps moving is not given up (GYM-435)', async () => {
+  const { store } = fakeStore();
+  const fast = store.download;
+  store.download = async (url, e, onProgress, ...rest) => {
+    for (let received = 1; received <= 5; received++) {
+      await new Promise((next) => setTimeout(next, 25));
+      onProgress({ received, total: e.bytes });
+    }
+    return fast(url, e, onProgress, ...rest);
+  };
+  const source = createModelSource({ find, address: ADDRESS, store, stuckMs: 60 });
+  assert.ok((await source.get('push-up')).model);
+});
+
+test('joining a download under way hears at once how far it is (GYM-435)', async () => {
+  const { store } = fakeStore(['stuck']);
+  const source = createModelSource({ find, address: ADDRESS, store, stuckMs: 60 });
+  const first = source.get('push-up').catch(() => null);
+  await new Promise((next) => setTimeout(next, 10));
+  const heard: Progress[] = [];
+  const second = source.get('push-up', (p) => heard.push(p)).catch(() => null);
+  await new Promise((next) => setTimeout(next, 10));
+  assert.deepEqual(heard, [{ received: 0, total: size('push-up') }]);
+  await Promise.all([first, second]);
 });

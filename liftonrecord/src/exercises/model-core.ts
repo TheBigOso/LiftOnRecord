@@ -26,7 +26,7 @@ export type PlayFiles = { model: ModelFile; mask: ModelFile };
 
 export type Progress = { received: number; total: number };
 
-export type ModelErrorKind = 'offline' | 'broken' | 'server' | 'missing';
+export type ModelErrorKind = 'offline' | 'slow' | 'broken' | 'server' | 'missing';
 
 export class ModelError extends Error {
   kind: ModelErrorKind;
@@ -77,6 +77,7 @@ export interface ModelStore {
 
 export const MESSAGES = {
   offline: 'No connection, and this exercise is not saved on this device yet. Connect to the internet and press Try again.',
+  slow: 'The download stopped: the connection is too slow right now. Press Try again in a moment.',
   broken: 'The 3D animation arrived broken twice. Press Try again in a moment.',
   server: 'The server could not send the 3D animation right now. Press Try again in a moment.',
   missing: 'This exercise has no 3D animation yet.',
@@ -88,6 +89,8 @@ export type ModelSourceDeps = {
   /** The address the paths are under. */
   address: string;
   store: ModelStore;
+  /** A download that brings nothing for this long has failed (GYM-435). */
+  stuckMs?: number;
 };
 
 /** The public address of a file. */
@@ -95,9 +98,9 @@ export function modelUrl(address: string, path: string): string {
   return `${address.replace(/\/+$/, '')}/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-export function createModelSource({ find, address, store }: ModelSourceDeps) {
+export function createModelSource({ find, address, store, stuckMs = 30000 }: ModelSourceDeps) {
   // One download per model at a time: opening an exercise while Save for offline fetches it shares the same download.
-  const running = new Map<string, { promise: Promise<PlayFiles>; listeners: Set<(p: Progress) => void> }>();
+  const running = new Map<string, { promise: Promise<PlayFiles>; listeners: Set<(p: Progress) => void>; last?: Progress }>();
 
   /** True when this exercise has a model. */
   function has(slug: string): boolean {
@@ -141,6 +144,29 @@ export function createModelSource({ find, address, store }: ModelSourceDeps) {
     return { model: await one(model, 0), mask: await one(mask, model.bytes) };
   }
 
+  /** Runs a download and gives up when no byte arrives for `stuckMs`, so nobody waits for a dead connection and Try again starts afresh. */
+  function givingUp<T>(run: (alive: () => void, signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
+    const stop = new AbortController();
+    signal?.addEventListener('abort', () => stop.abort());
+    return new Promise<T>((resolve, reject) => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const alive = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          reject(new ModelError('slow', MESSAGES.slow));
+          stop.abort();
+        }, stuckMs);
+      };
+      alive();
+      run(alive, stop.signal)
+        .then(resolve, reject)
+        .finally(() => {
+          clearTimeout(timer);
+          timer = undefined;
+        });
+    });
+  }
+
   /**
    * The files to play for this exercise. `onProgress` hears about a download (none for a saved model).
    * Throws a ModelError with a message to show.
@@ -154,6 +180,8 @@ export function createModelSource({ find, address, store }: ModelSourceDeps) {
     const shared = running.get(slug);
     if (shared) {
       if (onProgress) shared.listeners.add(onProgress);
+      // Joining a download under way: say at once how far it is, not only when the next bytes arrive (GYM-435).
+      if (onProgress && shared.last) onProgress(shared.last);
       try {
         return await shared.promise;
       } finally {
@@ -161,8 +189,17 @@ export function createModelSource({ find, address, store }: ModelSourceDeps) {
       }
     }
     const listeners = new Set<(p: Progress) => void>(onProgress ? [onProgress] : []);
-    const tell = (p: Progress) => listeners.forEach((listen) => listen(p));
-    const promise = fetchBoth(files, tell, signal).finally(() => running.delete(slug));
+    const promise = givingUp((alive, stop) => {
+      let received = -1;
+      const tell = (p: Progress) => {
+        if (p.received !== received) alive();
+        received = p.received;
+        const now = running.get(slug);
+        if (now) now.last = p;
+        listeners.forEach((listen) => listen(p));
+      };
+      return fetchBoth(files, tell, stop);
+    }, signal).finally(() => running.delete(slug));
     running.set(slug, { promise, listeners });
     return promise;
   }

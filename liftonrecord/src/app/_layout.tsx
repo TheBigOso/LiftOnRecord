@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { colors } from '@/constants/theme';
+import { StillMakerWhenNeeded } from '@/exercises/still-maker-when-needed';
 import { startSavedLoop, useSavedLoopReady } from '@/save/saved-loop';
 import { useAuthReady } from '@/server/auth';
 import { FrameCoverProvider } from '@/shell/frame-cover';
@@ -68,6 +69,7 @@ export default function RootLayout() {
       <FrameCoverProvider>
         {/* Native gestures, such as dragging the 3D model (GYM-398), work inside this view only. */}
         <GestureHandlerRootView>
+          <StillMakerWhenNeeded />
           <Shell>
             <Stack
               screenOptions={{
