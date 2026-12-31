@@ -4,16 +4,16 @@
 name: Android app file
 on:
   push:
-    branches: ['claude/try-build-1.5']
+    branches: ['claude/gym-447-phone-test']
     paths: ['liftonrecord/**', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 concurrency:
-  group: android-apk-1-5
+  group: android-apk-447
   cancel-in-progress: true
 env:
-  APP_VERSION: '1.5'
-  APP_VERSION_CODE: '6'
+  APP_VERSION: '1.6-test'
+  APP_VERSION_CODE: '7'
 jobs:
   build:
     name: Build (${{ matrix.file }})
@@ -23,11 +23,10 @@ jobs:
       fail-fast: false
       matrix:
         # arm64-v8a is the phone; x86_64 is only for the emulator check below. "old" is the code of the build already on
-        # the phone (1.4), to check that the new one installs over it and keeps the workouts.
+        # the phone (1.5), to check that the new one installs over it and keeps the workouts.
         include:
-          - { file: phone, abi: arm64-v8a, ref: '' }
           - { file: emulator, abi: x86_64, ref: '' }
-          - { file: old, abi: x86_64, ref: 5688f6485f20a38152d7779cc44a7b0228f7a7f0 }
+          - { file: old, abi: x86_64, ref: 9124a280f7343c13a72cc1da606dccfa4af536f0 }
     env:
       APP: liftonrecord
     steps:
@@ -54,7 +53,7 @@ jobs:
         env:
           KIND: ${{ matrix.file }}
         run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.4':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?5:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.5':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?6:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
       # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
       # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
@@ -82,11 +81,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: update, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk update }
-          - { name: tour, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk tour }
-          - { name: page, run: python3 .github/walk_dec26.py LiftOnRecord-emulator.apk }
-          - { name: tilt, run: python3 .github/walk_tilt.py LiftOnRecord-emulator.apk }
-          - { name: typing, run: python3 .github/walk_type.py LiftOnRecord-emulator.apk }
+          - { name: place, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk place }
+          - { name: full-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-old }
+          - { name: full-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

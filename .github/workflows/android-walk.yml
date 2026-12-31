@@ -2,7 +2,7 @@
 name: Android walk
 on:
   push:
-    branches: ['claude/try-build-1.5']
+    branches: ['claude/gym-447-phone-test']
     paths: ['.github/walk-run-id']
 permissions:
   contents: read
@@ -15,7 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: update, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk update }
+          - { mode: place, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk place }
+          - { mode: full-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-old }
+          - { mode: full-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
