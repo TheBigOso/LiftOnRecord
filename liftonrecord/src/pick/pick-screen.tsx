@@ -21,6 +21,7 @@ import { getSession, setSession, useSession, type Session } from '@/state/sessio
 
 import { ExerciseBar, ExerciseStep } from './exercise-step';
 import { pickFirstPage } from './first-page-switch';
+import { keyboardAway } from './keyboard-away';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
@@ -67,7 +68,7 @@ export function PickScreen() {
   const next = () => setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
 
   return (
-    <View style={styles.root} testID={`screen-${screens.pickExercises.number}`}>
+    <View style={styles.root} testID={`screen-${screens.pickExercises.number}`} {...(pickStep === 'exercises' ? keyboardAway : {})}>
       <ScrollView
         ref={scroller}
         contentContainerStyle={[styles.body, wide && styles.bodyWide]}

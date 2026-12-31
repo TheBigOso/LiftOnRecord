@@ -33,6 +33,7 @@ import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
 import { pickFirstPage } from './first-page-switch';
+import { keyboardStays } from './keyboard-away';
 import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
@@ -57,7 +58,11 @@ const pageSize = 40;
 
 function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
   const session = useSession();
-  const toggle = () => togglePick(session.pickedExercises, exercise.id);
+  // Picking puts the keyboard away, so the rest of the results can be seen and scrolled (GYM-428).
+  const toggle = () => {
+    Keyboard.dismiss();
+    togglePick(session.pickedExercises, exercise.id);
+  };
   const picture = usePictureState(exercise.id);
   const { state, percent } = useDownload(exercise.id);
   const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : '';
@@ -235,7 +240,9 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       />
 
       {/* The filters start closed, so starred exercises are near the top. Closing them keeps what is set. */}
-      <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
+      <View {...keyboardStays}>
+        <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
+      </View>
       {filtersOpen ? (
         <View style={styles.step} testID="filters-area">
           <View style={styles.filters}>

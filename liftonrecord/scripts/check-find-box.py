@@ -3,6 +3,8 @@
   1 The search bar is in sight from the start and is the only one. One tap types and opens the filters under it; the
     minus closes them and puts the keyboard away; the + opens them without typing (GYM-371).
   2 Typing narrows the list to matches from the whole library, today's groups first; a result is picked in place.
+    Picking or unpicking closes the keyboard, and the word and the results stay (GYM-428).
+    A tap anywhere outside the search box does the same (GYM-433).
   3 Clear, Escape, no match, the equipment and muscle group filters, Picked only, and no muscle group chosen.
   4 Back to muscle groups shows the double arrow here and on the Workout page, and still goes back.
 
@@ -58,6 +60,24 @@ async def one(pg, size):
     ok(True in groups and groups == sorted(groups, reverse=True), f'{size} today\'s groups are not first')
     await typed(pg, 'hammer curl'); await pg.locator(P + '[data-testid^="ex-pick-"]').first.click()
     ok((await pg.inner_text(T('picked-count'))).startswith('1 '), f'{size} result was not picked')
+    # Picking closes the keyboard and keeps the search (GYM-428). A phone tap leaves the box focused, a mouse click does not,
+    # so the click is sent from the page itself.
+    await pg.focus(T('find-exercise')); second = pg.locator(P + '[data-testid^="ex-pick-"]').nth(1); listed = await rows(pg)
+    for picked in ('true', 'false'):
+        await pg.focus(T('find-exercise')); await second.evaluate('e => e.click()'); await pg.wait_for_timeout(200)
+        ok(await second.get_attribute('aria-checked') == picked and not await typing(), f'{size} the keyboard stays open after a tap on a result (checked {picked})')
+    ok(await pg.input_value(T('find-exercise')) == 'hammer curl' and await rows(pg) == listed, f'{size} picking changed the search')
+    # So does a tap anywhere outside the search box, the top bar too, but not one on the box (GYM-433). Sent as a bare touch:
+    # a browser's own tap would move the focus by itself, which a phone does not do.
+    touch = '''e => { const t = new Touch({ identifier: 1, target: e, clientX: 5, clientY: 5 });
+        e.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [t], targetTouches: [t], changedTouches: [t] }));
+        e.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], targetTouches: [], changedTouches: [t] })); }'''
+    star = P + '[data-testid^="ex-star-"] >> nth=0'
+    for name, spot, stays in (('the search box', T('find-exercise'), True), ('Clear', T('find-clear'), True), ('the page', T('today-bar'), False), ('a filter', T('starred-only'), False),
+                              ('a star', star, False), ('the list', T('exercise-list'), False), ('the title', '[data-testid="top-bar"]', False)):
+        await pg.focus(T('find-exercise')); await pg.locator(spot).first.evaluate(touch); await pg.wait_for_timeout(150)
+        ok(await typing() == stays, f"{size} a tap on {name} {'closes' if stays else 'does not close'} the keyboard")
+    ok(await pg.input_value(T('find-exercise')) == 'hammer curl' and await rows(pg) == listed, f'{size} tapping away changed the search')
     bar = await pg.locator(T('exercise-bar')).bounding_box(); first = await pg.locator(P + '[data-testid^="ex-pick-"]').first.bounding_box()
     ok(bar['height'] <= 72, f"{size} the bar is {bar['height']} px high while searching")
     if size != 'narrow': ok(first['y'] + first['height'] <= bar['y'], f'{size} the bar covers the first result')
