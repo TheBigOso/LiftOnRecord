@@ -16,6 +16,7 @@ import { startSavedLoop, useSavedLoopReady } from '@/save/saved-loop';
 import { useAuthReady } from '@/server/auth';
 import { FrameCoverProvider } from '@/shell/frame-cover';
 import { Shell } from '@/shell/shell';
+import { AutoClose } from '@/workout/use-auto-close';
 
 const navigationTheme = {
   ...DarkTheme,
@@ -68,6 +69,7 @@ export default function RootLayout() {
       <FrameCoverProvider>
         {/* Native gestures, such as dragging the 3D model (GYM-398), work inside this view only. */}
         <GestureHandlerRootView>
+          <AutoClose />
           <Shell>
             <Stack
               screenOptions={{

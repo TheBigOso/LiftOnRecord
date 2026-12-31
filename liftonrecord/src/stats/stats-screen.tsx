@@ -49,6 +49,7 @@ import {
   SetsTable,
   Tiles,
 } from './cards';
+import { ChangeDay } from './change-day';
 import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
 import { shareFinished } from './share';
 import { LineChart } from './line-chart';
@@ -97,7 +98,9 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
 
   const workouts = allWorkouts(today.finished, session.history, units);
   // The first of today's finished workouts, else the newest finished one in the history (GYM-144).
-  const shown = workouts.find((workout) => workout.today === today.finished[0] && workout.today) ?? workouts.find((workout) => !workout.today);
+  // After Finish it stays on the workout just finished, also when its date is changed to an earlier day (GYM-461).
+  const newest = (from === 'finish' && today.finished.find((workout) => workout.finishedAt === today.justFinished)) || today.finished[0];
+  const shown = workouts.find((workout) => workout.today === newest && workout.today) ?? workouts.find((workout) => !workout.today);
   // In the sheet over a workout, Show for starts on the exercise on the page when the workout shown has it (GYM-251).
   const focusKey = shown ? statsFocusKey(showForOptions(shown).map((option) => option.key), focusExercise) : '';
   useEffect(() => {
@@ -170,7 +173,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     useCallback(() => {
       const undo = getFinishUndo();
       const left = undo ? undoMs - (Date.now() - undo.at) : 0;
-      if (!undo || left <= 0 || getTodayWorkout().finished[0] !== undo.workout) {
+      if (!undo || left <= 0 || !getTodayWorkout().finished.includes(undo.workout)) {
         clearFinishUndo();
         setUndoShown(false);
         return;
@@ -424,6 +427,14 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
             <SaveButton savedAs={savedAs} onSave={() => save()} />
           </View>
         )}
+        {fromFinish && shown.today ? (
+          <View style={styles.card} testID="stats-day-card">
+            <Text style={type.bodyBold} testID="stats-saved-day" accessibilityLiveRegion="polite">
+              Saved on {longDate(shown.daysAgo)}
+            </Text>
+            <ChangeDay workout={shown.today} testID="stats-change-day" />
+          </View>
+        ) : null}
         {/* Ryan, 2026-12-21: "we also need a cancle do not save workout button". It loses checked sets, so it asks once. */}
         {fromFinish ? (
           <Button label="Cancel, don't save workout" variant="secondary" testID="stats-dont-save" onPress={() => setAskDontSave(true)} />

@@ -7,11 +7,12 @@ import { setPicked } from '@/pick/picks';
 import { addSaved, findSaved, renameSaved } from '@/pick/saved/saved-store';
 import { setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
-import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, restoreRemoved } from '@/workout/store';
+import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, replaceFinished, restoreRemoved } from '@/workout/store';
 
 import { changeUnit } from '@/workout/sets';
 
 import { workoutName, type StatsWorkout } from './data';
+import { movedTo } from './move-day';
 import { getStats, setStats } from './store';
 
 /**
@@ -32,6 +33,9 @@ export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerci
     name: workout.name,
     currentExercise: exerciseId ?? today.currentExercise,
     startedAt: today.startedAt || started || workout.finishedAt,
+    // The 8 hours start again, and with no new set it closes at the end it had (GYM-462).
+    lastEntryAt: 0,
+    reopened: { at: Date.now(), end: workout.finishedAt },
   });
   const ids = workout.exercises.filter((exercise) => !exercise.swappedOut).map((exercise) => exercise.id);
   setPicked([...ids, ...picked.filter((id) => !ids.includes(id))]);
@@ -47,7 +51,7 @@ export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerci
 export function undoFinish(picked: string[], unfinishedId?: string): boolean {
   const undo = getFinishUndo();
   clearFinishUndo();
-  if (!undo || getTodayWorkout().finished[0] !== undo.workout) return false;
+  if (!undo || !getTodayWorkout().finished.includes(undo.workout)) return false;
   const openAtFinish = undo.workout.exercises.find((exercise) => exercise.id === undo.currentExercise);
   const stay = !unfinishedId || !!openAtFinish?.sets.some((set) => !set.done);
   reopenWorkout(undo.workout, picked, stay ? undo.currentExercise : unfinishedId);
@@ -95,6 +99,22 @@ export function renameWorkout(workout: StatsWorkout, name: string) {
   if (!copy || copy.name !== today.name.trim()) return;
   renameSaved(copy.id, name);
   setStats({ savedAs: { ...savedAs, [key]: name.trim() || workoutName('', workout.groups, workout.daysAgo) } });
+}
+
+/**
+ * Change date (GYM-461): the finished workout moves to `day` ("YYYY-MM-DD"). Home's calendar, history, Stats, records and
+ * "last time" all read the finished list, so they follow. What Stats remembers about it is kept by its finish time,
+ * so that moves along.
+ */
+export function changeDay(workout: FinishedWorkout, day: string) {
+  const { finished } = getTodayWorkout();
+  if (!finished.includes(workout)) return;
+  const next = movedTo(workout, day, Date.now(), finished.filter((item) => item !== workout).map((item) => item.finishedAt));
+  const [from, to] = [`today-${workout.finishedAt}`, `today-${next.finishedAt}`];
+  replaceFinished(workout, next);
+  const move = <T,>(all: Record<string, T>) => Object.fromEntries(Object.entries(all).map(([key, value]) => [key === from ? to : key, value]));
+  const { saved, savedAs, savedIds, closed, draftFor } = getStats();
+  setStats({ saved: move(saved), savedAs: move(savedAs), savedIds: move(savedIds), closed: closed.map((key) => (key === from ? to : key)), draftFor: draftFor === from ? to : draftFor });
 }
 
 /**

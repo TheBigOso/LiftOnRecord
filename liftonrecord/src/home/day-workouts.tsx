@@ -14,6 +14,7 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
+import { ChangeDay } from '@/stats/change-day';
 import { allWorkouts, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { Chip } from '@/workout/ui';
@@ -108,6 +109,7 @@ export function DayDetail({
   plan?: { groups: string[]; toggle: (group: string) => void };
 }) {
   const goTo = useGoTo();
+  const [moved, setMoved] = useState<{ from: string; to: string } | null>(null);
   const open = (id: string) => {
     setSession({ openedExercise: id });
     goTo(screens.workout.path);
@@ -122,6 +124,11 @@ export function DayDetail({
         {fullTitle ? fullDay(day, today) : longDay(day, today)}
         {groups ? ` · ${groups}` : ''}
       </Text>
+      {moved && (day === moved.from || day === moved.to) ? (
+        <Text style={type.small} testID="day-moved">
+          Workout moved to {longDay(moved.to, today)}.
+        </Text>
+      ) : null}
       {planning ? (
         <View style={styles.plan} testID="day-plan">
           <Text style={type.small}>
@@ -187,6 +194,7 @@ export function DayDetail({
               {workout.minutes > 0 ? ` · ${workout.minutes} min` : ''}
             </Text>
             <SaveWorkoutButton workout={workout} units={units} index={index} />
+            {workout.today ? <ChangeDay workout={workout.today} testID={`day-change-${index}`} onMoved={(to) => setMoved({ from: day, to })} /> : null}
           </View>
         ))
       )}

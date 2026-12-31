@@ -32,10 +32,12 @@ function workoutFor(style: StyleKey, change: Partial<TodayWorkout> = {}): TodayW
     sets: {},
     currentExercise: '',
     startedAt: 0,
+    lastEntryAt: 0,
     useLastTime: true,
     useStandard: true,
     units: 'lb',
     finished: [],
+    justFinished: 0,
     ...standardFor(style),
     ...change,
   };

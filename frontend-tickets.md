@@ -6470,3 +6470,13 @@ GitHub issue 1207 has the full ticket. Built on `claude/chest-press-machines`. W
 GitHub issue 1208 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
 
 ---
+
+## GYM-461 Change the date of a finished workout
+GitHub issue 1212 has the full ticket. Built on `claude/gym-461-workout-dates`. Waits for Ryan's review.
+
+---
+
+## GYM-462 A workout left open for 8 hours closes and saves by itself
+GitHub issue 1213 has the full ticket. Built on `claude/gym-461-workout-dates`. Waits for Ryan's review.
+
+---

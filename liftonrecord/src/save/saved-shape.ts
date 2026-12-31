@@ -33,7 +33,13 @@ export const savedSchema = 1;
 export type SavedWorkoutPart = Pick<
   TodayWorkout,
   'name' | 'sets' | 'currentExercise' | 'startedAt' | 'standardSets' | 'standardReps' | 'standardRepsPerSet' | 'useLastTime' | 'useStandard' | 'units' | 'finished'
->;
+> & {
+  /** When a set was last checked off, and a finished workout opened again (GYM-462). Not in a copy written before then. */
+  lastEntryAt?: number;
+  reopened?: TodayWorkout['reopened'];
+  /** Exercises swapped out of the workout in progress, so their checked sets still count after a restart (GYM-462). */
+  swappedOut?: string[];
+};
 
 /** The session's loop fields, and no others. */
 export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExercises' | 'pickedToday' | 'plannedDays' | 'plannedSaved'> & {

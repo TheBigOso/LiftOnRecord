@@ -743,3 +743,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "There is no way to remove a set". Claude's call: a Remove link inside the open set, for any set, with Undo in its place instead of a question. Minus beside Number of sets stays. (GYM-441, issue 1191)
 ## 2026-12-30 (chat, on Pixel build 1.5: the number keyboard)
 - "When I add another set and have the number keyboard up it should not minimize". Claude's reading: Set done, Add a set, and plus beside Number of sets. The cursor stays where it is, or goes to the weight of the set that opens. It replaces GYM-391 for that plus only. (GYM-440)
+## 2026-12-31 (voice: workout dates)
+- "I forgot to close my workout yesterday": after finishing, the date can be changed. (GYM-461, issue 1212)
+- A workout left open for longer than 8 hours closes by itself. It ends at the last entry "plus 15 minutes". Counting the 8 hours from the last set was Claude's suggestion, and he said yes. (GYM-462, issue 1213)

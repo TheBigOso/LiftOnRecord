@@ -32,6 +32,7 @@ import { getTodayWorkout, setTodayWorkout, subscribeTodayWorkout, type FinishedW
 import { makeLocalStore } from '@/sync/store/local-store';
 import type { LocalStore } from '@/sync/types';
 
+import { getSwappedOut, markSwappedOut } from '@/workout/store';
 import { saveOnDeviceOn } from './save-on-device';
 import { packLoop, sessionAtStart, trimLoop, unpackLoop, weighInsAtStart, workoutAtStart, type SavedLoop } from './saved-shape';
 import { createSaver, type SaveStatus } from './saver';
@@ -89,6 +90,9 @@ function snapshotNow(): SavedLoop {
       sets: workout.sets,
       currentExercise: workout.currentExercise,
       startedAt: workout.startedAt,
+      lastEntryAt: workout.lastEntryAt,
+      reopened: workout.reopened,
+      swappedOut: getSwappedOut(),
       standardSets: workout.standardSets,
       standardReps: workout.standardReps,
       standardRepsPerSet: workout.standardRepsPerSet,
@@ -205,7 +209,9 @@ async function read(): Promise<void> {
   }
   const { saved } = answer.loop;
   const now = Date.now();
-  setTodayWorkout(workoutAtStart(answer.loop, now));
+  const { swappedOut, ...workout } = workoutAtStart(answer.loop, now);
+  setTodayWorkout(workout);
+  if (Array.isArray(swappedOut)) swappedOut.forEach(markSwappedOut);
   setSession(sessionAtStart(answer.loop, now));
   hydrateSaved(saved);
   const weighIns = weighInsAtStart(answer.loop);

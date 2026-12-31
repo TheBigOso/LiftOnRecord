@@ -10,8 +10,12 @@ import { useSyncExternalStore } from 'react';
 import { entryWeight } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
-import { setSession, type Session } from '@/state/session';
+import { getSession, setSession, type Session } from '@/state/session';
 
+import { dayKeyAt, longDay, todayKey } from '@/home/calendar';
+import { newestFirst } from '@/stats/move-day';
+
+import { closedMessage, forgottenEnd } from './auto-close';
 import { changeUnit, fromKg, lastFinished, type TakenAway } from './sets';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
@@ -101,7 +105,9 @@ export function exerciseName(id: string): string {
 /** Saves one exercise's rows. */
 export function saveRows(id: string, rows: PlannedSet[]) {
   const today = getTodayWorkout();
-  setTodayWorkout({ sets: { ...today.sets, [id]: rows } });
+  const checked = (list: PlannedSet[] = []) => list.filter((row) => row.done).length;
+  const logged = checked(rows) > checked(today.sets[id]);
+  setTodayWorkout({ sets: { ...today.sets, [id]: rows }, ...(logged ? { lastEntryAt: Date.now() } : {}) });
 }
 
 /** Starts a workout in progress with every set unchecked (GYM-88). */
@@ -143,7 +149,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   // What Undo on Stats needs to put the workout back exactly as it was (Ryan, 2026-12-08).
   lastFinish = options.undo ? { workout, currentExercise: today.currentExercise, removed: current.removed, at: Date.now() } : null;
   setTodayWorkout({
-    finished: [workout, ...today.finished],
+    finished: newestFirst([workout, ...today.finished]),
+    justFinished: workout.finishedAt,
     sets: {},
     // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
     name: '',
@@ -163,12 +170,12 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
  * workout in progress ends and Home shows `message`. The muscle groups stay as they were, so Home keeps the
  * groups selected; the picked exercises are cleared, as after Finish (GYM-341). Returns how many checked sets were saved.
  */
-export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished' } = {}): number {
+export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished'; at?: number; message?: (saved: number) => string } = {}): number {
   const how = options.how ?? 'stopped';
   // Nothing to stop unless a workout is going or one from an earlier day is still open.
   if (!session.workoutInProgress && !session.unfinishedEarlier) return 0;
   const today = getTodayWorkout();
-  const at = Date.now();
+  const at = options.at ?? Date.now();
   const workout = stoppedWorkout({
     sets: today.sets,
     picked: session.pickedExercises,
@@ -187,7 +194,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
   live()?.workoutEnded(how, { session, today, swappedOut: current.swappedOut, at });
   lastFinish = null;
   setTodayWorkout({
-    finished: workout ? [workout, ...today.finished] : today.finished,
+    finished: workout ? newestFirst([workout, ...today.finished]) : today.finished,
     sets: {},
     // The name belongs to the workout that just ended; the next one starts with none (GYM-327).
     name: '',
@@ -195,8 +202,24 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
     startedAt: 0,
   });
   set({ removed: {}, taken: {}, swappedOut: [] });
-  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
+  setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: options.message?.(saved) ?? stopMessage(how, saved) });
   return saved;
+}
+
+/**
+ * Closes a workout left open for longer than 8 hours (GYM-462): its checked sets are saved, on the day they were done.
+ * True when it closed one. Not on server builds: there a workout from an earlier day has its own card on Home (GYM-93).
+ */
+export function closeForgotten(now: number = Date.now()): boolean {
+  const session = getSession();
+  if (process.env.EXPO_PUBLIC_USE_SERVER === '1' || !session.workoutInProgress) return false;
+  const today = getTodayWorkout();
+  const ids = [...session.pickedExercises, ...current.swappedOut.filter((id) => !session.pickedExercises.includes(id))];
+  const checkedSets = ids.reduce((sum, id) => sum + (today.sets[id] ?? []).filter((row) => row.done).length, 0);
+  const end = forgottenEnd({ startedAt: today.startedAt, lastEntryAt: today.lastEntryAt, reopened: today.reopened, checkedSets }, now);
+  if (end === null) return false;
+  stopWorkout(session, { how: 'finished', at: end, message: (saved) => closedMessage(saved, longDay(dayKeyAt(end), todayKey(now))) });
+  return true;
 }
 
 /**
@@ -220,11 +243,19 @@ export function discardOnServer(workout: FinishedWorkout) {
 export function renameFinished(workout: FinishedWorkout, name: string) {
   const today = getTodayWorkout();
   if (!today.finished.includes(workout) || workout.name === name) return;
-  const renamed = { ...workout, name };
-  // Back to the workout checks that it holds the same workout as the list.
-  if (lastFinish?.workout === workout) lastFinish = { ...lastFinish, workout: renamed };
-  setTodayWorkout({ finished: today.finished.map((item) => (item === workout ? renamed : item)) });
+  replaceFinished(workout, { ...workout, name });
   if (workout.startedAt) live()?.workoutRenamed(workout.startedAt, name);
+}
+
+/** Puts a changed copy of a finished workout in place of the old one, on its own day in the list. */
+export function replaceFinished(workout: FinishedWorkout, next: FinishedWorkout) {
+  const today = getTodayWorkout();
+  // Back to the workout checks that it holds the same workout as the list.
+  if (lastFinish?.workout === workout) lastFinish = { ...lastFinish, workout: next };
+  setTodayWorkout({
+    finished: newestFirst(today.finished.map((item) => (item === workout ? next : item))),
+    ...(today.justFinished === workout.finishedAt ? { justFinished: next.finishedAt } : {}),
+  });
 }
 
 /** How long Undo stays on Stats after Finish, in milliseconds. */

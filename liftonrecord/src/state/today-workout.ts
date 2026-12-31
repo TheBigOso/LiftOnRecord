@@ -51,6 +51,10 @@ export type TodayWorkout = {
   currentExercise: string;
   /** When the workout in progress started (Date.getTime()), 0 when none. `session.workoutInProgress` stays the flag the frame reads. */
   startedAt: number;
+  /** When a set was last checked off, 0 when unknown (GYM-462). A time from before `startedAt` belongs to an earlier workout. */
+  lastEntryAt: number;
+  /** A finished workout that was opened again: when that was, and when it had ended (GYM-462). */
+  reopened?: { at: number; end: number };
   /** Standard sets and reps panel (GYM-89, GYM-183). */
   standardSets: number;
   standardReps: number;
@@ -61,6 +65,8 @@ export type TodayWorkout = {
   units: 'lb' | 'kg';
   /** Workouts finished today, newest first. Stats (screen 6) reads the first one. */
   finished: FinishedWorkout[];
+  /** `finishedAt` of the workout Finish just saved, 0 when none: the page after Finish stays on it when its date changes (GYM-461). */
+  justFinished: number;
 };
 
 let current: TodayWorkout = {
@@ -68,12 +74,14 @@ let current: TodayWorkout = {
   sets: {},
   currentExercise: '',
   startedAt: 0,
+  lastEntryAt: 0,
   standardSets: 4,
   standardReps: 10,
   useLastTime: true,
   useStandard: true,
   units: 'lb',
   finished: [],
+  justFinished: 0,
 };
 
 const listeners = new Set<() => void>();
