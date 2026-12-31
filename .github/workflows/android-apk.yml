@@ -4,56 +4,26 @@
 name: Android downloads
 on:
   push:
-    branches: ['claude/try-pictures-gym-446']
+    branches: ['claude/try-again-gym-446']
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: android-pictures
+  group: android-again
   cancel-in-progress: true
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      EXPO_PUBLIC_MODELS_URL: http://10.0.2.2:8399
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            liftonrecord
-            .github
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: liftonrecord/package-lock.json }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - working-directory: liftonrecord
-        run: npm ci
-      - working-directory: liftonrecord
-        run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';e.name='LiftOnRecord test';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
-          CI=1 npx expo prebuild --platform android --no-install
-          # Only for this test: the walk script's server has no https.
-          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
-          grep -o '<application [^>]*' android/app/src/main/AndroidManifest.xml
-      - working-directory: liftonrecord/android
-        run: ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=x86_64
-      - run: mkdir -p out && cp liftonrecord/android/app/build/outputs/apk/release/app-release.apk out/LiftOnRecord-emulator.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: check-emulator, path: out/*.apk, retention-days: 1, compression-level: 0 }
-  walk:
-    needs: build
+  walk-old:
     strategy:
       fail-fast: false
       matrix:
-        part: [percent, retry, cut, pictures, many]
+        part: [good-before]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
       - uses: actions/download-artifact@v4
-        with: { name: check-emulator }
+        with: { name: check-emulator, run-id: 52898770963, github-token: '${{ github.token }}' }
       - run: pip install --break-system-packages pillow
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -66,18 +36,18 @@ jobs:
           profile: pixel_7
           ram-size: 4096M
           script: python3 .github/walk_download.py LiftOnRecord-emulator.apk ${{ matrix.part }}
-  walk-old:
+  walk-new:
     strategy:
       fail-fast: false
       matrix:
-        part: [many-before-the-fix]
+        part: [good-after-1, good-after-2]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
       - uses: actions/download-artifact@v4
-        with: { name: check-emulator, run-id: 52898770963, github-token: '${{ github.token }}' }
+        with: { name: check-emulator, run-id: 52902934227, github-token: '${{ github.token }}' }
       - run: pip install --break-system-packages pillow
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

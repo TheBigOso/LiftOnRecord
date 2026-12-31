@@ -157,6 +157,17 @@ if PART == 'retry':
     # Kept: it opens again with no connection.
     online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(2); to_list(); ok(drawn(f'ex-picture-{SLUG}'), 'opened anew with no connection: its picture shows')
     tap(f'ex-pick-{SLUG}'); tap('lets-go'); model_there('kept')
+if PART.startswith('good'):
+    # The press that works, twelve times from a clean app: no connection, Try again fails, then a quick download that ends in the 3D model.
+    alive = 0
+    for i in range(12):
+        if i: online(True); adb('shell', 'pm', 'clear', APP); to_list()
+        net.update(pause=0, asked=0); online(False); tap(f'ex-pick-{SLUG}'); tap('lets-go'); wait('model-retry', 45); to_model('model-retry')
+        tap('model-retry', scrolls=2); wait('model-retry', 40); online(True); pid = adb('shell', 'pidof', APP).strip(); tap('model-retry', scrolls=2)
+        there = wait('model-drag', 40); time.sleep(3); stayed = bool(pid) and adb('shell', 'pidof', APP).strip() == pid; alive += stayed
+        print('try', i, 'stayed open' if stayed else 'THE APP CLOSED', '| model', bool(there), flush=True)
+        if not stayed: print('\n'.join(l[:220] for l in adb('logcat', '-d', '-b', 'crash').splitlines()[-40:] if 'Exception' in l or 'addView' in l))
+    ok(alive == 12, f'the app stayed open: {alive} of 12')
 if PART.startswith('many'):
     # Try again again and again beside the picture: the server says no each time, so the error box and the loading box keep swapping.
     net['fail'] = True; tap(f'ex-pick-{SLUG}'); tap('lets-go'); wait('model-retry', 45); to_model('model-retry')
