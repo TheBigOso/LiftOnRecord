@@ -5,6 +5,7 @@ into the day (GYM-348), in a real browser.
   2 Picking one of them makes the day both, in the top row and on the Muscle groups step; taking it off undoes that.
   3 Unchecking takes a muscle off the day unless it has a pick; nothing checked is every exercise (GYM-372); closing the filters, and a search with the checks untouched and changed.
   5 The All tile is first and on from the start; a group turns it off, and tapping it takes the groups off (GYM-396).
+    Its star keeps it first, and without the star it is the very last tile (GYM-445).
   4 The finished workout is recorded under both muscles, and Home shows it.
 
 Build a TEST build and serve it first (see check-your-workout.py), then once per size:
@@ -20,6 +21,7 @@ PART = os.environ.get('PART', '')  # day, none, search or all runs only that par
 SHOTS = sys.argv[3] if len(sys.argv) > 3 else None
 P = '[data-testid="screen-4"] '
 SEVEN = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Glutes', 'Core']
+ORANGE = 'rgb(255, 122, 26)'
 fails = []; checks = 0
 def T(t): return f'{P}[data-testid="{t}"]'
 def ok(c, m):
@@ -48,14 +50,39 @@ async def all_tile(pg, size):
         async def all_on(): return await pg.get_attribute(S('all-groups'), 'aria-checked') == 'true'
         async def bar(): return await pg.inner_text(S('groups-count'))
         ok(await all_on() and await on() == 0 and await bar() == 'All muscle groups are selected', f'{size} {path} start: {await all_on()} {await on()} {await bar()!r}')
-        first = await pg.evaluate("""n=>{const r=t=>document.querySelector(`[data-testid="screen-${n}"] [data-testid="${t}"]`).getBoundingClientRect();
+        upper_left = lambda: pg.evaluate("""n=>{const r=t=>document.querySelector(`[data-testid="screen-${n}"] [data-testid="${t}"]`).getBoundingClientRect();
           const a=r('all-groups'); return [...document.querySelectorAll(`[data-testid="screen-${n}"] [data-testid^="group-"]`)].every(e=>{const b=e.getBoundingClientRect(); return a.top<b.top-1||(Math.abs(a.top-b.top)<=1&&a.left<b.left)})}""", n)
-        ok(first, f'{size} {path} All is not in the upper left')
+        color = lambda t: pg.evaluate("s=>getComputedStyle(document.querySelector(s))['borderTopColor']", S(t))
+        ok(await upper_left(), f'{size} {path} All is not in the upper left')
+        ok(await color('all-groups') == ORANGE and await color('group-Chest') != ORANGE, f'{size} {path} All has no orange outline at the start: {await color("all-groups")}')
         await pg.locator(S('all-groups')).scroll_into_view_if_needed(); await shot(pg, f'all-{n}-start', size)
-        await press('all-groups'); ok(await all_on() and await on() == 0, f'{size} {path} tapping All while on changed it')
+        await press('all-groups')
+        ok(not await all_on() and await on() == 0 and await upper_left() and await bar() == '0 muscle groups picked' and await color('all-groups') != ORANGE, f'{size} {path} All did not unselect in place: {await bar()!r}')
+        await shot(pg, f'all-{n}-off', size)
+        await press('all-groups'); ok(await all_on() and await upper_left(), f'{size} {path} All did not select again')
         await press('group-Chest'); await press('group-Back')
         ok(not await all_on() and await on() == 2 and await bar() == '2 muscle groups picked', f'{size} {path} two picked: {await all_on()} {await on()} {await bar()!r}')
+        ok(await color('group-Chest') == ORANGE and await color('all-groups') != ORANGE, f'{size} {path} a picked group has no orange outline, or All still is')
         await shot(pg, f'all-{n}-two', size)
+        # The star (GYM-445): on, All stays first whatever else is starred; off, it is the very last. It never changes what is selected.
+        async def star(): return await pg.get_attribute(S('star-All'), 'aria-label') == 'Unstar All'
+        last = lambda: pg.evaluate("""n=>{const e=[...document.querySelectorAll(`[data-testid="screen-${n}"] [data-testid^="group-"],[data-testid="screen-${n}"] [data-testid="all-groups"]`)].filter(e=>e.getAttribute('role')==='checkbox');
+          const a=e.find(x=>x.dataset.testid==='all-groups').getBoundingClientRect(); return e.at(-1).dataset.testid==='all-groups'&&e.slice(0,-1).every(x=>{const b=x.getBoundingClientRect(); return b.top<a.top-1||b.left<a.left})}""", n)
+        ok(await star(), f'{size} {path} All is not starred at the start')
+        await press('star-Shoulders'); await press('star-Stretching'); await press('more-categories'); await press('star-Yoga'); await press('group-Plyometrics')
+        ok(await upper_left(), f'{size} {path} starring or More categories moved All')
+        await press('star-All')
+        ok(await last() and not await star() and await on() == 3, f'{size} {path} unstarring did not move All to the end, or changed the picks')
+        await pg.locator(S('all-groups')).evaluate("e=>e.scrollIntoView({block:'center'})"); await shot(pg, f'all-{n}-unstarred', size)
+        await press('more-categories'); ok(await last(), f'{size} {path} All is not last with fewer categories')
+        await press('all-groups'); ok(await last() and await all_on(), f'{size} {path} selecting All at the end moved it')
+        await press('star-All'); ok(await upper_left() and await star() and await all_on(), f'{size} {path} starring again did not bring All back')
+        # remembered when the app is opened again (a test build keeps nothing unless asked with save=on)
+        async def again(): await pg.wait_for_timeout(1200); await pg.goto(BASE + path + 'save=on&noAds=1', wait_until='networkidle'); await pg.wait_for_timeout(500)
+        await again(); ok(await upper_left() and await star(), f'{size} {path} All does not start first in a kept app')
+        await press('star-All'); await again(); ok(await last() and not await star() and await all_on(), f'{size} {path} unstarred All was not remembered')
+        await press('star-All'); await again(); ok(await upper_left() and await star(), f'{size} {path} starred again was not remembered')
+        await press('group-Chest')
         await press('all-groups'); ok(await all_on() and await on() == 0 and await bar() == 'All muscle groups are selected', f'{size} {path} All did not take the picked ones off')
         await press('group-Chest'); await press('group-Chest'); ok(await all_on(), f'{size} {path} taking the last one off did not turn All on')
         await press('next-pick'); await pg.wait_for_timeout(500)

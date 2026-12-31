@@ -11,6 +11,7 @@
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
+from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102'); REAL = os.environ.get('REAL')
 SIZES = {'phone': (390, 844), 'narrow': (320, 640), 'tablet': (1024, 768), 'desktop': (1440, 900)}
@@ -60,10 +61,12 @@ async def one(pg, size):
     for i in range(2): await pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').nth(i).click()
     ok(await checked(pg) == 2, f'{size} two taps did not pick two')
     await pg.click(T('lets-go')); await pg.wait_for_timeout(800)
+    await to_last_exercise(pg)  # Finish shows on the last exercise only (GYM-374)
     await pg.locator('[data-testid="screen-5"] [data-testid*="finish"]:visible').first.click(); await pg.wait_for_timeout(900)
     ok('/stats' in pg.url, f'{size} Finish went to {pg.url}')
     await pg.locator('[data-testid="stats-back-to-workout"]:visible, [aria-label^="Back to the workout"]:visible').first.click(); await pg.wait_for_timeout(800)
     ok('/workout' in pg.url and await pg.locator('[data-testid="screen-5"] [data-testid*="finish"]:visible').count() > 0, f'{size} Back to the workout lost it: {pg.url}')
+    await to_last_exercise(pg)  # Finish shows on the last exercise only (GYM-374)
     await pg.locator('[data-testid="screen-5"] [data-testid*="finish"]:visible').first.click(); await pg.wait_for_timeout(900)
     await to_exercises(pg)
     ok(await pg.locator(T('picked-count')).count() == 1 and (await pg.inner_text(T('picked-count'))).startswith('0 ') and await checked(pg) == 0, f'{size} picks left after Finish')

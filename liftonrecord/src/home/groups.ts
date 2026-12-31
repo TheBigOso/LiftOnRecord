@@ -111,9 +111,12 @@ export function allPicked(selected: string[]): boolean {
   return muscleGroups.every((group) => selected.includes(group));
 }
 
-/** The All tile is on from the start: until a group is picked every exercise is listed. Also with all nine picked by hand (GYM-396). */
-export function allOn(selected: string[]): boolean {
-  return selected.length === 0 || allPicked(selected);
+/**
+ * The All tile is on from the start: until a group is picked every exercise is listed. Also with all nine picked by hand
+ * (GYM-396). `off` is true once the person unselected it with no group picked (GYM-445).
+ */
+export function allOn(selected: string[], off = false): boolean {
+  return selected.length === 0 ? !off : allPicked(selected);
 }
 
 /** The day in one line: "Chest and Back", or "All muscle groups" instead of nine names (GYM-396). */

@@ -1,18 +1,20 @@
 /**
  * The nine muscle group tiles, and the seven extra categories behind More categories (GYM-418) (GYM-86, GYM-87, GYM-123, GYM-92):
  * after an All tile in the upper left (Ryan, 2026-12-30, GYM-396), on until a group is picked; tapping it takes the picked ones off.
+ * Its star keeps it there; without the star it goes to the very end (GYM-445).
  * Tap to select, tap again to unselect, star to move a group to the top. Nothing opens until Next.
  * Each tile shows its group's picture (GYM-236): an original body outline with the group's area in orange.
  */
 
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
-import { setSession, useSession } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 
 import { everyGroupPicture, groupPictures } from './group-pictures';
 import { allOn, orderedGroups, toggled } from './groups';
@@ -63,7 +65,16 @@ function Tile({ label, on, picture, testID, pictureTestID, onToggle }: TileProps
   );
 }
 
-const pick = (selectedGroups: string[]) => setSession({ selectedGroups, todayMessage: '', addExercisesAsk: false });
+/** Starring moves a tile and never changes what is selected. */
+function StarButton({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={on ? `Unstar ${label}` : `Star ${label}`} testID={`star-${label}`} hitSlop={4} onPress={onPress} style={styles.starButton}>
+      <Star on={on} size={20} offColor={colors.text} />
+    </Pressable>
+  );
+}
+
+const pick = (selectedGroups: string[], allOff = false) => setSession({ selectedGroups, allOff, todayMessage: '', addExercisesAsk: false });
 
 export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
   const session = useSession();
@@ -73,6 +84,22 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
   const [width, setWidth] = useState(0);
   const columns = width > 0 ? Math.max(2, Math.min(maxColumns, Math.floor((width + spacing.md) / (minTileWidth + spacing.md)))) : maxColumns;
   const tileWidth = width > 0 ? Math.floor((width - spacing.md * (columns - 1)) / columns) : undefined;
+
+  // All is selected again each time the page opens with no group picked (GYM-445).
+  useFocusEffect(
+    useCallback(() => {
+      if (getSession().allOff) setSession({ allOff: false });
+    }, [])
+  );
+
+  const all = allOn(session.selectedGroups, session.allOff);
+  // Starred, as it is from the start, All is the first tile whatever else is starred; unstarred it is the very last (GYM-445).
+  const allTile = (
+    <View key="all" style={[styles.tileWrap, { width: tileWidth }]}>
+      <Tile label="All" on={all} picture={everyGroupPicture} testID="all-groups" pictureTestID="muscle-picture-all" onToggle={() => pick([], all)} />
+      <StarButton label="All" on={session.allStarred} onPress={() => setSession({ allStarred: !session.allStarred })} />
+    </View>
+  );
 
   return (
     <View style={styles.section} testID="muscle-groups">
@@ -84,16 +111,7 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
       </View>
       <Text style={type.small}>Tap one muscle group or several. Nothing opens until you press Next.</Text>
       <View style={styles.grid} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-        <View style={[styles.tileWrap, { width: tileWidth }]}>
-          <Tile
-            label="All"
-            on={allOn(session.selectedGroups)}
-            picture={everyGroupPicture}
-            testID="all-groups"
-            pictureTestID="muscle-picture-all"
-            onToggle={() => pick([])}
-          />
-        </View>
+        {session.allStarred ? allTile : null}
         {groups.map((group) => {
           const on = session.selectedGroups.includes(group);
           const starred = session.starredGroups.includes(group);
@@ -101,18 +119,11 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
           return (
             <View key={group} style={[styles.tileWrap, { width: tileWidth }]}>
               <Tile label={group} on={on} picture={groupPictures[group]} testID={`group-${group}`} pictureTestID={`muscle-picture-${group}`} onToggle={toggle} />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={starred ? `Unstar ${group}` : `Star ${group}`}
-                testID={`star-${group}`}
-                hitSlop={4}
-                onPress={() => setSession({ starredGroups: toggled(session.starredGroups, group) })}
-                style={styles.starButton}>
-                <Star on={starred} size={20} offColor={colors.text} />
-              </Pressable>
+              <StarButton label={group} on={starred} onPress={() => setSession({ starredGroups: toggled(session.starredGroups, group) })} />
             </View>
           );
         })}
+        {session.allStarred ? null : allTile}
       </View>
       {folded.length > 0 ? (
         <Button label={more ? 'Fewer categories' : `More categories (${folded.length})`} variant="secondary" testID="more-categories" onPress={() => setMore(!more)} />

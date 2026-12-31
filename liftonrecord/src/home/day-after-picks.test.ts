@@ -34,6 +34,7 @@ test('GYM-372: a muscle with a picked exercise stays, and one that was never in 
 
 test('GYM-396: All is on until a group is picked, off with some, and on again with all nine', () => {
   assert.equal(allOn([]), true);
+  assert.equal(allOn([], true), false);
   assert.equal(allOn(['Legs']), false);
   assert.equal(allOn(['Yoga']), false);
   assert.equal(allOn(muscleGroups.slice(1)), false);

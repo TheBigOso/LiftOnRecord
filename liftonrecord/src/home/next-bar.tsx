@@ -24,7 +24,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
   const goTo = useGoTo();
   const asking = !onPick && session.resumeOrStopAsk && session.workoutInProgress;
   const count = session.selectedGroups.length;
-  const all = allOn(session.selectedGroups);
+  const all = allOn(session.selectedGroups, session.allOff);
 
   const next = () => {
     if (onPick) {
@@ -46,7 +46,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
           <Text accessibilityLiveRegion="polite" testID="groups-count" style={styles.count}>
             {all ? allSelectedLine : `${count === 1 ? '1 muscle group' : `${count} muscle groups`} picked`}
           </Text>
-          {!all ? (
+          {count > 0 && !all ? (
             <Text numberOfLines={1} style={type.label} testID="groups-list">
               {session.selectedGroups.join(', ')}
             </Text>
@@ -61,7 +61,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
           variant="quiet"
           testID="clear-groups"
           style={styles.clear}
-          onPress={() => setSession({ selectedGroups: [], todayMessage: '' })}
+          onPress={() => setSession({ selectedGroups: [], allOff: false, todayMessage: '' })}
         />
       </View>
       {asking ? (

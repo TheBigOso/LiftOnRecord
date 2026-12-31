@@ -6366,3 +6366,32 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-396.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-445 Muscle groups: a star on the All tile, and unstarring moves it to the end
+**Issue:** #1195
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 14 Muscle group and 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-30 (voice): "I want the all button to stay in the upper left hand corner no matter what." "If the person wants to remove it from the upper left hand corner, they have to unstar it. And it will move down to the back." "When you log in normally, it's checked with a star, so it's got a [...] thin orange color around the thing, indicating that that's what you have selected. And you can unselect it if you want, right? And it will stay in the upper left hand corner. But if you press the star will move that all the way down to the very end."
+- The All tile has a star, on from the start. While starred it is always the first tile, ahead of every other starred group.
+- Tapping the star off moves All to the very end of the tiles. Tapping it on again brings it back to the upper left. The choice is remembered on the phone.
+- Tapping the tile itself only selects or unselects All, and it stays where it is. Selected looks as now: a thin orange outline and a tick.
+- Where: `allStarred` (saved on the phone) and `allOff` (not saved) in src/state/session.ts; src/home/muscle-groups.tsx.
+- Our readings: starring it again puts it back first; unselected with nothing picked, Next still shows every exercise; All is selected again each time the page opens with no group picked.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Starred and selected at the start, in the upper left; unselect and select, it does not move; star other groups and open More categories, it does not move.
+- Unstar: it is the last tile, also with More categories open. Star again: first. Close and open the app: the choice is kept.
+- Phone, small phone, tablet and desktop.
+**Function review** (each is checked before release, per GYM-80)
+- The star only moves the tile, and tapping the tile only selects or unselects it.
+**Acceptance**
+- [ ] Is All starred, selected and in the upper left when the page opens?
+- [ ] Does it stay there when unselected, and move to the very end when its star is tapped off?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-445.1 has passed.
+**Skill tasks**
+- [ ] GYM-445.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-445.2 Function review: go through each function review line and record the result.
+
+---

@@ -40,6 +40,8 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   /** Starred exercises and muscle groups (GYM-341). Not in a copy written before then. */
   starredExercises?: string[];
   starredGroups?: string[];
+  /** The All tile's star (GYM-445). Not in a copy written before then. */
+  allStarred?: boolean;
   /** Tapping the 3D model plays it (GYM-380). Not in a copy written before then. */
   tapToPlay?: boolean;
 };
@@ -109,10 +111,11 @@ export function trimLoop(loop: SavedLoop, keep: number): SavedLoop {
  * new day starts with nothing selected (GYM-341). Picks made today, and a workout in progress, stay.
  */
 export function sessionAtStart(loop: SavedLoop, now: number): SavedSessionPart {
-  const { starredExercises, starredGroups, ...session } = loop.session;
+  const { starredExercises, starredGroups, allStarred, ...session } = loop.session;
   const stars = {
     ...(Array.isArray(starredExercises) ? { starredExercises } : {}),
     ...(Array.isArray(starredGroups) ? { starredGroups } : {}),
+    ...(typeof allStarred === 'boolean' ? { allStarred } : {}),
   };
   const sameDay = new Date(loop.savedAt).toDateString() === new Date(now).toDateString();
   if (session.workoutInProgress || sameDay) return { ...session, ...stars };
