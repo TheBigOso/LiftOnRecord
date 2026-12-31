@@ -55,7 +55,11 @@ const pageSize = 40;
 
 function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
   const session = useSession();
-  const toggle = () => togglePick(session.pickedExercises, exercise.id);
+  // Picking puts the keyboard away, so the rest of the results can be seen and scrolled (GYM-428).
+  const toggle = () => {
+    Keyboard.dismiss();
+    togglePick(session.pickedExercises, exercise.id);
+  };
   const picture = pictureFor(exercise.id);
   return (
     <View style={[styles.row, picked && styles.rowPicked]} testID={`ex-row-${exercise.id}`}>
