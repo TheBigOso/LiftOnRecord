@@ -37,6 +37,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Favorites come first everywhere. Today's picks have a thin orange border. The star never covers the name (GYM-131).
 - On Pick exercises, Muscle group is a list of checkboxes with today's muscles checked (GYM-347). Picking an exercise adds its muscle to the day (GYM-348).
 - The search box on Pick exercises is always in sight; tapping it also opens the filters, and a button at its end closes them (GYM-371). Unchecking a muscle takes it off the day, and with none picked every exercise is listed (GYM-372).
+- Workout settings chooses how big the exercises on Pick exercises are: thin (no picture), small (the start), medium, large or tiles. Starred exercises come first in every size (GYM-448).
 - The button there says "Add exercise" (GYM-385). During a workout, unchecking what was just picked is the cancel and the button says "Back to workout" (GYM-386); adding opens the exercise just added (GYM-387).
 - Details on each exercise of the list (in place of "How to do it") opens the 3D model, how to do it, articles, videos and my stats over the list; closing returns to the same place (GYM-389).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).

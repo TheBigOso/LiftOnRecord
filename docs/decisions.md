@@ -730,3 +730,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (chat, trying Pixel build 1.4)
 - "On the 3D model I can't pitch up and down". Claude's call: any drag on the model moves the model, and the page scrolls from beside it. (GYM-398)
+
+## 2026-12-30 (voice, exercise list sizes)
+- A setting for the exercise bars: "a thin bar where there's no tiles", "a small bar, which it's currently at", medium and large with larger pictures, and "a tile version, where it's just tiles", "with the name on the tile". "When I favorite something, that the favorite shows up first." It sits in Workout settings and starts on Small: our reading. (GYM-448)

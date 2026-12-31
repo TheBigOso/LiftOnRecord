@@ -18,6 +18,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { standInFavorites, standInHistory, type HistoryEntry, type PastWorkout } from '@/home/history';
+import { listSizeFor, type ListSize } from '@/pick/list-size';
 import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
 
 // The flag is read in place in each require condition below, not through serverBuild from @/server/gate: the
@@ -113,6 +114,8 @@ export type Session = {
   showPplTags: boolean;
   /** Workout settings: tapping the 3D model plays or pauses it (GYM-379, GYM-380). Kept on the device. */
   tapToPlay: boolean;
+  /** Workout settings: how big the exercises on Pick exercises are (GYM-448). Kept on the device; read it with listSizeFor. */
+  exerciseListSize: ListSize;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
   /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
@@ -191,6 +194,7 @@ function startingSession(): Session {
     exercisesFrom: 'groups',
     showPplTags: false,
     tapToPlay: true,
+    exerciseListSize: 'small',
     plannedDays: {},
     plannedSaved: {},
   };
@@ -240,6 +244,9 @@ function startingSession(): Session {
     if (query.get('unfinished') === '1') session.unfinishedEarlier = true;
     // ?ppl=1 turns the Push, Pull, Legs tags on (proof pictures, GYM-933).
     if (query.get('ppl') === '1') session.showPplTags = true;
+    // ?listSize=tiles shows the exercise list in that size (check scripts, GYM-448).
+    const listSize = query.get('listSize');
+    if (listSize) session.exerciseListSize = listSizeFor(listSize);
     if (query.get('noAds') === '1' && !fromServer) session.noAdsToday = true;
     // Test builds also take 0, the last day ("Pro ends today").
     const proEndsText = query.get('proEnds');
