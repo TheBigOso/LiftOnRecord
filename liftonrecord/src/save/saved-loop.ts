@@ -23,11 +23,12 @@
 import { useSyncExternalStore } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { withImported } from '@/history/files/layout';
 import { getSaved, hydrateSaved, subscribeSaved } from '@/pick/saved/saved-store';
 import { getProfile, setProfile, subscribeProfile } from '@/profile/store';
 import { currentUserId } from '@/server/auth';
 import { getSession, setSession, subscribeSession } from '@/state/session';
-import { getTodayWorkout, setTodayWorkout, subscribeTodayWorkout } from '@/state/today-workout';
+import { getTodayWorkout, setTodayWorkout, subscribeTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
 import { makeLocalStore } from '@/sync/store/local-store';
 import type { LocalStore } from '@/sync/types';
 
@@ -127,6 +128,24 @@ const saver = createSaver({
   shorter: Platform.OS === 'web' ? () => JSON.stringify(trimLoop(snapshotNow(), keepWhenFull)) : undefined,
   onStatus: setStatus,
 });
+
+/**
+ * Adds imported workouts to the history (GYM-430). They are written to the device first and only then shown, so an
+ * import that doesn't fit leaves the history as it was. Nothing already there is changed or left out.
+ */
+export function addImported(workouts: FinishedWorkout[]): Promise<SaveStatus> {
+  const apply = () => setTodayWorkout({ finished: withImported(getTodayWorkout().finished, workouts) });
+  if (!saveOnDeviceOn()) {
+    apply();
+    return Promise.resolve('ok');
+  }
+  if (!store) return Promise.resolve('unread');
+  return saver.addFirst(() => {
+    const now = snapshotNow();
+    const loop = { ...now, workout: { ...now.workout, finished: withImported(now.workout.finished, workouts) } };
+    return { text: JSON.stringify(loop), same: sameness(loop) };
+  }, apply);
+}
 
 /** Writes after the changes settle. Calls while a write runs join the next one. */
 function writeSoon() {

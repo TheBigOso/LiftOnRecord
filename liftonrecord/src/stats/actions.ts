@@ -9,6 +9,8 @@ import { setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
 import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, restoreRemoved } from '@/workout/store';
 
+import { changeUnit } from '@/workout/sets';
+
 import { workoutName, type StatsWorkout } from './data';
 import { getStats, setStats } from './store';
 
@@ -20,7 +22,7 @@ import { getStats, setStats } from './store';
 export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerciseId?: string) {
   const today = getTodayWorkout();
   const sets = { ...today.sets };
-  for (const exercise of workout.exercises) sets[exercise.id] = exercise.sets;
+  for (const exercise of workout.exercises) sets[exercise.id] = exercise.sets.map((set) => ({ ...set, weight: changeUnit(set.weight, workout.units ?? today.units, today.units) }));
   // A swapped-out exercise stays out of the picks; its checked sets wait in `sets` and count again at the next Finish.
   for (const exercise of workout.exercises) if (exercise.swappedOut) markSwappedOut(exercise.id);
   const started = workout.startedAt;

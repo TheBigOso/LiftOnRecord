@@ -76,3 +76,19 @@ test('no room is told apart from other problems', () => {
   assert.equal(isFull(Object.assign(new Error('x'), { name: 'QuotaExceededError' })), true);
   assert.equal(isFull(new Error('Error code 5: database is locked')), false);
 });
+
+test('an import is written before it is shown, and a full phone leaves everything as it was (GYM-430)', async () => {
+  const { it, saver } = phone(() => 'short');
+  it.app = 'mine';
+  await saver.save();
+  const add = () => saver.addFirst(() => ({ text: `${it.app}, imported`, same: `${it.app}, imported` }), () => (it.app += ', imported'));
+  it.room = false;
+  assert.equal(await add(), 'full');
+  assert.deepEqual([it.app, it.disk], ['mine', 'mine']);
+  it.room = true;
+  assert.equal(await add(), 'ok');
+  assert.deepEqual([it.app, it.disk], ['mine, imported', 'mine, imported']);
+  const puts = it.puts;
+  await saver.save();
+  assert.equal(it.puts, puts, 'it is not written a second time');
+});
