@@ -12,8 +12,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type GestureResponderEvent } from 'react-native';
 
 import { Button } from '@/components/button';
-import { Star } from '@/components/icon';
-import { colors, fonts, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { Icon, Star } from '@/components/icon';
+import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { usePicture } from '@/exercises/stills';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
@@ -296,10 +296,11 @@ export function WorkoutScreen() {
           <Image source={picture} style={styles.headerPictureImage} contentFit="cover" accessible={false} />
         </View>
       ) : null}
-      <View style={styles.nameSlot}>
-        <Text accessibilityRole="header" style={type.title} testID="exercise-name">
-          {name}
-        </Text>
+      <Text accessibilityRole="header" style={styles.name} testID="exercise-name">
+        {name}
+      </Text>
+      <View style={styles.headingButtons}>
+        {/* An arrow going round backwards instead of words, so it takes no room from the sets (Ryan, 2026-12-31, GYM-463). */}
         {viewing ? null : (
           <Pressable
             accessibilityRole="button"
@@ -309,20 +310,20 @@ export function WorkoutScreen() {
               Keyboard.dismiss();
               setChanging(true);
             }}
-            style={({ pressed }) => [styles.change, pressed && styles.pressed]}>
-            <Text style={styles.changeText}>Change exercise</Text>
+            style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
+            <Icon name="change" size={24} color={colors.accent} />
           </Pressable>
         )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={starred ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
+          accessibilityState={{ selected: starred }}
+          testID="exercise-star"
+          onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, current) })}
+          style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
+          <Star on={starred} size={26} />
+        </Pressable>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={starred ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
-        accessibilityState={{ selected: starred }}
-        testID="exercise-star"
-        onPress={() => setSession({ starredExercises: toggleStarred(session.starredExercises, current) })}
-        style={({ pressed }) => [styles.star, pressed && styles.pressed]}>
-        <Star on={starred} size={26} />
-      </Pressable>
     </View>
   );
 
@@ -667,10 +668,8 @@ const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headerPicture: { width: 56, height: 56, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface },
   headerPictureImage: { width: '100%', height: '100%' },
-  nameSlot: { flex: 1, minWidth: 0 },
-  // A full size target that takes no more height than its words need.
-  change: { alignSelf: 'flex-start', minHeight: touchTarget, marginVertical: -6, justifyContent: 'center' },
-  changeText: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accent },
+  name: { ...type.title, flex: 1, minWidth: 0 },
+  headingButtons: { flexDirection: 'row' },
   star: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
   chips: { gap: spacing.sm, paddingRight: spacing.lg },

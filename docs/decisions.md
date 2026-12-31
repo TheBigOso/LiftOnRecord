@@ -748,3 +748,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - A workout left open for longer than 8 hours closes by itself. It ends at the last entry "plus 15 minutes". Counting the 8 hours from the last set was Claude's suggestion, and he said yes. (GYM-462, issue 1213)
 ## 2026-12-31 (voice, then a tap: change an exercise)
 - A friend told him his machine has another name, "but I already have all these reps and sets and everything attached to it": change the exercise to the right one and keep its sets, during a workout and on finished ones. Claude's calls: where the buttons are, asking before joining two exercises, and one workout at a time. (GYM-463, issue 1214)
+- The button is an arrow going round backwards, so it doesn't take up room from the workout. (GYM-463)

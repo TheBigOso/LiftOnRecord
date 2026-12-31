@@ -5,6 +5,7 @@ import { colors } from '@/constants/theme';
 const sources = {
   back: require('@/assets/icons/back.svg'),
   backDouble: require('@/assets/icons/back-double.svg'),
+  change: require('@/assets/icons/change.svg'),
   chart: require('@/assets/icons/chart.svg'),
   close: require('@/assets/icons/close.svg'),
   coach: require('@/assets/icons/coach.svg'),
