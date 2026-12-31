@@ -1,6 +1,7 @@
 /**
  * The nine muscle group tiles, and the seven extra categories behind More categories (GYM-418) (GYM-86, GYM-87, GYM-123, GYM-92):
- * tap to select, tap again to unselect, star to move a group to the top. Nothing opens until Next.
+ * after an All tile in the upper left (Ryan, 2026-12-30, GYM-396), on until a group is picked; tapping it takes the picked ones off.
+ * Tap to select, tap again to unselect, star to move a group to the top. Nothing opens until Next.
  * Each tile shows its group's picture (GYM-236): an original body outline with the group's area in orange.
  */
 
@@ -13,8 +14,8 @@ import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { setSession, useSession } from '@/state/session';
 
-import { groupPictures } from './group-pictures';
-import { orderedGroups, toggled } from './groups';
+import { everyGroupPicture, groupPictures } from './group-pictures';
+import { allOn, orderedGroups, toggled } from './groups';
 
 /** A tile is a tick box: on the web, Space toggles it. */
 function keyboardToggle(toggle: () => void) {
@@ -33,6 +34,36 @@ function keyboardToggle(toggle: () => void) {
 
 /** The narrowest a tile may be, so a name such as Stretching never breaks across lines. */
 const minTileWidth = 120;
+
+type TileProps = { label: string; on: boolean; picture: number; testID: string; pictureTestID: string; onToggle: () => void };
+
+function Tile({ label, on, picture, testID, pictureTestID, onToggle }: TileProps) {
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: on }}
+      // react-native-web needs aria-checked written out for a role of checkbox.
+      aria-checked={on}
+      testID={testID}
+      onPress={onToggle}
+      {...keyboardToggle(onToggle)}
+      style={({ pressed }) => [styles.tile, on && styles.tileOn, pressed && styles.pressed]}>
+      {/* Decoration only: the tile's name is its accessible name. */}
+      <View aria-hidden style={styles.picture} testID={pictureTestID}>
+        <Image source={picture} style={styles.pictureImage} contentFit="contain" accessible={false} />
+      </View>
+      <Text style={styles.tileName}>{label}</Text>
+      {on ? (
+        <View style={styles.tick}>
+          <Text style={styles.tickMark}>✓</Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
+const pick = (selectedGroups: string[]) => setSession({ selectedGroups, todayMessage: '', addExercisesAsk: false });
 
 export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
   const session = useSession();
@@ -53,33 +84,23 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
       </View>
       <Text style={type.small}>Tap one muscle group or several. Nothing opens until you press Next.</Text>
       <View style={styles.grid} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+        <View style={[styles.tileWrap, { width: tileWidth }]}>
+          <Tile
+            label="All"
+            on={allOn(session.selectedGroups)}
+            picture={everyGroupPicture}
+            testID="all-groups"
+            pictureTestID="muscle-picture-all"
+            onToggle={() => pick([])}
+          />
+        </View>
         {groups.map((group) => {
           const on = session.selectedGroups.includes(group);
           const starred = session.starredGroups.includes(group);
-          const toggle = () => setSession({ selectedGroups: toggled(session.selectedGroups, group), todayMessage: '', addExercisesAsk: false });
+          const toggle = () => pick(toggled(session.selectedGroups, group));
           return (
             <View key={group} style={[styles.tileWrap, { width: tileWidth }]}>
-              <Pressable
-                accessibilityRole="checkbox"
-                accessibilityLabel={group}
-                accessibilityState={{ checked: on }}
-                // react-native-web needs aria-checked written out for a role of checkbox.
-                aria-checked={on}
-                testID={`group-${group}`}
-                onPress={toggle}
-                {...keyboardToggle(toggle)}
-                style={({ pressed }) => [styles.tile, on && styles.tileOn, pressed && styles.pressed]}>
-                {/* Decoration only: the tile's name is its accessible name. */}
-                <View aria-hidden style={styles.picture} testID={`muscle-picture-${group}`}>
-                  <Image source={groupPictures[group]} style={styles.pictureImage} contentFit="contain" accessible={false} />
-                </View>
-                <Text style={styles.tileName}>{group}</Text>
-                {on ? (
-                  <View style={styles.tick}>
-                    <Text style={styles.tickMark}>✓</Text>
-                  </View>
-                ) : null}
-              </Pressable>
+              <Tile label={group} on={on} picture={groupPictures[group]} testID={`group-${group}`} pictureTestID={`muscle-picture-${group}`} onToggle={toggle} />
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={starred ? `Unstar ${group}` : `Star ${group}`}

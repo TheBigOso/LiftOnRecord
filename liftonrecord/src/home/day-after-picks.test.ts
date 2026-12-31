@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { dayAfterChecks, dayAfterPicks } from './groups';
+import { dayAfterChecks, dayAfterPicks, allOn, dayLine, muscleGroups } from './groups';
 
 test('GYM-348: a picked exercise brings its muscle group into the day, and takes it out again', () => {
   const added = dayAfterPicks(['Shoulders'], [], { Shoulders: 1, Chest: 1 });
@@ -30,4 +30,14 @@ test('GYM-372: unchecking a muscle takes it off the day, and checking it again p
 test('GYM-372: a muscle with a picked exercise stays, and one that was never in the day is only listed', () => {
   assert.deepEqual(dayAfterChecks(['Chest'], ['Chest'], [], [], { Chest: 1 }), { selected: ['Chest'], takenOff: [] });
   assert.deepEqual(dayAfterChecks(['Chest'], ['Chest'], ['Chest', 'Legs'], [], {}), { selected: ['Chest'], takenOff: [] });
+});
+
+test('GYM-396: All is on until a group is picked, off with some, and on again with all nine', () => {
+  assert.equal(allOn([]), true);
+  assert.equal(allOn(['Legs']), false);
+  assert.equal(allOn(['Yoga']), false);
+  assert.equal(allOn(muscleGroups.slice(1)), false);
+  assert.equal(allOn([...muscleGroups].reverse()), true);
+  assert.equal(dayLine([...muscleGroups]), 'All muscle groups');
+  assert.equal(dayLine(['Chest', 'Back']), 'Chest and Back');
 });

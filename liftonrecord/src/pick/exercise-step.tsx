@@ -17,7 +17,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { allCategories, dayAfterChecks, joinGroups } from '@/home/groups';
+import { allPicked, allSelectedLine, allCategories, dayAfterChecks, joinGroups } from '@/home/groups';
 import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
 import { open, useGoBack } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
@@ -163,7 +163,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   const phone = useScreenSize() === 'phone';
   const listable = session.selectedGroups;
   const checked = ownChecks ?? (finding ? [] : listable);
-  const everything = ownChecks ? ownChecks.length === 0 : finding;
+  const everything = checked.length === 0;
   const checksDiffer = ownChecks !== null && !everything && (ownChecks.length !== listable.length || ownChecks.some((name) => !listable.includes(name)));
   const inUse = [checksDiffer && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly].filter(Boolean).length;
   const filtered = useMemo(() => {
@@ -221,7 +221,8 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
       <DayRow
         testID="today-bar"
-        line={joinGroups(session.selectedGroups) || (everything ? 'All muscle groups' : '')}
+        // Nothing picked is every muscle group (GYM-396), unless the filter lists only some of them.
+        line={allPicked(session.selectedGroups) ? allSelectedLine : joinGroups(session.selectedGroups) || (everything ? allSelectedLine : joinGroups(checked))}
         onChange={() => (pickFirstPage() ? setSession({ pickStep: 'groups' }) : goBack(screens.muscleGroup.path))}
         onBack={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
       />

@@ -235,9 +235,9 @@ async def run(size, reps):
             ok(await shown(pg, S('not-trained', 'screen-14')), f'{size} 3 no Not trained lately card')
             await shot(pg, size, '03-muscle-group-page', rep)
             # Next with none picked shows every exercise (GYM-372), and Muscles comes back here
-            ok(await text(pg, S('groups-count', 'screen-14')) == '0 muscle groups picked', f'{size} 3 count {await text(pg, S("groups-count", "screen-14"))!r}')
+            ok(await text(pg, S('groups-count', 'screen-14')) == 'All muscle groups are selected', f'{size} 3 count {await text(pg, S("groups-count", "screen-14"))!r}')
             await tap(pg, S('next-pick', 'screen-14'))
-            ok(await path(pg) == '/pick-exercises' and await text(pg, S('today-bar-line')) == 'All muscle groups', f'{size} 3 Next with none picked: {await path(pg)}')
+            ok(await path(pg) == '/pick-exercises' and await text(pg, S('today-bar-line')) == 'All muscle groups are selected', f'{size} 3 Next with none picked: {await path(pg)}')
             await tap(pg, S('today-bar-back'))
             ok(await path(pg) == '/muscle-group', f'{size} 3 Muscles did not come back: {await path(pg)}')
             # pick one: it is ticked, Next opens its exercises

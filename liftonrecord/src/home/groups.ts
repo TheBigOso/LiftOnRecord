@@ -104,6 +104,23 @@ export function planSummary(picked: Record<string, number>): string {
   return `${joinGroups(groups)}: ${count} ${count === 1 ? 'exercise' : 'exercises'}`;
 }
 
+/** What the app says while the All tile is on (Ryan, 2026-12-30, GYM-396). */
+export const allSelectedLine = 'All muscle groups are selected';
+
+export function allPicked(selected: string[]): boolean {
+  return muscleGroups.every((group) => selected.includes(group));
+}
+
+/** The All tile is on from the start: until a group is picked every exercise is listed. Also with all nine picked by hand (GYM-396). */
+export function allOn(selected: string[]): boolean {
+  return selected.length === 0 || allPicked(selected);
+}
+
+/** The day in one line: "Chest and Back", or "All muscle groups" instead of nine names (GYM-396). */
+export function dayLine(selected: string[]): string {
+  return allPicked(selected) ? 'All muscle groups' : joinGroups(selected);
+}
+
 /** "Legs", "Legs and Glutes", "Chest, Back and Legs". */
 export function joinGroups(groups: string[]): string {
   if (groups.length <= 1) return groups.join('');

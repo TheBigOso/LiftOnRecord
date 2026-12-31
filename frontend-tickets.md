@@ -6338,3 +6338,31 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-416.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-396 Muscle groups: an All tile
+**Issue:** #1131
+**Layer:** 2 (Train and track)
+**Skills:** `skill:expo-app`, `skill:qa`
+**Storyboard step:** 14 Muscle group and 4 Pick exercises
+**Build**
+- Asked for by Ryan on 2026-12-27 (chat): "One of the muscle group tiles needs to be in select all"
+- Asked again by Ryan on 2026-12-30 (voice): "when you click on the muscle groups, in the upper left tile should be an all button." "It says no muscle groups picked yet. It should say all muscle groups are selected."
+- How to build it: `src/home/muscle-groups.tsx` shows an All tile first, on both pages that use the tiles. It is on while no group is picked, or all nine are (`allOn`, src/home/groups.ts). Picking a group turns it off; tapping it empties `selectedGroups`, which already lists every exercise (GYM-372). The Next bar and the top row of Pick exercises then say "All muscle groups are selected".
+- No star on it, and not ticking the nine tiles too, are our choices.
+**Testing** (per GYM-100: every function is tested 10 times, and the formatting is checked 10 times at phone, tablet and desktop)
+- Every function tested 10 times: on at the start, pick a group, tap All, take the last group off, Next. `scripts/check-pick-muscles.py` and `src/home/day-after-picks.test.ts`.
+- Edge cases: some groups already picked; an exercise already picked.
+- Formatting checked 10 times at phone, tablet and desktop: nothing cut off, nothing overlapping a button, no text bleeding over.
+**Function review** (each is checked before release, per GYM-80)
+- All is ticked only while no group, or every group, is picked.
+**Acceptance**
+- [ ] Is All in the upper left and on when the page opens?
+- [ ] Does picking Chest turn it off, and does tapping All bring everything back?
+- [ ] Does the page say "All muscle groups are selected"?
+- [ ] It holds on phone, tablet and web.
+- [ ] Nothing in this ticket ships to production until GYM-396.1 has passed.
+**Skill tasks**
+- [ ] GYM-396.1 `skill:qa`: Follow-up validation, run separately with fresh context, against the testing list above.
+- [ ] GYM-396.2 Function review: go through each function review line and record the result.
+
+---

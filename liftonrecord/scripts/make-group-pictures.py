@@ -169,6 +169,8 @@ PICTURES = {
     'Core': standing({'core'}),
     'Cardio': running(),
     'Stretching': stretching(),
+    # The All tile (GYM-396)
+    'All': standing({'chest', 'shoulders', 'upperarms', 'forearms', 'core', 'hips', 'thighs', 'calves'}),
     'Strongman': strongman(),
     'Calisthenics': calisthenics(),
     'Jump rope': jump_rope(),
