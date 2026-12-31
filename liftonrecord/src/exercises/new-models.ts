@@ -17,9 +17,9 @@ import type { ModelFrame } from './top50';
 
 /** Yaw, pitch and the width to fit. */
 type View = [number, number, number];
-/** In library/ (1) or models/ (0), then size and check code of the movement and of the mask, clip seconds, height to center on, height to fit, sideways and depth to look at, the views (only the width where the angle is the usual one), and per view the parts that hide the athlete. */
+/** In library/ (1) or models/ (0), or the path without its ending when a corrected model has a new file name, then size and check code of the movement and of the mask, clip seconds, height to center on, height to fit, sideways and depth to look at, the views (only the width where the angle is the usual one), and per view the parts that hide the athlete. */
 type Row = [
-  library: number,
+  library: number | string,
   bytes: number,
   code: string,
   maskBytes: number,
@@ -46,7 +46,7 @@ export function filesFor(id: string): ExerciseFiles | undefined {
   const row = rowFor(id);
   if (!row) return undefined;
   const [library, bytes, code, maskBytes, maskCode] = row;
-  const path = `${library ? 'library' : 'models'}/${id}`;
+  const path = typeof library === 'string' ? library : `${library ? 'library' : 'models'}/${id}`;
   return {
     model: { slug: id, path: `${path}.glb`, bytes, sha256: code },
     mask: { slug: `${id}.mask`, path: `${path}.mask`, bytes: maskBytes, sha256: maskCode },

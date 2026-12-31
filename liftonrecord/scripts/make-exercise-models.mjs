@@ -48,9 +48,10 @@ write(
   rows.map((row) => {
     const file = files[row.id];
     if (!file) throw new Error(`${row.id} is not in files.json`);
-    const [folder, bytes, code, maskBytes, maskCode, seconds] = file;
+    // A corrected model has a new file name, the seventh item, so older apps keep finding the file they know.
+    const [folder, bytes, code, maskBytes, maskCode, seconds, changed] = file;
     const views = Object.keys(usual).map((key) => view(key, row.v[key]));
-    const out = [folder === 'library' ? 1 : 0, bytes, code, maskBytes, maskCode, seconds, row.mid, row.h, row.x ?? 0, row.z ?? 0, views];
+    const out = [changed ? `${folder}/${changed}` : folder === 'library' ? 1 : 0, bytes, code, maskBytes, maskCode, seconds, row.mid, row.h, row.x ?? 0, row.z ?? 0, views];
     if (row.hides) out.push(Object.keys(usual).map((key) => row.hides[key]));
     return `${json(row.id)}:${json(out)}`;
   }),
