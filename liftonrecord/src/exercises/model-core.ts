@@ -16,6 +16,9 @@ export type ModelEntry = { slug: string; path: string; bytes: number; sha256: st
 /** An exercise's two files. The mask's slug ends in ".mask". */
 export type ExerciseFiles = { model: ModelEntry; mask: ModelEntry };
 
+/** A saved still picture of a downloaded exercise (GYM-420): what expo-image shows, and the check code of the model it was taken from. */
+export type Still = { source: { uri: string }; code: string };
+
 /** A file ready to read: a saved file's address (phones), or the bytes themselves (web). */
 export type ModelFile = { kind: 'uri'; uri: string } | { kind: 'bytes'; data: ArrayBuffer };
 /** What the player loads. */

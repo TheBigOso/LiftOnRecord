@@ -5,4 +5,5 @@ declare module 'three/examples/jsm/loaders/GLTFLoader.js';
 
 declare module 'three/examples/jsm/libs/fflate.module.js' {
   export function unzlibSync(data: Uint8Array): Uint8Array;
+  export function zlibSync(data: Uint8Array): Uint8Array;
 }

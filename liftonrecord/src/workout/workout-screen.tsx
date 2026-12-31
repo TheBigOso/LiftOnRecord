@@ -14,7 +14,7 @@ import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, 
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
 import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
-import { pictureFor } from '@/exercises/top50';
+import { usePicture } from '@/exercises/stills';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
@@ -137,6 +137,7 @@ export function WorkoutScreen() {
   // Finish workout shows on the last exercise only (Ryan, 2026-12-26, GYM-374). With no exercises left it still shows.
   const canFinish = inProgress && index === picks.length - 1;
   const exercise = current ? exerciseById(current) : undefined;
+  const picture = usePicture(current);
   const name = current ? exerciseName(current) : '';
   const last = current ? lastTime(session, current, today.units, today.finished) : undefined;
   const rows = current ? setsFor(current, last, today) : [];
@@ -283,7 +284,6 @@ export function WorkoutScreen() {
     </View>
   );
 
-  const picture = pictureFor(current);
   const heading = (
     <View style={styles.heading}>
       {picture !== undefined ? (

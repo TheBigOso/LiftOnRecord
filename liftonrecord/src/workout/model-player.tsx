@@ -30,9 +30,11 @@ import * as THREE from 'three';
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
-import { ModelError, sizeText, type PlayFiles, type Progress } from '@/exercises/model-core';
+import { ModelError, sizeText, type ModelEntry, type PlayFiles, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
 import { loadNewModel } from '@/exercises/new-models';
+import { takeStill } from '@/exercises/still-picture';
+import { keepStill, needsStill } from '@/exercises/stills';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
@@ -41,12 +43,12 @@ import { cameraYaw, DRAG_START, isDrag, nearestView, tiltAfterDrag, turnAfterDra
 import { hasOwnDrag } from './use-exercise-swipe';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
-type Loaded = { scene: object; clip: unknown; duration: number };
+type Loaded = { scene: object; clip: unknown; duration: number; needsPicture?: ModelEntry };
 
 type Props = {
   slug: string;
   name: string;
-  picture?: number;
+  picture?: number | { uri: string };
   frame: ModelFrame;
   model: ModelState;
   /** The time in the clip, sent about twice a second while playing, for the time shown and the suggestion box. */
@@ -58,13 +60,13 @@ type Props = {
 };
 
 /** Loads the exercise's two files with three.js and puts the athlete on them. */
-async function loadModel(files: PlayFiles): Promise<Loaded> {
-  const [model, mask] = await Promise.all([models.read(files.model), models.read(files.mask)]);
+async function loadModel(slug: string, files: PlayFiles): Promise<Loaded> {
+  const [model, mask, needsPicture] = await Promise.all([models.read(files.model), models.read(files.mask), needsStill(slug)]);
   const gltf = await loadNewModel(model, mask);
   seeThroughWalls(gltf.scene);
   const clip = gltf.animations[0];
   if (!clip) throw new Error('The model has no animation.');
-  return { scene: gltf.scene, clip, duration: clip.duration };
+  return { scene: gltf.scene, clip, duration: clip.duration, needsPicture };
 }
 
 /**
@@ -197,11 +199,14 @@ function Scene({
   seek: { at: number; count: number };
   onTime: (at: number) => void;
 }) {
+  const gl = useThree((state: { gl: unknown }) => state.gl);
+  const root = useThree((state: { scene: unknown }) => state.scene);
   const camera = useThree((state: { camera: unknown }) => state.camera);
   const size = useThree((state: { size: { width: number; height: number } }) => state.size);
   const invalidate = useThree((state: { invalidate: () => void }) => state.invalidate);
   const mixer = useRef<{ mixer: { update: (s: number) => void; setTime: (s: number) => void }; action: { time: number } } | null>(null);
   const lastSent = useRef(-1);
+  const pictured = useRef<Loaded | null>(null);
 
   // The animation mixer, once per model.
   useEffect(() => {
@@ -217,6 +222,23 @@ function Scene({
       mixer.current = null;
     };
   }, [loaded, invalidate]);
+
+  // The small picture for the exercise lists, taken once from a newly downloaded model (GYM-420): halfway through the
+  // movement, then back to the start. The effect below puts the see-through parts back for the view on screen.
+  useEffect(() => {
+    const entry = loaded.needsPicture;
+    if (!entry || !mixer.current || pictured.current === loaded) return;
+    pictured.current = loaded;
+    try {
+      mixer.current.mixer.setTime(loaded.duration / 2);
+      showSeeThrough(loaded.scene, frame.seeThrough?.front ?? []);
+      keepStill(entry, takeStill(gl, root, frame)).then(refreshUsage).catch(() => undefined);
+    } catch {
+      // No picture this time; the next time the exercise opens it is tried again.
+    } finally {
+      mixer.current.mixer.setTime(0);
+    }
+  }, [loaded, frame, gl, root]);
 
   // A time stamp from How to do it jumps the clip.
   useEffect(() => {
@@ -406,7 +428,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
         fetched = true;
         if (live) setDownload({ key, progress: p });
       })
-      .then(loadModel)
+      .then((files) => loadModel(slug, files))
       .then(
         (model) => {
           if (live) setResult({ key, loaded: model });

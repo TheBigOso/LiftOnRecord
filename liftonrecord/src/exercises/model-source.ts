@@ -12,6 +12,7 @@ import { useSyncExternalStore } from 'react';
 import { createModelSource, type ModelError } from './model-core';
 import { modelStore } from './model-store';
 import { filesFor } from './new-models';
+import { forgetStills } from './stills';
 
 const GITHUB = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models';
 
@@ -83,9 +84,16 @@ export async function saveForOffline(slugs: string[]): Promise<void> {
   await refreshUsage();
 }
 
+/** Add exercise (GYM-426): the picked exercises download right away, in order, so each opens with no wait. With no connection it stops; opening one tries again. */
+export async function downloadPicked(slugs: string[]): Promise<void> {
+  await models.saveAll(slugs, () => {});
+  await refreshUsage();
+}
+
 /** Clear: removes every saved model. Each one downloads again the next time its exercise is opened. */
 export async function clearDownloads(): Promise<void> {
   await models.clear();
+  forgetStills();
   set({ note: 'Downloaded exercises cleared. Each one downloads again the next time you open it.', noteTone: 'info', noteFor: 'clear' });
   await refreshUsage();
 }
