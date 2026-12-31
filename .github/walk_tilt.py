@@ -35,7 +35,8 @@ def alive(after):
     if pid() != start_pid: finish(1, f'the app died after: {after}')
 
 def nodes():
-    for _ in range(4):
+    for _ in range(12):
+        adb('shell', 'rm', '-f', '/sdcard/ui.xml')  # while the model plays a dump can fail, and the old one would be read
         adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
         xml = adb('shell', 'cat', '/sdcard/ui.xml')
         if '<node' in xml: break
