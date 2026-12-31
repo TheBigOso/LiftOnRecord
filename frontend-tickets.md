@@ -6395,3 +6395,78 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-445.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-437 Machine Chest Press: the square weights rise and fall with the press
+GitHub issue 1186 has the full ticket. Built on branch `claude/chest-press-machines`; see `docs/changes/GYM-437.md`.
+
+---
+
+## GYM-438 New exercise: Machine Chest Press (plate loaded)
+GitHub issue 1187 has the full ticket. Built with GYM-437.
+
+---
+
+## GYM-439 53 more machines whose square weights don't move
+GitHub issue 1188 has the full ticket and the list. Ryan chose "Fix all 53" on 2026-12-30. Built on branch `claude/chest-press-machines`, checked at phone size, not merged. Change note: `docs/changes/GYM-439.md`.
+
+---
+
+## GYM-443 New exercise: Machine Chest Press (straight bar)
+GitHub issue 1193 has the full ticket. Built on branch `claude/chest-press-machines`; see `docs/changes/GYM-443.md`. Waits for Ryan's review.
+
+---
+
+## GYM-444 New exercise: Machine Chest Press (plate loaded, straight bar)
+GitHub issue 1194 has the full ticket. Built with GYM-443. Waits for Ryan's review.
+
+---
+
+## GYM-449 Check: which other machines need both a straight bar and individual handles
+GitHub issue 1199 has the list of nine and the estimate. Ryan tapped "Add all nine" 2026-12-30: GYM-450 to GYM-458.
+
+---
+
+## GYM-450 New exercise: Machine Shoulder Press (straight bar)
+GitHub issue 1200 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-451 New exercise: Machine Shoulder Press (plate loaded, straight bar)
+GitHub issue 1201 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-452 New exercise: Machine Incline Chest Press (straight bar)
+GitHub issue 1202 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-453 New exercise: Machine Incline Chest Press (plate loaded, straight bar)
+GitHub issue 1203 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-454 New exercise: Machine Decline Chest Press (straight bar)
+GitHub issue 1204 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-455 New exercise: Machine Lying Chest Press (plate loaded, straight bar)
+GitHub issue 1205 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-456 New exercise: Machine Preacher Curl (plate loaded, straight bar)
+GitHub issue 1206 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-457 New exercise: Machine Triceps Extension (straight bar)
+GitHub issue 1207 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
+
+## GYM-458 New exercise: Machine Triceps Extension (plate loaded, straight bar)
+GitHub issue 1208 has the full ticket. Built on `claude/chest-press-machines`. Waits for Ryan's review.
+
+---
