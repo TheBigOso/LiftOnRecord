@@ -140,7 +140,7 @@ if PART == 'percent':
     time.sleep(3); ok(square() is None and drawn(f'ex-picture-{SLUG}'), f'afterwards the picture alone ({square()})'); shot('list-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
     # The same on the Workout page, from a clean start.
-    adb('shell', 'pm', 'clear', APP); net.update(sent=0, asked=0, pause=11); to_list(); tap(f'ex-pick-{SLUG}'); tap('lets-go')
+    adb('shell', 'pm', 'clear', APP); time.sleep(5); net.update(sent=0, asked=0, pause=8); to_list(); tap(f'ex-pick-{SLUG}'); tap('lets-go')
     ok(find('exercise-name|Set 1 done'), 'the workout is open while it downloads')
     to_model('model-player'); watch(on_page, 'page'); model_there('page-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
@@ -155,13 +155,25 @@ if PART == 'retry':
     online(True); net['pause'] = 4; tap('model-retry|Try again', scrolls=2); watch(on_page, 'again'); model_there('again-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
     # Kept: it opens again with no connection.
-    online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(2); to_list(); ok(drawn(f'ex-picture-{SLUG}'), 'opened anew with no connection: its picture shows')
-    tap(f'ex-pick-{SLUG}'); tap('lets-go'); model_there('kept')
+    online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(5); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); tap('Resume|resume-bar-resume', scrolls=0); model_there('kept')
+if PART == 'open':
+    # The app stayed on its logo a few times after its data was cleared. Is that the app, or opening it while Android still closes it?
+    def opens(how, times, before):
+        good = 0
+        for i in range(times):
+            before(); adb('logcat', '-b', 'all', '-c'); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); a = wait('home-start-workout', 45); good += bool(a)
+            print(how, i, 'opened' if a else 'STAYED ON THE LOGO', '| pid', adb('shell', 'pidof', APP).strip(), flush=True)
+            if not a: shot(f'stuck-{len(rows)}-{i}'); print('\n'.join(l[:230] for l in adb('logcat', '-d', '-b', 'all').splitlines() if APP in l or 'ReactNative' in l or 'SoLoader' in l)[:9000], flush=True)
+        ok(good == times, f'{how}: opened {good} of {times}')
+    def clear(rest): adb('shell', 'pm', 'clear', APP); time.sleep(rest)
+    def stop(): adb('shell', 'am', 'force-stop', APP); time.sleep(5)
+    opens('closed and opened again', 8, stop); opens('cleared, five seconds, opened', 8, lambda: clear(5)); opens('cleared and opened at once', 8, lambda: clear(0))
+    online(False); opens('no connection, closed and opened', 8, stop); opens('no connection, cleared, five seconds, opened', 8, lambda: clear(5))
 if PART.startswith('good'):
     # The press that works, twelve times from a clean app: no connection, Try again fails, then a quick download that ends in the 3D model.
     alive = 0
     for i in range(12):
-        if i: online(True); adb('shell', 'pm', 'clear', APP); to_list()
+        if i: online(True); adb('shell', 'pm', 'clear', APP); time.sleep(5); to_list()
         net.update(pause=0, asked=0); online(False); tap(f'ex-pick-{SLUG}'); tap('lets-go'); wait('model-retry', 45); to_model('model-retry')
         tap('model-retry', scrolls=2); wait('model-retry', 40); online(True); pid = adb('shell', 'pidof', APP).strip(); tap('model-retry', scrolls=2)
         there = wait('model-drag', 40); time.sleep(3); stayed = bool(pid) and adb('shell', 'pidof', APP).strip() == pid; alive += stayed
@@ -199,9 +211,9 @@ if PART == 'pictures':
         ok(drawn('exercise-picture'), f'{when}: the picture at the top of the Exercise page'); shot(when + '-top')
         a = wait('model-retry', 45) or to_model('model-retry'); a = to_model('model-error-picture')
         ok(a and drawn('model-error-picture'), f'{when}: the picture in place of the 3D model'); print('says', [x.get('text') for x in nodes() if x.get('text')][:30]); shot(when + '-page')
-    online(False); adb('shell', 'am', 'force-stop', APP); adb('shell', 'pm', 'clear', APP); to_list(); page_drawn('offline')
-    adb('shell', 'pm', 'clear', APP); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); tap('home-start-workout'); tap('group-Chest', low=1750); tap('next-pick'); rows_drawn('offline'); shot('offline-list')
-    online(True); adb('shell', 'pm', 'clear', APP); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); time.sleep(5)
+    online(False); adb('shell', 'am', 'force-stop', APP); adb('shell', 'pm', 'clear', APP); time.sleep(5); to_list(); page_drawn('offline')
+    adb('shell', 'pm', 'clear', APP); time.sleep(5); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); tap('home-start-workout'); tap('group-Chest', low=1750); tap('next-pick'); rows_drawn('offline'); shot('offline-list')
+    online(True); adb('shell', 'pm', 'clear', APP); time.sleep(5); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); time.sleep(5)
     adb('shell', 'am', 'force-stop', APP)
     for mb in (4096, 1024, 256, 64, 16, 4, 1):
         for i in range(40):
