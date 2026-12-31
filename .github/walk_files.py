@@ -96,10 +96,7 @@ elif mode == 'levels':
     for leave in (3000, 600, 300, 150, 100, 60, 30, 0):
         fill(leave); avail = free()
         put = sh(f'su {uid} sh -c "dd if=/dev/zero of={HOME}/files/probe bs=4k count=64 2>&1"').strip().splitlines()[-1:]; sh(f'rm -f {HOME}/files/probe')
-        for _ in range(8):
-            if find('set-add|add-set'): break
-            scroll(1)
-        before = loop(); tap('set-add|add-set|Add a set', scrolls=4, wait=4, low=1900); now = loop()
+        before = loop(); tap('sets-more', scrolls=4, wait=4, low=1900); now = loop()
         print('LEVEL', leave, 'free', avail, '| app user can write:', put, '| saved:', now != before, '| lengths', len(before), len(now), '|', ' '.join(sh(f'ls -l {HOME}/files/SQLite').split()[-24:]), flush=True)
     print('app said', [l[-260:] for l in adb('logcat', '-d', text=False).decode('utf8', 'replace').splitlines() if re.search('could not be saved|trimmed|SQLITE|disk is full|No space|ENOSPC', l)][-12:])
     sh('rm -f /data/fill*')
