@@ -155,7 +155,7 @@ if PART == 'retry':
     online(True); net['pause'] = 4; tap('model-retry|Try again', scrolls=2); watch(on_page, 'again'); model_there('again-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
     # Kept: it opens again with no connection.
-    online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(5); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); tap('Resume|resume-bar-resume', scrolls=0); model_there('kept')
+    online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(5); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1'); wait('home-start-workout', 90); tap('resume-workout', scrolls=0); model_there('kept')
 if PART == 'open':
     # The app stayed on its logo a few times after its data was cleared. Is that the app, or opening it while Android still closes it?
     def opens(how, times, before):
