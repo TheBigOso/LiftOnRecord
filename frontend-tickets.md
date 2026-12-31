@@ -5939,3 +5939,8 @@ GitHub issue 1193 has the full ticket. Built on branch `claude/chest-press-machi
 GitHub issue 1194 has the full ticket. Built with GYM-443. Waits for Ryan's review.
 
 ---
+
+## GYM-449 Check: which other machines need both a straight bar and individual handles
+GitHub issue 1199 has the list of nine and the estimate. Nothing built: waits for Ryan's go.
+
+---
