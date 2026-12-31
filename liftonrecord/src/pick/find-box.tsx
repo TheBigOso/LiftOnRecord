@@ -1,6 +1,6 @@
 /**
- * The search bar on the exercise step of Pick exercises (GYM-329). Always in sight (Ryan, 2026-12-26, GYM-371): tapping
- * it types and opens the filters under it; the + opens them without typing, and as a minus closes them again.
+ * The search bar on the exercise step of Pick exercises (GYM-329), always in sight, with a slim Filters line under it.
+ * The bar only searches (Ryan, 2026-12-30, GYM-421); the filters stay minimized until their own line is tapped (GYM-422).
  * Typing narrows the list under it to matching exercises from the whole library, so they are picked in place.
  */
 
@@ -30,42 +30,41 @@ export function FindBox({
   const [focused, setFocused] = useState(false);
   const input = useRef<TextFieldHandle>(null);
   return (
-    <View style={[styles.field, focused && styles.fieldFocused]} testID="find-box">
-      <Icon name="search" size={20} color={colors.textMuted} />
-      <TextInput
-        ref={input}
-        testID="find-exercise"
-        accessibilityLabel={label}
-        placeholder={label}
-        placeholderTextColor={colors.textMuted}
-        value={value}
-        onChangeText={onChange}
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="search"
-        onKeyPress={(event) => {
-          if (event.nativeEvent.key === 'Escape') onChange('');
-        }}
-        onFocus={() => {
-          setFocused(true);
-          onFilters(true);
-        }}
-        onBlur={() => setFocused(false)}
-        style={styles.input}
-      />
-      {value !== '' ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Clear search"
-          testID="find-clear"
-          onPress={() => {
-            onChange('');
-            input.current?.focus();
+    <View style={styles.stack} testID="find-row">
+      <View style={[styles.field, focused && styles.fieldFocused]} testID="find-box">
+        <Icon name="search" size={20} color={colors.textMuted} />
+        <TextInput
+          ref={input}
+          testID="find-exercise"
+          accessibilityLabel={label}
+          placeholder={label}
+          placeholderTextColor={colors.textMuted}
+          value={value}
+          onChangeText={onChange}
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType="search"
+          onKeyPress={(event) => {
+            if (event.nativeEvent.key === 'Escape') onChange('');
           }}
-          style={styles.clear}>
-          <Text style={styles.clearMark}>✕</Text>
-        </Pressable>
-      ) : null}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          style={styles.input}
+        />
+        {value !== '' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Clear search"
+            testID="find-clear"
+            onPress={() => {
+              onChange('');
+              input.current?.focus();
+            }}
+            style={styles.clear}>
+            <Text style={styles.clearMark}>✕</Text>
+          </Pressable>
+        ) : null}
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${filtersOpen ? 'Close' : 'Open'} the filters${filtersOn > 0 ? `, ${filtersOn} on` : ''}`}
@@ -73,11 +72,12 @@ export function FindBox({
         aria-expanded={filtersOpen}
         testID="filters-toggle"
         onPress={() => {
-          // Closing puts the keyboard away too, and the next tap on the bar opens the filters again.
-          if (filtersOpen) input.current?.blur();
+          // The keyboard steps aside, so the filters or the list have the room.
+          input.current?.blur();
           onFilters(!filtersOpen);
         }}
         style={({ pressed }) => [styles.toggle, pressed && styles.pressed]}>
+        <Text style={styles.toggleText}>Filters</Text>
         {filtersOn > 0 ? <Text style={styles.count}>{filtersOn} on</Text> : null}
         <View style={styles.sign}>
           <View style={styles.signLine} />
@@ -89,6 +89,7 @@ export function FindBox({
 }
 
 const styles = StyleSheet.create({
+  stack: { gap: spacing.xs },
   field: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -104,7 +105,8 @@ const styles = StyleSheet.create({
   // The field draws its own focus ring, so the browser's box inside it is turned off.
   input: { flex: 1, minWidth: 0, height: '100%', color: colors.text, fontFamily: fonts.body, fontSize: 16, outlineStyle: 'none' } as object,
   clear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center' },
-  toggle: { minWidth: touchTarget + 4, height: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingHorizontal: spacing.md },
+  toggle: { height: touchTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md },
+  toggleText: { flex: 1, fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.text },
   count: { fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.accentText },
   sign: { width: 18, height: 18, alignItems: 'center', justifyContent: 'center' },
   signLine: { position: 'absolute', width: 18, height: 2.5, borderRadius: 2, backgroundColor: colors.text },

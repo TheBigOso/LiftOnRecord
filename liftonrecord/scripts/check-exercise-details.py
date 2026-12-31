@@ -50,7 +50,7 @@ async def one(pg, rep):
     # 1 the way back
     await go(pg, 'selected=Chest')
     await pg.fill(L('find-exercise'), 'cable'); await pg.wait_for_timeout(300)
-    await pg.click(L('filter-equipment')); await pg.get_by_text('Cable', exact=True).last.click(); await pg.wait_for_timeout(200)
+    await pg.click(L('filters-toggle')); await pg.click(L('filter-equipment')); await pg.get_by_text('Cable', exact=True).last.click(); await pg.wait_for_timeout(200)
     rows = pg.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]')
     await rows.nth(0).click()
     slug = (await rows.nth(14).get_attribute('data-testid'))[8:]

@@ -1,7 +1,7 @@
 """Checks the search box and the double back arrow on the exercise step of Pick exercises (GYM-329), in a real browser.
 
-  1 The search bar is in sight from the start and is the only one. One tap types and opens the filters under it; the
-    minus closes them and puts the keyboard away; the + opens them without typing (GYM-371).
+  1 The search bar is in sight from the start and is the only one. One tap only types; the filters stay minimized
+    (GYM-421) until their own line under the bar is tapped, which also puts the keyboard away (GYM-422).
   2 Typing narrows the list to matches from the whole library, today's groups first; a result is picked in place.
   3 Clear, Escape, no match, the equipment and muscle group filters, Picked only, and no muscle group chosen.
   4 Back to muscle groups shows the double arrow here and on the Workout page, and still goes back.
@@ -36,15 +36,17 @@ async def one(pg, size):
     ok(await pg.locator(T('find-box')).count() == 1 and await area.count() == 0, f'{size} the bar is hidden or the filters start open')
     await shot(pg, 'find-0', size)
     await pg.click(T('find-exercise')); await pg.wait_for_timeout(200)
-    ok(await typing() and await area.count() == 1, f'{size} one tap does not type and open the filters')
+    ok(await typing() and await area.count() == 0, f'{size} one tap on search does not type, or opens the filters')
+    await shot(pg, 'find-typing', size)
     await toggle.click(); await pg.wait_for_timeout(200)
-    ok(not await typing() and await area.count() == 0, f'{size} the minus does not close the filters and the keyboard')
+    ok(not await typing() and await area.count() == 1 and await toggle.get_attribute('aria-expanded') == 'true', f'{size} the Filters line does not open the filters and put the keyboard away')
     await pg.click(T('find-exercise')); await pg.wait_for_timeout(200)
-    ok(await typing() and await area.count() == 1, f'{size} a second tap does not open them again')
-    await toggle.click(); await toggle.click(); await pg.wait_for_timeout(200)
-    ok(not await typing() and await area.count() == 1 and await toggle.get_attribute('aria-expanded') == 'true', f'{size} the + does not open the filters by itself')
-    box = await pg.locator(T('find-box')).bounding_box(); filters = await area.bounding_box()
-    ok(0 <= filters['y'] - box['y'] - box['height'] <= 24, f'{size} the filters are not right under the bar')
+    ok(await typing() and await area.count() == 1, f'{size} tapping search changes open filters')
+    await toggle.click(); await pg.wait_for_timeout(200)
+    ok(not await typing() and await area.count() == 0, f'{size} the Filters line does not close the filters')
+    await toggle.click(); await pg.wait_for_timeout(200)
+    box = await pg.locator(T('find-box')).bounding_box(); line = await toggle.bounding_box(); filters = await area.bounding_box()
+    ok(box['y'] + box['height'] <= line['y'] and line['height'] >= 44 and 0 <= filters['y'] - line['y'] - line['height'] <= 24, f'{size} the order is not search, Filters line, filters')
     ok(await main_boxes(pg) == 0, f'{size} a second search box shows')
     ok(await pg.locator(T('today-bar-back') + ' img').count() == 1, f'{size} no arrow on Back to muscle groups')
     await shot(pg, 'find-1', size)
