@@ -1,105 +1,60 @@
-# One-off installable Android build for Ryan's own phone. Runs only on this branch; not meant to be merged.
-# The version shows in the app's name on the phone and in the file name; the number after it lets it install over the last one.
-# No secrets and no .env: the server switches stay off, so workouts are kept on the phone and models download from the public new-models/ folder.
-name: Android app file
+# Test only (GYM-435, GYM-446): builds the app for a simulated Android phone and tries the download percent and Try again there.
+# Runs only on this branch; never merge it. No secrets. The models come from a small server in the walk script (10.0.2.2 is
+# the computer the simulated phone runs on), so it can be slow or cut off on purpose.
+name: Android downloads
 on:
   push:
-    branches: ['claude/try-build-1.5']
-    paths: ['liftonrecord/**', '.github/workflows/android-apk.yml']
+    branches: ['claude/try-pictures-gym-446']
 permissions:
   contents: read
 concurrency:
-  group: android-apk-1-5
+  group: android-pictures
   cancel-in-progress: true
-env:
-  APP_VERSION: '1.5'
-  APP_VERSION_CODE: '6'
 jobs:
   build:
-    name: Build (${{ matrix.file }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        # arm64-v8a is the phone; x86_64 is only for the emulator check below. "old" is the code of the build already on
-        # the phone (1.4), to check that the new one installs over it and keeps the workouts.
-        include:
-          - { file: phone, abi: arm64-v8a, ref: '' }
-          - { file: emulator, abi: x86_64, ref: '' }
-          - { file: old, abi: x86_64, ref: 5688f6485f20a38152d7779cc44a7b0228f7a7f0 }
     env:
-      APP: liftonrecord
+      EXPO_PUBLIC_MODELS_URL: http://10.0.2.2:8399
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
           sparse-checkout: |
             liftonrecord
             .github
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: ${{ env.APP }}/package-lock.json
+        with: { node-version: 22, cache: npm, cache-dependency-path: liftonrecord/package-lock.json }
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Install
-        working-directory: ${{ env.APP }}
+        with: { distribution: temurin, java-version: 17 }
+      - working-directory: liftonrecord
         run: npm ci
-      - name: Make the Android project
-        working-directory: ${{ env.APP }}
-        env:
-          KIND: ${{ matrix.file }}
+      - working-directory: liftonrecord
         run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.4':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?5:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';e.name='LiftOnRecord test';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
-      # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
-      # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
-      - name: Build the app file
-        working-directory: ${{ env.APP }}/android
-        run: ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=${{ matrix.abi }}
-      - name: Check the app file
-        run: |
-          apk=$APP/android/app/build/outputs/apk/release/app-release.apk
-          ls -l "$apk"; sha256sum "$apk"
-          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$tools/apksigner" verify --verbose --print-certs "$apk"
-          "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|native-code|application-label:"
-          mkdir -p out && cp "$apk" "out/LiftOnRecord-${{ matrix.file == 'phone' && env.APP_VERSION || matrix.file }}.apk"
+          # Only for this test: the walk script's server has no https.
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          grep -o '<application [^>]*' android/app/src/main/AndroidManifest.xml
+      - working-directory: liftonrecord/android
+        run: ./gradlew assembleRelease --no-daemon -Pandroid.enableMinifyInReleaseBuilds=false -PreactNativeArchitectures=x86_64
+      - run: mkdir -p out && cp liftonrecord/android/app/build/outputs/apk/release/app-release.apk out/LiftOnRecord-emulator.apk
       - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.file == 'phone' && format('LiftOnRecord-{0}', env.APP_VERSION) || format('check-{0}', matrix.file) }}
-          path: out/*.apk
-          retention-days: ${{ matrix.file == 'phone' && 3 || 1 }}
-          compression-level: 0
-  start:
-    name: Walk a workout on an emulator
+        with: { name: check-emulator, path: out/*.apk, retention-days: 1, compression-level: 0 }
+  walk:
     needs: build
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: update, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk update }
-          - { name: tour, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk tour }
-          - { name: page, run: python3 .github/walk_dec26.py LiftOnRecord-emulator.apk }
-          - { name: tilt, run: python3 .github/walk_tilt.py LiftOnRecord-emulator.apk }
-          - { name: typing, run: python3 .github/walk_type.py LiftOnRecord-emulator.apk }
+        part: [percent, retry, cut, pictures]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github
+        with: { sparse-checkout: .github }
       - uses: actions/download-artifact@v4
-        with:
-          pattern: check-*
-          merge-multiple: true
+        with: { name: check-emulator }
       - run: pip install --break-system-packages pillow
-      - name: Allow KVM
-        run: |
+      - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
@@ -109,10 +64,4 @@ jobs:
           target: google_apis
           profile: pixel_7
           ram-size: 4096M
-          script: ${{ matrix.run }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: 'proof-${{ matrix.name }}'
-          path: proof
-          retention-days: 1
+          script: python3 .github/walk_download.py LiftOnRecord-emulator.apk ${{ matrix.part }}
