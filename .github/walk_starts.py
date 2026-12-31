@@ -1,15 +1,16 @@
 """Starts the app many times in a row and counts the starts where it closed by itself (Android's memory checker, see
-liftonrecord/plugins/without-memory-sampler.js). Usage: walk_starts.py APP.apk new|old [times]
-old: the checker is forced on for the app, to show that this is what closed it. new: starts as on a phone."""
+liftonrecord/plugins/without-memory-sampler.js). Usage: walk_starts.py APP.apk new|old times [forced]
+forced: the checker is switched on for the app, to show that this is what closed it. Otherwise it starts as on a phone."""
 import re, subprocess, sys, time
 APP = 'com.liftonrecord.trial'
 def adb(*a): return subprocess.run(['adb', *a], capture_output=True, text=True, errors='replace', timeout=300).stdout
 def sh(c): return adb('shell', c)
-kind, times = sys.argv[2], int(sys.argv[3])
+kind, times, forced = sys.argv[2], int(sys.argv[3]), sys.argv[4:] == ['forced']
 adb('root'); time.sleep(5); adb('wait-for-device'); print(adb('install', sys.argv[1]).strip())
 sh('settings put global hide_error_dialogs 1')
-if kind == 'old':
-    for name, value in (('sample_rate', 1), ('process_sampling', 1), ('max_allocs', 4000)):
+# Watching every block fills the checker before the app's code runs, so it takes about one in 40 and has room for many.
+if forced:
+    for name, value in (('sample_rate', 40), ('process_sampling', 1), ('max_allocs', 30000)):
         sh(f'setprop libc.debug.gwp_asan.{name}.app_default {value}'); print(name, sh(f'getprop libc.debug.gwp_asan.{name}.app_default').strip())
 time.sleep(20); closed = 0
 for i in range(times):

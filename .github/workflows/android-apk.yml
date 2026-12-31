@@ -98,7 +98,8 @@ jobs:
           - { name: full, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
           - { name: warn, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk warn }
           - { name: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
-          - { name: starts-old, run: python3 .github/walk_starts.py LiftOnRecord-old.apk old 12 }
+          - { name: starts-old, run: python3 .github/walk_starts.py LiftOnRecord-old.apk old 12 forced }
+          - { name: starts-forced, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 12 forced }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
