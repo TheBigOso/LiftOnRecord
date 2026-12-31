@@ -64,7 +64,7 @@ def fill(leave):
 
 adb('root'); time.sleep(5); adb('wait-for-device')
 print('root:', sh('id')[:30], '| screen read:', len(nodes()))
-adb('install', NEW if mode in ('full-new', 'levels', 'retry-new') else OLD, check=True)
+adb('install', NEW if mode in ('full-new', 'levels', 'retry-new', 'warn') else OLD, check=True)
 adb('logcat', '-b', 'all', '-c'); sh('settings put global hide_error_dialogs 1'); time.sleep(20)
 print('installed', version(), '| backup allowed:', 'ALLOW_BACKUP' in adb('shell', 'dumpsys', 'package', APP))
 
@@ -87,6 +87,19 @@ if mode == 'place':
     left = sh(f"find /data /sdcard/ \\( -name '*{APP}*' -o -name '*exercise-models*' -o -name '10-meter-fly*' \\) -not -path '/proc/*' 2>/dev/null"); print('left behind:', left or 'nothing')
     ok('.glb' not in left and 'exercise-models' not in left and f'/data/{APP}' not in left, 'deleting the app removes every file')
     adb('install', NEW, check=True); print('after installing again', files(), 'sets', done_sets()); ok(not files(), 'a new install starts with none')
+elif mode == 'warn':
+    # A phone that gets full during a workout (GYM-459).
+    def warned():
+        said = ' '.join(texts()); return 'full' if 'Your phone is full' in said and 'not being saved' in said else 'unread' if 'cannot be opened' in said else 'other' if 'not being saved' in said else ''
+    launch(); open_workout([WITH]); set_done(1); ok(done_sets() == 1 and not warned(), 'with room the set is saved, no warning')
+    fill(0); set_done(2); time.sleep(3); shot('warn-model'); ok(warned() == 'full', f'full: the warning shows ({warned()})'); ok(done_sets() == 1, 'the second set is not on the phone yet')
+    sh('rm -f /data/fill*'); time.sleep(12); alive('getting room again'); shot('room-again-model')
+    ok(not warned(), 'room again: the warning goes by itself'); ok(done_sets() == 2, f'both sets are on the phone ({done_sets()})')
+    fill(0); adb('shell', 'am', 'force-stop', APP); time.sleep(3); launch(); shot('home-opened-full')
+    print('opened on a full phone, warning:', repr(warned()), [t for t in texts()][:40]); ok(done_sets() == 2, 'opening it on a full phone keeps both sets')
+    sh('rm -f /data/fill*'); time.sleep(10); print('room again, warning:', repr(warned()))
+    adb('shell', 'am', 'force-stop', APP); time.sleep(3); launch(); ok(done_sets() == 2 and not warned(), 'after a restart with room both sets are there, no warning')
+    tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6); shot('after-restart-model'); ok(any('2 of 4 sets done' in t for t in texts()), 'the workout page shows both')
 elif mode.startswith('retry'):
     # Try again after a failed download, once the connection is back, on several exercises.
     names = [WITH, WITHOUT, 'one-arm-dumbbell-row', 'double-under-jump-rope']

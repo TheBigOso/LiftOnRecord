@@ -80,7 +80,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: full-new, run: python3 .github/walk_files.py LiftOnRecord-emulator.apk LiftOnRecord-emulator.apk full-new }
+          - { name: warn, run: python3 .github/walk_files.py LiftOnRecord-emulator.apk LiftOnRecord-emulator.apk warn }
+          - { name: retry-new, run: python3 .github/walk_files.py LiftOnRecord-emulator.apk LiftOnRecord-emulator.apk retry-new }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
