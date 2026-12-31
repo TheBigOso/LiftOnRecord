@@ -12,7 +12,7 @@ import { exerciseById } from '@/pick/library';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 import { setSession, type Session } from '@/state/session';
 
-import { fromKg, lastFinished, type TakenAway } from './sets';
+import { changeUnit, fromKg, lastFinished, type TakenAway } from './sets';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
 /**
@@ -87,7 +87,7 @@ export function getSwappedOut(): string[] {
  * (GYM-376), else from the history (stand-in, or the server's). A render passes `finished` from useTodayWorkout().
  */
 export function lastTime(session: Session, id: string, units: 'lb' | 'kg', finished: FinishedWorkout[] = getTodayWorkout().finished): LastTime | undefined {
-  const here = lastFinished(finished, id);
+  const here = lastFinished(finished, id, units);
   if (here) return here;
   const entry = session.history.find((item) => item.id === id);
   if (!entry) return undefined;
@@ -136,7 +136,7 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
     if (done.length > 0) exercises.push({ id, name: exerciseName(id), sets: done, swappedOut: true });
   }
   const groups = Array.from(new Set(exercises.map((item) => exerciseById(item.id)?.group).filter((g): g is string => Boolean(g))));
-  const workout: FinishedWorkout = { name: today.name, groups, finishedAt: Date.now(), ...(today.startedAt > 0 ? { startedAt: today.startedAt } : {}), exercises };
+  const workout: FinishedWorkout = { name: today.name, groups, finishedAt: Date.now(), ...(today.startedAt > 0 ? { startedAt: today.startedAt } : {}), exercises, units: today.units };
   // Server builds: the last state of the sets is saved and the session marked finished (GYM-92.3), before the
   // record below is cleared.
   live()?.workoutEnded('finished', { session, today, swappedOut: current.swappedOut, at: workout.finishedAt });
@@ -179,6 +179,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
     how,
     nameOf: exerciseName,
     groupOf: (id) => exerciseById(id)?.group,
+    units: today.units,
   });
   const saved = savedSetCount(workout);
   // Server builds: the last state of the sets is saved and the session marked stopped (or finished), before the
@@ -245,4 +246,20 @@ export function restoreRemoved(removed: Record<string, PlannedSet[]>) {
 /** A typed set count forgets the sets waiting from One fewer set (Ryan, 2026-12-07). */
 export function clearRemoved(id: string) {
   if (current.removed[id]?.length) set({ removed: { ...current.removed, [id]: [] } });
+}
+
+/**
+ * Pounds or kilos on Profile (GYM-432, GYM-202). A finished workout keeps the numbers as they were typed and now also
+ * their unit, so it shows converted and switching back shows the first numbers again. The workout being logged is
+ * changed to the new unit, so the numbers in its boxes stay the same weight.
+ */
+export function switchUnits(next: 'lb' | 'kg') {
+  const today = getTodayWorkout();
+  const from = today.units;
+  if (next === from) return;
+  const one = (row: PlannedSet): PlannedSet => ({ ...row, weight: changeUnit(row.weight, from, next) });
+  const change = (all: Record<string, PlannedSet[]>) => Object.fromEntries(Object.entries(all).map(([id, rows]) => [id, rows.map(one)]));
+  const taken = Object.fromEntries(Object.entries(current.taken).flatMap(([id, away]) => (away ? [[id, { ...away, row: one(away.row) }]] : [])));
+  set({ removed: change(current.removed), taken });
+  setTodayWorkout({ units: next, sets: change(today.sets), finished: today.finished.map((workout) => (workout.units ? workout : { ...workout, units: from })) });
 }

@@ -16,7 +16,8 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { useSession } from '@/state/session';
-import { setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { useTodayWorkout } from '@/state/today-workout';
+import { switchUnits } from '@/workout/store';
 
 import { addWeighIn, getProfile, setHeight, useProfile } from './store';
 import { Card, Choice, Message, SmallButton, shared } from './ui';
@@ -120,7 +121,7 @@ export function BodyCard() {
 
   const pickUnits = (next: Units) => {
     if (next === units) return;
-    setTodayWorkout({ units: next });
+    switchUnits(next);
     setHeight(heightText(getProfile().height, next));
     setHeightNote(null);
     setWeight('');

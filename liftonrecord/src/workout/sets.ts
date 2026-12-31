@@ -79,18 +79,28 @@ export function putBack(rows: PlannedSet[], { row, index }: TakenAway): { rows: 
   return { rows: [...rows.slice(0, at), row, ...rows.slice(at)], index: at };
 }
 
-/** The newest finished workout with a checked set of this exercise, set by set (GYM-376). Sets not checked off never count (GYM-257). */
-export function lastFinished(finished: FinishedWorkout[], id: string): LastTime | undefined {
-  let newest: { at: number; rows: PlannedSet[] } | undefined;
+/**
+ * The newest finished workout with a checked set of this exercise, set by set (GYM-376), in `units`. Sets not checked
+ * off never count (GYM-257).
+ */
+export function lastFinished(finished: FinishedWorkout[], id: string, units?: 'lb' | 'kg'): LastTime | undefined {
+  let newest: { at: number; rows: PlannedSet[]; units?: 'lb' | 'kg' } | undefined;
   for (const workout of finished) {
     if (newest && workout.finishedAt <= newest.at) continue;
     const rows = workout.exercises.filter((item) => item.id === id).flatMap((item) => item.sets.filter((row) => row.done));
-    if (rows.length > 0) newest = { at: workout.finishedAt, rows };
+    if (rows.length > 0) newest = { at: workout.finishedAt, rows, units: workout.units };
   }
   if (!newest) return undefined;
-  const rows = newest.rows.map(({ weight, reps, half }) => ({ weight, reps, ...(half ? { half } : {}) }));
+  const from = newest.units ?? units;
+  const rows = newest.rows.map(({ weight, reps, half }) => ({ weight: from && units ? changeUnit(weight, from, units) : weight, reps, ...(half ? { half } : {}) }));
   const top = rows.reduce((a, b) => (b.weight > a.weight || (b.weight === a.weight && b.reps > a.reps) ? b : a));
   return { sets: rows.reduce((n, row) => n + (row.half ? 0.5 : 1), 0), reps: top.reps, weight: top.weight, rows };
+}
+
+/** A weight in the other unit, to one decimal, the most a weight box takes (GYM-202). */
+export function changeUnit(weight: number, from: 'lb' | 'kg', to: 'lb' | 'kg'): number {
+  if (from === to || weight === 0) return weight;
+  return Math.round((from === 'kg' ? weight * 2.20462 : weight / 2.20462) * 10) / 10;
 }
 
 /**

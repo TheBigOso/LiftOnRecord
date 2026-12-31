@@ -23,6 +23,8 @@ export type StopInput = {
   how: 'stopped' | 'finished';
   nameOf: (id: string) => string;
   groupOf: (id: string) => string | undefined;
+  /** The unit the weights are in. */
+  units?: 'lb' | 'kg';
 };
 
 /**
@@ -51,6 +53,7 @@ export function stoppedWorkout(input: StopInput): FinishedWorkout | null {
     ...(input.startedAt > 0 && input.startedAt < input.at ? { startedAt: input.startedAt } : {}),
     exercises,
     ...(input.how === 'stopped' ? { stopped: true } : {}),
+    ...(input.units ? { units: input.units } : {}),
   };
 }
 

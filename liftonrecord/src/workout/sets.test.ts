@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { carryOn, lastFinished, putBack, removeAt, weightStep } from './sets';
+import { carryOn, changeUnit, lastFinished, putBack, removeAt, weightStep } from './sets';
 
 const row = (weight: number, reps: number, done = false) => ({ weight, reps, done });
 const workout = (finishedAt: number, id: string, sets: ReturnType<typeof row>[]) => ({ name: '', groups: [], finishedAt, exercises: [{ id, name: id, sets }] });
@@ -49,4 +49,16 @@ test('any set can be taken away, and Undo puts it back in its place exactly as i
   assert.deepEqual(removeAt([rows[0], half], 1)!.rows, [rows[0]]);
   assert.deepEqual(putBack([rows[0], half], { row: rows[1], index: 4 }), { rows: [rows[0], rows[1], half], index: 1 });
   assert.equal(putBack(Array(10).fill(rows[0]), { row: rows[1], index: 1 }), null);
+});
+
+test('pounds to kilos and back gives the same number, and last time shows in the unit being used (GYM-432)', () => {
+  assert.equal(changeUnit(155, 'lb', 'kg'), 70.3);
+  assert.equal(changeUnit(0, 'lb', 'kg'), 0);
+  for (let weight = 2.5; weight <= 1000; weight += 2.5) {
+    assert.equal(Math.round(changeUnit(changeUnit(weight, 'lb', 'kg'), 'kg', 'lb') / 2.5) * 2.5, weight);
+  }
+  const workout = { name: '', groups: [], finishedAt: 1, exercises: [{ id: 'a', name: 'A', sets: [{ ...row(155, 8), done: true }] }] };
+  assert.equal(lastFinished([{ ...workout, units: 'lb' as const }], 'a', 'kg')!.weight, 70.3);
+  assert.equal(lastFinished([{ ...workout, units: 'lb' as const }], 'a', 'lb')!.weight, 155);
+  assert.equal(lastFinished([workout], 'a', 'kg')!.weight, 155);
 });

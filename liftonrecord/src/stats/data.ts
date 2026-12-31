@@ -125,7 +125,7 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     const exercises = workout.exercises.map((exercise) => ({
       id: exercise.id,
       name: shownName(exercise.id, exercise.name),
-      sets: exercise.sets.map((set: PlannedSet) => ({ weight: set.weight, reps: set.reps, done: set.done, half: set.half })),
+      sets: exercise.sets.map((set: PlannedSet) => ({ weight: convert(set.weight, workout.units ?? units, units), reps: set.reps, done: set.done, half: set.half })),
     }));
     // Measured from the start when the finished workout has it (set at Finish), else 2.5 minutes a checked set.
     const started = workout.startedAt;

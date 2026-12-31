@@ -22,7 +22,7 @@ import { getView, setView } from './store';
  */
 export function rowsFor(id: string, history: HistoryEntry[], workout: TodayWorkout = getTodayWorkout()): PlannedSet[] {
   // The workouts finished on this device first, set by set (GYM-376), the same as the Workout page.
-  return setsFor(id, lastFinished(workout.finished, id) ?? lastTimeFor(history, id, workout.units), workout);
+  return setsFor(id, lastFinished(workout.finished, id, workout.units) ?? lastTimeFor(history, id, workout.units), workout);
 }
 
 function writeRows(id: string, rows: PlannedSet[]) {
