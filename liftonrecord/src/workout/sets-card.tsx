@@ -2,10 +2,10 @@
  * Sets and reps for the exercise on screen (GYM-55, GYM-88, GYM-91, GYM-138, GYM-90).
  * Every set starts unchecked; the first unchecked set is "Up next" and is already open (Ryan, 2026-12-23, GYM-343).
  * Tap a set to open its editor, one at a time; a closed set is one line. A checked set cannot be unchecked, only corrected. One fewer set keeps the removed
- * set so One more set brings it back exactly as it was.
+ * set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -22,6 +22,8 @@ import {
   parseCount,
   parseReps,
   parseWeight,
+  putBack,
+  removeAt,
   removeOne,
   resizeRows,
   setCount,
@@ -29,7 +31,7 @@ import {
   stepWeight,
   upNextIndex,
 } from './sets';
-import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
+import { clearRemoved, keepTaken, popRemoved, pushRemoved, saveRows, useWorkoutScreenState } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { selectAgain, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
@@ -122,6 +124,10 @@ export function SetsCard({
 
   const save = (next: PlannedSet[]) => saveRows(id, next);
 
+  /** The set just taken away with Remove set. Its Undo stands in its place while there is room for it (GYM-441). */
+  const kept = useWorkoutScreenState().taken[id];
+  const back = kept ? putBack(rows, kept) : null;
+
   // Closing Android's keyboard with its own button leaves the box "being typed in", and a typed count was not used.
   useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -137,6 +143,7 @@ export function SetsCard({
     setCountDraft(null);
     if (!parsed || 'error' in parsed) return rows;
     clearRemoved(id);
+    keepTaken(id);
     if (parsed.value === setCount(rows)) return rows;
     return resizeRows(rows, parsed.value, () => undefined).rows;
   };
@@ -150,6 +157,7 @@ export function SetsCard({
       return;
     }
     pushRemoved(id, result.removed);
+    keepTaken(id);
     if (open >= result.rows.length || open === result.index) setOpen(-1);
     save(result.rows);
     setMessage(`Set ${result.index + 1} removed. Press plus to bring it back exactly as it was.`);
@@ -171,10 +179,39 @@ export function SetsCard({
       return;
     }
     const comeBack = popRemoved(id);
+    // Plus has just brought back the set that Undo was for.
+    if (comeBack && kept?.last) keepTaken(id);
     const result = addOne(rows, comeBack);
     if (!result) return;
     save(result.rows);
     setMessage(comeBack ? `Set ${result.index + 1} is back exactly as it was.` : `Set ${result.index + 1} added.`);
+  };
+
+  // Remove set, in the open set: any set can go, also one in the middle or one that is done (Ryan, 2026-12-30, GYM-441).
+  const takeAway = (index: number) => {
+    Keyboard.dismiss();
+    const now = latestRows();
+    const result = removeAt(now, index);
+    if (!result) return;
+    // The last full set also waits for plus, the same as with minus (GYM-91).
+    const last = !result.taken.row.half && !now.slice(index + 1).some((row) => !row.half);
+    if (last) pushRemoved(id, result.taken.row);
+    keepTaken(id, { ...result.taken, last });
+    setLeaving(-1);
+    setOpen(-1);
+    save(result.rows);
+    setMessage('');
+  };
+
+  const undoTakeAway = () => {
+    if (!kept) return;
+    const result = putBack(latestRows(), kept);
+    if (!result) return;
+    if (kept.last) popRemoved(id);
+    keepTaken(id);
+    setOpen(-1);
+    save(result.rows);
+    setMessage(`${rowName(result.rows, result.index)} is back exactly as it was.`);
   };
 
   // Add a set, under the last one (Ryan, 2026-12-26, GYM-383): the same as plus, and with every other set done it opens.
@@ -200,6 +237,7 @@ export function SetsCard({
     // Ryan, 2026-12-07: a smaller typed count forgets the removed sets, and a bigger one adds fresh sets copied from the last one.
     const { rows: next } = resizeRows(rows, parsed.value, () => undefined);
     clearRemoved(id);
+    keepTaken(id);
     if (open >= next.length) setOpen(-1);
     save(next);
     setMessage('');
@@ -216,6 +254,8 @@ export function SetsCard({
     const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
     const next = carry && !rows[index].done ? carryOn(checked, index, carry === 'weight', units) : checked;
     save(next);
+    // Going on with the next set is the end of Undo.
+    keepTaken(id);
     onChecked?.(index + 1);
     const after = upNextIndex(next);
     // The next set opens ready for its weight, with the keyboard up; after the last one the keyboard closes (Ryan,
@@ -238,6 +278,15 @@ export function SetsCard({
     }
     setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
   };
+
+  const undo = kept ? (
+    <View style={styles.undo} testID="set-removed">
+      <Text accessibilityLiveRegion="polite" style={styles.undoText}>
+        {kept.row.half ? 'Half set removed' : `Set ${kept.index + 1} removed`}
+      </Text>
+      <LinkButton label="Undo" testID="set-undo" onPress={undoTakeAway} />
+    </View>
+  ) : null;
 
   return (
     <Section testID="sets-card" style={styles.card}>
@@ -301,30 +350,34 @@ export function SetsCard({
       <Text style={styles.rowsTitle}>Weight and reps for each set</Text>
       <View style={styles.rows}>
         {rows.map((row, index) => (
-          <SetRow
-            key={index}
-            index={index}
-            row={row}
-            rows={rows}
-            units={units}
-            last={last?.rows?.[index] ?? last}
-            suggestion={suggested?.[index]}
-            upNext={index === upNext}
-            open={open === index}
-            leaving={leaving === index && open !== index}
-            onTyping={() => setLeaving(-1)}
-            typeIn={typeIn}
-            onReveal={onReveal}
-            onToggle={() => pickSet(index)}
-            // When the tap opened another set, that one stays open.
-            onAway={() => {
-              if (!addedWhileTyping.current) setOpen((now) => (now === index ? -1 : now));
-            }}
-            onChange={(patch) => change(index, patch)}
-            onDone={() => checkOff(index)}
-            onMessage={setMessage}
-          />
+          <Fragment key={index}>
+            {back?.index === index ? undo : null}
+            <SetRow
+              index={index}
+              row={row}
+              rows={rows}
+              units={units}
+              last={last?.rows?.[index] ?? last}
+              suggestion={suggested?.[index]}
+              upNext={index === upNext}
+              open={open === index}
+              leaving={leaving === index && open !== index}
+              onTyping={() => setLeaving(-1)}
+              typeIn={typeIn}
+              onReveal={onReveal}
+              onToggle={() => pickSet(index)}
+              // When the tap opened another set, that one stays open.
+              onAway={() => {
+                if (!addedWhileTyping.current) setOpen((now) => (now === index ? -1 : now));
+              }}
+              onChange={(patch) => change(index, patch)}
+              onDone={() => checkOff(index)}
+              onRemove={removeAt(rows, index) ? () => takeAway(index) : undefined}
+              onMessage={setMessage}
+            />
+          </Fragment>
         ))}
+        {back && back.index >= rows.length ? undo : null}
         <View {...keepsCursor}>
           <Button label="Add a set" variant="secondary" testID="sets-add-below" onPress={addBelow} />
         </View>
@@ -362,6 +415,7 @@ function SetRow({
   onAway,
   onChange,
   onDone,
+  onRemove,
   onMessage,
 }: {
   index: number;
@@ -383,6 +437,8 @@ function SetRow({
   onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
+  /** Takes this set away. Undefined for the only set (GYM-441). */
+  onRemove?: () => void;
   onMessage: (text: string) => void;
 }) {
   const label = rowName(rows, index);
@@ -512,6 +568,7 @@ function SetRow({
             {/* Hidden (GYM-382): one line in src/slim/slim-loop.ts brings it back. */}
             {areaHidden('exerciseCloseSet') ? null : <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />}
           </View>}
+          {onRemove ? <LinkButton label={`Remove ${label.replace('Set', 'set')}`} testID={`set-remove-${index + 1}`} onPress={onRemove} /> : null}
         </View>
       ) : null}
     </View>
@@ -673,6 +730,8 @@ const styles = StyleSheet.create({
   suggestedPair: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'nowrap', columnGap: spacing.md, flexShrink: 0 },
   suggestedLabel: { ...type.small, color: colors.textMuted },
   suggestedValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
+  undo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingLeft: spacing.md, paddingRight: spacing.sm },
+  undoText: { ...type.small, flexShrink: 1 },
   editor: { gap: spacing.sm, padding: 10, paddingTop: 0 },
   numberPair: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   // Wide enough that two only share a line where both fit; it still shrinks on the narrowest phone.

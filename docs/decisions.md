@@ -730,3 +730,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (chat, trying Pixel build 1.4)
 - "On the 3D model I can't pitch up and down". Claude's call: any drag on the model moves the model, and the page scrolls from beside it. (GYM-398)
+
+## 2026-12-30 (chat, at the gym on Pixel build 1.5)
+- "There is no way to remove a set". Claude's call: a Remove link inside the open set, for any set, with Undo in its place instead of a question. Minus beside Number of sets stays. (GYM-441, issue 1191)

@@ -56,6 +56,29 @@ export function addOne(rows: PlannedSet[], comeBack?: PlannedSet): { rows: Plann
   return { rows: [...rows.slice(0, full), added, ...rows.slice(full)], index: full };
 }
 
+/** A set taken away on its own, kept so Undo can put it back exactly as it was (Ryan, 2026-12-30, GYM-441). */
+export type TakenAway = { row: PlannedSet; index: number };
+
+/**
+ * Takes away the set at `index`, wherever it is; the ones after it move up a number (GYM-441). Null when that would
+ * leave less than 1 set.
+ */
+export function removeAt(rows: PlannedSet[], index: number): { rows: PlannedSet[]; taken: TakenAway } | null {
+  const row = rows[index];
+  if (!row) return null;
+  const next = rows.filter((_, i) => i !== index);
+  if (setCount(next) < 1) return null;
+  return { rows: next, taken: { row, index } };
+}
+
+/** Undo for removeAt: the set goes back to its place, before a half set. Null when 10 would be passed. */
+export function putBack(rows: PlannedSet[], { row, index }: TakenAway): { rows: PlannedSet[]; index: number } | null {
+  if (setCount(rows) + (row.half ? 0.5 : 1) > maxSets) return null;
+  const full = rows.filter((item) => !item.half).length;
+  const at = row.half ? rows.length : Math.min(index, full);
+  return { rows: [...rows.slice(0, at), row, ...rows.slice(at)], index: at };
+}
+
 /** The newest finished workout with a checked set of this exercise, set by set (GYM-376). Sets not checked off never count (GYM-257). */
 export function lastFinished(finished: FinishedWorkout[], id: string): LastTime | undefined {
   let newest: { at: number; rows: PlannedSet[] } | undefined;

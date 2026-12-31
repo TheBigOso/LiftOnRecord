@@ -12,7 +12,7 @@ import { exerciseById } from '@/pick/library';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 import { setSession, type Session } from '@/state/session';
 
-import { fromKg, lastFinished } from './sets';
+import { fromKg, lastFinished, type TakenAway } from './sets';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
 /**
@@ -28,11 +28,13 @@ function live(): typeof import('./server') | null {
 type WorkoutScreenState = {
   /** Sets taken away with One fewer set, newest last, by exercise id (GYM-91). Plus brings the newest back. */
   removed: Record<string, PlannedSet[]>;
+  /** The set just taken away with Remove set, by exercise id, for its Undo (GYM-441). `last`: it also waits in `removed`. */
+  taken: Record<string, (TakenAway & { last: boolean }) | undefined>;
   /** Exercises swapped out of today's workout. Their checked sets still count when the workout is finished (Ryan, 2026-12-07). */
   swappedOut: string[];
 };
 
-let current: WorkoutScreenState = { removed: {}, swappedOut: [] };
+let current: WorkoutScreenState = { removed: {}, taken: {}, swappedOut: [] };
 const listeners = new Set<() => void>();
 
 function set(change: Partial<WorkoutScreenState>) {
@@ -70,6 +72,11 @@ export function popRemoved(id: string): PlannedSet | undefined {
   return list[list.length - 1];
 }
 
+/** Keeps the set just taken away for Undo, or forgets it (GYM-441). */
+export function keepTaken(id: string, taken?: TakenAway & { last: boolean }) {
+  if (taken || current.taken[id]) set({ taken: { ...current.taken, [id]: taken } });
+}
+
 /** The exercises swapped out of the workout in progress (the server adapter keeps them in the session). */
 export function getSwappedOut(): string[] {
   return current.swappedOut;
@@ -103,7 +110,7 @@ export function startWorkout() {
   const sets: Record<string, PlannedSet[]> = {};
   for (const [id, rows] of Object.entries(today.sets)) sets[id] = rows.map((row) => ({ ...row, done: false }));
   setTodayWorkout({ sets, startedAt: Date.now() });
-  set({ removed: {}, swappedOut: [] });
+  set({ removed: {}, taken: {}, swappedOut: [] });
   setSession({ workoutInProgress: true });
 }
 
@@ -143,7 +150,7 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
     currentExercise: '',
     startedAt: 0,
   });
-  set({ removed: {}, swappedOut: [] });
+  set({ removed: {}, taken: {}, swappedOut: [] });
   // The picks belonged to this workout: the next one starts with nothing selected (Ryan, 2026-12-22, GYM-341).
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {} });
   return true;
@@ -186,7 +193,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
     currentExercise: '',
     startedAt: 0,
   });
-  set({ removed: {}, swappedOut: [] });
+  set({ removed: {}, taken: {}, swappedOut: [] });
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: stopMessage(how, saved) });
   return saved;
 }
