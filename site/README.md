@@ -6,6 +6,7 @@ anywhere else, no trackers, no cookies. Upload the file and it works.
 | File here | Answers at | What it is for |
 |---|---|---|
 | `confirmed/index.html` | https://liftonrecord.com/confirmed | Where the confirm sign up email returns to. |
+| `import-export/` (the whole folder) | https://liftonrecord.com/import-export | How to export and import workouts, with example files (GYM-431, issue 1181). To put it up: steps 1 and 2 below, with a folder named `import-export` and every file in it. The app doesn't link to it until it is up. |
 
 ## Why the page exists
 

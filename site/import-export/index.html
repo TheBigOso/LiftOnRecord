@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to export your workout history from Lift On Record, and how to import it or your own Excel log.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0A0A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Export and import your workouts | Lift On Record</title>
+<!-- GYM-431, issue 1181. Upload this whole folder. The example files are checked by liftonrecord/scripts/check-export-import.py. -->
+<style>
+  :root { --black: #0A0A0A; --panel: #161616; --line: #2A2A2A; --white: #FFFFFF; --grey: #B8B8B8; --orange: #FF7A1A; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--black); color: var(--white); font-family: Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; padding: 32px 20px 64px; }
+  main { max-width: 720px; margin: 0 auto; }
+  .name { font-size: 22px; font-weight: 700; margin: 0 0 28px; }
+  .name span, a { color: var(--orange); }
+  h1, h2 { font-family: "Barlow Condensed", Barlow, "Arial Narrow", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: 38px; margin: 0 0 12px; }
+  h2 { font-size: 28px; margin: 48px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  .quiet { color: var(--grey); font-size: 15px; }
+  .wide { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .log th, .log td { white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  pre { margin: 0; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .button { display: inline-block; margin: 4px 8px 12px 0; padding: 13px 20px; background: var(--orange); color: #000; font-weight: 800; text-decoration: none; border-radius: 12px; }
+  .button.second { background: var(--panel); color: var(--white); border: 1px solid var(--line); }
+  a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  img { display: block; width: 100%; max-width: 390px; height: auto; border: 1px solid var(--line); border-radius: 12px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">Lift On <span>Record</span></p>
+  <h1>Export and import your workouts</h1>
+  <p>Save your whole workout history to a file, put it back later, or bring in a log you kept in Excel.</p>
+  <p>Your workouts are kept on your phone. <strong>Export them before you delete the app or change phones.</strong></p>
+
+  <h2>Export</h2>
+  <ol>
+    <li>On Home, tap the title above the week calendar to open <strong>Workout history</strong>.</li>
+    <li>Tap <strong>Export</strong>.</li>
+    <li>Pick a format. JSON is already picked.</li>
+    <li>Tap <strong>Save on this phone</strong> and choose a folder, or tap <strong>Share</strong> to send the file somewhere else. On an iPhone both are under <strong>Save or share</strong>, and in a browser the button is <strong>Download</strong>.</li>
+  </ol>
+  <img src="buttons.jpg" width="780" height="330" alt="The Export and Import buttons on the Workout history page">
+  <h3>Which format</h3>
+  <ul>
+    <li><strong>JSON</strong> is the best backup.</li>
+    <li><strong>Excel</strong> opens in Excel and Google Sheets, to read or change it.</li>
+    <li><strong>XML</strong> is for other programs.</li>
+  </ul>
+  <p>All three hold the same workouts, and all three can be imported again. The file holds finished workouts. It doesn’t hold saved workouts, starred exercises or your body weight.</p>
+  <p>The file is named with your username, the date and the time, like <code>TheBigOso-7777_2026-12-30_16-49-07.json</code>.</p>
+
+  <h2>Import</h2>
+  <ol>
+    <li>Open <strong>Workout history</strong> and tap <strong>Import</strong>.</li>
+    <li>Pick the format and tap <strong>Choose a file</strong>.</li>
+    <li>Look at the summary. Nothing is saved yet.</li>
+    <li>Tap <strong>Import</strong>. The workouts show in History, Stats and the calendar on Home.</li>
+  </ol>
+  <img src="summary.jpg" width="780" height="1080" alt="The summary before importing: how many workouts were found, one exercise to pick, and a row with a missing finish time">
+  <ul>
+    <li>Nothing already in the app is changed or removed.</li>
+    <li>Importing the same file twice adds nothing the second time.</li>
+    <li>If an exercise isn’t in the app’s list, you pick the right one or leave it out.</li>
+    <li>A workout with something missing or wrong is left out, and the summary says which row to fix.</li>
+  </ul>
+
+  <h2>Bring your own Excel log</h2>
+  <p><a class="button" href="blank-log.xlsx" download>Blank Excel file</a><a class="button second" href="example-log.xlsx" download>Filled in example</a></p>
+  <ol>
+    <li>Fill in one row for each exercise. When the weight or reps change, start a new row.</li>
+    <li>Repeat the date, start time and finish time on every row of the same workout.</li>
+    <li>Save it as an Excel workbook (.xlsx), not as CSV.</li>
+    <li>Get the file onto your phone, for example with Google Drive or email, and import it with <strong>Excel</strong> picked.</li>
+  </ol>
+  <div class="wide" tabindex="0" role="region" aria-label="Example rows">
+  <table class="log">
+    <tr><th>Date</th><th>Start time</th><th>Finish time</th><th>Exercise</th><th>Sets</th><th>Reps</th><th>Weight</th><th>Unit</th></tr>
+    <tr><td>2026-12-28</td><td>17:00</td><td>17:50</td><td>Barbell Bench Press</td><td>3</td><td>8</td><td>155</td><td>lb</td></tr>
+    <tr><td>2026-12-28</td><td>17:00</td><td>17:50</td><td>Barbell Bench Press</td><td>1</td><td>6</td><td>165</td><td>lb</td></tr>
+    <tr><td>2026-12-28</td><td>17:00</td><td>17:50</td><td>Push-up</td><td>2</td><td>20</td><td>0</td><td>lb</td></tr>
+  </table>
+  </div>
+  <div class="wide">
+  <table>
+    <tr><th>Column</th><th>What to write</th></tr>
+    <tr><td>Date</td><td>Needed. A date cell, or year-month-day like 2026-12-28. The day the workout started.</td></tr>
+    <tr><td>Start time</td><td>Needed. Like 17:00 or 5:00 PM.</td></tr>
+    <tr><td>Finish time</td><td>Needed. If you finished after midnight, just write the time.</td></tr>
+    <tr><td>Exercise</td><td>Needed. The name in the app’s list. Capital letters don’t matter.</td></tr>
+    <tr><td>Sets</td><td>Needed. How many sets you did with this weight and these reps, from 1 to 100.</td></tr>
+    <tr><td>Reps</td><td>Needed. Reps in each set.</td></tr>
+    <tr><td>Weight</td><td>Needed. Just the number. Write 0 for bodyweight.</td></tr>
+    <tr><td>Unit</td><td>lb or kg. Without it, weights are pounds.</td></tr>
+    <tr><td>Workout</td><td>A name for the workout, if you want one.</td></tr>
+  </table>
+  </div>
+  <p>The columns can be in any order, and other columns are ignored. The titles go in the first row of the first sheet.</p>
+
+  <h2>JSON layout</h2>
+  <p>The same facts as in Excel. Everything here is needed except <code>name</code> of the workout and <code>unit</code>. <a href="example.json" download>Download this example</a>.</p>
+  <div class="wide" tabindex="0" role="region" aria-label="JSON example"><pre><code>{
+  "workouts": [
+    {
+      "name": "Push day",
+      "date": "2026-12-28",
+      "start": "17:00",
+      "finish": "17:50",
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": [
+            { "sets": 3, "reps": 8, "weight": 155, "unit": "lb" },
+            { "sets": 1, "reps": 6, "weight": 165, "unit": "lb" }
+          ]
+        },
+        {
+          "name": "Push-up",
+          "sets": [{ "sets": 2, "reps": 20, "weight": 0 }]
+        }
+      ]
+    }
+  ]
+}
+</code></pre></div>
+
+  <h2>XML layout</h2>
+  <p>Again the same facts. <a href="example.xml" download>Download this example</a>.</p>
+  <div class="wide" tabindex="0" role="region" aria-label="XML example"><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;liftonrecord&gt;
+  &lt;workout name="Push day" date="2026-12-28" start="17:00" finish="17:50"&gt;
+    &lt;exercise name="Barbell Bench Press"&gt;
+      &lt;set sets="3" reps="8" weight="155" unit="lb"/&gt;
+      &lt;set sets="1" reps="6" weight="165" unit="lb"/&gt;
+    &lt;/exercise&gt;
+    &lt;exercise name="Push-up"&gt;
+      &lt;set sets="2" reps="20" weight="0"/&gt;
+    &lt;/exercise&gt;
+  &lt;/workout&gt;
+&lt;/liftonrecord&gt;
+</code></pre></div>
+  <p class="quiet">A file the app exports also holds the exact start and finish, the app’s own id for each exercise, and marks for half sets, sets not done, exercises swapped out and workouts stopped early. You don’t need any of those in your own file.</p>
+
+  <p class="quiet">Need help? <a href="mailto:support@liftonrecord.com">support@liftonrecord.com</a></p>
+</main>
+</body>
+</html>

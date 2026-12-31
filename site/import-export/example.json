@@ -1,0 +1,23 @@
+{
+  "workouts": [
+    {
+      "name": "Push day",
+      "date": "2026-12-28",
+      "start": "17:00",
+      "finish": "17:50",
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": [
+            { "sets": 3, "reps": 8, "weight": 155, "unit": "lb" },
+            { "sets": 1, "reps": 6, "weight": 165, "unit": "lb" }
+          ]
+        },
+        {
+          "name": "Push-up",
+          "sets": [{ "sets": 2, "reps": 20, "weight": 0 }]
+        }
+      ]
+    }
+  ]
+}

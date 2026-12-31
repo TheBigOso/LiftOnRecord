@@ -25,3 +25,4 @@ yt-thumbs/
 .env*.local
 /gymbro/dist/
 /gymbro/.expo/
+__pycache__/
