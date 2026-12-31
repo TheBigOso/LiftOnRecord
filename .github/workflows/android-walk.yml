@@ -15,9 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: place, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk place }
-          - { mode: full-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-old }
-          - { mode: full-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
+          - { mode: levels, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk levels }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
