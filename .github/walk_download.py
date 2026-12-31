@@ -8,7 +8,7 @@ PART = sys.argv[2]
 FROM = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models/models/'
 FILES = {x: urllib.request.urlopen(FROM + SLUG + x).read() for x in ('.glb', '.mask')}
 TOTAL = sum(map(len, FILES.values()))
-net = {'sent': 0, 'asked': 0, 'pause': 5}
+net = {'sent': 0, 'asked': 0, 'pause': 5, 'fail': False}
 
 class Models(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -16,6 +16,7 @@ class Models(http.server.BaseHTTPRequestHandler):
         data = next((d for x, d in FILES.items() if self.path.endswith(SLUG + x)), None)
         if data is None: self.send_error(404); return
         big = len(data) > 100000
+        if net['fail']: net['asked'] += big; self.send_error(500); return
         if big: net['asked'] += 1; net['sent'] = 0
         self.send_response(200); self.send_header('content-type', 'application/octet-stream'); self.send_header('content-length', str(len(data))); self.end_headers()
         step = len(data) // 10 + 1 if big else len(data)
@@ -29,7 +30,7 @@ threading.Thread(target=http.server.ThreadingHTTPServer(('0.0.0.0', 8399), Model
 sent = lambda: net['sent'] * 100 // TOTAL
 
 def adb(*a, text=True):
-    return subprocess.run(['adb', *a], capture_output=True, text=text, timeout=400).stdout
+    return subprocess.run(['adb', *a], capture_output=True, text=text, errors='replace' if text else None, timeout=400).stdout
 def shot(name):
     from PIL import Image
     small = io.BytesIO(); im = Image.open(io.BytesIO(adb('exec-out', 'screencap', '-p', text=False))).convert('RGB')
@@ -86,9 +87,9 @@ def to_list():
         if not wait('home-start-workout', 90): finish('Home did not open')
     tap('home-start-workout')
     if not find('find-exercise'):
-        # Opened anew, Cardio can still be chosen from before: tapping it would take it off.
-        if not find(r'Next.*Cardio.*|.*Cardio.*selected.*') and not next((a for a in nodes() if a.get('resource-id') == 'group-Cardio' and 'true' in (a.get('checked'), a.get('selected'))), None): tap('group-Cardio', low=1750)
-        shot('groups'); tap('next-pick')
+        # Opened anew, Cardio is still chosen from before: the tap takes it off, and Next stays where it is. Then tap it again.
+        tap('group-Cardio', low=1750); shot('groups'); tap('next-pick')
+        if not wait('find-exercise', 6): tap('group-Cardio', low=1750); shot('groups-again'); tap('next-pick')
     tap('find-exercise')
     adb('shell', 'input', 'text', NAME.replace(' ', '%s')); time.sleep(2)
     if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
@@ -139,7 +140,7 @@ if PART == 'percent':
     time.sleep(3); ok(square() is None and drawn(f'ex-picture-{SLUG}'), f'afterwards the picture alone ({square()})'); shot('list-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
     # The same on the Workout page, from a clean start.
-    adb('shell', 'pm', 'clear', APP); net.update(sent=0, asked=0); to_list(); tap(f'ex-pick-{SLUG}'); tap('lets-go')
+    adb('shell', 'pm', 'clear', APP); net.update(sent=0, asked=0, pause=11); to_list(); tap(f'ex-pick-{SLUG}'); tap('lets-go')
     ok(find('exercise-name|Set 1 done'), 'the workout is open while it downloads')
     to_model('model-player'); watch(on_page, 'page'); model_there('page-done')
     ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
@@ -156,6 +157,16 @@ if PART == 'retry':
     # Kept: it opens again with no connection.
     online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(2); to_list(); ok(drawn(f'ex-picture-{SLUG}'), 'opened anew with no connection: its picture shows')
     tap(f'ex-pick-{SLUG}'); tap('lets-go'); model_there('kept')
+if PART.startswith('many'):
+    # Try again again and again beside the picture: the server says no each time, so the error box and the loading box keep swapping.
+    net['fail'] = True; tap(f'ex-pick-{SLUG}'); tap('lets-go'); wait('model-retry', 45); to_model('model-retry')
+    ok(find('model-error-picture'), 'the picture is beside Try again'); pid = adb('shell', 'pidof', APP).strip(); done = 0; shot('before')
+    for i in range(40):
+        a = wait('model-retry', 25)
+        if not a or adb('shell', 'pidof', APP).strip() != pid: break
+        press(a); time.sleep(1.5); done += adb('shell', 'pidof', APP).strip() == pid
+    ok(done == 40, f'Try again pressed, and the app stayed open: {done} of 40'); print('asked the server', net['asked'], 'times')
+    if done == 40: net.update(fail=False, asked=0, pause=1); wait('model-retry', 25); tap('model-retry', scrolls=2); model_there('after')
 if PART == 'cut':
     tap(f'ex-pick-{SLUG}'); tap('lets-go'); to_model('model-player')
     end = time.time() + 60
