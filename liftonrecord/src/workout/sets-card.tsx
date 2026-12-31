@@ -33,6 +33,7 @@ import { clearRemoved, popRemoved, pushRemoved, saveRows } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { selectAgain, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
+import { keepsCursor, typingNow } from './typing';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 function rowName(rows: PlannedSet[], index: number) {
@@ -104,6 +105,16 @@ export function SetsCard({
   const [countDraft, setCountDraft] = useState<string | null>(null);
   /** Set done has just opened the next set: the keyboard may blink as the cursor moves over. */
   const movedOn = useRef(false);
+  /** The set just left. Its box stays, unseen, until the next set's box has the cursor: with no box to type in, even for
+      a moment, Android puts the keyboard away (Ryan, 2026-12-30, GYM-440). */
+  const [leaving, setLeaving] = useState(-1);
+  useEffect(() => {
+    if (leaving === -1) return;
+    const late = setTimeout(() => setLeaving(-1), 600);
+    return () => clearTimeout(late);
+  }, [leaving]);
+  /** A set was added while typing: that tap is not a tap away from the open set (GYM-440). */
+  const addedWhileTyping = useRef(false);
   const countBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   const upNext = upNextIndex(rows);
   const done = rows.filter((row) => row.done);
@@ -120,11 +131,10 @@ export function SetsCard({
     return () => hidden.remove();
   }, []);
 
-  /** Plus and minus go on from a count that is still being typed, and close the keyboard (GYM-391). */
+  /** Plus and minus go on from a count that is still being typed. Minus also closes the keyboard (GYM-391). */
   const typedRows = () => {
     const parsed = countDraft === null ? null : parseCount(countDraft);
     setCountDraft(null);
-    Keyboard.dismiss();
     if (!parsed || 'error' in parsed) return rows;
     clearRemoved(id);
     if (parsed.value === setCount(rows)) return rows;
@@ -133,6 +143,7 @@ export function SetsCard({
 
   const fewer = () => {
     const rows = typedRows();
+    Keyboard.dismiss();
     const result = removeOne(rows);
     if (!result) {
       setMessage(setCount(rows) > 1 ? 'A typed half set stays. Type the count to change it.' : 'The fewest is 1 set.');
@@ -144,7 +155,16 @@ export function SetsCard({
     setMessage(`Set ${result.index + 1} removed. Press plus to bring it back exactly as it was.`);
   };
 
+  // With the number keyboard up it stays up, and the cursor stays where it is (Ryan, 2026-12-30, GYM-440).
   const more = () => {
+    if (typingNow()) {
+      addedWhileTyping.current = true;
+      setTimeout(() => {
+        addedWhileTyping.current = false;
+      }, 300);
+      // In the count of sets, the next key replaces the new count.
+      if (countBox.current?.isFocused()) setTimeout(() => selectAgain(countBox), 50);
+    }
     const rows = typedRows();
     if (setCount(rows) + 1 > 10) {
       setMessage('The most is 10 sets.');
@@ -159,10 +179,12 @@ export function SetsCard({
 
   // Add a set, under the last one (Ryan, 2026-12-26, GYM-383): the same as plus, and with every other set done it opens.
   const addBelow = () => {
+    const typing = typingNow();
     more();
     if (upNext === -1 && setCount(rows) + 1 <= 10) {
+      if (typing) setLeaving(open);
       setOpen(rows[rows.length - 1]?.half ? rows.length - 1 : rows.length);
-      setTypeIn(false);
+      setTypeIn(typing);
     }
   };
 
@@ -202,6 +224,7 @@ export function SetsCard({
     setTimeout(() => {
       movedOn.current = false;
     }, 800);
+    if (after !== -1) setLeaving(index);
     setOpen(after);
     setTypeIn(after !== -1);
     if (after === -1) Keyboard.dismiss();
@@ -269,7 +292,9 @@ export function SetsCard({
           } }}
           style={styles.countBox}
         />
-        <StepButton round sign="+" label="One more set" testID="sets-more" onPress={more} />
+        <View {...keepsCursor}>
+          <StepButton round sign="+" label="One more set" testID="sets-more" onPress={more} />
+        </View>
       </View>
       <Note text={message} testID="sets-message" onPress={() => setMessage('')} />
 
@@ -286,17 +311,23 @@ export function SetsCard({
             suggestion={suggested?.[index]}
             upNext={index === upNext}
             open={open === index}
+            leaving={leaving === index && open !== index}
+            onTyping={() => setLeaving(-1)}
             typeIn={typeIn}
             onReveal={onReveal}
             onToggle={() => pickSet(index)}
             // When the tap opened another set, that one stays open.
-            onAway={() => setOpen((now) => (now === index ? -1 : now))}
+            onAway={() => {
+              if (!addedWhileTyping.current) setOpen((now) => (now === index ? -1 : now));
+            }}
             onChange={(patch) => change(index, patch)}
             onDone={() => checkOff(index)}
             onMessage={setMessage}
           />
         ))}
-        <Button label="Add a set" variant="secondary" testID="sets-add-below" onPress={addBelow} />
+        <View {...keepsCursor}>
+          <Button label="Add a set" variant="secondary" testID="sets-add-below" onPress={addBelow} />
+        </View>
       </View>
 
       {/* Only once every set is checked (Ryan, 2026-12-23, GYM-356). Before that, Previous, Next and swiping move on. */}
@@ -323,7 +354,9 @@ function SetRow({
   suggestion,
   upNext,
   open,
+  leaving,
   typeIn,
+  onTyping,
   onReveal,
   onToggle,
   onAway,
@@ -339,6 +372,10 @@ function SetRow({
   suggestion?: Suggestion;
   upNext: boolean;
   open: boolean;
+  /** Closed, but its boxes stay unseen for a moment: they hold the keyboard until the next set takes over (GYM-440). */
+  leaving: boolean;
+  /** The cursor went into a box of this set. */
+  onTyping: () => void;
   /** Opened by a tap or by Set done: the cursor goes to the weight. */
   typeIn: boolean;
   onReveal: (row: React.ComponentRef<typeof View>) => void;
@@ -365,6 +402,10 @@ function SetRow({
       if (box.current) onReveal(box.current);
     }, 150);
   };
+  const enter = () => {
+    onTyping();
+    reveal();
+  };
   const latestReveal = useRef(reveal);
   useEffect(() => {
     latestReveal.current = reveal;
@@ -378,7 +419,8 @@ function SetRow({
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
   return (
-    <View ref={box} {...(open ? tapInside : {})} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
+    // collapsable: Android must not rebuild the boxes when the look of the set changes, or the keyboard goes (GYM-440).
+    <View ref={box} collapsable={false} {...(open ? tapInside : {})} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
@@ -428,15 +470,19 @@ function SetRow({
           {open ? <Text style={type.small}>{lastLine}</Text> : null}
         </View>
       </Pressable>
-      {open ? (
-        <View style={styles.editor} testID={`set-editor-${index + 1}`}>
+      {open || leaving ? (
+        <View
+          collapsable={false}
+          style={[styles.editor, leaving && styles.leaving]}
+          aria-hidden={leaving}
+          testID={leaving ? undefined : `set-editor-${index + 1}`}>
           {/* Minus, the number and plus share one line, with big buttons (GYM-343). Weight and reps sit side by side
               where both fit, and one under the other on a phone. */}
           <View style={styles.numberPair} testID={`set-number-pair-${index + 1}`}>
             <NumberLine
               what="weight"
               autoFocus={typeIn}
-              onEnter={reveal}
+              onEnter={enter}
               label={`Weight, ${units}`}
               value={row.weight}
               index={index}
@@ -449,7 +495,7 @@ function SetRow({
             />
             <NumberLine
               what="reps"
-              onEnter={reveal}
+              onEnter={enter}
               label="Reps"
               value={row.reps}
               index={index}
@@ -573,6 +619,7 @@ function NumberLine({
 }
 
 const styles = StyleSheet.create({
+  leaving: { position: 'absolute', left: 0, right: 0, top: 0, opacity: 0, pointerEvents: 'none' },
   card: { padding: spacing.md, gap: spacing.sm },
   gear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full, backgroundColor: colors.surfaceRaised },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
