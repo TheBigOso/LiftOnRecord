@@ -15,12 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: again-old, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk again-old }
-          - { mode: again-new, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk again-new }
+          - { mode: stress-1, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk stress }
+          - { mode: stress-2, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk stress }
+          - { mode: stress-3, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk stress }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
-      - run: gh run download "$(cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
+      - run: gh run download "$(cat .github/walk-run-id)" -n check-emulator -D . && cp LiftOnRecord-emulator.apk LiftOnRecord-old.apk
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: pip install --break-system-packages pillow
       - run: |
