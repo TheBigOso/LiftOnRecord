@@ -26,7 +26,7 @@ export type PlayFiles = { model: ModelFile; mask: ModelFile };
 
 export type Progress = { received: number; total: number };
 
-export type ModelErrorKind = 'offline' | 'slow' | 'broken' | 'server' | 'missing';
+export type ModelErrorKind = 'offline' | 'slow' | 'full' | 'broken' | 'server' | 'missing';
 
 export class ModelError extends Error {
   kind: ModelErrorKind;
@@ -45,6 +45,17 @@ export class BrokenDownload extends Error {
   }
 }
 
+/** The device has no room for the file (GYM-447): not the same as having no connection. */
+export class NoRoom extends Error {
+  constructor() {
+    super('No space left on this device.');
+    this.name = 'NoRoom';
+  }
+}
+
+/** Free space a download always leaves alone, so a full phone can still save the sets being logged (GYM-447). */
+export const KEEP_FREE = 100 * 1024 * 1024;
+
 /** A failed request that did reach the server (for example 404 or 500): not the same as having no connection. */
 export class ServerAnswer extends Error {
   status: number;
@@ -62,7 +73,7 @@ export interface ModelStore {
   /**
    * Downloads the model, checks size and sha256, saves it (never half a file: a download goes to a temporary place
    * and is moved in only once it checks out) and removes older versions of the same exercise.
-   * Throws BrokenDownload when the file does not check out, ServerAnswer for an HTTP error, anything else when the
+   * Throws BrokenDownload when the file does not check out, ServerAnswer for an HTTP error, NoRoom when the device is full, anything else when the
    * request could not be made (no connection). `again` is true on the second try after a broken file, so a cache
    * on the way (the browser's) must be skipped.
    */
@@ -78,6 +89,7 @@ export interface ModelStore {
 export const MESSAGES = {
   offline: 'No connection, and this exercise is not saved on this device yet. Connect to the internet and press Try again.',
   slow: 'The download stopped: the connection is too slow right now. Press Try again in a moment.',
+  full: 'There is no room to save the 3D animation. You can still log your sets. Free up some space on your phone, then press Try again.',
   broken: 'The 3D animation arrived broken twice. Press Try again in a moment.',
   server: 'The server could not send the 3D animation right now. Press Try again in a moment.',
   missing: 'This exercise has no 3D animation yet.',
@@ -129,6 +141,7 @@ export function createModelSource({ find, address, store, stuckMs = 30000 }: Mod
       } catch (problem) {
         if (problem instanceof BrokenDownload) continue;
         if (problem instanceof ServerAnswer) throw new ModelError('server', MESSAGES.server);
+        if (problem instanceof NoRoom) throw new ModelError('full', MESSAGES.full);
         if ((problem as { name?: string })?.name === 'AbortError') throw problem;
         throw new ModelError('offline', MESSAGES.offline);
       }

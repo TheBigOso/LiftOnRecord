@@ -11,7 +11,7 @@
 
 import { Directory, File, Paths } from 'expo-file-system';
 
-import { checkFile, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress, type Still } from './model-core';
+import { checkFile, KEEP_FREE, NoRoom, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress, type Still } from './model-core';
 
 export type { Still };
 
@@ -34,6 +34,11 @@ function removeOldVersions(dir: Directory, entry: ModelEntry) {
   }
 }
 
+/** Android says ENOSPC or "No space left on device"; the free space is asked too, for a system that words it otherwise. */
+function isFull(problem: unknown, bytes: number): boolean {
+  return /ENOSPC|no space left/i.test(String((problem as Error)?.message ?? '')) || Paths.availableDiskSpace < bytes;
+}
+
 export const modelStore: ModelStore = {
   async saved(entry) {
     const file = new File(folder(), nameFor(entry));
@@ -46,6 +51,7 @@ export const modelStore: ModelStore = {
   },
 
   async download(url, entry, onProgress: (p: Progress) => void, signal?: AbortSignal): Promise<ModelFile> {
+    if (Paths.availableDiskSpace < entry.bytes + KEEP_FREE) throw new NoRoom();
     const temp = new File(Paths.cache, `model-download-${entry.slug}-${Date.now()}.glb`);
     try {
       await File.downloadFileAsync(url, temp, {
@@ -54,7 +60,9 @@ export const modelStore: ModelStore = {
         onProgress: ({ bytesWritten }) => onProgress({ received: bytesWritten, total: entry.bytes }),
       });
     } catch (problem) {
+      const full = isFull(problem, entry.bytes);
       if (temp.exists) temp.delete();
+      if (full) throw new NoRoom();
       // expo-file-system puts the HTTP status in the message when the server answered with an error.
       const status = Number(/\b([45]\d\d)\b/.exec(String((problem as Error)?.message ?? ''))?.[1] ?? 0);
       if (status) throw new ServerAnswer(status);

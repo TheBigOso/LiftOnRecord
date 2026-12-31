@@ -302,7 +302,7 @@ const DragArea = Platform.OS === 'web' ? ({ children }: DragAreaProps) => childr
 export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn, onTap }: Props) {
   const [attempt, setAttempt] = useState(0);
   // The result of the newest load; a result for another model or an older attempt counts as still loading.
-  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean }>({ key: '' });
+  const [result, setResult] = useState<{ key: string; loaded?: Loaded; error?: string; offline?: boolean; full?: boolean }>({ key: '' });
   const [drawError, setDrawError] = useState('');
   // A download in progress for the newest attempt (none for a bundled or saved model).
   const [download, setDownload] = useState<{ key: string; progress: Progress } | null>(null);
@@ -310,6 +310,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
   const loaded = result.key === key ? (result.loaded ?? null) : null;
   const error = drawError || (result.key === key ? (result.error ?? '') : '');
   const offline = !drawError && result.key === key && Boolean(result.offline);
+  const full = !drawError && result.key === key && Boolean(result.full);
   const progress = download?.key === key ? download.progress : null;
   const [seek, setSeek] = useState({ at: 0, count: 0 });
   const [onScreen, setOnScreen] = useState(true);
@@ -441,6 +442,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
             key,
             error: problem.message || 'The model could not be loaded.',
             offline: problem instanceof ModelError && problem.kind === 'offline',
+            full: problem instanceof ModelError && problem.kind === 'full',
           })
       );
     return () => {
@@ -495,17 +497,25 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
       accessibilityLabel={`3D animation of ${name}, ${model.angle.toLowerCase()} view`}
       {...({ dataSet: { slug, state } } as object)}>
       {error ? (
-        <View style={styles.cover} testID="model-error">
-          <Text style={styles.coverTitle} testID={offline ? 'model-offline' : undefined}>
-            {offline ? 'Not saved for offline yet' : 'The 3D animation could not load'}
-          </Text>
-          <Text style={[type.small, styles.center]} testID="model-error-text">
-            {error}
-          </Text>
-          <Button label="Try again" variant="secondary" testID="model-retry" onPress={() => {
-              setDrawError('');
-              setAttempt(attempt + 1);
-            }} />
+        // The exercise's picture stays in view beside the reason (GYM-447).
+        <View style={[styles.cover, picture !== undefined && styles.coverRow]} testID="model-error">
+          {picture !== undefined ? (
+            <View style={styles.errorPicture} testID="model-error-picture">
+              <Image source={picture} style={styles.canvas} contentFit="contain" accessible={false} />
+            </View>
+          ) : null}
+          <View style={[styles.errorWords, picture !== undefined && styles.canvas]}>
+            <Text style={styles.coverTitle} testID={offline ? 'model-offline' : full ? 'model-full' : undefined}>
+              {offline ? 'Not saved for offline yet' : full ? 'Your phone is full' : 'The 3D animation could not load'}
+            </Text>
+            <Text style={[type.small, styles.center]} testID="model-error-text">
+              {error}
+            </Text>
+            <Button label="Try again" variant="secondary" testID="model-retry" onPress={() => {
+                setDrawError('');
+                setAttempt(attempt + 1);
+              }} />
+          </View>
         </View>
       ) : (
         <>
@@ -578,6 +588,9 @@ const styles = StyleSheet.create({
     ...Platform.select({ web: { cursor: 'grab', touchAction: 'none', userSelect: 'none' } as object, default: {} }),
   },
   cover: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
+  coverRow: { flexDirection: 'row', alignItems: 'stretch', padding: spacing.md },
+  errorPicture: { flex: 1 },
+  errorWords: { alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   coverTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.text, textAlign: 'center' },
   center: { textAlign: 'center' },
   loadingTag: {

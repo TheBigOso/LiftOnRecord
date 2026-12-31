@@ -16,6 +16,7 @@ import {
   createModelSource,
   MESSAGES,
   ModelError,
+  NoRoom,
   modelUrl,
   ServerAnswer,
   sizeText,
@@ -51,7 +52,7 @@ const size = (slug: string) => find(slug)!.model.bytes + find(slug)!.mask.bytes;
  * A store that keeps saved files in memory and downloads through a fake network. `answers` decides what each
  * request gets: the right file, a damaged one, no connection or an HTTP status.
  */
-type Answer = 'ok' | 'stuck' | 'damaged' | 'short' | 'offline' | 404 | 500;
+type Answer = 'ok' | 'stuck' | 'damaged' | 'short' | 'offline' | 'full' | 404 | 500;
 function fakeStore(answers: Answer[] = []) {
   const saved = new Map<string, Buffer>();
   const requests: string[] = [];
@@ -74,6 +75,7 @@ function fakeStore(answers: Answer[] = []) {
       // A dead connection: nothing arrives and it does not even hear that it should stop.
       if (answer === 'stuck') return new Promise<ModelFile>(() => {});
       if (answer === 'offline') throw new TypeError('Network request failed');
+      if (answer === 'full') throw new NoRoom();
       if (typeof answer === 'number') throw new ServerAnswer(answer);
       let data = files[e.slug];
       if (answer === 'damaged') data = Buffer.from(data.toString().replace(/^./, 'X'));
@@ -315,4 +317,14 @@ test('joining a download under way hears at once how far it is (GYM-435)', async
   await new Promise((next) => setTimeout(next, 10));
   assert.deepEqual(heard, [{ received: 0, total: size('push-up') }]);
   await Promise.all([first, second]);
+});
+
+test('a full phone is not called a missing connection, and Try again works once there is room (GYM-447)', async () => {
+  const { store, requests } = fakeStore(['full']);
+  const source = createModelSource({ find, address: ADDRESS, store });
+  await assert.rejects(source.get('push-up'), (e: ModelError) => e.kind === 'full' && e.message === MESSAGES.full);
+  assert.equal(requests.length, 1);
+  assert.equal(await source.isSaved('push-up'), false);
+  await source.get('push-up');
+  assert.equal(await source.isSaved('push-up'), true);
 });

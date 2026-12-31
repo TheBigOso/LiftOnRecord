@@ -91,9 +91,9 @@ async function work() {
     try {
       await get(slug);
     } catch (problem) {
-      // No connection: the rest would only fail one by one, so they say so now.
+      // No connection or no room: the rest would only fail one by one, so they say so now.
       const { kind, message } = problem as ModelError;
-      if (kind === 'offline' || kind === 'slow') queue.splice(1).forEach((other) => setStatus(other, 'failed', 0, message));
+      if (kind === 'offline' || kind === 'slow' || kind === 'full') queue.splice(1).forEach((other) => setStatus(other, 'failed', 0, message));
     }
     queue.shift();
   }
