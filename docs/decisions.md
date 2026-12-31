@@ -736,3 +736,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-30 (voice, exercise list sizes)
 - A setting for the exercise bars: "a thin bar where there's no tiles", "a small bar, which it's currently at", medium and large with larger pictures, and "a tile version, where it's just tiles", "with the name on the tile". "When I favorite something, that the favorite shows up first." It sits in Workout settings and starts on Small: our reading. (GYM-448)
+## 2026-12-27 and 2026-12-30 (chat, then voice: the All tile)
+- "One of the muscle group tiles needs to be in select all", then on his phone: "when you click on the muscle groups, in the upper left tile should be an all button" and "It says no muscle groups picked yet. It should say all muscle groups are selected." So All is the first tile and is on until a group is picked. (GYM-396, #1131)
+- All has a star, on from the start: "I want the all button to stay in the upper left hand corner no matter what", "you can unselect it if you want, right? And it will stay in the upper left hand corner. But if you press the star will move that all the way down to the very end." A selected tile keeps its thin orange outline. (GYM-445, #1195)

@@ -1,6 +1,6 @@
 /** Today's muscle groups in one line for the Exercise page's top bar (GYM-281, #971). Relative imports: unit tests compile this file. */
 
-import { joinGroups, muscleGroups } from '../home/groups';
+import { allCategories, dayLine } from '../home/groups';
 
 /**
  * "Chest and Back": the muscle groups picked for today, in the order of the Home tiles. When none were picked
@@ -8,8 +8,8 @@ import { joinGroups, muscleGroups } from '../home/groups';
  */
 export function todayPlanLine(selected: string[], exerciseGroups: (string | undefined)[]): string {
   const from = selected.length > 0 ? selected : exerciseGroups.filter((group): group is string => Boolean(group));
-  const known: readonly string[] = muscleGroups;
+  const known: readonly string[] = allCategories;
   const unique = [...new Set(from)];
   const ordered = [...known.filter((group) => unique.includes(group)), ...unique.filter((group) => !known.includes(group))];
-  return joinGroups(ordered);
+  return dayLine(ordered);
 }

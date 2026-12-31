@@ -40,6 +40,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Workout settings chooses how big the exercises on Pick exercises are: thin (no picture), small (the start), medium, large or tiles. Starred exercises come first in every size (GYM-448).
 - The button there says "Add exercise" (GYM-385). During a workout, unchecking what was just picked is the cancel and the button says "Back to workout" (GYM-386); adding opens the exercise just added (GYM-387).
 - Details on each exercise of the list (in place of "How to do it") opens the 3D model, how to do it, articles, videos and my stats over the list; closing returns to the same place (GYM-389).
+- The first muscle group tile, upper left, is All. It is on until a group is picked, and the app then says "All muscle groups are selected" (GYM-396). Its star is on from the start and keeps it first; without the star it is the very last tile (GYM-445).
 - Picks stay when switching muscle groups or going back, and clear each new day (GYM-257).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
 - On Home, a saved workout opens in place and shows its exercises and sets. Load workout goes to the Muscle group page with its groups on, then Next shows its exercises, already picked (GYM-362). It replaces today's picks after asking (GYM-125).

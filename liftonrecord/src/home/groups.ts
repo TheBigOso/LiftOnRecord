@@ -14,11 +14,40 @@ export const muscleGroups = [
 
 export type MuscleGroup = (typeof muscleGroups)[number];
 
-/** Starred groups come first. Inside each part the usual order stays. */
-export function orderedGroups(starred: string[]): MuscleGroup[] {
-  const star = muscleGroups.filter((group) => starred.includes(group));
+/**
+ * Kinds of training that cut across the muscle groups (Ryan, 2026-12-29, GYM-418). They are a second label: a push-up
+ * stays a Chest exercise and is in Calisthenics too, so Stats and Not trained lately keep counting muscles.
+ */
+export const extraCategories = ['Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed'] as const;
+
+export type Category = MuscleGroup | (typeof extraCategories)[number];
+
+/** Everything an exercise list can be narrowed to, in tile order. */
+export const allCategories: readonly Category[] = [...muscleGroups, ...extraCategories];
+
+/** What people type to find an extra category. */
+export const extraCategoryWords: Record<(typeof extraCategories)[number], string> = {
+  Strongman: 'strongman strong man',
+  Calisthenics: 'calisthenics',
+  'Jump rope': 'jump rope roping jumping skipping',
+  'Olympic lifts': 'olympic lifts lifting weightlifting',
+  Plyometrics: 'plyometrics plyo jumps',
+  Yoga: 'yoga',
+  'Agility and speed': 'agility and speed',
+};
+
+/**
+ * The tiles: starred ones first, then the muscle groups, each part in the usual order. The extra categories stay folded
+ * away (`folded`) until More categories is pressed, except a starred or selected one (GYM-418).
+ */
+export function orderedGroups(starred: string[], selected: string[] = [], open = false): { tiles: Category[]; folded: Category[] } {
+  const star = allCategories.filter((group) => starred.includes(group));
   const rest = muscleGroups.filter((group) => !starred.includes(group));
-  return [...star, ...rest];
+  const extra = extraCategories.filter((group) => !starred.includes(group));
+  return {
+    tiles: [...star, ...rest, ...extra.filter((group) => open || selected.includes(group))],
+    folded: extra.filter((group) => !selected.includes(group)),
+  };
 }
 
 export function toggled(list: string[], group: string): string[] {
@@ -73,6 +102,26 @@ export function planSummary(picked: Record<string, number>): string {
   const groups = Object.keys(picked).filter((group) => picked[group] > 0);
   const count = pickedCount(picked);
   return `${joinGroups(groups)}: ${count} ${count === 1 ? 'exercise' : 'exercises'}`;
+}
+
+/** What the app says while the All tile is on (Ryan, 2026-12-30, GYM-396). */
+export const allSelectedLine = 'All muscle groups are selected';
+
+export function allPicked(selected: string[]): boolean {
+  return muscleGroups.every((group) => selected.includes(group));
+}
+
+/**
+ * The All tile is on from the start: until a group is picked every exercise is listed. Also with all nine picked by hand
+ * (GYM-396). `off` is true once the person unselected it with no group picked (GYM-445).
+ */
+export function allOn(selected: string[], off = false): boolean {
+  return selected.length === 0 ? !off : allPicked(selected);
+}
+
+/** The day in one line: "Chest and Back", or "All muscle groups" instead of nine names (GYM-396). */
+export function dayLine(selected: string[]): string {
+  return allPicked(selected) ? 'All muscle groups' : joinGroups(selected);
 }
 
 /** "Legs", "Legs and Glutes", "Chest, Back and Legs". */

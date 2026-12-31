@@ -16,6 +16,7 @@ import { colors, fonts, radius, spacing, textSize, type } from '@/constants/them
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { openPickExercises } from '@/pick/enter';
+import { countWithExtras } from '@/pick/picks';
 import { setSession, useSession } from '@/state/session';
 import { stopWorkout } from '@/workout/store';
 
@@ -26,7 +27,7 @@ export function TodayCard({ wide = false, resumeOnly = false }: { wide?: boolean
   const goTo = useGoTo();
   const message = session.todayMessage;
   const picked = pickedCount(session.pickedToday);
-  const missing = groupsWithoutPicks(session.selectedGroups, session.pickedToday);
+  const missing = groupsWithoutPicks(session.selectedGroups, { ...session.pickedToday, ...countWithExtras(session.pickedExercises) });
 
   // The question only stands while a selected group still has nothing picked.
   const asking = session.addExercisesAsk && missing.length > 0;

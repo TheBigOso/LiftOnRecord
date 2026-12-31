@@ -14,7 +14,7 @@ import { Icon, Star } from '@/components/icon';
 import type { TextFieldHandle } from '@/components/text-field';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { muscleGroups } from '@/home/groups';
+import { allCategories } from '@/home/groups';
 import { equipmentNames, type Exercise } from '@/pick/library';
 import { togglePick, toggleStarred } from '@/pick/picks';
 import { useGoBack } from '@/shell/navigate';
@@ -103,8 +103,8 @@ export function SearchSheet() {
   const [text, setText] = useState('');
   const [shown, setShown] = useState(pageSize);
   // Today's groups start checked. With none picked yet, the whole library shows (an open question for Ryan).
-  const today = session.selectedGroups.filter((group) => (muscleGroups as readonly string[]).includes(group));
-  const [checked, setChecked] = useState<string[]>(() => (today.length > 0 ? today : [...muscleGroups]));
+  const today = session.selectedGroups.filter((group) => (allCategories as readonly string[]).includes(group));
+  const [checked, setChecked] = useState<string[]>(() => (today.length > 0 ? today : [...allCategories]));
   const total = libraryCount().toLocaleString('en-US');
 
   const list = useMemo(

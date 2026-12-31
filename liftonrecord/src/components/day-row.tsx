@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
+import { allSelectedLine } from '@/home/groups';
 
 export function DayRow({
   line,
@@ -30,7 +31,7 @@ export function DayRow({
       {/* No line limit, so all nine muscle groups read in full on the narrowest phone (GYM-281). */}
       <Text style={styles.line} testID={`${testID}-line`} accessibilityRole="header">
         {prefix ? <Text style={styles.prefix}>{prefix}</Text> : null}
-        {line || 'No muscle groups picked yet'}
+        {line || allSelectedLine}
       </Text>
       <Pressable
         accessibilityRole="button"

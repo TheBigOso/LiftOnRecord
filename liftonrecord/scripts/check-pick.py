@@ -97,7 +97,7 @@ async def run(size, reps):
             order = await pg.evaluate("()=>[...document.querySelectorAll('[data-testid=\"screen-4\"] [data-testid^=\"group-\"]')].map(e=>e.dataset.testid.slice(6))")
             ok(order == GROUPS, f'{size} tile order {order}')
             ok(await boxes(pg) == 1, f'{size} search boxes shown: {await boxes(pg)}')
-            ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} count {await text(pg,"groups-count")!r}')
+            ok(await text(pg, 'groups-count') == 'All muscle groups are selected', f'{size} count {await text(pg,"groups-count")!r}')
             # 2 Next with nothing picked shows every exercise (GYM-372)
             ok(await text(pg, 'groups-none') == 'Next shows every exercise', f'{size} no word on what Next does with none')
             await click(pg, 'next-pick')
@@ -112,7 +112,7 @@ async def run(size, reps):
             ok(order[:3] == ['Chest', 'Back', 'Core'], f'{size} star order {order[:4]}')
             ok(await checked(pg, 'Core') == 'true', f'{size} star changed selection')
             await click(pg, 'clear-groups')
-            ok(await text(pg, 'groups-count') == '0 muscle groups picked', f'{size} Clear')
+            ok(await text(pg, 'groups-count') == 'All muscle groups are selected', f'{size} Clear')
             # 4 Next with groups opens the exercise step, nothing lost
             await click(pg, 'group-Chest'); await click(pg, 'group-Back')
             await click(pg, 'next-pick')

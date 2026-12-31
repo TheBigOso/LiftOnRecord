@@ -9,7 +9,7 @@ import { isOtherName, otherNames } from '@/exercises/other-names';
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 
-import { muscleGroups } from './groups';
+import { allCategories, extraCategoryWords } from './groups';
 
 type Entry = [id: string, name: string, aliases: string[]];
 
@@ -53,6 +53,7 @@ const groupWords: Record<string, string> = {
   Core: ' core abs ab obliques',
   Cardio: ' cardio',
   Stretching: ' stretching stretch',
+  ...Object.fromEntries(Object.entries(extraCategoryWords).map(([group, text]) => [group, ` ${text}`])),
 };
 
 export function search(raw: string): SearchResults {
@@ -60,7 +61,7 @@ export function search(raw: string): SearchResults {
   if (typed.length === 0) return { groups: [], exercises: [], moreExercises: 0 };
   const joined = typed.join(' ');
 
-  const groups = muscleGroups.filter((group) => {
+  const groups = allCategories.filter((group) => {
     if (group.toLowerCase().includes(joined)) return true;
     const text = groupWords[group] ?? ` ${group.toLowerCase()}`;
     return typed.every((word) => text.includes(` ${word}`));

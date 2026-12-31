@@ -175,10 +175,12 @@ test('a leftover name does not reach the next workout (GYM-344)', () => {
 
 test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {
   const loop = aLoop();
-  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'], starredGroups: ['Legs'] } };
+  const starred: SavedLoop = { ...loop, session: { ...loop.session, starredExercises: ['push-up'], starredGroups: ['Legs'], allStarred: false } };
   assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredExercises, ['push-up']);
   assert.deepEqual(sessionAtStart(starred, loop.savedAt).starredGroups, ['Legs']);
+  assert.equal(sessionAtStart(starred, loop.savedAt).allStarred, false);
   assert.equal('starredGroups' in sessionAtStart(loop, loop.savedAt), false);
+  assert.equal('allStarred' in sessionAtStart(loop, loop.savedAt), false);
   assert.equal('starredExercises' in sessionAtStart(loop, loop.savedAt), false);
 });
 

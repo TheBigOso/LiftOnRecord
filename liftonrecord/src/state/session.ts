@@ -49,6 +49,10 @@ export type Session = {
   groupsFromPicks: string[];
   /** Muscle groups starred on Home (GYM-87). Starred groups come first. */
   starredGroups: string[];
+  /** The All tile's star (GYM-445): on, All is always the first tile; off, it is the very last. */
+  allStarred: boolean;
+  /** All was unselected with no muscle group picked (GYM-445). Until the page is opened again; not saved. */
+  allOff: boolean;
   /**
    * Stand-in for the exercises picked today (GYM-123): how many are picked in each muscle group.
    * Pick exercises (GYM-06) replaces it. A test can set it in the address, for example ?picked=Chest:2,Back:1.
@@ -168,6 +172,8 @@ function startingSession(): Session {
     groupsFromPicks: [],
     // Sample stars are for the check scripts only, the same as starredExercises below (GYM-341).
     starredGroups: builtForChecks ? ['Chest', 'Back'] : [],
+    allStarred: true,
+    allOff: false,
     pickedToday: {},
     pickedExercises: [],
     loadedExercises: [],

@@ -104,6 +104,7 @@ function snapshotNow(): SavedLoop {
       plannedSaved: session.plannedSaved,
       starredExercises: session.starredExercises,
       starredGroups: session.starredGroups,
+      allStarred: session.allStarred,
       tapToPlay: session.tapToPlay,
       exerciseListSize: session.exerciseListSize,
     },

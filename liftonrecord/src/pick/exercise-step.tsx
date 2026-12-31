@@ -14,7 +14,7 @@ import { useScreenSize } from '@/hooks/use-screen-size';
 import { topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { dayAfterChecks, muscleGroups } from '@/home/groups';
+import { allCategories, dayAfterChecks } from '@/home/groups';
 import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
@@ -28,7 +28,7 @@ import { ExerciseDetails } from './exercise-details';
 import { ExerciseRow, ExerciseTile } from './exercise-row';
 import { FindBox } from './find-box';
 import { keyboardStays } from './keyboard-away';
-import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
+import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, isIn, type Exercise } from './library';
 import { listSizeFor, tileLines } from './list-size';
 import { clearPicks, picksToAdd } from './picks';
 import { StartAsk } from './start-ask';
@@ -45,8 +45,8 @@ function order(id: string): number {
 
 const testBuild = __DEV__ || process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
-/** The muscle groups that have exercises to list. */
-const listedGroups = muscleGroups;
+/** The muscle groups and extra categories (GYM-418) that have exercises to list. */
+const listedGroups = allCategories;
 
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
@@ -99,7 +99,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   const across = phone ? 2 : screen === 'tablet' ? 4 : 5;
   const listable = session.selectedGroups;
   const checked = ownChecks ?? (finding ? [] : listable);
-  const everything = ownChecks ? ownChecks.length === 0 : finding;
+  const everything = checked.length === 0;
   const checksDiffer = ownChecks !== null && !everything && (ownChecks.length !== listable.length || ownChecks.some((name) => !listable.includes(name)));
   const inUse = [checksDiffer && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly].filter(Boolean).length;
   const filtered = useMemo(() => {
@@ -128,7 +128,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
     }
     // Search results: starred first (GYM-427), then matches in the name before matches in a nickname, and today's muscle groups first in each.
     if (finding && !pickedOnly) {
-      const rank = new Map(list.map((e) => [e.id, (session.starredExercises.includes(e.id) ? 0 : 4) + (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
+      const rank = new Map(list.map((e) => [e.id, (session.starredExercises.includes(e.id) ? 0 : 4) + (nameMatches(e, find) ? 0 : 2) + (isIn(e, listable) ? 0 : 1)]));
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;
@@ -145,7 +145,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   // Unchecking a muscle takes it off the day, unless one of its exercises is picked (GYM-372).
   const changeChecks = (next: string[]) => {
-    const day = dayAfterChecks(session.selectedGroups, checked, next, takenOff, session.pickedToday);
+    const day = dayAfterChecks(session.selectedGroups, checked, next, takenOff, countWithExtras(session.pickedExercises));
     setSession({ selectedGroups: day.selected });
     setTakenOff(day.takenOff);
     setOwnChecks(next);

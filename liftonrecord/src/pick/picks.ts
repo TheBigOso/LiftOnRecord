@@ -3,7 +3,7 @@ import { dayAfterPicks } from '@/home/groups';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 import { setTodayWorkout } from '@/state/today-workout';
 
-import { exerciseById } from './library';
+import { exerciseById, extrasOf } from './library';
 import { newPicks } from './new-picks';
 
 /** How many picked exercises are in each muscle group. Home's Today card reads it. */
@@ -13,6 +13,13 @@ function countByGroup(ids: string[]): Record<string, number> {
     const group = exerciseById(id)?.group;
     if (group) counts[group] = (counts[group] ?? 0) + 1;
   }
+  return counts;
+}
+
+/** The same count with the extra categories (GYM-418), to see whether something is picked for each one chosen for the day. */
+export function countWithExtras(ids: string[]): Record<string, number> {
+  const counts = countByGroup(ids);
+  for (const id of ids) for (const category of extrasOf(id)) counts[category] = (counts[category] ?? 0) + 1;
   return counts;
 }
 
