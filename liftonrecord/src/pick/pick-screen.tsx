@@ -17,23 +17,17 @@ import { MuscleGroups } from '@/home/muscle-groups';
 import { SearchBox } from '@/home/search-box';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
-import { getSession, setSession, useSession, type Session } from '@/state/session';
+import { getSession, setSession, useSession } from '@/state/session';
 
 import { ExerciseBar, ExerciseStep } from './exercise-step';
-import { pickFirstPage } from './first-page-switch';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
 import { SavedWorkouts } from './saved/saved-workouts';
+import { stepShown } from './step-shown';
 import { StepSwitch } from './step-switch';
 import { yourWorkoutPage } from './your-workout/page-switch';
 import { YourWorkoutBar, YourWorkoutStep } from './your-workout/your-workout-step';
-
-function stepShown(step: Session['pickStep']): Session['pickStep'] {
-  if (step === 'workout' && !yourWorkoutPage()) return 'exercises';
-  if (step === 'groups' && !pickFirstPage()) return 'exercises';
-  return step;
-}
 
 export function PickScreen() {
   const size = useScreenSize();

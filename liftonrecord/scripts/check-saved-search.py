@@ -55,6 +55,10 @@ async def tap(pg, scope, tid):
     if not await shown(pg, scope, tid): return False
     e = await el(pg, scope, tid)
     await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
+async def day(pg):
+    """Today's muscles, as Change beside the title says them to a screen reader (GYM-424)."""
+    e = pg.locator('[data-testid="change-muscles"]:visible').last
+    return (await e.get_attribute('aria-label')).split('Today: ')[1] if await e.count() else None
 async def text(pg, scope, tid):
     e = await el(pg, scope, tid)
     return (await e.inner_text()).strip() if e else None
@@ -133,9 +137,9 @@ async def saved_checks(pg, size):
     ok(not await el(pg, SD, 'saved-ask-replace'), f'{size} asked with nothing picked')
     ok(await loaded(pg), f'{size} load did not open the Workout page: {await path(pg)}')
     ok(await picked_count(pg) == '4 exercises picked', f'{size} load count {await text(pg, S4, "picked-count")}')
-    ok(await text(pg, S4, 'today-bar-line') == 'Chest, Shoulders and Arms', f'{size} load groups {await text(pg, S4, "today-bar-line")}')
+    ok(await day(pg) == 'Chest, Shoulders and Arms', f'{size} load groups {await day(pg)}')
     # 5 with picks: asks first, Cancel changes nothing, Replace replaces
-    await tap(pg, S4, 'today-bar-back')
+    await tap(pg, '', 'change-muscles')
     await start_saved(pg, 'saved-back-legs')
     ok(await shown(pg, SD, 'saved-ask-replace'), f'{size} no replace question')
     ok('4 exercises' in (await text(pg, SD, 'saved-ask-replace') or ''), f'{size} question does not say how many: {await text(pg, SD, "saved-ask-replace")}')
@@ -144,10 +148,10 @@ async def saved_checks(pg, size):
     ok(await gone(pg, SD, 'saved-ask-replace'), f'{size} cancel did not close the question')
     await tap(pg, '', 'back-button'); await on(pg, '/pick-exercises')
     ok(await picked_count(pg) == '4 exercises picked', f'{size} cancel changed picks {await text(pg, S4, "picked-count")}')
-    await tap(pg, S4, 'today-bar-back'); await start_saved(pg, 'saved-back-legs'); await tap(pg, SD, 'saved-replace')
+    await tap(pg, '', 'change-muscles'); await start_saved(pg, 'saved-back-legs'); await tap(pg, SD, 'saved-replace')
     ok(await loaded(pg), f'{size} replace did not open the Workout page: {await path(pg)}')
     ok(await picked_count(pg) == '3 exercises picked', f'{size} replace count {await text(pg, S4, "picked-count")}')
-    ok(await text(pg, S4, 'today-bar-line') == 'Back, Legs and Glutes', f'{size} replace groups {await text(pg, S4, "today-bar-line")}')
+    ok(await day(pg) == 'Back, Legs and Glutes', f'{size} replace groups {await day(pg)}')
     # 6 blocked while a workout is in progress
     await go(pg, '/pick-exercises', '?workout=1')
     await start_saved(pg, 'saved-push-day')
@@ -301,7 +305,7 @@ async def run(size, reps):
         # 20 at 320x640 the Replace question scrolls into view and the Next bar steps aside
         await pg.set_viewport_size({'width': 320, 'height': 640})
         await go(pg, '/pick-exercises', '?selected=Chest&step=exercises&noAds=1')
-        await tap(pg, S4, 'ex-pick-barbell-bench-press'); await tap(pg, S4, 'today-bar-back')
+        await tap(pg, S4, 'ex-pick-barbell-bench-press'); await tap(pg, '', 'change-muscles')
         ok(await shown(pg, S4, 'next-bar'), f'{size} 320 no Next bar before the question')
         # GYM-249: the Replace question is on the detail screen now; it still scrolls fully into view
         await start_saved(pg, 'saved-back-legs'); await pg.wait_for_timeout(700)

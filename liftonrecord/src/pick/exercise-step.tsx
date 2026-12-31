@@ -10,16 +10,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { DayRow } from '@/components/day-row';
 import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { pictureFor, topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
-import { dayAfterChecks, joinGroups, muscleGroups } from '@/home/groups';
-import { exercisesBackToMuscleGroup } from '@/shell/back-trail';
-import { open, useGoBack } from '@/shell/navigate';
+import { dayAfterChecks, muscleGroups } from '@/home/groups';
+import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -30,7 +28,6 @@ import { GroupFilter } from '@/search-all/group-filter';
 import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
-import { pickFirstPage } from './first-page-switch';
 import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
@@ -138,7 +135,6 @@ function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; 
 
 export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: string) => void }) {
   const session = useSession();
-  const goBack = useGoBack();
   // The muscle groups checked in the filter (GYM-347). Until the person changes them (null) they follow today's.
   // None checked means every exercise (GYM-372), which is also how the step starts with no muscle group picked.
   const [ownChecks, setOwnChecks] = useState<string[] | null>(() => (session.selectedGroups.length === 0 ? [] : null));
@@ -217,15 +213,6 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   return (
     <View style={styles.step} testID="pick-exercises-step">
-      {/* One row (Ryan, 2026-12-22, GYM-341): today's muscles, Change, and the way back to the muscles. */}
-      {/* Opened from the Muscle group page (GYM-308, GYM-309), Back returns to that page; otherwise to the Muscle groups step. */}
-      <DayRow
-        testID="today-bar"
-        line={joinGroups(session.selectedGroups) || (everything ? 'All muscle groups' : '')}
-        onChange={() => (pickFirstPage() ? setSession({ pickStep: 'groups' }) : goBack(screens.muscleGroup.path))}
-        onBack={() => (exercisesBackToMuscleGroup(session.exercisesFrom, session.trail) ? goBack(screens.muscleGroup.path) : setSession({ pickStep: 'groups' }))}
-      />
-
       {/* The filters start closed, so starred exercises are near the top. Closing them keeps what is set. */}
       <FindBox value={find} onChange={(text) => reset(() => onFind(text))} filtersOpen={filtersOpen} onFilters={setFiltersOpen} filtersOn={inUse} />
       {filtersOpen ? (

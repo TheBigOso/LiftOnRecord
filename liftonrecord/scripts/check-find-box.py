@@ -4,7 +4,7 @@
     (GYM-421) until their own line under the bar is tapped, which also puts the keyboard away (GYM-422).
   2 Typing narrows the list to matches from the whole library, today's groups first; a result is picked in place.
   3 Clear, Escape, no match, the equipment and muscle group filters, Picked only, and no muscle group chosen.
-  4 Back to muscle groups shows the double arrow here and on the Workout page, and still goes back.
+  4 Change, beside the title (GYM-424), goes back to the muscle groups; the Workout page keeps its double arrow.
 
 Build a TEST build and serve it first (see check-your-workout.py), then once per size:
     GYM_BASE=http://localhost:8102 python3 scripts/check-find-box.py phone 1 [folder for screenshots]
@@ -48,7 +48,7 @@ async def one(pg, size):
     box = await pg.locator(T('find-box')).bounding_box(); line = await toggle.bounding_box(); filters = await area.bounding_box()
     ok(box['y'] + box['height'] <= line['y'] and line['height'] >= 44 and 0 <= filters['y'] - line['y'] - line['height'] <= 24, f'{size} the order is not search, Filters line, filters')
     ok(await main_boxes(pg) == 0, f'{size} a second search box shows')
-    ok(await pg.locator(T('today-bar-back') + ' img').count() == 1, f'{size} no arrow on Back to muscle groups')
+    ok(await pg.locator('[data-testid="top-bar"] [data-testid="change-muscles"]:visible').count() == 1, f'{size} no Change beside the title')
     await shot(pg, 'find-1', size)
     before = await rows(pg)
     await typed(pg, 'curl'); found = await rows(pg)
@@ -78,7 +78,7 @@ async def one(pg, size):
     await typed(pg, ''); await pg.click(T('picked-only'))
     await pg.click(T('filter-groups')); await pg.click(T('filter-group-Chest')); await pg.click(T('filter-group-Arms')); await typed(pg, 'row'); found = await rows(pg)
     ok(found and all('. Back,' in r for r in found), f'{size} the muscle group filter is ignored {found[:2]}')
-    await pg.click(T('today-bar-back')); await pg.wait_for_timeout(300)
+    await pg.click('[data-testid="change-muscles"]'); await pg.wait_for_timeout(300)
     ok(await pg.locator(T('muscle-groups')).count() == 1, f'{size} Back did not go back')
     ok(await main_boxes(pg) == 1, f'{size} the main search box is gone from step 1')
     await go(''); await typed(pg, 'squat'); ok(len(await rows(pg)) > 0, f'{size} no results without a muscle group')
