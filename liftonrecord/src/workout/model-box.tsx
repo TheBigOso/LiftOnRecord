@@ -6,7 +6,7 @@
  * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
@@ -14,6 +14,7 @@ import { stepsFor } from '@/exercises/steps';
 import { usePicture } from '@/exercises/stills';
 import { modelFor } from '@/exercises/top50';
 
+import { DownloadButton } from './download-button';
 import { timeText, workingMuscles } from './stand-in';
 import { tiltText, turnText, viewKey } from './turn';
 import { Chip, LinkButton, Section } from './ui';
@@ -40,6 +41,7 @@ export function ModelBox({
   onModel,
   onTap,
   onChangeGroups,
+  downloadButton,
 }: {
   slug?: string;
   name: string;
@@ -49,8 +51,12 @@ export function ModelBox({
   /** A tap on the 3D model (GYM-379). Missing when it is switched off in Workout settings (GYM-380). */
   onTap?: () => void;
   onChangeGroups?: () => void;
+  /** Shows the down-arrow button on the 3D box (GYM-434). */
+  downloadButton?: boolean;
 }) {
   const real = slug ? modelFor(slug) : undefined;
+  // Goes up when the download button tries again, so the player opens the model anew.
+  const [retry, setRetry] = useState(0);
   const picture = usePicture(slug ?? '');
   const listed = real?.exercise;
   // The top 250 and the newer exercises list their own muscles; the rest keep the stand-in list by group until GYM-07.
@@ -65,24 +71,31 @@ export function ModelBox({
   return (
     <View style={styles.wrap} testID="model-box">
       {real && slug ? (
-        <Suspense
-          fallback={
-            <View style={styles.waiting} testID="model-loading">
-              <ActivityIndicator color={colors.accent} />
+        <View>
+          <Suspense
+            fallback={
+              <View style={styles.waiting} testID="model-loading">
+                <ActivityIndicator color={colors.accent} />
+              </View>
+            }>
+            <ModelPlayer
+              key={`${slug}-${retry}`}
+              slug={slug}
+              name={name}
+              picture={picture}
+              frame={real.frame}
+              model={model}
+              onTime={(at) => onModel({ at })}
+              onTurn={(turn, tilt) => onModel({ turn, tilt })}
+              onTap={onTap}
+            />
+          </Suspense>
+          {downloadButton ? (
+            <View style={styles.download}>
+              <DownloadButton slug={slug} name={name} onRetry={() => setRetry(retry + 1)} />
             </View>
-          }>
-          <ModelPlayer
-            key={slug}
-            slug={slug}
-            name={name}
-            picture={picture}
-            frame={real.frame}
-            model={model}
-            onTime={(at) => onModel({ at })}
-            onTurn={(turn, tilt) => onModel({ turn, tilt })}
-            onTap={onTap}
-          />
-        </Suspense>
+          ) : null}
+        </View>
       ) : (
       <View
         style={styles.box}
@@ -137,6 +150,8 @@ export function ModelBox({
 }
 
 const styles = StyleSheet.create({
+  // Over the 3D box, at its upper right (GYM-434).
+  download: { position: 'absolute', top: spacing.sm, right: spacing.sm },
   wrap: { gap: spacing.md },
   box: {
     minHeight: 240,

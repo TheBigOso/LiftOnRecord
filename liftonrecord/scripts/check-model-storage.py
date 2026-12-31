@@ -10,7 +10,8 @@ What it checks, at one screen size:
   4. An exercise not saved yet, opened offline, shows "Not saved for offline yet" with Try again; back online, Try
      again plays it.
   5. A damaged download (one byte changed) is caught by the sha256 check and fetched once more.
-  6. Selecting exercises downloads them, with no button (GYM-435); then they open offline.
+  6. Selecting exercises downloads them, with no button (GYM-435), and the down arrow on the 3D box turns gray (GYM-434);
+     then they open offline.
   7. Profile shows the Downloaded exercises line with the count and size; Clear empties it, and the next open
      downloads again.
   8. No console errors (other than the expected failed requests while offline).
@@ -22,7 +23,7 @@ Build and serve (from liftonrecord/; the servers are started outside flock). `ex
     nohup node node_modules/expo/bin/cli serve --port 8722 > /tmp/serve-8722.log 2>&1 &
 Then:
     GYM_BASE=http://localhost:8722 GYM_STORAGE=http://localhost:8721 flock -o /tmp/gym-heavy.lock python3 scripts/check-model-storage.py phone [--dist dist]
-GYM_SHOTS=<folder> also saves the downloading, offline, Save for offline and Profile screenshots.
+GYM_SHOTS=<folder> also saves the downloading, offline, download button and Profile screenshots.
 Prints JSON with the number of checks and every failure.
 """
 import asyncio, io, json, os, sys, urllib.request
@@ -203,6 +204,15 @@ async def run(size, dist):
         await pg.wait_for_timeout(1500)  # the last file arrives in pieces
         counts = stand_in('/__stats')['counts']
         ok(all(counts.get(PATHS[s]) == 1 for s in picks), f'{size} selected exercises downloaded {counts}')
+        # The Save for offline section is gone; the down arrow on the 3D box is gray and off (GYM-434).
+        ok(not await pg.query_selector('[data-testid="save-offline"]'), f'{size} the Save for offline section is still there')
+        button = await pg.query_selector('[data-testid="screen-5"] [data-testid="download-button"]')
+        if ok(button, f'{size} no download button'):
+            ok(await button.get_attribute('data-state') == 'saved', f'{size} download button {await button.get_attribute("data-state")!r}')
+            ok(await button.is_disabled(), f'{size} the gray download button can still be tapped')
+            await button.scroll_into_view_if_needed()
+            if shots:
+                await pg.screenshot(path=os.path.join(shots, f'download-button-{size}.png'))
         await offline(True)
         for slug in picks[:2]:
             await open_exercise(pg, slug)
