@@ -2312,7 +2312,7 @@
 "cable-one-arm-incline-press":[1,76288,"ad3d440d267a",4064,"08b4dd08b80c",4.7,0.74,1.6,0,0.06,[1.08,1.16,[180,13,1.08]],[[],[],["mesh_0"]]],
 "cable-one-arm-incline-press-on-exercise-ball":[0,355872,"640eea9ee972",4539,"d94e0ba665c8",4.4,1.05,2.11,0,-0.05,[1.84,1.71,1.84]],
 "cable-one-arm-inner-biceps-curl":[1,74480,"6036a010c475",2898,"d8dd96590fbf",6,0.9,1.92,-0.12,0.08,[1.15,[-90,6,0.55],[180,13,1.15]]],
-"cable-one-arm-lat-pulldown":["library/cable-one-arm-lat-pulldown-2",135576,"1a7c255a33d3",5017,"d060dee570f6",5,0.88,1.89,0,0.26,[[50,12,1.1],0.98,1.15]],
+"cable-one-arm-lat-pulldown":["library/cable-one-arm-lat-pulldown-2",135576,"5ae6c547ca3a",5017,"d060dee570f6",5,0.88,1.89,0,0.26,[[50,12,1.1],0.98,1.15]],
 "cable-one-arm-lat-pulldown-isometric-hold":[0,253376,"7cd0a30c6c54",4185,"5dee1388dc00",6.1,1.08,2.17,0,0.31,[1.05,1.32,1.05]],
 "cable-one-arm-lateral-bent-over":[1,74188,"da576100cc0c",2886,"4fa8c01017e4",5,0.6,1.32,-0.24,0.29,[1.39,[-90,6,1.01],[180,13,1.39]]],
 "cable-one-arm-neutral-grip-biceps-curl":[1,72140,"e009dd96922c",4394,"9ba1db230c46",4.9,0.9,1.92,0,0.15,[[20,8,1.02],0.68,[180,13,0.9]]],
