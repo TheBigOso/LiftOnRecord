@@ -33,7 +33,8 @@
           "imageWidth": 76
         }
       ],
-      "./plugins/with-3d-view-kept"
+      "./plugins/with-3d-view-kept",
+      "./plugins/without-memory-sampler"
     ],
     "experiments": {
       "typedRoutes": true,

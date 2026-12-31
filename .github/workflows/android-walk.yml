@@ -2,7 +2,7 @@
 name: Android walk
 on:
   push:
-    branches: ['claude/try-build-1.5']
+    branches: ['claude/try-build-1.6']
     paths: ['.github/walk-run-id']
 permissions:
   contents: read

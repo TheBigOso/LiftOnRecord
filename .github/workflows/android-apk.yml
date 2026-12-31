@@ -4,16 +4,16 @@
 name: Android app file
 on:
   push:
-    branches: ['claude/try-build-1.5']
+    branches: ['claude/try-build-1.6']
     paths: ['liftonrecord/**', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 concurrency:
-  group: android-apk-1-5
+  group: android-apk-1-6
   cancel-in-progress: true
 env:
-  APP_VERSION: '1.5'
-  APP_VERSION_CODE: '6'
+  APP_VERSION: '1.6'
+  APP_VERSION_CODE: '7'
 jobs:
   build:
     name: Build (${{ matrix.file }})
@@ -23,13 +23,16 @@ jobs:
       fail-fast: false
       matrix:
         # arm64-v8a is the phone; x86_64 is only for the emulator check below. "old" is the code of the build already on
-        # the phone (1.4), to check that the new one installs over it and keeps the workouts.
+        # the phone (1.5), to check that the new one installs over it and keeps the workouts.
         include:
           - { file: phone, abi: arm64-v8a, ref: '' }
           - { file: emulator, abi: x86_64, ref: '' }
-          - { file: old, abi: x86_64, ref: 5688f6485f20a38152d7779cc44a7b0228f7a7f0 }
+          - { file: old, abi: x86_64, ref: d7c3b5ac09ba962ff8829d31f8227463e17a796c }
     env:
       APP: liftonrecord
+      # The models come from this very commit of the public repo: the new and corrected ones are not on main yet.
+      # So this branch must not be deleted while someone uses this build.
+      EXPO_PUBLIC_MODELS_URL: ${{ matrix.file != 'old' && format('https://raw.githubusercontent.com/{0}/{1}/new-models', github.repository, github.sha) || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,7 +57,7 @@ jobs:
         env:
           KIND: ${{ matrix.file }}
         run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.4':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?5:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.5':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?6:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
       # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
       # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
@@ -68,6 +71,8 @@ jobs:
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|native-code|application-label:"
+          "$tools/aapt2" dump xmltree --file AndroidManifest.xml "$apk" | grep -i gwpAsan || echo 'no gwpAsanMode in this one'
+          unzip -p "$apk" assets/index.android.bundle | grep -aoE 'githubusercontent.com/[A-Za-z0-9_./-]{0,90}new-models' | sort -u
           mkdir -p out && cp "$apk" "out/LiftOnRecord-${{ matrix.file == 'phone' && env.APP_VERSION || matrix.file }}.apk"
       - uses: actions/upload-artifact@v4
         with:
@@ -87,6 +92,13 @@ jobs:
           - { name: page, run: python3 .github/walk_dec26.py LiftOnRecord-emulator.apk }
           - { name: tilt, run: python3 .github/walk_tilt.py LiftOnRecord-emulator.apk }
           - { name: typing, run: python3 .github/walk_type.py LiftOnRecord-emulator.apk }
+          - { name: keep, run: python3 .github/walk_keep.py LiftOnRecord-emulator.apk }
+          - { name: new, run: python3 .github/walk_new.py LiftOnRecord-emulator.apk }
+          - { name: place, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk place }
+          - { name: full, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
+          - { name: warn, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk warn }
+          - { name: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
+          - { name: starts-old, run: python3 .github/walk_starts.py LiftOnRecord-old.apk old 12 }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

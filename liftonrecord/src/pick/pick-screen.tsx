@@ -20,7 +20,6 @@ import { screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 
 import { ExerciseBar, ExerciseStep } from './exercise-step';
-import { pickFirstPage } from './first-page-switch';
 import { keyboardAway } from './keyboard-away';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { useSaved } from './saved/saved-store';

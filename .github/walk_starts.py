@@ -1,0 +1,27 @@
+"""Starts the app many times in a row and counts the starts where it closed by itself (Android's memory checker, see
+liftonrecord/plugins/without-memory-sampler.js). Usage: walk_starts.py APP.apk new|old [times]
+old: the checker is forced on for the app, to show that this is what closed it. new: starts as on a phone."""
+import re, subprocess, sys, time
+APP = 'com.liftonrecord.trial'
+def adb(*a): return subprocess.run(['adb', *a], capture_output=True, text=True, errors='replace', timeout=300).stdout
+def sh(c): return adb('shell', c)
+kind, times = sys.argv[2], int(sys.argv[3])
+adb('root'); time.sleep(5); adb('wait-for-device'); print(adb('install', sys.argv[1]).strip())
+sh('settings put global hide_error_dialogs 1')
+if kind == 'old':
+    for name, value in (('sample_rate', 1), ('process_sampling', 1), ('max_allocs', 4000)):
+        sh(f'setprop libc.debug.gwp_asan.{name}.app_default {value}'); print(name, sh(f'getprop libc.debug.gwp_asan.{name}.app_default').strip())
+time.sleep(20); closed = 0
+for i in range(times):
+    adb('logcat', '-b', 'all', '-c'); sh('am force-stop ' + APP); time.sleep(1)
+    sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
+    pid = ''
+    for _ in range(20):
+        time.sleep(.5); pid = sh('pidof ' + APP).strip()
+        if pid: break
+    time.sleep(9); now = sh('pidof ' + APP).strip()
+    if not pid or now != pid:
+        closed += 1; log = adb('logcat', '-d', '-b', 'all')
+        if closed <= 2: print(f'start {i + 1} closed'); print('\n'.join(l[:220] for l in log.splitlines() if re.search(r'F DEBUG|am_crash|AndroidRuntime|has died.*lifton|liftonrecord.*has died', l))[:6000])
+print(f'RESULT {kind}: closed by itself {closed} of {times} starts')
+sys.exit(1 if kind == 'new' and closed else 0)
