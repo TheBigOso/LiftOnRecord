@@ -5914,3 +5914,18 @@ Ryan set out a new app flow by voice on 2026-12-14. Home becomes: the calendar, 
 - [ ] GYM-416.2 Function review: go through each function review line and record the result.
 
 ---
+
+## GYM-437 Machine Chest Press: the square weights rise and fall with the press
+GitHub issue 1186 has the full ticket. Built on branch `claude/chest-press-machines`; see `docs/changes/GYM-437.md`.
+
+---
+
+## GYM-438 New exercise: Machine Chest Press (plate loaded)
+GitHub issue 1187 has the full ticket. Built with GYM-437.
+
+---
+
+## GYM-439 53 more machines whose square weights don't move
+GitHub issue 1188 has the full ticket and the list. Not started: waits for Ryan's go.
+
+---

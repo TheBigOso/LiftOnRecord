@@ -260,17 +260,17 @@ test('the real list: every exercise of the lists has both files, a camera and st
   const { readFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   const read = (name: string) => JSON.parse(readFileSync(join(process.env.GYM_APP ?? process.cwd(), 'src/data', name), 'utf8'));
-  const models = read('exercise-models.json') as Record<string, [number, number, string, number, string, number, number, number, number, number, unknown[]]>;
+  const models = read('exercise-models.json') as Record<string, [number | string, number, string, number, string, number, number, number, number, number, unknown[]]>;
   const names = (read('exercise-index.json') as [string][]).map((row) => row[0]);
   const groups = read('exercise-groups.json') as Record<string, [number, number]>;
   const steps = read('exercise-steps.json') as Record<string, [string, ...(number | string)[]]>;
-  assert.equal(names.length, 12034);
-  assert.equal(new Set(names).size, 12034);
+  assert.equal(names.length, 12035);
+  assert.equal(new Set(names).size, 12035);
   assert.deepEqual(Object.keys(models).sort(), [...names].sort());
   assert.deepEqual(Object.keys(groups).sort(), [...names].sort());
   for (const [id, [library, bytes, code, maskBytes, maskCode, seconds, mid, height, x, z, views]] of Object.entries(models)) {
     assert.match(id, /^[a-z0-9-]+$/);
-    assert.ok(library === 0 || library === 1, id);
+    assert.ok(library === 0 || library === 1 || (typeof library === 'string' && /^(library|models)\/[a-z0-9-]+$/.test(library)), id);
     assert.ok(bytes > 1000 && bytes < 5 * 1024 * 1024 && maskBytes > 100 && maskBytes < 262144, `${id} sizes`);
     assert.match(code + maskCode, /^[0-9a-f]{24}$/);
     assert.ok([seconds, mid, height, x, z].every(Number.isFinite) && seconds > 0 && height > 0 && views.length === 3, `${id} camera`);

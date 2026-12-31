@@ -1,5 +1,5 @@
 /**
- * Makes the app's lists of every exercise (GYM-417): the 2,918 of the library (../src/exercises) and the 9,116 newer
+ * Makes the app's lists of every exercise (GYM-417): the 2,918 of the library (../src/exercises) and the 9,117 newer
  * ones (../new-models). Run it from liftonrecord/, after scripts/make-exercise-groups.py:
  *     node scripts/make-exercise-models.mjs [folder of new-models, default ../new-models]
  *
@@ -48,9 +48,10 @@ write(
   rows.map((row) => {
     const file = files[row.id];
     if (!file) throw new Error(`${row.id} is not in files.json`);
-    const [folder, bytes, code, maskBytes, maskCode, seconds] = file;
+    const [folder, bytes, code, maskBytes, maskCode, seconds, renamed] = file;
     const views = Object.keys(usual).map((key) => view(key, row.v[key]));
-    const out = [folder === 'library' ? 1 : 0, bytes, code, maskBytes, maskCode, seconds, row.mid, row.h, row.x ?? 0, row.z ?? 0, views];
+    // A corrected model has a file name of its own, so its whole path is written.
+    const out = [renamed ? `${folder}/${renamed}` : folder === 'library' ? 1 : 0, bytes, code, maskBytes, maskCode, seconds, row.mid, row.h, row.x ?? 0, row.z ?? 0, views];
     if (row.hides) out.push(Object.keys(usual).map((key) => row.hides[key]));
     return `${json(row.id)}:${json(out)}`;
   }),

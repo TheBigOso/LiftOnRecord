@@ -1841,7 +1841,7 @@
 {"id":"lever-bent-over-single-arm-wide-grip-row-with-chest-support","mid":0.58,"h":1.24,"x":0,"z":0.21,"v":{"front":[0,8,1.16],"side":[-90,6,1.57],"back":[160,13,1.2]}},
 {"id":"lever-bicep-curl","mid":0.7,"h":1.51,"x":0,"z":0.22,"v":{"front":[0,8,0.82],"side":[-90,6,0.88],"back":[160,13,1.02]}},
 {"id":"lever-calf-raise-bench-press-machine","mid":0.93,"h":1.98,"x":0,"z":0.15,"v":{"front":[0,8,1.12],"side":[90,6,0.57],"back":[180,13,1.12]}},
-{"id":"lever-chest-press","mid":0.71,"h":1.54,"x":0,"z":0.07,"v":{"front":[0,8,0.93],"side":[-80,6,1.11],"back":[160,13,1.15]},"hides":{"front":[],"side":[],"back":["mesh_0","mesh_0_1"]}},
+{"id":"lever-chest-press","mid":0.97,"h":1.94,"x":0,"z":-0.2,"v":{"front":[35,12,1.3],"side":[-80,6,1.65],"back":[160,13,1.2]},"hides":{"front":[],"side":[],"back":["mesh_0","mesh_0_1","mesh_0_3"]}},
 {"id":"lever-cross-alternating-lat-pulldown-version-2","mid":0.85,"h":1.82,"x":0,"z":0.23,"v":{"front":[0,8,1.38],"side":[80,6,0.95],"back":[215,13,1.33]}},
 {"id":"lever-cross-lat-pulldown","mid":0.83,"h":1.79,"x":0,"z":0.23,"v":{"front":[0,8,1.28],"side":[-80,6,0.96],"back":[145,13,1.36]}},
 {"id":"lever-decline-chest-press","mid":0.71,"h":1.54,"x":0,"z":0.04,"v":{"front":[0,8,0.86],"side":[-80,6,1.15],"back":[160,13,1.1]},"hides":{"front":[],"side":[],"back":["mesh_0","mesh_0_1"]}},
