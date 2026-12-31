@@ -8,6 +8,7 @@ const sources = {
   chart: require('@/assets/icons/chart.svg'),
   close: require('@/assets/icons/close.svg'),
   coach: require('@/assets/icons/coach.svg'),
+  download: require('@/assets/icons/download.svg'),
   expand: require('@/assets/icons/expand.svg'),
   gear: require('@/assets/icons/gear.svg'),
   home: require('@/assets/icons/home.svg'),

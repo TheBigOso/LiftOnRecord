@@ -730,3 +730,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-27 (chat, trying Pixel build 1.4)
 - "On the 3D model I can't pitch up and down". Claude's call: any drag on the model moves the model, and the page scrolls from beside it. (GYM-398)
+
+## 2026-12-30 (chat, trying Pixel build 1.5)
+- About Save for offline on the Workout page: "I think this should be a button that has a down arrow. And not its own section. Since this has been downloaded the button should be gray". (GYM-434)

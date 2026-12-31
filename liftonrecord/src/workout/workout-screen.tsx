@@ -35,7 +35,6 @@ import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from 
 import { LogBar } from './log-bar';
 import { setsMostlyOut, type SetsPlace } from './log-bar-rules';
 import { RecordMessageBox } from './record-message';
-import { SaveOffline } from './save-offline';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
 import { suggestedSets, suggestionPlan } from './suggested';
@@ -362,10 +361,9 @@ export function WorkoutScreen() {
       onModel={(change) => setModel((m) => ({ ...m, ...change }))}
       onTap={session.tapToPlay ? () => setModel((m) => ({ ...m, playing: !m.playing })) : undefined}
       onChangeGroups={() => toPick('groups')}
+      downloadButton
     />
   );
-  // Save for offline (GYM-241).
-  const saveOffline = !viewing && picks.length > 0 ? <SaveOffline ids={picks} /> : null;
   // Off the page for now (Ryan, 2026-12-23, GYM-357): Today: Shoulders sits in its place.
   const tiles = !viewing && picks.length > 0 && !areaHidden('exercisePicked') ? (
     <TodayTiles ids={picks} names={names} current={current} doneCounts={doneCounts} onPick={show} onEdit={() => toPick('exercises')} onAddMore={() => toPick('exercises')} />
@@ -489,7 +487,6 @@ export function WorkoutScreen() {
             {startCard}
             {todayPlan}
             {tiles}
-            {saveOffline}
           </View>
           <View style={styles.column} testID="workout-column-second">
             {modelBox}
@@ -512,7 +509,6 @@ export function WorkoutScreen() {
         {startCard}
         {todayPlan}
         {tiles}
-        {saveOffline}
         {modelBox}
         {howTo}
         {why}
