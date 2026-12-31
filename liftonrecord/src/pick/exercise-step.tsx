@@ -30,7 +30,7 @@ import { FindBox } from './find-box';
 import { keyboardStays } from './keyboard-away';
 import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, isIn, type Exercise } from './library';
 import { listSizeFor, tileLines } from './list-size';
-import { clearPicks, picksToAdd } from './picks';
+import { clearPicks, countWithExtras, picksToAdd } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
 import { yourWorkoutPage } from './your-workout/page-switch';

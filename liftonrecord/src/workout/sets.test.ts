@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { carryOn, lastFinished, weightStep } from './sets';
+import { carryOn, lastFinished, putBack, removeAt, weightStep } from './sets';
 
 const row = (weight: number, reps: number, done = false) => ({ weight, reps, done });
 const workout = (finishedAt: number, id: string, sets: ReturnType<typeof row>[]) => ({ name: '', groups: [], finishedAt, exercises: [{ id, name: id, sets }] });
@@ -35,4 +35,18 @@ test('a pyramid keeps its own reps and takes only the weight', () => {
 test('kilograms go up by their own step, and no weight stays no weight', () => {
   assert.deepEqual(carryOn([row(40, 10, true), row(0, 10)], 0, false, 'kg')[1], row(40 + weightStep.kg, 10));
   assert.deepEqual(carryOn([row(0, 15, true), row(0, 10)], 0, false, 'lb')[1], row(0, 15));
+});
+
+test('any set can be taken away, and Undo puts it back in its place exactly as it was (GYM-441)', () => {
+  const rows = [row(180, 20, true), row(230, 20, true), row(270, 15)];
+  const result = removeAt(rows, 1)!;
+  assert.deepEqual(result.rows, [rows[0], rows[2]]);
+  assert.deepEqual(putBack(result.rows, result.taken), { rows, index: 1 });
+  assert.equal(removeAt([rows[0]], 0), null);
+  // A half set stays last, and is never the only one left.
+  const half = { ...row(100, 8), half: true };
+  assert.equal(removeAt([rows[0], half], 0), null);
+  assert.deepEqual(removeAt([rows[0], half], 1)!.rows, [rows[0]]);
+  assert.deepEqual(putBack([rows[0], half], { row: rows[1], index: 4 }), { rows: [rows[0], rows[1], half], index: 1 });
+  assert.equal(putBack(Array(10).fill(rows[0]), { row: rows[1], index: 1 }), null);
 });

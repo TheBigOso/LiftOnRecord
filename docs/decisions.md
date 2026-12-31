@@ -739,3 +739,7 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-27 and 2026-12-30 (chat, then voice: the All tile)
 - "One of the muscle group tiles needs to be in select all", then on his phone: "when you click on the muscle groups, in the upper left tile should be an all button" and "It says no muscle groups picked yet. It should say all muscle groups are selected." So All is the first tile and is on until a group is picked. (GYM-396, #1131)
 - All has a star, on from the start: "I want the all button to stay in the upper left hand corner no matter what", "you can unselect it if you want, right? And it will stay in the upper left hand corner. But if you press the star will move that all the way down to the very end." A selected tile keeps its thin orange outline. (GYM-445, #1195)
+## 2026-12-30 (chat, at the gym on Pixel build 1.5)
+- "There is no way to remove a set". Claude's call: a Remove link inside the open set, for any set, with Undo in its place instead of a question. Minus beside Number of sets stays. (GYM-441, issue 1191)
+## 2026-12-30 (chat, on Pixel build 1.5: the number keyboard)
+- "When I add another set and have the number keyboard up it should not minimize". Claude's reading: Set done, Add a set, and plus beside Number of sets. The cursor stays where it is, or goes to the weight of the set that opens. It replaces GYM-391 for that plus only. (GYM-440)
