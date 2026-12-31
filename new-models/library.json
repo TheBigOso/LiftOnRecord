@@ -524,7 +524,7 @@
 {"id":"cable-90-degrees-internal-rotation-catch","mid":0.92,"h":1.97,"x":0,"z":0.18,"v":{"front":[0,8,1.21],"side":[90,6,0.73],"back":[180,13,1.21]}},
 {"id":"cable-alternate-triceps-extension","mid":0.89,"h":1.9,"x":0,"z":0.22,"v":{"front":[35,8,0.89],"side":[90,6,0.74],"back":[160,13,0.83]}},
 {"id":"cable-alternative-fly","mid":0.88,"h":1.89,"x":0,"z":0.33,"v":{"front":[0,8,1.85],"side":[-80,6,0.99],"back":[180,13,1.85]}},
-{"id":"cable-bar-lateral-pulldown","mid":0.85,"h":1.83,"x":0,"z":0.23,"v":{"front":[0,8,1.12],"side":[90,6,1.05],"back":[145,13,1.33]}},
+{"id":"cable-bar-lateral-pulldown","mid":0.85,"h":1.83,"x":0,"z":0.23,"v":{"front":[50,12,1.12],"side":[90,6,1.05],"back":[180,14,1.33]}},
 {"id":"cable-behind-the-back-cuffed-lateral-raise","mid":0.9,"h":1.92,"x":-0.26,"z":0.02,"v":{"front":[0,8,1.43],"side":[90,6,0.48],"back":[180,13,1.43]}},
 {"id":"cable-behind-the-back-tricep-dip","mid":0.9,"h":1.92,"x":0,"z":-0.13,"v":{"front":[0,8,0.92],"side":[-90,6,0.78],"back":[145,13,1.14]}},
 {"id":"cable-bent-over-contralateral-rear-delt-row","mid":0.64,"h":1.39,"x":0,"z":0.29,"v":{"front":[0,8,1.15],"side":[-90,6,0.99],"back":[180,13,1.15]}},
