@@ -75,7 +75,7 @@ async def one(pg, size):
         e.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [t], targetTouches: [t], changedTouches: [t] }));
         e.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], targetTouches: [], changedTouches: [t] })); }'''
     star = P + '[data-testid^="ex-star-"] >> nth=0'
-    for name, spot, stays in (('the search box', T('find-exercise'), True), ('Clear', T('find-clear'), True), ('the page', T('exercise-count'), False), ('a filter', T('starred-only'), False),
+    for name, spot, stays in (('the search box', T('find-exercise'), True), ('Clear', T('find-clear'), True), ('the page', T('pick-exercises-step'), False), ('a filter', T('starred-only'), False),
                               ('a star', star, False), ('the list', T('exercise-list'), False), ('the title', '[data-testid="top-bar"]', False)):
         await pg.focus(T('find-exercise')); await pg.locator(spot).first.evaluate(touch); await pg.wait_for_timeout(150)
         ok(await typing() == stays, f"{size} a tap on {name} {'closes' if stays else 'does not close'} the keyboard")

@@ -125,7 +125,7 @@ async def nine_groups(pg, tag):
     }""")
     ok(line is not None, f'{tag}: nine groups, today line missing')
     if not line: return
-    ok(line['text'] == 'Today: Chest, Back, Shoulders, Arms, Legs, Glutes, Core, Cardio and Stretching', f'{tag}: nine groups line reads {line["text"]!r}')
+    ok(line['text'] == 'Today: All muscle groups', f'{tag}: nine groups line reads {line["text"]!r}')
     ok(not line['clipped'], f'{tag}: nine groups line is cut off')
     ok(await pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{tag}: nine groups page scrolls sideways')
 

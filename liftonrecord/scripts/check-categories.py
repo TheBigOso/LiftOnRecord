@@ -54,7 +54,7 @@ with sync_playwright() as p:
     go('step=exercises&selected=Calisthenics'); rows().first.click(); page.wait_for_timeout(300)
     line = page.get_attribute('[data-testid="change-muscles"]', 'aria-label') or ''; ok('Calisthenics and ' in line, f'the day reads {line!r}')
     # The filter lists all 16, and one of the new ones narrows the list.
-    go('step=exercises'); page.click(T('find-exercise')); page.click(T('filter-groups'))
+    go('step=exercises'); page.click(T('filters-toggle')); page.click(T('filter-groups'))
     ok(page.locator(P + '[data-testid^="filter-group-"]').count() >= 17, 'the filter misses a category'); shot('4-filter')
     page.click(T('filter-group-Strongman')); page.wait_for_timeout(300); ok(set(ids()) <= set(LISTS['Strongman']), 'the filter lists other exercises')
     # The category name works as a search word.
