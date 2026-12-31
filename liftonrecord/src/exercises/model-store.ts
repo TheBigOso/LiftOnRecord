@@ -11,9 +11,7 @@
 
 import { Directory, File, Paths } from 'expo-file-system';
 
-import { checkFile, KEEP_FREE, NoRoom, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress, type Still } from './model-core';
-
-export type { Still };
+import { checkFile, KEEP_FREE, NoRoom, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress } from './model-core';
 
 const folder = () => new Directory(Paths.document, 'exercise-models');
 const nameFor = (entry: ModelEntry) => `${entry.slug}-${entry.sha256.slice(0, 12)}.glb`;
@@ -104,30 +102,3 @@ export const modelStore: ModelStore = {
     if (dir.exists) dir.delete();
   },
 };
-
-// The still pictures (GYM-420) sit beside the models as <slug>-<first 12 of the model's sha256>.png, so the size shown
-// in Profile counts them and Clear removes them.
-const STILL = /^(.+)-([0-9a-f]{12})\.png$/;
-
-export async function savedStills(): Promise<Record<string, Still>> {
-  const dir = folder();
-  const found: Record<string, Still> = {};
-  if (!dir.exists) return found;
-  for (const item of dir.list()) {
-    const [, slug, code] = (item instanceof File && STILL.exec(item.name)) || [];
-    if (slug) found[slug] = { source: { uri: item.uri }, code };
-  }
-  return found;
-}
-
-export async function saveStill(entry: ModelEntry, png: Uint8Array): Promise<Still> {
-  const dir = ensureFolder();
-  const code = entry.sha256.slice(0, 12);
-  for (const item of dir.list()) {
-    if (item instanceof File && STILL.exec(item.name)?.[1] === entry.slug) item.delete();
-  }
-  const file = new File(dir, `${entry.slug}-${code}.png`);
-  file.create();
-  file.write(png);
-  return { source: { uri: file.uri }, code };
-}

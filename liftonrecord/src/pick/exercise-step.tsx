@@ -2,7 +2,7 @@
  * Step 2 of Pick exercises, the exercise list (GYM-06, GYM-44, GYM-51, GYM-83, GYM-123, GYM-206).
  * Tap a row to pick it for today, tap again to remove it. The star favorites it and never picks it.
  * The top 50 exercises (GYM-235) come first in their group, after starred ones, then the next 200 of the top 250 (GYM-240),
- * each with its still picture (GYM-237, GYM-242). The rest say Icon there until they have downloaded (GYM-420, GYM-425).
+ * the rest after them. Every exercise has its picture (GYM-446), with the state of its download on it (GYM-435).
  */
 
 import { Image } from 'expo-image';
@@ -15,7 +15,7 @@ import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { useDownload } from '@/exercises/model-source';
-import { usePicture, wantStill } from '@/exercises/stills';
+import { usePictureState } from '@/exercises/stills';
 import { topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
@@ -58,14 +58,9 @@ const pageSize = 40;
 function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
   const session = useSession();
   const toggle = () => togglePick(session.pickedExercises, exercise.id);
-  const picture = usePicture(exercise.id);
+  const picture = usePictureState(exercise.id);
   const { state, percent } = useDownload(exercise.id);
-  // Downloaded without being opened: its picture is taken now (GYM-435).
-  const needsPicture = state === 'saved' && picture === undefined;
-  useEffect(() => {
-    if (needsPicture) wantStill(exercise.id);
-  }, [needsPicture, exercise.id]);
-  const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : 'Icon';
+  const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : '';
   return (
     <View style={[styles.row, picked && styles.rowPicked]} testID={`ex-row-${exercise.id}`}>
       <Pressable
@@ -85,16 +80,15 @@ function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; pic
           },
         } as object)}
         style={({ pressed }) => [styles.main, pressed && styles.pressed]}>
-        {picture !== undefined ? (
-          <View aria-hidden style={styles.picture} testID={`ex-picture-${exercise.id}`}>
-            <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
-          </View>
-        ) : (
-          // Its picture comes here once the exercise has downloaded (GYM-425, GYM-420); until then how that is going (GYM-435).
-          <View aria-hidden style={[styles.picture, styles.noPicture]} testID={`ex-no-picture-${exercise.id}`}>
-            <Text style={[type.small, styles.status]}>{status}</Text>
-          </View>
-        )}
+        <View aria-hidden style={styles.picture} testID={`ex-picture-${exercise.id}`}>
+          {picture ? <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} /> : null}
+          {picture === null ? <Text style={[type.small, styles.noPicture]}>Icon</Text> : null}
+          {status ? (
+            <Text numberOfLines={1} style={styles.status} testID={`ex-status-${exercise.id}`}>
+              {status}
+            </Text>
+          ) : null}
+        </View>
         <View style={styles.words}>
           {picked ? (
             <View style={styles.band}>
@@ -415,8 +409,8 @@ const styles = StyleSheet.create({
   rowPicked: { borderColor: colors.accent, borderWidth: 2 },
   main: { flex: 1, minWidth: 0, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingRight: spacing.md, paddingLeft: spacing.sm },
   picture: { width: 64, height: 64, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
-  status: { textAlign: 'center' },
-  noPicture: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
+  noPicture: { textAlign: 'center', lineHeight: 64 },
+  status: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 1, textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 12, color: colors.text, backgroundColor: 'rgba(10, 10, 10, 0.75)' },
   pictureImage: { width: '100%', height: '100%' },
   words: { flex: 1, minWidth: 0, gap: 2 },
   band: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },

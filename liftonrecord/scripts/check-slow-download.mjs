@@ -1,5 +1,5 @@
 /**
- * Downloads never hold up the app (GYM-435), in a real browser: selecting an exercise downloads it and its picture comes
+ * Downloads never hold up the app (GYM-435), in a real browser: selecting an exercise downloads it
  * without opening it; with a slow connection, a stuck one and none, the app still opens, a set can be logged, the status
  * shows, and Try again works once the connection is back.
  *
@@ -50,7 +50,7 @@ async function phone(name, network, slug, run) {
     ok(await shows(t('exercise-list'), 15000), `${name}: the app does not open`);
     await page.locator('input:visible').first().fill(names.get(slug));
     await t(`ex-pick-${slug}`).click();
-    await run({ page, state, t, shot, square: t(`ex-no-picture-${slug}`), picture: page.locator(`${id(`ex-picture-${slug}`)} img`) });
+    await run({ page, state, t, shot, square: t(`ex-status-${slug}`) });
   } catch (e) {
     ok(false, `${name}: ${e.message.slice(0, 300)}`);
   }
@@ -70,8 +70,13 @@ const player = (page, wanted, timeout) =>
 
 const times = {};
 await Promise.all([
-  phone('selected only', 'ok', slugs[0], async ({ picture, shot }) => {
-    ok(await shows(picture, 20000), 'selected only: no picture without opening it');
+  phone('selected only', 'ok', slugs[0], async ({ page, state, square, t, shot }) => {
+    // Its status goes once it is saved, and it then opens with no connection.
+    await page.waitForTimeout(3000);
+    ok((await square.count()) === 0, 'selected only: the download does not finish without opening it');
+    state.network = 'none';
+    await t('lets-go').click();
+    ok(await player(page, 'paused', 20000), 'selected only: it does not open with no connection');
     await shot('5-selected');
   }),
   phone('slow', 'slow', slugs[1], async (p) => {
@@ -93,7 +98,7 @@ await Promise.all([
     ok(await player(p.page, 'paused', 20000), 'stuck: Try again does not work');
   }),
   phone('none', 'none', slugs[3], async (p) => {
-    ok(await shows(p.square.getByText('Not saved')), `none: the square says ${await p.square.innerText()}`);
+    ok(await shows(p.square.filter({ hasText: 'Not saved' })), `none: the square says ${await p.square.innerText()}`);
     await p.shot('9-none-list');
     times.none = await logSet('none', p);
     ok(await player(p.page, 'offline', 5000), 'none: the page does not say so');

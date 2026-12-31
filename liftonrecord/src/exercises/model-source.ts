@@ -12,7 +12,6 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { createModelSource, MESSAGES, type ModelError, type PlayFiles, type Progress } from './model-core';
 import { modelStore } from './model-store';
 import { filesFor } from './new-models';
-import { forgetStills } from './stills';
 
 const GITHUB = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models';
 
@@ -168,7 +167,6 @@ export async function clearDownloads(): Promise<void> {
   await models.clear();
   statuses.clear();
   statusListeners.forEach((listen) => listen());
-  forgetStills();
   set({ note: 'Downloaded exercises cleared. Each one downloads again the next time you open it.', noteTone: 'info', noteFor: 'clear' });
   await refreshUsage();
 }

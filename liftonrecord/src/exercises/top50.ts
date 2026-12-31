@@ -6,9 +6,8 @@
 
 import rowsJson from '@/data/top50.json';
 
-import { pictures } from './assets';
 import { newFrameFor } from './new-models';
-import { nextExercise, nextPictureFor } from './top250';
+import { nextExercise } from './top250';
 
 export type ViewAngle = { yaw: number; pitch: number };
 export type TopExercise = {
@@ -52,11 +51,6 @@ export function topExercise(id: string): TopExercise | undefined {
 /** Where the exercise sits in the top 50 (0 is the most common), or -1 when it is not one of them. */
 export function topRank(id: string): number {
   return rank.get(id) ?? -1;
-}
-
-/** The still picture, for expo-image, or undefined when the exercise has none yet (the top 250 have one). */
-export function pictureFor(id: string): number | undefined {
-  return pictures[id] ?? nextPictureFor(id);
 }
 
 /**

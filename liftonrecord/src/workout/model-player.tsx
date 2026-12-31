@@ -30,11 +30,9 @@ import * as THREE from 'three';
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
-import { ModelError, sizeText, type ModelEntry, type PlayFiles, type Progress } from '@/exercises/model-core';
+import { ModelError, sizeText, type PlayFiles, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
 import { loadNewModel } from '@/exercises/new-models';
-import { takeStill } from '@/exercises/still-picture';
-import { keepStill, needsStill } from '@/exercises/stills';
 import type { ModelFrame } from '@/exercises/top50';
 
 import type { ModelState } from './model-box';
@@ -43,7 +41,7 @@ import { cameraYaw, DRAG_START, isDrag, nearestView, tiltAfterDrag, turnAfterDra
 import { hasOwnDrag } from './use-exercise-swipe';
 
 /** A loaded model: the scene graph and its one animation clip (both from three.js, typed loosely). */
-type Loaded = { scene: object; clip: unknown; duration: number; needsPicture?: ModelEntry };
+type Loaded = { scene: object; clip: unknown; duration: number };
 
 type Props = {
   slug: string;
@@ -60,13 +58,13 @@ type Props = {
 };
 
 /** Loads the exercise's two files with three.js and puts the athlete on them. */
-export async function loadModel(slug: string, files: PlayFiles): Promise<Loaded> {
-  const [model, mask, needsPicture] = await Promise.all([models.read(files.model), models.read(files.mask), needsStill(slug)]);
+async function loadModel(files: PlayFiles): Promise<Loaded> {
+  const [model, mask] = await Promise.all([models.read(files.model), models.read(files.mask)]);
   const gltf = await loadNewModel(model, mask);
   seeThroughWalls(gltf.scene);
   const clip = gltf.animations[0];
   if (!clip) throw new Error('The model has no animation.');
-  return { scene: gltf.scene, clip, duration: clip.duration, needsPicture };
+  return { scene: gltf.scene, clip, duration: clip.duration };
 }
 
 /**
@@ -117,7 +115,7 @@ function seeThroughId(part: Part): string {
  * by scripts/render-thumbs.py: a cable tower in front, a pull-up upright or a barbell plate in the Side view) and every
  * other part solid again.
  */
-export function showSeeThrough(scene: object, ids: readonly string[]) {
+function showSeeThrough(scene: object, ids: readonly string[]) {
   (scene as Part).traverse((part) => {
     if (!part.isMesh || part.isSkinnedMesh || !part.material) return;
     const data = part.userData;
@@ -142,7 +140,7 @@ export function showSeeThrough(scene: object, ids: readonly string[]) {
  * On the web the canvas's lost WebGL context frees them anyway; expo-gl on phones cannot force a lost context, so
  * without this every exercise opened would keep its model in GPU memory.
  */
-export function disposeModel(scene: object) {
+function disposeModel(scene: object) {
   type Disposable = { dispose?: () => void };
   const done = new Set<unknown>();
   const free = (thing: unknown) => {
@@ -166,7 +164,7 @@ export function disposeModel(scene: object) {
 }
 
 /** Stops a drawing problem (for example no WebGL in this browser) from breaking the whole exercise page. */
-export class DrawingError extends Component<{ onError: (message: string) => void; children: ReactNode }, { failed: boolean }> {
+class DrawingError extends Component<{ onError: (message: string) => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -199,14 +197,11 @@ function Scene({
   seek: { at: number; count: number };
   onTime: (at: number) => void;
 }) {
-  const gl = useThree((state: { gl: unknown }) => state.gl);
-  const root = useThree((state: { scene: unknown }) => state.scene);
   const camera = useThree((state: { camera: unknown }) => state.camera);
   const size = useThree((state: { size: { width: number; height: number } }) => state.size);
   const invalidate = useThree((state: { invalidate: () => void }) => state.invalidate);
   const mixer = useRef<{ mixer: { update: (s: number) => void; setTime: (s: number) => void }; action: { time: number } } | null>(null);
   const lastSent = useRef(-1);
-  const pictured = useRef<Loaded | null>(null);
 
   // The animation mixer, once per model.
   useEffect(() => {
@@ -222,23 +217,6 @@ function Scene({
       mixer.current = null;
     };
   }, [loaded, invalidate]);
-
-  // The small picture for the exercise lists, taken once from a newly downloaded model (GYM-420): halfway through the
-  // movement, then back to the start. The effect below puts the see-through parts back for the view on screen.
-  useEffect(() => {
-    const entry = loaded.needsPicture;
-    if (!entry || !mixer.current || pictured.current === loaded) return;
-    pictured.current = loaded;
-    try {
-      mixer.current.mixer.setTime(loaded.duration / 2);
-      showSeeThrough(loaded.scene, frame.seeThrough?.front ?? []);
-      keepStill(entry, takeStill(gl, root, frame)).then(refreshUsage).catch(() => undefined);
-    } catch {
-      // No picture this time; the next time the exercise opens it is tried again.
-    } finally {
-      mixer.current.mixer.setTime(0);
-    }
-  }, [loaded, frame, gl, root]);
 
   // A time stamp from How to do it jumps the clip.
   useEffect(() => {
@@ -429,7 +407,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
         fetched = true;
         if (live) setDownload({ key, progress: p });
       })
-      .then((files) => loadModel(slug, files))
+      .then(loadModel)
       .then(
         (model) => {
           if (live) setResult({ key, loaded: model });

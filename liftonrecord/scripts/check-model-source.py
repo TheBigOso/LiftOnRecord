@@ -1,4 +1,4 @@
-"""Runs the unit tests of the model source (GYM-241) and the still pictures (GYM-420): compiles them to plain
+"""Runs the unit tests of the model source (GYM-241) and the packed pictures (GYM-446): compiles them to plain
 JavaScript in a temporary folder and runs the test with `node --test`, `times` times (default 10, per GYM-100).
 
 Usage (from liftonrecord/):  python3 scripts/check-model-source.py [times]
@@ -8,7 +8,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = ['model-source.test', 'png.test']
+TESTS = ['model-source.test', 'picture-pack.test']
 
 
 def main():
@@ -31,7 +31,6 @@ def main():
         if r.returncode != 0:
             fails.append('compile failed: ' + r.stdout[-2000:] + r.stderr[-2000:])
         else:
-            os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(out, 'node_modules'))  # three.js, for png.ts
             test_files = [os.path.join(out, 'exercises', name + '.js') for name in TESTS]
             for i in range(times):
                 r = subprocess.run(['node', '--test', '--test-reporter=tap', *test_files], capture_output=True, text=True, cwd=out, env={**os.environ, 'GYM_APP': ROOT})
