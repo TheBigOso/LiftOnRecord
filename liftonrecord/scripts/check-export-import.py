@@ -328,6 +328,16 @@ async def run(size, reps, shots):
             await export(pg, 'json', folder)
             await shot(pg, '02-exported', 'export-panel')
 
+            # ---- the example files on the website import as they are, and the blank one once it is filled in (GYM-431)
+            site = os.path.join(os.path.dirname(ROOT), 'site', 'import-export')
+            blank = openpyxl.load_workbook(os.path.join(site, 'blank-log.xlsx'))
+            blank.active.append([recent, t(6, 0), t(6, 30), 'Push-up', 2, 15, 0, 'lb'])
+            blank.save(os.path.join(folder, 'filled.xlsx'))
+            for kind, file, want in (('excel', os.path.join(site, 'example-log.xlsx'), '2 new workouts, 12 sets'), ('json', os.path.join(site, 'example.json'), '1 new workout, 6 sets'),
+                                     ('xml', os.path.join(site, 'example.xml'), '1 new workout, 6 sets'), ('excel', os.path.join(folder, 'filled.xlsx'), '1 new workout, 2 sets')):
+                said = await choose(pg, kind, file)
+                ok(want in said and 'can’t' not in said and 'isn’t' not in said, f'the website file {os.path.basename(file)}: {said}')
+
             # ---- a file of another kind than picked, and files that are no history
             ok('read as Excel' in await choose(pg, 'json', own), 'an Excel file picked as JSON does not say so')
             wrong = os.path.join(folder, 'wrong.json')

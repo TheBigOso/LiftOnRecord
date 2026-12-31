@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<liftonrecord>
+  <workout name="Push day" date="2026-12-28" start="17:00" finish="17:50">
+    <exercise name="Barbell Bench Press">
+      <set sets="3" reps="8" weight="155" unit="lb"/>
+      <set sets="1" reps="6" weight="165" unit="lb"/>
+    </exercise>
+    <exercise name="Push-up">
+      <set sets="2" reps="20" weight="0"/>
+    </exercise>
+  </workout>
+</liftonrecord>
