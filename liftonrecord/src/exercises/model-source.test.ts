@@ -270,7 +270,8 @@ test('the real list: every exercise of the lists has both files, a camera and st
   assert.deepEqual(Object.keys(groups).sort(), [...names].sort());
   for (const [id, [library, bytes, code, maskBytes, maskCode, seconds, mid, height, x, z, views]] of Object.entries(models)) {
     assert.match(id, /^[a-z0-9-]+$/);
-    assert.ok(library === 0 || library === 1 || (typeof library === 'string' && /^(library|models)\/[a-z0-9-]+$/.test(library)), id);
+    // A corrected model has a new file name, like library/<id>-2.
+    assert.ok(library === 0 || library === 1 || (typeof library === 'string' && /^(library|models)\/[a-z0-9-]+-\d+$/.test(library)), id);
     assert.ok(bytes > 1000 && bytes < 5 * 1024 * 1024 && maskBytes > 100 && maskBytes < 262144, `${id} sizes`);
     assert.match(code + maskCode, /^[0-9a-f]{24}$/);
     assert.ok([seconds, mid, height, x, z].every(Number.isFinite) && seconds > 0 && height > 0 && views.length === 3, `${id} camera`);
