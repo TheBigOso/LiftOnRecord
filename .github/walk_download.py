@@ -1,0 +1,151 @@
+"""GYM-435, test only. The download percent and Try again on a simulated Android phone. Usage: walk_download.py APP.apk percent|retry|cut
+This script is the server of the models: it sends a tenth of the file, waits, sends the next, so what the app says can be
+compared with what was sent, and the screen is still long enough to be read."""
+import base64, http.server, io, os, re, subprocess, sys, threading, time, urllib.request
+APP = 'com.liftonrecord.trial'
+SLUG, NAME = 'jump-rope-wheel-switch', 'Jump Rope Wheel Switch'
+PART = sys.argv[2]
+FROM = 'https://raw.githubusercontent.com/TheBigOso/LiftOnRecord/main/new-models/models/'
+FILES = {x: urllib.request.urlopen(FROM + SLUG + x).read() for x in ('.glb', '.mask')}
+TOTAL = sum(map(len, FILES.values()))
+net = {'sent': 0, 'asked': 0, 'pause': 5}
+
+class Models(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        data = next((d for x, d in FILES.items() if self.path.endswith(SLUG + x)), None)
+        if data is None: self.send_error(404); return
+        big = len(data) > 100000
+        if big: net['asked'] += 1; net['sent'] = 0
+        self.send_response(200); self.send_header('content-type', 'application/octet-stream'); self.send_header('content-length', str(len(data))); self.end_headers()
+        step = len(data) // 10 + 1 if big else len(data)
+        try:
+            for at in range(0, len(data), step):
+                self.wfile.write(data[at:at + step]); self.wfile.flush()
+                if big: net['sent'] = min(at + step, len(data)); time.sleep(net['pause'])
+        except OSError as e: print('the connection was cut:', e, flush=True)
+
+threading.Thread(target=http.server.ThreadingHTTPServer(('0.0.0.0', 8399), Models).serve_forever, daemon=True).start()
+sent = lambda: net['sent'] * 100 // TOTAL
+
+def adb(*a, text=True):
+    return subprocess.run(['adb', *a], capture_output=True, text=text, timeout=400).stdout
+def shot(name):
+    from PIL import Image
+    small = io.BytesIO(); im = Image.open(io.BytesIO(adb('exec-out', 'screencap', '-p', text=False))).convert('RGB')
+    im.resize((360, im.height * 360 // im.width)).save(small, 'JPEG', quality=60)
+    print(f'SHOT {PART}-{name} ' + base64.b64encode(small.getvalue()).decode(), flush=True)
+def nodes():
+    xml = ''
+    for _ in range(8):
+        # Not --compressed: the square is hidden from screen readers, and that leaves it out.
+        adb('shell', 'rm', '-f', '/sdcard/ui.xml'); adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml'); xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        box = re.search(r'resource-id="android:id/aerr_wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if box: l, t, r, b = map(int, box.groups()); adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(2); continue
+        if '<node' in xml: break
+        time.sleep(1)
+    out = []
+    for tag in re.findall(r'<node [^>]*>', xml):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', tag)); a['b'] = list(map(int, re.findall(r'\d+', a.get('bounds', '0 0 0 0')))); out.append(a)
+    return out
+def find(pattern, among=None):
+    for a in among or nodes():
+        l, t, r, b = a['b']
+        if r - l > 4 and b - t > 4 and any(re.fullmatch(pattern, a.get(k, ''), re.S) for k in ('resource-id', 'text', 'content-desc')): return a
+def press(a): l, t, r, b = a['b']; adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2))
+def said(a): return (a.get('text') or a.get('content-desc') or '') if a else ''
+rows = []
+def ok(good, what): rows.append(bool(good)); print('ok ' if good else 'BAD', '|', what, flush=True)
+def finish(why=''):
+    log = adb('logcat', '-d', '-b', 'all')
+    print('\n'.join(l[:300] for l in log.splitlines() if re.search(r'ReactNativeJS|E AndroidRuntime|libc\s+: Fatal|am_crash', l))[-6000:])
+    print('RESULT', PART, f'{sum(rows)} of {len(rows)} right', why); sys.exit(0 if rows and all(rows) and not why else 1)
+def tap(pattern, scrolls=8, low=2150):
+    for i in range(scrolls + 1):
+        a = find(pattern)
+        if a and (a['b'][1] + a['b'][3]) // 2 < low: press(a); print('tapped', pattern, flush=True); time.sleep(2); return
+        if i < scrolls: adb('shell', 'input', 'swipe', '30', '1400', '30', '1050', '400'); time.sleep(1)
+    shot('missing-' + re.sub(r'\W+', '-', pattern)); print([a.get('resource-id') or a.get('text') for a in nodes() if a.get('resource-id') or a.get('text')]); finish(f'could not find {pattern}')
+def wait(pattern, seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        a = find(pattern)
+        if a: return a
+        time.sleep(1)
+def online(on):
+    for what in ('wifi', 'data'): adb('shell', 'svc', what, 'enable' if on else 'disable')
+    for _ in range(40):
+        time.sleep(1.5)
+        if ('1 received' in adb('shell', 'ping', '-c', '1', '-W', '1', '10.0.2.2')) == on: break
+    time.sleep(3); print('connection', 'on' if on else 'off', flush=True)
+def to_list():
+    adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+    if not wait('home-start-workout', 90): shot('no-home'); finish('Home did not open')
+    tap('home-start-workout'); tap('group-Cardio'); tap('next-pick'); tap('find-exercise')
+    adb('shell', 'input', 'text', NAME.replace(' ', '%s')); time.sleep(2)
+    if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
+def square():
+    """The words in the square at the left of the row."""
+    all_ = nodes(); box = find(f'ex-no-picture-{SLUG}', all_)
+    if not box: return None
+    l, t, r, b = box['b']
+    return ' '.join(a['text'] for a in all_ if a.get('text') and a['b'][0] >= l and a['b'][1] >= t and a['b'][2] <= r and a['b'][3] <= b)
+def watch(read, title, picture_at=40):
+    seen, shown, end = [], False, time.time() + 150
+    while time.time() < end:
+        before = sent(); text = read(); after = sent()
+        m = re.search(r'(\d+)%', text or '')
+        if not m:
+            if seen or text is None: break
+            continue
+        n = int(m[1]); seen.append((n, before, after)); print('says', n, '% | sent', before, 'to', after, flush=True)
+        if n >= picture_at and not shown: shown = True; shot(title)
+    numbers = [n for n, _, _ in seen]
+    ok(len(set(numbers)) >= 4, f'{title}: different numbers {sorted(set(numbers))}')
+    ok(numbers == sorted(numbers), f'{title}: never goes down')
+    ok(all(n <= after + 1 for n, _, after in seen), f'{title}: never ahead of what was sent')
+    ok(all(n >= before - 12 for n, before, _ in seen), f'{title}: at most one step behind what was sent')
+def on_page(): return said(find(r'Downloading the 3D animation, \d+%.*|model-download-progress'))
+def to_model(pattern):
+    for _ in range(14):
+        a = find(pattern)
+        if a and 300 < a['b'][1] and a['b'][3] < 1950: return a
+        adb('shell', 'input', 'swipe', '30', '1400', '30', '1100', '400'); time.sleep(1)
+def model_there(title):
+    a = wait('model-drag', 60); ok(a, f'{title}: the 3D model shows'); to_model('model-drag'); time.sleep(4); shot(title)
+    ok(not find('model-retry'), f'{title}: no error left')
+
+print(adb('install', sys.argv[1])); adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('logcat', '-b', 'all', '-c')
+online(True)
+to_list()
+if PART == 'percent':
+    ok(square() == 'Icon', f'before selecting the square says {square()}')
+    tap(f'ex-pick-{SLUG}'); watch(square, 'list')
+    ok(wait(f'ex-picture-{SLUG}', 30), 'the picture takes the place of the percent'); shot('list-done')
+    ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
+    # The same on the Workout page, from a clean start.
+    adb('shell', 'pm', 'clear', APP); net.update(sent=0, asked=0); to_list(); tap(f'ex-pick-{SLUG}'); tap('lets-go')
+    ok(find('exercise-name|Set 1 done'), 'the workout is open while it downloads')
+    to_model('model-player'); watch(on_page, 'page'); model_there('page-done')
+    ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
+if PART == 'retry':
+    online(False)
+    tap(f'ex-pick-{SLUG}'); end = time.time() + 45
+    while square() != 'Not saved' and time.time() < end: time.sleep(1)
+    ok(square() == 'Not saved', f'with no connection the square says {square()}'); shot('not-saved')
+    tap('lets-go'); ok(find('exercise-name|Set 1 done'), 'the workout opens with no connection')
+    a = wait('model-retry|Try again', 45) or to_model('model-retry|Try again'); to_model('model-retry|Try again'); ok(a, 'Try again is there'); print('says', said(find('model-error-text')))
+    tap('model-retry|Try again', scrolls=2); time.sleep(8); ok(wait('model-retry|Try again', 40), 'still no connection: it says so again'); shot('failed'); ok(net['asked'] == 0, 'nothing was downloaded')
+    online(True); net['pause'] = 4; tap('model-retry|Try again', scrolls=2); watch(on_page, 'again'); model_there('again-done')
+    ok(net['asked'] == 1, f'downloaded {net["asked"]} time')
+    # Kept: it opens again with no connection.
+    online(False); adb('shell', 'am', 'force-stop', APP); time.sleep(2); to_list(); ok(wait(f'ex-picture-{SLUG}', 15), 'opened anew with no connection: its picture shows')
+    tap(f'ex-pick-{SLUG}'); tap('lets-go'); model_there('kept')
+if PART == 'cut':
+    tap(f'ex-pick-{SLUG}'); tap('lets-go'); to_model('model-player')
+    end = time.time() + 60
+    while sent() < 40 and time.time() < end: time.sleep(1)
+    print('cut at', sent(), '%:', on_page()); online(False); began = time.time()
+    a = wait('model-retry|Try again', 90); ok(a, f'cut off halfway: Try again comes after {round(time.time() - began)} s'); print('says', said(find('model-error-text'))); shot('cut')
+    online(True); net['pause'] = 4; tap('model-retry|Try again', scrolls=2); watch(on_page, 'after-cut'); model_there('after-cut-done')
+finish()
