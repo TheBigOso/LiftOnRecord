@@ -5926,6 +5926,6 @@ GitHub issue 1187 has the full ticket. Built with GYM-437.
 ---
 
 ## GYM-439 53 more machines whose square weights don't move
-GitHub issue 1188 has the full ticket and the list. Not started: waits for Ryan's go.
+GitHub issue 1188 has the full ticket and the list. Ryan chose "Fix all 53" on 2026-12-30. Built on branch `claude/chest-press-machines`, checked at phone size, not merged. Change note: `docs/changes/GYM-439.md`.
 
 ---
