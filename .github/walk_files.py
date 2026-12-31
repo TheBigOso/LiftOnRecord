@@ -64,7 +64,7 @@ def fill(leave):
 
 adb('root'); time.sleep(5); adb('wait-for-device')
 print('root:', sh('id')[:30], '| screen read:', len(nodes()))
-adb('install', NEW if mode in ('full-new', 'levels') else OLD, check=True)
+adb('install', NEW if mode in ('full-new', 'levels', 'retry-new') else OLD, check=True)
 adb('logcat', '-b', 'all', '-c'); sh('settings put global hide_error_dialogs 1'); time.sleep(20)
 print('installed', version(), '| backup allowed:', 'ALLOW_BACKUP' in adb('shell', 'dumpsys', 'package', APP))
 
@@ -87,6 +87,17 @@ if mode == 'place':
     left = sh(f"find /data /sdcard/ \\( -name '*{APP}*' -o -name '*exercise-models*' -o -name '10-meter-fly*' \\) -not -path '/proc/*' 2>/dev/null"); print('left behind:', left or 'nothing')
     ok('.glb' not in left and 'exercise-models' not in left and f'/data/{APP}' not in left, 'deleting the app removes every file')
     adb('install', NEW, check=True); print('after installing again', files(), 'sets', done_sets()); ok(not files(), 'a new install starts with none')
+elif mode.startswith('retry'):
+    # Try again after a failed download, once the connection is back, on several exercises.
+    names = [WITH, WITHOUT, 'one-arm-dumbbell-row', 'double-under-jump-rope']
+    launch(); net(False); open_workout(names)
+    for i, name in enumerate(names):
+        got, _ = look(f'retry-{i}'); ok(got == 'error', f'{name}: no connection, so an error')
+        net(True); tap('model-retry', scrolls=3, wait=1)
+        for _ in range(4): time.sleep(3); alive('Try again on ' + name)
+        ok(look(f'after-{i}')[0] == 'plays', f'{name}: Try again works')
+        net(False); scroll(16, up=True)
+        if i < len(names) - 1: tap('strip-next', scrolls=0, wait=6)
 elif mode == 'levels':
     # Which amount of free space still lets the app save a set, and what the phone answers when it does not.
     launch(); open_workout([WITH]); scroll(16, up=True)
