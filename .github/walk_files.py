@@ -25,8 +25,10 @@ def history():
     launch(); tap('week-title', scrolls=2)
     need(find('history-calendar') is not None, 'Workout history opens')
 
-def panel(tid, **more):
-    tap(tid, scrolls=8, low=1900, **more)
+def panel(tid, scrolls=8, **more):
+    # What is wanted can be above what shows: go up first, then look down the page.
+    if not find(tid): scroll(4, up=True)
+    return tap(tid, scrolls=scrolls, low=1900, **more)
 
 def pick(name, label):
     """In Android's file picker: the file by its name, in Recent, else in Downloads or Documents."""

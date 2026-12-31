@@ -5,7 +5,7 @@ name: Android files test
 on:
   push:
     branches: ['claude/try-gym-429-phone']
-    paths: ['liftonrecord/**', '.github/**']
+    paths: ['liftonrecord/**']
 permissions:
   contents: read
 concurrency:
