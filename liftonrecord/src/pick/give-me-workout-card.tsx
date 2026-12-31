@@ -11,8 +11,9 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
-import { pictureFor, topRank } from '@/exercises/top50';
-import { nextPictureFor, nextRank } from '@/exercises/top250';
+import { usePicture } from '@/exercises/stills';
+import { topRank } from '@/exercises/top50';
+import { nextRank } from '@/exercises/top250';
 import { useWorkoutDays } from '@/home/day-workouts';
 import { joinGroups } from '@/home/groups';
 import { getSession, setSession, useSession } from '@/state/session';
@@ -51,6 +52,15 @@ function useDoneWorkouts(): { today: string; history: DoneWorkout[] } {
 
 function candidatesFor(groups: readonly string[]): Candidate[] {
   return exercisesIn(groups).map((item) => ({ id: item.id, name: item.name, group: item.group, popular: topRank(item.id) >= 0 || nextRank(item.id) >= 0 }));
+}
+
+function Picture({ id }: { id: string }) {
+  const picture = usePicture(id);
+  return picture === undefined ? null : (
+    <View aria-hidden style={styles.picture}>
+      <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
+    </View>
+  );
 }
 
 export function GiveMeWorkoutCard() {
@@ -154,15 +164,10 @@ export function GiveMeWorkoutCard() {
           ) : null}
           <View style={styles.list}>
             {given.exercises.map((item, index) => {
-              const picture = pictureFor(item.id) ?? nextPictureFor(item.id);
               const equipment = exerciseById(item.id)?.equipment;
               return (
                 <View key={item.id} style={styles.row} testID={`gmw-row-${index}`}>
-                  {picture !== undefined ? (
-                    <View aria-hidden style={styles.picture}>
-                      <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
-                    </View>
-                  ) : null}
+                  <Picture id={item.id} />
                   <View style={styles.words}>
                     <Text numberOfLines={2} style={styles.name} testID={`gmw-name-${index}`}>
                       {item.name}

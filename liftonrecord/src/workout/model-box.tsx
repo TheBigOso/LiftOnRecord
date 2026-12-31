@@ -11,7 +11,8 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { stepsFor } from '@/exercises/steps';
-import { modelFor, pictureFor } from '@/exercises/top50';
+import { usePicture } from '@/exercises/stills';
+import { modelFor } from '@/exercises/top50';
 
 import { timeText, workingMuscles } from './stand-in';
 import { tiltText, turnText, viewKey } from './turn';
@@ -50,6 +51,7 @@ export function ModelBox({
   onChangeGroups?: () => void;
 }) {
   const real = slug ? modelFor(slug) : undefined;
+  const picture = usePicture(slug ?? '');
   const listed = real?.exercise;
   // The top 250 and the newer exercises list their own muscles; the rest keep the stand-in list by group until GYM-07.
   const own = listed ? undefined : stepsFor(slug)?.muscles;
@@ -73,7 +75,7 @@ export function ModelBox({
             key={slug}
             slug={slug}
             name={name}
-            picture={pictureFor(slug)}
+            picture={picture}
             frame={real.frame}
             model={model}
             onTime={(at) => onModel({ at })}

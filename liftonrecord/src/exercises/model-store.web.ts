@@ -8,7 +8,9 @@
  * kept or played.
  */
 
-import { checkFile, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress } from './model-core';
+import { checkFile, ServerAnswer, type ModelEntry, type ModelFile, type ModelStore, type Progress, type Still } from './model-core';
+
+export type { Still };
 
 const CACHE = 'exercise-models';
 /**
@@ -17,6 +19,8 @@ const CACHE = 'exercise-models';
  * HTTP cache once (and refreshes it).
  */
 const REFETCH = 'exercise-models-refetch';
+/** The still pictures (GYM-420) are in the same cache, so Clear removes them too. */
+const STILLS = '/exercise-models/stills/';
 
 function refetchList(): string[] {
   try {
@@ -143,7 +147,10 @@ export const modelStore: ModelStore = {
     const removed = new Set(refetchList());
     try {
       const cache = await api.open(CACHE);
-      for (const request of await cache.keys()) removed.add(new URL(request.url).pathname.replace(/^\/exercise-models\//, ''));
+      for (const request of await cache.keys()) {
+        const path = new URL(request.url).pathname;
+        if (!path.startsWith(STILLS)) removed.add(path.replace(/^\/exercise-models\//, ''));
+      }
     } catch {
       // Nothing to list: nothing more to remember.
     }
@@ -151,3 +158,29 @@ export const modelStore: ModelStore = {
     setRefetchList([...removed]);
   },
 };
+
+const shown = (png: Blob, code: string): Still => ({ source: { uri: URL.createObjectURL(png) }, code });
+
+export async function savedStills(): Promise<Record<string, Still>> {
+  const found: Record<string, Still> = {};
+  const cache = await cacheApi()?.open(CACHE);
+  for (const request of (await cache?.keys()) ?? []) {
+    const path = new URL(request.url).pathname;
+    const [, slug, code] = (path.startsWith(STILLS) && /^(.+)-([0-9a-f]{12})\.png$/.exec(path.slice(STILLS.length))) || [];
+    const hit = slug ? await cache?.match(request) : undefined;
+    if (slug && hit) found[slug] = shown(await hit.blob(), code);
+  }
+  return found;
+}
+
+export async function saveStill(entry: ModelEntry, png: Uint8Array): Promise<Still> {
+  const code = entry.sha256.slice(0, 12);
+  const picture = new Blob([png as Uint8Array<ArrayBuffer>], { type: 'image/png' });
+  try {
+    const cache = await cacheApi()?.open(CACHE);
+    await cache?.put(`${STILLS}${entry.slug}-${code}.png`, new Response(picture, { headers: { 'content-type': 'image/png', 'content-length': String(png.length) } }));
+  } catch {
+    // A full or blocked cache: the picture shows until the page is closed.
+  }
+  return shown(picture, code);
+}

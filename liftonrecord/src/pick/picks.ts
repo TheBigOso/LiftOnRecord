@@ -1,3 +1,4 @@
+import { startDownloads } from '@/exercises/model-source';
 import { dayAfterPicks } from '@/home/groups';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 import { setTodayWorkout } from '@/state/today-workout';
@@ -32,6 +33,8 @@ function pickByHand(ids: string[]) {
 }
 
 export function togglePick(current: string[], id: string) {
+  // Selecting one starts its download (GYM-435); nothing waits for it.
+  if (!current.includes(id)) startDownloads([id]);
   pickByHand(current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
 }
 

@@ -3,6 +3,7 @@
  * Every number is written to src/state/today-workout.ts; nothing is copied.
  */
 
+import { startDownloads } from '@/exercises/model-source';
 import type { HistoryEntry } from '@/home/history';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -84,6 +85,7 @@ export function startWorkout(picks: string[], history: HistoryEntry[]) {
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });
   open(screens.workout.path);
+  startDownloads(picks);
 }
 
 /**
@@ -100,6 +102,7 @@ export function addToWorkout(picks: string[], history: HistoryEntry[], added: st
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });
   open(screens.workout.path);
+  startDownloads(added);
 }
 
 /**
@@ -126,6 +129,7 @@ export function startNewWorkout(session: Session) {
   setSession({ workoutInProgress: true });
   setView({ openSet: null, panelOpen: false });
   open(screens.workout.path);
+  startDownloads(picks);
 }
 
 /**

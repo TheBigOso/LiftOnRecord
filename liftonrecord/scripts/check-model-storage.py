@@ -10,7 +10,7 @@ What it checks, at one screen size:
   4. An exercise not saved yet, opened offline, shows "Not saved for offline yet" with Try again; back online, Try
      again plays it.
   5. A damaged download (one byte changed) is caught by the sha256 check and fetched once more.
-  6. Save for offline on the Workout screen saves today's picked exercises; then they open offline.
+  6. Selecting exercises downloads them, with no button (GYM-435); then they open offline.
   7. Profile shows the Downloaded exercises line with the count and size; Clear empties it, and the next open
      downloads again.
   8. No console errors (other than the expected failed requests while offline).
@@ -175,7 +175,7 @@ async def run(size, dist):
         await plays(pg, size, third, 'after a damaged download')
         ok(stand_in('/__stats')['counts'].get(PATHS[third]) == 2, f'{size} damaged download not fetched again: {stand_in("/__stats")}')
 
-        # 6. Save for offline for today's picks.
+        # 6. Today's picks download by themselves.
         picks = ['dumbbell-fly', 'cable-standing-crossover', 'lever-chest-press']
         await pg.goto(BASE + '/pick-exercises?selected=Chest&step=exercises&noAds=1', wait_until='networkidle')
         await pg.wait_for_timeout(500)
@@ -194,31 +194,20 @@ async def run(size, dist):
             await pg.wait_for_timeout(400)
         ok(await pg.evaluate('location.pathname') == '/workout', f'{size} did not reach the Workout screen')
         await pg.wait_for_timeout(800)
-        button = await pg.query_selector('[data-testid="screen-5"] [data-testid="save-offline-button"]')
-        if ok(button, f'{size} no Save for offline button'):
-            line = await pg.inner_text('[data-testid="screen-5"] [data-testid="save-offline-line"]')
-            ok('of' in line and 'saved' in line, f'{size} save line before {line!r}')
-            await button.scroll_into_view_if_needed()
-            if shots:
-                await pg.screenshot(path=os.path.join(shots, f'save-offline-{size}.png'))
-            await button.click()
-            note = None
-            for _ in range(300):
-                note = await pg.query_selector('[data-testid="screen-5"] [data-testid="save-offline-note"]')
-                if note:
-                    break
-                await pg.wait_for_timeout(100)
-            note_text = await note.inner_text() if note else ''
-            ok(note_text.startswith('Saved') and 'offline' in note_text, f'{size} save note {note_text!r}')
-            line = await pg.inner_text('[data-testid="screen-5"] [data-testid="save-offline-line"]')
-            ok(line.startswith('All '), f'{size} save line after {line!r}')
-            counts = stand_in('/__stats')['counts']
-            ok(all(counts.get(PATHS[s]) == 1 for s in picks), f'{size} Save for offline counts {counts}')
-            await offline(True)
-            for slug in picks[:2]:
-                await open_exercise(pg, slug)
-                await plays(pg, size, slug, 'saved for offline')
-            await offline(False)
+        # Selecting them was enough (GYM-435): nobody presses a button.
+        masks = [PATHS[s].replace('.glb', '.mask') for s in picks]
+        for _ in range(300):
+            if all(m in stand_in('/__stats')['counts'] for m in masks):
+                break
+            await pg.wait_for_timeout(100)
+        await pg.wait_for_timeout(1500)  # the last file arrives in pieces
+        counts = stand_in('/__stats')['counts']
+        ok(all(counts.get(PATHS[s]) == 1 for s in picks), f'{size} selected exercises downloaded {counts}')
+        await offline(True)
+        for slug in picks[:2]:
+            await open_exercise(pg, slug)
+            await plays(pg, size, slug, 'saved for offline')
+        await offline(False)
 
         # 7. Profile: Downloaded exercises line, Clear, then the next open downloads again.
         await pg.goto(BASE + '/profile', wait_until='networkidle')

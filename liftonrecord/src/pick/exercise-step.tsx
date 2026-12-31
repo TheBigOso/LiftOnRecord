@@ -2,7 +2,7 @@
  * Step 2 of Pick exercises, the exercise list (GYM-06, GYM-44, GYM-51, GYM-83, GYM-123, GYM-206).
  * Tap a row to pick it for today, tap again to remove it. The star favorites it and never picks it.
  * The top 50 exercises (GYM-235) come first in their group, after starred ones, then the next 200 of the top 250 (GYM-240),
- * each with its still picture (GYM-237, GYM-242).
+ * each with its still picture (GYM-237, GYM-242). The rest say Icon there until they have downloaded (GYM-420, GYM-425).
  */
 
 import { Image } from 'expo-image';
@@ -13,7 +13,9 @@ import { Button } from '@/components/button';
 import { Icon, Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
-import { pictureFor, topRank } from '@/exercises/top50';
+import { useDownload } from '@/exercises/model-source';
+import { usePicture, wantStill } from '@/exercises/stills';
+import { topRank } from '@/exercises/top50';
 import { nextRank } from '@/exercises/top250';
 import { BannerAd } from '@/home/banner-ad';
 import { dayAfterChecks, muscleGroups } from '@/home/groups';
@@ -53,7 +55,14 @@ const pageSize = 40;
 function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; picked: boolean; starred: boolean; onDetails: (exercise: Exercise) => void }) {
   const session = useSession();
   const toggle = () => togglePick(session.pickedExercises, exercise.id);
-  const picture = pictureFor(exercise.id);
+  const picture = usePicture(exercise.id);
+  const { state, percent } = useDownload(exercise.id);
+  // Downloaded without being opened: its picture is taken now (GYM-435).
+  const needsPicture = state === 'saved' && picture === undefined;
+  useEffect(() => {
+    if (needsPicture) wantStill(exercise.id);
+  }, [needsPicture, exercise.id]);
+  const status = state === 'waiting' || state === 'downloading' ? `${percent}%` : state === 'failed' ? 'Not saved' : 'Icon';
   return (
     <View style={[styles.row, picked && styles.rowPicked]} testID={`ex-row-${exercise.id}`}>
       <Pressable
@@ -72,12 +81,17 @@ function Row({ exercise, picked, starred, onDetails }: { exercise: Exercise; pic
             }
           },
         } as object)}
-        style={({ pressed }) => [styles.main, picture !== undefined && styles.mainWithPicture, pressed && styles.pressed]}>
+        style={({ pressed }) => [styles.main, pressed && styles.pressed]}>
         {picture !== undefined ? (
           <View aria-hidden style={styles.picture} testID={`ex-picture-${exercise.id}`}>
             <Image source={picture} style={styles.pictureImage} contentFit="cover" accessible={false} />
           </View>
-        ) : null}
+        ) : (
+          // Its picture comes here once the exercise has downloaded (GYM-425, GYM-420); until then how that is going (GYM-435).
+          <View aria-hidden style={[styles.picture, styles.noPicture]} testID={`ex-no-picture-${exercise.id}`}>
+            <Text style={[type.small, styles.status]}>{status}</Text>
+          </View>
+        )}
         <View style={styles.words}>
           {picked ? (
             <View style={styles.band}>
@@ -186,9 +200,9 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       const at = (id: string) => (session.loadedExercises.includes(id) ? session.loadedExercises.indexOf(id) : session.loadedExercises.length);
       if (session.loadedExercises.length > 0) list = [...list].sort((a, b) => at(a.id) - at(b.id));
     }
-    // Search results: matches in the name before matches in a nickname, and today's muscle groups first in each.
+    // Search results: starred first (GYM-427), then matches in the name before matches in a nickname, and today's muscle groups first in each.
     if (finding && !pickedOnly) {
-      const rank = new Map(list.map((e) => [e.id, (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
+      const rank = new Map(list.map((e) => [e.id, (session.starredExercises.includes(e.id) ? 0 : 4) + (nameMatches(e, find) ? 0 : 2) + (listable.includes(e.group) ? 0 : 1)]));
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;
@@ -386,9 +400,10 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   rowPicked: { borderColor: colors.accent, borderWidth: 2 },
-  main: { flex: 1, minWidth: 0, minHeight: 72, justifyContent: 'center', gap: 2, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
-  mainWithPicture: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: spacing.md, paddingLeft: spacing.sm },
+  main: { flex: 1, minWidth: 0, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, paddingRight: spacing.md, paddingLeft: spacing.sm },
   picture: { width: 64, height: 64, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.surface },
+  status: { textAlign: 'center' },
+  noPicture: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
   pictureImage: { width: '100%', height: '100%' },
   words: { flex: 1, minWidth: 0, gap: 2 },
   band: { alignSelf: 'flex-start', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: colors.accent, marginBottom: 2 },
