@@ -51,8 +51,11 @@ export class NoRoom extends Error {
   }
 }
 
-/** Free space a download always leaves alone, so a full phone can still save the sets being logged (GYM-447). */
-export const KEEP_FREE = 100 * 1024 * 1024;
+/**
+ * Free space a download always leaves alone, so the sets being logged can still be saved (GYM-447). Android keeps the last
+ * part for itself: on the emulator the app could write nothing with 100 MB reported free, and could with 150 MB.
+ */
+export const KEEP_FREE = 300 * 1024 * 1024;
 
 /** A failed request that did reach the server (for example 404 or 500): not the same as having no connection. */
 export class ServerAnswer extends Error {
@@ -87,7 +90,7 @@ export interface ModelStore {
 export const MESSAGES = {
   offline: 'No connection, and this exercise is not saved on this device yet. Connect to the internet and press Try again.',
   slow: 'The download stopped: the connection is too slow right now. Press Try again in a moment.',
-  full: 'There is no room to save the 3D animation. You can still log your sets. Free up some space on your phone, then press Try again.',
+  full: 'There is no room to save the 3D animation. Free up some space on your phone, so your sets keep saving too, then press Try again.',
   broken: 'The 3D animation arrived broken twice. Press Try again in a moment.',
   server: 'The server could not send the 3D animation right now. Press Try again in a moment.',
   missing: 'This exercise has no 3D animation yet.',

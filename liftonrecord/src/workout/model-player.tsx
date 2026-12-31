@@ -475,14 +475,15 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
       accessibilityLabel={`3D animation of ${name}, ${model.angle.toLowerCase()} view`}
       {...({ dataSet: { slug, state } } as object)}>
       {error ? (
-        // The exercise's picture stays in view beside the reason (GYM-447).
-        <View style={[styles.cover, picture !== undefined && styles.coverRow]} testID="model-error">
+        // The exercise's picture stays in view beside the reason (GYM-447). collapsable={false}: Android otherwise leaves
+        // some of these boxes out, and swapping them for the loading ones closed the app after about half the Try agains.
+        <View collapsable={false} style={[styles.cover, picture !== undefined && styles.coverRow]} testID="model-error">
           {picture !== undefined ? (
-            <View style={styles.errorPicture} testID="model-error-picture">
+            <View collapsable={false} style={styles.errorPicture} testID="model-error-picture">
               <Image source={picture} style={styles.canvas} contentFit="contain" accessible={false} />
             </View>
           ) : null}
-          <View style={[styles.errorWords, picture !== undefined && styles.canvas]}>
+          <View collapsable={false} style={[styles.errorWords, picture !== undefined && styles.canvas]}>
             <Text style={styles.coverTitle} testID={offline ? 'model-offline' : full ? 'model-full' : undefined}>
               {offline ? 'Not saved for offline yet' : full ? 'Your phone is full' : 'The 3D animation could not load'}
             </Text>
@@ -525,7 +526,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
               </DragArea>
             </View>
           ) : (
-            <View style={styles.cover} testID="model-loading">
+            <View collapsable={false} style={styles.cover} testID="model-loading">
               {picture !== undefined ? <Image source={picture} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /> : null}
               <View style={styles.loadingTag}>
                 <ActivityIndicator color={colors.accent} />

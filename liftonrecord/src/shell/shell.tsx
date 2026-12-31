@@ -24,6 +24,7 @@ import { useHydrated } from '@/hooks/use-hydrated';
 import { useInert } from '@/hooks/use-inert';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize, type ScreenSize } from '@/hooks/use-screen-size';
+import { SaveWarning } from '@/save/save-warning';
 import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
@@ -100,6 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {size === 'tablet' && <Rail {...frameProps} />}
       <View style={styles.main}>
         <TopBar {...frameProps} />
+        <SaveWarning />
         <Coverable covered={isMenu} dim={false} style={styles.content}>
           {children}
         </Coverable>
