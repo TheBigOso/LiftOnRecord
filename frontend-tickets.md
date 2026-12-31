@@ -5929,3 +5929,13 @@ GitHub issue 1187 has the full ticket. Built with GYM-437.
 GitHub issue 1188 has the full ticket and the list. Ryan chose "Fix all 53" on 2026-12-30. Built on branch `claude/chest-press-machines`, checked at phone size, not merged. Change note: `docs/changes/GYM-439.md`.
 
 ---
+
+## GYM-443 New exercise: Machine Chest Press (straight bar)
+GitHub issue 1193 has the full ticket. Built on branch `claude/chest-press-machines`; see `docs/changes/GYM-443.md`. Waits for Ryan's review.
+
+---
+
+## GYM-444 New exercise: Machine Chest Press (plate loaded, straight bar)
+GitHub issue 1194 has the full ticket. Built with GYM-443. Waits for Ryan's review.
+
+---

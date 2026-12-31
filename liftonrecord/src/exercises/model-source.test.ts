@@ -264,8 +264,8 @@ test('the real list: every exercise of the lists has both files, a camera and st
   const names = (read('exercise-index.json') as [string][]).map((row) => row[0]);
   const groups = read('exercise-groups.json') as Record<string, [number, number]>;
   const steps = read('exercise-steps.json') as Record<string, [string, ...(number | string)[]]>;
-  assert.equal(names.length, 12035);
-  assert.equal(new Set(names).size, 12035);
+  assert.equal(names.length, 12037);
+  assert.equal(new Set(names).size, 12037);
   assert.deepEqual(Object.keys(models).sort(), [...names].sort());
   assert.deepEqual(Object.keys(groups).sort(), [...names].sort());
   for (const [id, [library, bytes, code, maskBytes, maskCode, seconds, mid, height, x, z, views]] of Object.entries(models)) {

@@ -7364,6 +7364,8 @@
 "machine-cable-shoulder-press":["models",256968,"cd8d860a002d",6644,"89f75d3ef873",4.4],
 "machine-chair-squat":["models",257612,"a37bcae19c91",10356,"161614c60eae",3.4],
 "machine-chest-press-plate-loaded":["models",120860,"1617f96f0ccb",6947,"3def36a7c980",4.6],
+"machine-chest-press-plate-loaded-straight-bar":["models",125464,"7fb704779687",6947,"3def36a7c980",4.6],
+"machine-chest-press-straight-bar":["models",97676,"b26c11f63d3a",6947,"3def36a7c980",4.6],
 "machine-combo-twist":["library",291500,"6466460758ac",3088,"0c45ad14cc53",4.6],
 "machine-crossovers":["models",149420,"601cdda8acbb",4401,"24b90e193cf1",4.6],
 "machine-deadlift":["library",340084,"247ec1bc6ea1",13568,"157ce9d7cb39",4.6],
