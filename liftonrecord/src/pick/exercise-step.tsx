@@ -28,7 +28,7 @@ import { GroupFilter } from '@/search-all/group-filter';
 import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { FindBox } from './find-box';
-import { equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
+import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, type Exercise } from './library';
 import { clearPicks, picksToAdd, togglePick, toggleStarred } from './picks';
 import { StartAsk } from './start-ask';
 import { addToWorkout, startNewWorkout, startWorkout } from './your-workout/actions';
@@ -175,7 +175,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       }
     }
     if (finding) list = list.filter(matcher(find));
-    if (equipment !== 'all') list = list.filter((exercise) => String(exercise.equipment) === equipment);
+    if (equipment !== 'all') list = list.filter((exercise) => exercise.uses.includes(Number(equipment)));
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
       // The top 250 first, most common first (the sort keeps the A to Z order of the rest), then starred ones above all.
@@ -196,7 +196,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
 
   const equipmentOptions = [
     { key: 'all', label: 'All equipment' },
-    ...equipmentNames.slice(0, 5).map((name, index) => ({ key: String(index), label: name })),
+    ...equipmentFilters.map((name) => ({ key: String(equipmentNames.indexOf(name)), label: name })),
   ];
   const reset = (change: () => void) => {
     change();

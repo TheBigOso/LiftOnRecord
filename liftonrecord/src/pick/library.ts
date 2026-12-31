@@ -9,10 +9,13 @@ import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 import { muscleGroups } from '@/home/groups';
 
-type Entry = [id: string, name: string, aliases: string[]];
-export type Exercise = { id: string; name: string; group: string; equipment: number };
+import { equipmentOf } from './equipment';
 
-export const equipmentNames = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Other'] as const;
+export { equipmentFilters, equipmentNames } from './equipment';
+
+type Entry = [id: string, name: string, aliases: string[]];
+/** `equipment` is the kind shown beside the exercise, `uses` is everything it needs (both index equipmentNames). */
+export type Exercise = { id: string; name: string; group: string; equipment: number; uses: number[] };
 
 let all: Exercise[] | null = null;
 let byId: Map<string, Exercise> | null = null;
@@ -22,11 +25,11 @@ let oldNames: Map<string, Exercise> | null = null;
 function load(): Exercise[] {
   if (!all) {
     const names = require('@/data/exercise-index.json') as Entry[];
-    const sorted = require('@/data/exercise-groups.json') as Record<string, [number, number]>;
+    const sorted = require('@/data/exercise-groups.json') as Record<string, number[]>;
     // The file is already A to Z by the shown name: sorting 12,000 names takes a phone too long.
     all = names
       .filter(([id]) => sorted[id])
-      .map(([id, name]) => ({ id, name: nextDisplayName(id) ?? name, group: muscleGroups[sorted[id][0]], equipment: sorted[id][1] }));
+      .map(([id, name]) => ({ id, name: nextDisplayName(id) ?? name, group: muscleGroups[sorted[id][0]], ...equipmentOf(sorted[id].slice(1)) }));
     byId = new Map(all.map((exercise) => [exercise.id, exercise]));
     oldNames = new Map(names.filter(([id, name]) => byId!.get(id) && byId!.get(id)!.name !== name).map(([id, name]) => [name.toLowerCase(), byId!.get(id)!]));
     for (const [copy, shown] of Object.entries(hiddenCopies)) {
