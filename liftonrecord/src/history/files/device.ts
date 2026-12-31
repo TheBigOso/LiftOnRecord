@@ -14,13 +14,16 @@ export const shareLabel = canSave ? 'Share' : 'Save or share';
 
 const gaveUp = (problem: unknown) => /cancel/i.test(`${(problem as { code?: string })?.code} ${(problem as Error)?.message}`);
 
-/** Asks for a folder and puts the file in it. False when the person changed their mind. */
-export async function saveFile(file: OutFile): Promise<boolean> {
+/** Android won't let an app save in Downloads itself, so the question opens at Documents, where one tap is enough. */
+const documents = 'content://com.android.externalstorage.documents/document/primary%3ADocuments';
+
+/** Asks for a folder and puts the file in it. Says where it went, or null when the person changed their mind. */
+export async function saveFile(file: OutFile): Promise<string | null> {
   let folder: Directory;
   try {
-    folder = await Directory.pickDirectoryAsync();
+    folder = await Directory.pickDirectoryAsync(documents);
   } catch (problem) {
-    if (gaveUp(problem)) return false;
+    if (gaveUp(problem)) return null;
     throw problem;
   }
   const made = folder.createFile(file.name, file.mime);
@@ -35,10 +38,11 @@ export async function saveFile(file: OutFile): Promise<boolean> {
     }
     throw problem;
   }
-  return true;
+  return `Saved in ${folder.name} as ${file.name}`;
 }
 
-export async function shareFile(file: OutFile): Promise<boolean> {
+/** Opens the phone's share sheet. It doesn't tell what was done there, so nothing is claimed. */
+export async function shareFile(file: OutFile): Promise<string | null> {
   if (!(await isAvailableAsync())) throw new Error('Sharing is not available');
   // One copy at a time in the phone's temporary space: the app it is shared with reads it from there.
   const folder = new Directory(Paths.cache, 'history-export');
@@ -47,7 +51,7 @@ export async function shareFile(file: OutFile): Promise<boolean> {
   const copy = new File(folder, file.name);
   copy.write(file.bytes);
   await shareAsync(copy.uri, { mimeType: file.mime, dialogTitle: file.name });
-  return true;
+  return null;
 }
 
 /** Asks for a file. Null when the person changed their mind. Every kind is offered: phones often don't know what a .json is. */

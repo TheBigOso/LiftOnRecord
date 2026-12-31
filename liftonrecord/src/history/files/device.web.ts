@@ -8,7 +8,7 @@ export const saveLabel = 'Download';
 /** A browser downloads; there is nothing to share with. */
 export const shareLabel = '';
 
-export async function saveFile(file: OutFile): Promise<boolean> {
+export async function saveFile(file: OutFile): Promise<string | null> {
   const url = URL.createObjectURL(new Blob([file.bytes as BlobPart], { type: file.mime }));
   const link = document.createElement('a');
   link.href = url;
@@ -17,7 +17,7 @@ export async function saveFile(file: OutFile): Promise<boolean> {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  return true;
+  return `Saved as ${file.name}`;
 }
 
 export const shareFile = saveFile;

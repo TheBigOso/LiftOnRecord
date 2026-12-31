@@ -69,13 +69,14 @@ function ExportPanel({ onClose }: { onClose: () => void }) {
   const [said, setSaid] = useState<Said | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const send = async (how: typeof saveFile, done: string) => {
+  const send = async (how: typeof saveFile) => {
     if (busy) return;
     setBusy(true);
     setSaid(null);
     try {
       const file = makeFile(finished, units, format, session.profileName, new Date());
-      if (await how(file)) setSaid({ text: done ? `${done} ${file.name}` : '' });
+      const done = await how(file);
+      if (done) setSaid({ text: done });
     } catch (problem) {
       console.warn('The history could not be exported', problem);
       setSaid({ text: 'The file couldn’t be made. Check that the phone has free space, or try another folder.', warn: true });
@@ -105,8 +106,8 @@ function ExportPanel({ onClose }: { onClose: () => void }) {
           </Text>
           <Choice label="File format" options={formats} value={format} onChange={(next) => { setFormat(next); setSaid(null); }} testID="export-format" />
           <Text style={type.small}>{exportHints[format]}</Text>
-          {canSave ? <Button label={saveLabel} variant="primary" testID="export-save" disabled={busy} onPress={() => void send(saveFile, 'Saved as')} /> : null}
-          {shareLabel ? <Button label={shareLabel} variant={canSave ? 'secondary' : 'primary'} testID="export-share" disabled={busy} onPress={() => void send(shareFile, '')} /> : null}
+          {canSave ? <Button label={saveLabel} variant="primary" testID="export-save" disabled={busy} onPress={() => void send(saveFile)} /> : null}
+          {shareLabel ? <Button label={shareLabel} variant={canSave ? 'secondary' : 'primary'} testID="export-share" disabled={busy} onPress={() => void send(shareFile)} /> : null}
         </>
       )}
       <Message text={said?.text ?? ''} tone={said?.warn ? 'warn' : 'info'} testID="export-message" />
