@@ -80,8 +80,16 @@ def online(on):
     time.sleep(3); print('connection', 'on' if on else 'off', flush=True)
 def to_list():
     adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
-    if not wait('home-start-workout', 90): shot('no-home'); finish('Home did not open')
-    tap('home-start-workout'); tap('group-Cardio', low=1750); tap('next-pick'); tap('find-exercise')
+    if not wait('home-start-workout', 90):
+        shot('no-home'); log = adb('logcat', '-d', '-t', '1500'); print('\n'.join(l[:220] for l in log.splitlines() if 'liftonrecord' in l or 'ReactNative' in l)[-5000:])
+        ok(False, 'Home did not open the first time'); adb('shell', 'am', 'force-stop', APP); time.sleep(3); adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+        if not wait('home-start-workout', 90): finish('Home did not open')
+    tap('home-start-workout')
+    if not find('find-exercise'):
+        # Opened anew, Cardio can still be chosen from before: tapping it would take it off.
+        if not find(r'Next.*Cardio.*|.*Cardio.*selected.*') and not next((a for a in nodes() if a.get('resource-id') == 'group-Cardio' and 'true' in (a.get('checked'), a.get('selected'))), None): tap('group-Cardio', low=1750)
+        shot('groups'); tap('next-pick')
+    tap('find-exercise')
     adb('shell', 'input', 'text', NAME.replace(' ', '%s')); time.sleep(2)
     if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
 def square():
