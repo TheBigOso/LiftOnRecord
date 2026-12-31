@@ -17,6 +17,16 @@ const gaveUp = (problem: unknown) => /cancel/i.test(`${(problem as { code?: stri
 /** Android won't let an app save in Downloads itself, so the question opens at Documents, where one tap is enough. */
 const documents = 'content://com.android.externalstorage.documents/document/primary%3ADocuments';
 
+/** "Documents" for a folder on the phone itself. Other places, like Drive, only give a code, so they get no name. */
+function folderName(uri: string): string {
+  if (!uri.startsWith('content://com.android.externalstorage.documents/')) return '';
+  try {
+    return decodeURIComponent(uri).replace(/\/+$/, '').split(/[:/]/).pop() ?? '';
+  } catch {
+    return '';
+  }
+}
+
 /** Asks for a folder and puts the file in it. Says where it went, or null when the person changed their mind. */
 export async function saveFile(file: OutFile): Promise<string | null> {
   let folder: Directory;
@@ -38,7 +48,8 @@ export async function saveFile(file: OutFile): Promise<string | null> {
     }
     throw problem;
   }
-  return `Saved in ${folder.name} as ${file.name}`;
+  const where = folderName(folder.uri);
+  return `Saved ${where ? `in ${where} ` : ''}as ${file.name}`;
 }
 
 /** Opens the phone's share sheet. It doesn't tell what was done there, so nothing is claimed. */
