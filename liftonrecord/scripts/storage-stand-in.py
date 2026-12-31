@@ -9,8 +9,8 @@ Test controls (plain GET, answered with JSON):
   /__reset          forgets the counts
 
 Usage (from liftonrecord/, never inside flock, it is a server):
-  nohup python3 scripts/storage-stand-in.py --port 8721 [--models ../new-models] [--chunk-ms 15] > /tmp/storage-8721.log 2>&1 &
---chunk-ms sends each model in 64 KB pieces with a pause between them, so the app's download progress can be seen.
+  nohup python3 scripts/storage-stand-in.py --port 8721 [--models ../new-models] [--chunk-ms 15] [--chunk-kb 64] > /tmp/storage-8721.log 2>&1 &
+--chunk-ms sends each model in 64 KB pieces (--chunk-kb) with a pause between them, so the app's download progress can be seen.
 """
 import argparse, json, re, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +23,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, default=8721)
 parser.add_argument('--models', default=str(APP.parent / 'new-models'))
 parser.add_argument('--chunk-ms', type=float, default=0)
+parser.add_argument('--chunk-kb', type=int, default=64)
 args = parser.parse_args()
 
 folder = Path(args.models).resolve()
@@ -103,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if head:
             return
-        step = 64 * 1024
+        step = args.chunk_kb * 1024
         try:
             for i in range(0, len(data), step):
                 self.wfile.write(data[i:i + step])

@@ -2,7 +2,9 @@
  * The down-arrow button on the Workout page's 3D box (GYM-434), in a real browser: no Save for offline section, the
  * percent while downloading, gray and off once downloaded, orange again when the download fails, and a tap tries again.
  *
- * Serve the models slowly and a build as check-all-exercises.mjs says (storage-stand-in.py with --chunk-ms 60), then:
+ * Serve a build as check-all-exercises.mjs says and the models slowly, so the percent can be seen (a model is about 50 KB):
+ *     python3 scripts/storage-stand-in.py --port 8399 --chunk-ms 400 --chunk-kb 4
+ * Then:
  *     GYM_BASE=http://localhost:8398 node scripts/check-download-button.mjs [phone|tablet|desktop] [--shots DIR]
  */
 import path from 'node:path';
@@ -30,7 +32,9 @@ async function start(blocked) {
   page.on('pageerror', (e) => fails.push(`page error: ${e.message.slice(0, 200)}`));
   if (blocked) await page.route(files, (route) => route.abort('internetdisconnected'));
   await page.goto(`${base}/pick-exercises?selected=Chest&step=exercises&noAds=1`);
-  await page.locator('[data-testid="ex-pick-dumbbell-fly"]:visible').click({ timeout: 20000 });
+  const pick = page.locator('[data-testid="ex-pick-dumbbell-fly"]:visible');
+  await pick.waitFor({ timeout: 20000 });
+  await pick.click();
   await page.locator('[data-testid="lets-go"]:visible').click();
   const button = page.locator('[data-testid="download-button"]:visible');
   await button.waitFor({ timeout: 20000 });
