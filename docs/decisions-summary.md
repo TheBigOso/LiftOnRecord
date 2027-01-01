@@ -79,7 +79,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 ## Settings and data
 - Switching units converts past workouts too (GYM-202). Removed saved workouts stay 30 days in Recently removed (GYM-201).
 - "Erase everything on this phone" is in Settings, with a confirm step (GYM-257). Delete account asks twice (GYM-208).
-- Logging works offline and syncs later without duplicates. An exercise's 3D animation downloads when it is picked or opened; Settings on Profile turns that off or keeps it to Wi-Fi (GYM-464). Before the first one, the app says once that downloads use data (GYM-465).
+- Logging works offline and syncs later without duplicates. An exercise's 3D animation downloads when it is picked or opened; the app asks first, with Keep this setting, Ask every time and Cancel, and nothing waits for the answer (GYM-479). Settings on Profile can also keep it to Wi-Fi or turn it off (GYM-464).
 
 ## Servers
 - Supabase: a free dev project now, a paid one before real users (GYM-214). Exercise models stay on Supabase Storage.

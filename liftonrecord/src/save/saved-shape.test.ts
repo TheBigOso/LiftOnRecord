@@ -222,3 +222,13 @@ test('a weigh-in that is not readable is left out and never costs the workouts (
   assert.ok(wrong.ok);
   assert.equal(weighInsAtStart(wrong.loop), null);
 });
+
+test('On from before there was Ask every time was no choice, so it asks; a choice stays (GYM-479)', () => {
+  const loop = aLoop();
+  const start = (session: object) => sessionAtStart({ ...loop, session: { ...loop.session, ...session } }, loop.savedAt);
+  assert.equal(start({ autoDownload: 'on', dataWarned: true }).autoDownload, 'ask');
+  assert.equal('dataWarned' in start({ autoDownload: 'on', dataWarned: true }), false);
+  for (const choice of ['off', 'wifi']) assert.equal(start({ autoDownload: choice, dataWarned: true }).autoDownload, choice);
+  assert.equal(start({ autoDownload: 'on' }).autoDownload, 'on');
+  assert.equal('autoDownload' in start({}), false);
+});

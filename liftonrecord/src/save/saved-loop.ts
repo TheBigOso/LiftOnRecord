@@ -113,7 +113,6 @@ function snapshotNow(): SavedLoop {
       tapToPlay: session.tapToPlay,
       exerciseListSize: session.exerciseListSize,
       autoDownload: session.autoDownload,
-      dataWarned: session.dataWarned,
     },
     saved: { saved: saved.saved, removed: saved.removed, lastDone: saved.lastDone },
     weighIns: getProfile().weighIns,

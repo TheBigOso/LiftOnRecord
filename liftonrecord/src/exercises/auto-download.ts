@@ -1,7 +1,7 @@
 /**
  * Downloads the app starts by itself (GYM-464): selecting an exercise, starting a workout and opening an exercise all ask
- * here. Settings on Profile says on, Wi-Fi only or off, and nothing downloads before the data warning is answered
- * (GYM-465). The rule is in auto-rule.ts.
+ * here. Settings on Profile says ask every time, on, Wi-Fi only or off. Asking is a question in the page
+ * (download-question.tsx, GYM-465, GYM-479) that nothing waits for. The rule is in auto-rule.ts.
  */
 
 import NetInfo from '@react-native-community/netinfo';
@@ -15,23 +15,24 @@ import { dropWaiting, models, startDownloads, useDownload } from './model-source
 
 let wifi: boolean | null = null;
 let stopWatching: (() => void) | null = null;
-/** An exercise wanted to download before the warning was answered. */
-let wanted = false;
+/** The exercises the question is about, and those it was answered Cancel for, as long as they stay picked or open. */
+let asked: string[] = [];
+const declined = new Set<string>();
 let verdict: Verdict = now();
 const listeners = new Set<() => void>();
 const tell = () => listeners.forEach((listen) => listen());
 
 function now(): Verdict {
-  const { autoDownload, dataWarned } = getSession();
-  return verdictFor({ setting: autoDownload, warned: dataWarned, wifi });
+  return verdictFor(getSession().autoDownload, wifi);
 }
 
 function check() {
   const next = now();
   if (next === verdict) return;
   verdict = next;
+  asked = [];
+  declined.clear();
   if (next === 'go') {
-    wanted = false;
     autoDownloads(getSession().pickedExercises);
   } else dropWaiting();
   tell();
@@ -52,17 +53,53 @@ function follow() {
   }
   check();
 }
-subscribeSession(follow);
+subscribeSession(() => {
+  follow();
+  askLess();
+});
 
-/** Downloads these when the setting allows it. While the warning waits for an answer, it shows the warning instead. */
+/** Downloads these when the setting allows it, or asks about those not on the phone yet. */
 export function autoDownloads(slugs: string[]): void {
   if (verdict === 'go') return startDownloads(slugs, true);
-  if (verdict !== 'ask' || wanted) return;
+  if (verdict !== 'ask') return;
   void models.notSaved(slugs).then((missing) => {
-    if (missing.length === 0 || wanted || verdict !== 'ask') return;
-    wanted = true;
+    // It may be unpicked again by now, and only what is picked or open is asked about.
+    const more = missing.filter((slug) => !asked.includes(slug) && !declined.has(slug) && (openNow.has(slug) || getSession().pickedExercises.includes(slug)));
+    if (more.length === 0 || verdict !== 'ask') return;
+    asked = [...asked, ...more];
     tell();
   });
+}
+
+/** Exercises whose 3D box is on a page now. */
+const openNow = new Set<string>();
+
+/** Takes what is no longer picked or open out of the question, and forgets its Cancel: next time it asks again. */
+function askLess() {
+  const { pickedExercises } = getSession();
+  const inUse = (slug: string) => openNow.has(slug) || pickedExercises.includes(slug);
+  declined.forEach((slug) => !inUse(slug) && declined.delete(slug));
+  const still = asked.filter(inUse);
+  if (still.length === asked.length) return;
+  asked = still;
+  tell();
+}
+
+/** Keep: download these and from now on without asking. Once: download these, ask for the next. Cancel: not these. */
+export function answerDownload(answer: 'keep' | 'once' | 'cancel'): void {
+  const slugs = asked;
+  asked = [];
+  if (answer === 'cancel') slugs.forEach((slug) => declined.add(slug));
+  else startDownloads(slugs);
+  tell();
+  if (answer === 'keep') setAutoDownload('on');
+}
+
+/** The down arrow: downloads this one whatever the setting, so there is nothing left to ask about it. */
+export function downloadNow(slug: string): void {
+  asked = asked.filter((other) => other !== slug);
+  startDownloads([slug]);
+  tell();
 }
 
 function subscribe(listen: () => void) {
@@ -74,15 +111,14 @@ export function useVerdict(): Verdict {
   return useSyncExternalStore(subscribe, () => verdict, () => verdict);
 }
 
-/** True while the data warning should show (data-warning.tsx). */
-export function useDataWarning(): boolean {
-  const show = () => wanted && verdict === 'ask';
-  return useSyncExternalStore(subscribe, show, show);
+/** The exercises to ask about now; none when there is nothing to ask. */
+export function useAsked(): string[] {
+  return useSyncExternalStore(subscribe, () => asked, () => asked);
 }
 
-/** The answer to the warning, or a new choice in Settings. */
+/** A new choice, in Settings or with Keep this setting. */
 export function setAutoDownload(autoDownload: AutoDownload): void {
-  setSession({ autoDownload, dataWarned: true });
+  setSession({ autoDownload });
 }
 
 /**
@@ -97,6 +133,7 @@ export function useMayLoad(slug: string): 'checking' | 'held' | 'go' {
   if (!go && (may === 'go' || state === 'saved' || state === 'waiting' || state === 'downloading')) setGo(true);
   useEffect(() => {
     if (go) return;
+    openNow.add(slug);
     autoDownloads([slug]);
     let live = true;
     models.isSaved(slug).then(
@@ -105,6 +142,8 @@ export function useMayLoad(slug: string): 'checking' | 'held' | 'go' {
     );
     return () => {
       live = false;
+      openNow.delete(slug);
+      askLess();
     };
   }, [go, slug, may]);
   return go ? 'go' : checked ? 'held' : 'checking';

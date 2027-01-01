@@ -6572,3 +6572,7 @@ GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on
 GitHub issue 908 has the full ticket. Built on `claude/gym-908-fresh-ideas-and-never-tried`, on top of GYM-916. Waits for Ryan's review.
 
 ---
+## GYM-479 Download question: Keep this setting, Ask every time or Cancel
+GitHub issue 1230 has the full ticket. Built on `claude/gym-479-download-question`, on top of GYM-908. Waits for Ryan's review.
+
+---

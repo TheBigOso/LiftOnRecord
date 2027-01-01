@@ -10,7 +10,7 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
-import { DataWarning } from '@/exercises/data-warning';
+import { DownloadQuestion } from '@/exercises/download-question';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { BannerAd } from '@/home/banner-ad';
 import { useWorkoutDays } from '@/home/day-workouts';
@@ -279,7 +279,7 @@ export function ExerciseBar({ slim }: { slim: boolean }) {
   };
   return (
     <View style={[styles.bar, slim && styles.barSlim]} testID="exercise-bar">
-      <DataWarning />
+      <DownloadQuestion />
       {asking && count > 0 && session.workoutInProgress ? (
         <StartAsk
           onAdd={() => {

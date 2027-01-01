@@ -52,7 +52,10 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   tapToPlay?: boolean;
   /** How big the exercise list is (GYM-448). Not in a copy written before then. */
   exerciseListSize?: Session['exerciseListSize'];
-  /** When 3D exercises download by themselves, and whether the data warning was answered (GYM-464, GYM-465). Not in a copy written before then. */
+  /**
+   * When 3D exercises download by themselves (GYM-464). Not in a copy written before then. `dataWarned` is only in a copy of
+   * Pixel builds 1.7 to 1.9, where On was what the app started with and not a choice (GYM-479).
+   */
   autoDownload?: Session['autoDownload'];
   dataWarned?: boolean;
 };
@@ -122,7 +125,8 @@ export function trimLoop(loop: SavedLoop, keep: number): SavedLoop {
  * new day starts with nothing selected (GYM-341). Picks made today, and a workout in progress, stay.
  */
 export function sessionAtStart(loop: SavedLoop, now: number): SavedSessionPart {
-  const { starredExercises, starredGroups, allStarred, ...session } = loop.session;
+  const { starredExercises, starredGroups, allStarred, dataWarned, ...kept } = loop.session;
+  const session = dataWarned !== undefined && kept.autoDownload === 'on' ? { ...kept, autoDownload: 'ask' as const } : kept;
   const stars = {
     ...(Array.isArray(starredExercises) ? { starredExercises } : {}),
     ...(Array.isArray(starredGroups) ? { starredGroups } : {}),

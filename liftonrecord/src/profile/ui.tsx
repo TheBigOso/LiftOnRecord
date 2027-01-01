@@ -97,15 +97,18 @@ export function Choice<T extends string>({
   value,
   onChange,
   testID,
+  twoAcross,
 }: {
   label: string;
   options: { key: T; label: string }[];
   value: T;
   onChange: (next: T) => void;
   testID: string;
+  /** Two in a row, for longer words. */
+  twoAcross?: boolean;
 }) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.choiceRow} testID={testID}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[styles.choiceRow, twoAcross && styles.choiceWrap]} testID={testID}>
       {options.map((option) => {
         const on = option.key === value;
         return (
@@ -118,7 +121,7 @@ export function Choice<T extends string>({
             testID={`${testID}-${option.key}`}
             onPress={() => onChange(option.key)}
             {...(spaceKey(() => onChange(option.key)) as object)}
-            style={({ pressed }) => [styles.choice, on && styles.choiceOn, pressed && styles.pressed]}>
+            style={({ pressed }) => [styles.choice, twoAcross && styles.choiceHalf, on && styles.choiceOn, pressed && styles.pressed]}>
             <Text numberOfLines={1} style={[styles.choiceText, on && { color: colors.onAccent }]}>
               {option.label}
             </Text>
@@ -261,6 +264,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: radius.md,
   },
+  choiceWrap: { flexWrap: 'wrap' },
+  choiceHalf: { flexBasis: '45%' },
   choiceOn: { backgroundColor: colors.accent },
   choiceText: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.textMuted },
   message: {

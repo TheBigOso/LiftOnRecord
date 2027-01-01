@@ -11,7 +11,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { useVerdict } from '@/exercises/auto-download';
-import { DataWarning } from '@/exercises/data-warning';
+import { DownloadQuestion } from '@/exercises/download-question';
 import { isRecovery } from '@/exercises/recovery';
 import { stepsFor } from '@/exercises/steps';
 import { usePicture } from '@/exercises/stills';
@@ -117,7 +117,7 @@ export function ModelBox({
         </View>
       </View>
       )}
-      <DataWarning />
+      <DownloadQuestion />
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
         {model.angle} view, {moved}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>

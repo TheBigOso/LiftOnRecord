@@ -7,7 +7,8 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, touchTarget } from '@/constants/theme';
-import { startDownloads, useDownload } from '@/exercises/model-source';
+import { downloadNow } from '@/exercises/auto-download';
+import { useDownload } from '@/exercises/model-source';
 
 export function DownloadButton({ slug, name, onRetry }: { slug: string; name: string; /** The download failed before and is tried again. */ onRetry: () => void }) {
   const { state, percent } = useDownload(slug);
@@ -31,7 +32,7 @@ export function DownloadButton({ slug, name, onRetry }: { slug: string; name: st
       testID="download-button"
       {...({ dataSet: { state } } as object)}
       onPress={() => {
-        startDownloads([slug]);
+        downloadNow(slug);
         if (state === 'failed') onRetry();
       }}
       style={({ pressed }) => [styles.button, busy && styles.busy, saved && styles.saved, pressed && styles.pressed]}>

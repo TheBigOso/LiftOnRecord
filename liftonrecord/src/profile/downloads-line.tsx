@@ -39,7 +39,7 @@ export function DownloadsLine() {
   return (
     <View style={styles.group} testID="downloads">
       <Text style={type.fieldLabel}>Download 3D exercises automatically</Text>
-      <Choice label="Download 3D exercises automatically" testID="auto-download" value={autoDownload} onChange={setAutoDownload} options={[...autoDownloadChoices]} />
+      <Choice twoAcross label="Download 3D exercises automatically" testID="auto-download" value={autoDownload} onChange={setAutoDownload} options={[...autoDownloadChoices]} />
       <Text style={type.small} testID="auto-download-about">
         {autoDownloadChoices.find((choice) => choice.key === autoDownload)?.about} {DATA_USE}
       </Text>
