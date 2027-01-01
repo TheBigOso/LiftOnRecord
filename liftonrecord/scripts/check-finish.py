@@ -134,6 +134,12 @@ async def run(size, reps, shots):
             tiles = await pg.evaluate("""()=>[...document.querySelectorAll('[data-testid="screen-6"] [data-testid^="stats-tile-"]')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.dataset.testid.slice(11))""")
             ok(set(tiles) == {'moved', 'workouts', 'sets', 'time'}, f'{size} summary tiles {tiles}')
             ok(await shown(pg, 'stats-table', S), f'{size} no exercises table on the summary')
+            # GYM-397: says where the workout is kept, in view without scrolling
+            kept = await el(pg, 'stats-saved-where', S)
+            said = await kept.inner_text() if kept else ''
+            ok('Saved in this browser only' in said and 'not in the cloud' in said, f'{size} the summary does not say where the workout is saved: {said!r}')
+            box = await kept.bounding_box() if kept else None
+            ok(box and box['y'] >= 0 and box['y'] + box['height'] <= h, f'{size} the saved message is out of view: {box}')
             # Ryan, 2026-12-21: these five are off the page for now (GYM-335 to GYM-339); Save as a workout stays
             for t in ('stats-records', 'stats-note', 'stats-share-now', 'stats-left-off', 'not-trained'):
                 ok(await absent(pg, t, S), f'{size} {t} is still on the summary')
@@ -315,6 +321,7 @@ async def run(size, reps, shots):
             await start(pg, '?selected=Chest&step=exercises&noAds=1', log=False)
             await tap(pg, 'finish-workout', W); await on(pg, '/stats')
             ok(await shown(pg, 'stats-nothing-logged', S), f'{size} no Nothing logged yet card')
+            ok(await absent(pg, 'stats-saved-where', S), f'{size} says saved with nothing logged (GYM-397)')
             for t in ('stats-done', 'stats-finish-up', 'stats-tiles', 'stats-records', 'stats-save-name'):
                 ok(await absent(pg, t, S), f'{size} an empty workout shows {t}')
             await layout(pg, f'{size} nothing logged')
@@ -334,6 +341,8 @@ async def run(size, reps, shots):
             await tap(pg, 'stats-done-empty', S)
             ok(await on(pg, '/'), f'{size} Done with nothing logged went to {await path(pg)}')
             ok(not await resume_bar(pg), f'{size} Resume bar after Done with nothing logged')
+            await pg.goto(BASE + '/stats?noAds=1', wait_until='networkidle'); await pg.wait_for_timeout(700)
+            ok(await shown(pg, 'screen-6') and await absent(pg, 'stats-saved-where', S), f'{size} the saved message shows on Stats opened another way (GYM-397)')
             # Opened from the menu, Stats shows an earlier workout, with its date: the empty one is not listed
             if size != 'desktop': await tap(pg, 'menu-button')
             await tap(pg, 'line-stats'); await on(pg, '/stats')

@@ -26,6 +26,7 @@ import { openLeaderboardAfterWorkout } from '@/leaderboard/leaderboard-screen';
 import { areaHidden } from '@/slim/slim-loop';
 import { open, useGoBack, useGoTo, useOpenGoPro } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
+import { useSaveStatus } from '@/save/saved-loop';
 import { savedWorkoutsPath, screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 import { getTodayWorkout, useTodayWorkout } from '@/state/today-workout';
@@ -52,7 +53,7 @@ import {
   Tiles,
 } from './cards';
 import { ChangeDay } from './change-day';
-import { nothingLogged, recordsIn, undoBarText, unloggedSets } from './finish';
+import { nothingLogged, recordsIn, savedWhere, undoBarText, unloggedSets } from './finish';
 import { shareFinished } from './share';
 import { LineChart } from './line-chart';
 import { exerciseLines, timesDone } from './lines';
@@ -116,6 +117,10 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   const save = () => shown && saveAsWorkout(shown, units);
   // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
   const logged = !(fromFinish && !!shown && nothingLogged(shown));
+  // Only while workouts stay on the phone: a build with the server on saves them online (GYM-397).
+  // While saving fails, the warning at the top of the app speaks instead (GYM-397).
+  const saveStatus = useSaveStatus();
+  const kept = fromFinish && logged && saveStatus === 'ok' ? savedWhere(Platform.OS === 'web', process.env.EXPO_PUBLIC_USE_SERVER === '1') : null;
   const [shareMessage, setShareMessage] = useState('');
   const [askDontSave, setAskDontSave] = useState(false);
   const shareNow = () => {
@@ -502,6 +507,12 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
                 <Button label="Back to the workout" variant="secondary" testID="stats-undo" onPress={back} style={styles.undoButton} />
               </View>
             ) : null}
+            {kept ? (
+              <View style={styles.kept} testID="stats-saved-where" accessible>
+                <Text style={type.bodyBold}>{kept.title}</Text>
+                <Text style={type.small}>{kept.detail}</Text>
+              </View>
+            ) : null}
             {body}
             {/* Not trained lately (GYM-906): which muscle groups have waited longest. */}
             {fromFinish && areaHidden('finishNotTrained') ? null : <NotTrainedCard />}
@@ -574,6 +585,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   showForWide: { maxWidth: 360 },
+  kept: { gap: spacing.xs, padding: spacing.md, paddingLeft: spacing.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   undoBar: {
     flexDirection: 'row',
     flexWrap: 'wrap',

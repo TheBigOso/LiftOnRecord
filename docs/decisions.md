@@ -774,3 +774,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "I STILL DONT WANT TO HAVE TO LOGIN BECAUSE WE ARE STILL WORKING ON THE APP": builds keep opening without a login.
 - Catch wrong numbers: yes. A typed weight more than 15 percent off last time is asked about, and a decimal comma is read as a point. (GYM-917, issue 917)
 - Up to 20 sets for one exercise: yes, only the limit. The standard number of sets stays at most 10. (GYM-915, issue 915)
+
+## 2027-01-01 (chat: three more of the ten older features, for the build after 1.8)
+- After Finish, say the workout is saved on this phone only: yes ("Okay, sounds good."). Ryan asked for it on 2026-12-27: "A message needs to Tell the user after finishing a workout. That the data is saved on the phone and not on the cloud", then "Make it a ticket". Claude's call: the wording, that it stays on the page, that it shows after every workout, and that it steps aside while saving fails. (GYM-397, issue 1132)

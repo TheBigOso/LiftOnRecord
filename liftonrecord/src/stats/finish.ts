@@ -74,3 +74,15 @@ export function undoBarText(leftOut: number): string {
   if (leftOut <= 0) return 'Workout finished.';
   return `${leftOut} ${leftOut === 1 ? 'set' : 'sets'} unfinished`;
 }
+
+/**
+ * Where a finished workout is kept, said on the page after Finish (GYM-397). Ryan, 2026-12-27: "Tell the user after
+ * finishing a workout. That the data is saved on the phone and not on the cloud." Null once workouts are saved
+ * online, because the message would no longer be true.
+ */
+export function savedWhere(web: boolean, online: boolean): { title: string; detail: string } | null {
+  if (online) return null;
+  return web
+    ? { title: 'Saved in this browser only', detail: "This workout is not in the cloud. If you clear this browser's data, you can lose it." }
+    : { title: 'Saved on this phone only', detail: 'This workout is not in the cloud. If you uninstall the app, you can lose it.' };
+}
