@@ -29,6 +29,7 @@ def open_workout(names):
     tap('lets-go', scrolls=0, wait=10)
 def look(label):
     """Down to the 3D box; what it shows."""
+    if not find('model-drag|model-error'): scroll(3, up=True)  # it can be just above
     for _ in range(14):
         if find('model-drag|model-error'): break
         scroll(1)

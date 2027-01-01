@@ -115,7 +115,11 @@ def launch(again=True):
 
 def hide_keys():
     """Set done opens the next set with the keyboard up (GYM-388): put it away before scrolling."""
-    if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
+    up = lambda: 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method')
+    # Looked at twice: Back on a keyboard that is just closing by itself leaves the page.
+    if up():
+        time.sleep(.7)
+        if up(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
 
 def scroll(times, up=False):
     y = ('900', '1500') if up else ('1500', '900')

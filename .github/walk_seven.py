@@ -42,10 +42,10 @@ saved_row = lambda n: loop()['workout']['sets'][W][n - 1]
 total = len(rows(loop(), W)); print('sets', total)
 if not find('set-weight-2'): tap('set-2', scrolls=5, wait=2.5, low=1900)
 tap('set-weight-2', scrolls=5, wait=2.5, low=1700); shot('model-key-before')
-for n in range(2, total + 1):
-    type_(str(140 + 5 * n)); check_key(f'weight-{n}', f'set-reps-{n}'); ok(not saved_row(n)['done'], f'set {n} is not done yet after its weight')
-    type_(str(4 + n)); check_key(f'reps-{n}', f'set-weight-{n + 1}' if n < total else None); r = saved_row(n)
-    ok((r['weight'], r['reps'], r['done']) == (140 + 5 * n, 4 + n, True), f'set {n} is saved as typed and done: {r}')
+for k in range(2, total + 1):
+    type_(str(140 + 5 * k)); check_key(f'weight-{k}', f'set-reps-{k}'); ok(not saved_row(k)['done'], f'set {k} is not done yet after its weight')
+    type_(str(4 + k)); check_key(f'reps-{k}', f'set-weight-{k + 1}' if k < total else None); r = saved_row(k)
+    ok((r['weight'], r['reps'], r['done']) == (140 + 5 * k, 4 + k, True), f'set {k} is saved as typed and done: {r}')
 hide_keys()
 # Change the exercise (GYM-463)
 kept = rows(loop(), W); scroll(12, up=True); tap('exercise-change', scrolls=2, wait=3); tap('change-find', scrolls=2, wait=2); adb('shell', 'input', 'text', 'one%sarm%sdumbbell%srow'); time.sleep(3); shot('model-change-list')
@@ -69,7 +69,7 @@ for _ in range(3):
     if find('finish-workout'): break
     tap('strip-next', scrolls=0, must=False, wait=5)
 # Finish, then put it on yesterday (GYM-461)
-scroll(12, up=True); tap('finish-workout', scrolls=0, wait=5); shot('finish'); ok(not find('workout-timer'), 'the timer is gone after Finish'); said = ' '.join(texts()); ok('25' in said, 'the page after Finish shows the minutes'); was = loop()['workout']['finished'][0]
+scroll(12, up=True); tap('finish-workout', scrolls=0, wait=5); shot('finish'); ok(not find('workout-timer'), 'the timer is gone after Finish'); said = ' '.join(texts()); ok(re.search(r'4\d min', said), 'the page after Finish counts the 15 and 25 minutes as time training'); was = loop()['workout']['finished'][0]
 yesterday = datetime.datetime.fromtimestamp(was['finishedAt'] / 1000, LA) - datetime.timedelta(days=1)
 tap('stats-change-day', scrolls=14, wait=2.5, low=1850); scroll(1)
 if yesterday.day > datetime.datetime.fromtimestamp(was['finishedAt'] / 1000, LA).day: tap('stats-change-day-earlier', scrolls=3, low=1850)

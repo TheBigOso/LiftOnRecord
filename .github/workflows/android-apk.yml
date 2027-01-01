@@ -100,6 +100,7 @@ jobs:
           - { name: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
           - { name: open, run: python3 .github/walk_open.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk open }
           - { name: close, run: python3 .github/walk_open.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk close }
+          - { name: fresh, run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 40 }
           - { name: seven, run: python3 .github/walk_seven.py LiftOnRecord-emulator.apk }
           - { name: starts-forced, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 12 forced }
     runs-on: ubuntu-latest

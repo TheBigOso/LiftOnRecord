@@ -16,11 +16,13 @@ time.sleep(20); closed = 0
 if kind == 'new':
     # The terms are answered first (GYM-467), so that every counted start opens the whole app.
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
-    for _ in range(20):
-        time.sleep(3); sh('uiautomator dump --compressed /sdcard/ui.xml')
-        box = re.search(r'resource-id="terms-agree"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh('cat /sdcard/ui.xml'))
+    import phone_screen
+    for turn in range(20):
+        time.sleep(3); xml = phone_screen.read(adb)
+        box = re.search(r'resource-id="terms-agree"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
         if box: l, t, r, b = map(int, box.groups()); sh(f'input tap {(l + r) // 2} {(t + b) // 2}'); time.sleep(6); break
-    else: print('RESULT the terms did not show'); sys.exit(1)
+        if turn == 9: print('once more; pid', sh('pidof ' + APP), re.findall(r'text="([^"]+)"', xml)[:20]); sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
+    else: print('RESULT the terms did not show:', sh('pidof ' + APP), re.findall(r'text="([^"]+)"', xml)[:30], sh('dumpsys activity activities | grep -i resumed')[:300], sh('logcat -d -s ReactNativeJS AndroidRuntime')[-1500:]); sys.exit(1)
 for i in range(times):
     adb('logcat', '-b', 'all', '-c'); sh('am force-stop ' + APP); time.sleep(1)
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
