@@ -15,11 +15,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
+          - { mode: fresh, run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 60 }
+          - { mode: fresh-before-the-fix, from: '53082605947', run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 60 }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
-      - run: gh run download "$(cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
+      - run: gh run download "${{ matrix.from }}$([ -n "${{ matrix.from }}" ] || cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: pip install --break-system-packages pillow uiautomator2==3.17.0
       - run: |
