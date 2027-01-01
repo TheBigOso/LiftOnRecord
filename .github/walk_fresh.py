@@ -4,7 +4,7 @@ exec(open('.github/phone.py').read())
 adb('root'); time.sleep(5); adb('wait-for-device'); adb('install', sys.argv[1], check=True); sh('settings put global hide_error_dialogs 1'); time.sleep(15)
 refused = 0; times = int(sys.argv[2])
 for i in range(times):
-    sh(f'pm clear {APP}'); adb('logcat', '-b', 'all', '-c'); front()
+    sh(f'pm clear {APP}'); adb('logcat', '-b', 'all', '-c'); time.sleep(4); front()  # Android's own late cleanup after the clear must be over
     for _ in range(25):  # the emulator can take a while to open the app
         kept = sh(f'ls {HOME}/files/SQLite'); log = adb('logcat', '-d', '-s', 'ReactNativeJS')
         if 'ERR_OPEN_DATABASE' in log or 'gymbro-terms.db' in kept and 'gymbro-save.db' in kept: break

@@ -2,7 +2,7 @@
 name: Android walk
 on:
   push:
-    branches: ['claude/try-build-1.8']
+    branches: ['claude/try-build-1.9']
     paths: ['.github/walk-run-id']
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
-      - run: gh run download "${{ matrix.from }}$([ -n "${{ matrix.from }}" ] || cat .github/walk-run-id)" -n check-emulator -n check-old -D . && mv check-*/*.apk .
+      - run: gh run download "${{ matrix.from }}$([ -n "${{ matrix.from }}" ] || cat .github/walk-run-id)" -n check-emulator -n check-old -n check-older -D . && mv check-*/*.apk .
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: pip install --break-system-packages pillow uiautomator2==3.17.0
       - run: |
