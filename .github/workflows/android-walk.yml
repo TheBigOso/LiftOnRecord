@@ -15,10 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: update, run: python3 .github/walk.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk update }
-          - { mode: full, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
-          - { mode: seven, run: python3 .github/walk_seven.py LiftOnRecord-emulator.apk }
-          - { mode: warn, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk warn }
+          - { mode: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }

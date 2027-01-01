@@ -21,6 +21,8 @@ if kind == 'new':
         time.sleep(3); xml = phone_screen.read(adb)
         box = re.search(r'resource-id="terms-agree"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
         if box: l, t, r, b = map(int, box.groups()); sh(f'input tap {(l + r) // 2} {(t + b) // 2}'); time.sleep(6); break
+        wait = re.search(r'resource-id="android:id/aerr_wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)  # the emulator's own launcher is slow
+        if wait: l, t, r, b = map(int, wait.groups()); sh(f'input tap {(l + r) // 2} {(t + b) // 2}')
         if turn == 9: print('once more; pid', sh('pidof ' + APP), re.findall(r'text="([^"]+)"', xml)[:20]); sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
     else: print('RESULT the terms did not show:', sh('pidof ' + APP), re.findall(r'text="([^"]+)"', xml)[:30], sh('dumpsys activity activities | grep -i resumed')[:300], sh('logcat -d -s ReactNativeJS AndroidRuntime')[-1500:]); sys.exit(1)
 for i in range(times):
