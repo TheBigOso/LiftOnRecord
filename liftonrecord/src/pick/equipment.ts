@@ -14,6 +14,12 @@ export const equipmentFilters: readonly (typeof equipmentNames)[number][] = [
   'Jump rope', 'Battle ropes', 'Sandbag', 'Sled', 'Foam roller',
 ];
 
+/** The Equipment drop-down's choices, each by its number in `equipmentNames`. */
+export const equipmentOptions = [
+  { key: 'all', label: 'All equipment' },
+  ...equipmentFilters.map((name) => ({ key: String(equipmentNames.indexOf(name)), label: name })),
+];
+
 /** The kind shown and everything used, from the numbers after the group. Other gives way to anything more exact. */
 export function equipmentOf([first, ...more]: number[]): { equipment: number; uses: number[] } {
   return first === 5 && more.length > 0 ? { equipment: more[0], uses: more } : { equipment: first, uses: [first, ...more] };

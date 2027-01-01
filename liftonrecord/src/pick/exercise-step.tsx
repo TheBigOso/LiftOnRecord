@@ -13,6 +13,8 @@ import { colors, fonts, radius, spacing, touchTarget } from '@/constants/theme';
 import { DataWarning } from '@/exercises/data-warning';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { BannerAd } from '@/home/banner-ad';
+import { useWorkoutDays } from '@/home/day-workouts';
+import { lastDone, matchesEquipment, neverTried } from '@/home/fresh-ideas';
 import { allCategories, dayAfterChecks } from '@/home/groups';
 import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
@@ -27,7 +29,8 @@ import { ExerciseDetails } from './exercise-details';
 import { ExerciseRow, ExerciseTile } from './exercise-row';
 import { FindBox } from './find-box';
 import { keyboardStays } from './keyboard-away';
-import { equipmentFilters, equipmentNames, exerciseById, exercisesIn, isIn, type Exercise } from './library';
+import { equipmentOptions } from './equipment';
+import { exerciseById, exercisesIn, isIn, type Exercise } from './library';
 import { listSizeFor, tileLines } from './list-size';
 import { order } from './order';
 import { clearPicks, countWithExtras, picksToAdd } from './picks';
@@ -43,7 +46,7 @@ const listedGroups = allCategories;
 /** How many rows show at first, and how many more each "Show more" adds. */
 const pageSize = 40;
 
-/** Picked only and Starred only: on is orange. */
+/** Picked only, Starred only and Never tried: on is orange. */
 function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; testID: string; onPress: () => void }) {
   return (
     <Pressable
@@ -71,6 +74,10 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   const [equipment, setEquipment] = useState('all');
   const [starredOnly, setStarredOnly] = useState(false);
   const [pickedOnly, setPickedOnly] = useState(false);
+  // Only exercises never done, from the person's own workouts (GYM-908).
+  const [neverOnly, setNeverOnly] = useState(false);
+  const { today, days } = useWorkoutDays();
+  const last = useMemo(() => lastDone(days, today), [days, today]);
   // What is typed in the search box (GYM-329). It looks through the whole library until the checks are changed.
   const finding = find.trim() !== '';
   // Leaving the step empties the box for the next visit.
@@ -93,7 +100,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
   const checked = ownChecks ?? (finding ? [] : listable);
   const everything = checked.length === 0;
   const checksDiffer = ownChecks !== null && !everything && (ownChecks.length !== listable.length || ownChecks.some((name) => !listable.includes(name)));
-  const inUse = [checksDiffer && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly].filter(Boolean).length;
+  const inUse = [checksDiffer && !pickedOnly, equipment !== 'all', starredOnly, pickedOnly, neverOnly].filter(Boolean).length;
   const filtered = useMemo(() => {
     let list: Exercise[];
     if (pickedOnly) {
@@ -107,7 +114,8 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       }
     }
     if (finding) list = list.filter(matcher(find));
-    if (equipment !== 'all') list = list.filter((exercise) => exercise.uses.includes(Number(equipment)));
+    if (equipment !== 'all') list = list.filter((exercise) => matchesEquipment(exercise.uses, equipment));
+    if (neverOnly) list = neverTried(list, last);
     if (starredOnly) list = list.filter((exercise) => session.starredExercises.includes(exercise.id));
     if (!pickedOnly) {
       // The top 250 first, most common first (the sort keeps the A to Z order of the rest), then starred ones above all.
@@ -126,12 +134,8 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;
-  }, [ownChecks, everything, equipment, starredOnly, pickedOnly, find, finding, listable, session.pickedExercises, session.loadedExercises, session.starredExercises]);
+  }, [ownChecks, everything, equipment, starredOnly, pickedOnly, neverOnly, last, find, finding, listable, session.pickedExercises, session.loadedExercises, session.starredExercises]);
 
-  const equipmentOptions = [
-    { key: 'all', label: 'All equipment' },
-    ...equipmentFilters.map((name) => ({ key: String(equipmentNames.indexOf(name)), label: name })),
-  ];
   const reset = (change: () => void) => {
     change();
     setShown(pageSize);
@@ -171,6 +175,7 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
           <View style={styles.chips}>
             <OnlyChip label="Picked only" testID="picked-only" on={pickedOnly} onPress={() => reset(() => setPickedOnly(!pickedOnly))} />
             <OnlyChip label="Starred only" testID="starred-only" on={starredOnly} onPress={() => reset(() => setStarredOnly(!starredOnly))} />
+            <OnlyChip label="Never tried" testID="never-tried" on={neverOnly} onPress={() => reset(() => setNeverOnly(!neverOnly))} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Search all exercises"
@@ -326,7 +331,7 @@ const styles = StyleSheet.create({
   },
   chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   chipText: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.text },
-  searchAll: { flexGrow: 1 },
+  searchAll: { flexGrow: 1, alignItems: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   none: { fontFamily: fonts.bodySemiBold, fontSize: 15, color: colors.textMuted, padding: spacing.md },
   list: { gap: spacing.sm },

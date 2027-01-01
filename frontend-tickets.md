@@ -6567,3 +6567,8 @@ GitHub issue 1132 has the full ticket. Built on `claude/gym-397-saved-on-this-ph
 GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on top of GYM-397. Waits for Ryan's review.
 
 ---
+
+## GYM-908 Fresh ideas on Home and a Never tried filter
+GitHub issue 908 has the full ticket. Built on `claude/gym-908-fresh-ideas-and-never-tried`, on top of GYM-916. Waits for Ryan's review.
+
+---

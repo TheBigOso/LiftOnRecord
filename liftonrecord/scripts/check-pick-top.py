@@ -49,8 +49,8 @@ async def one(pg, size):
     ok(first['y'] < 270, f"{size} the first exercise is {first['y']} px down")
     await shot(pg, 'top-closed', size)
     await pg.click(T('filters-toggle'))
-    chips = [await box(pg, t) for t in ('picked-only', 'starred-only', 'search-all')]
-    if size != 'narrow': ok(len({round(c['y']) for c in chips}) == 1, f'{size} the three buttons are not on one line')
+    chips = [await box(pg, t) for t in ('picked-only', 'starred-only', 'never-tried')]
+    if size != 'narrow': ok(len({round(c['y']) for c in chips}) == 1, f'{size} the three filter buttons are not on one line')
     ok(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), f'{size} sideways scroll')
     await shot(pg, 'top-open', size)
     await pg.fill(T('find-exercise'), 'hammer curl'); await pg.click(T('starred-only')); await pg.click(T('starred-only'))

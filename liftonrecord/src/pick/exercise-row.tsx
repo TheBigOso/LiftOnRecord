@@ -62,7 +62,7 @@ function ThinStatus({ id }: { id: string }) {
 }
 
 /** The exercise's picture (GYM-446), with how its download is going over its bottom edge (GYM-435). */
-function Picture({ id, side }: { id: string; side: number | 'tile' }) {
+export function Picture({ id, side }: { id: string; side: number | 'tile' }) {
   const picture = usePictureState(id);
   const status = statusOf(useDownload(id));
   return (

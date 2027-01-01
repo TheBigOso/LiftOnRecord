@@ -28,6 +28,7 @@ import { spacing } from '@/constants/theme';
 import { BannerAd } from '@/home/banner-ad';
 import { DaySheet } from '@/home/day-sheet';
 import { RecentWorkouts } from '@/home/exercise-lists';
+import { FreshIdeasCard } from '@/home/fresh-ideas-card';
 import { LeaderboardGlance, StatsGlance } from '@/home/glance';
 import { ProEndsCard } from '@/home/pro-ends-card';
 import { SearchBox } from '@/home/search-box';
@@ -117,7 +118,7 @@ export default function Screen() {
   );
 
   // The order, top to bottom: week calendar, Build a workout, small Stats, small Leaderboards, Yesterday and Today,
-  // Saved workouts, Recent workouts. The Resume card only shows while there is a workout to resume. The banner ad
+  // Saved workouts, Recent workouts, Fresh ideas (GYM-908). The Resume card only shows while there is a workout to resume. The banner ad
   // (Free plan only) and the Pro ends card (a cancelled Pro's last 14 days) are notices about the plan, so they come
   // after everything.
   const body = (
@@ -128,6 +129,7 @@ export default function Screen() {
       {glances}
       <RecentDays week={week} />
       {lists}
+      <FreshIdeasCard />
       <BannerAd />
       <ProEndsCard />
     </>
