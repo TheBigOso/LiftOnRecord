@@ -760,3 +760,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "I want to be able to press the green check mark" and the set is not done again. Keeping the weight and reps, and opening the set, were Claude's choices. (GYM-468, issue 1219)
 ## 2026-12-31 (chat: terms of service)
 - "when I Install a program it usually tells are you ok with our terms and service", "Ticket make a terms and service", then "Let's start these 4 tickets". The app asks once, before anything else. Claude's calls: one I agree button, asking again when the terms change in a way that matters, and everything the text says. The text is a draft until Ryan fills the blanks and a lawyer has read it. (GYM-466, GYM-467, issues 1217 and 1218)
+## 2026-12-31 (voice: workout timer)
+- "I should have a timer", "at the very top, right next to my icon". Then: "the timer should be your full workout. And it should just be up top", and "why can't we include it with 1.7?". Still no rest timer (GYM-85). Counting seconds, and nothing to tap or pause, were Claude's choices. (GYM-473, issue 1224)

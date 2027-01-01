@@ -6513,3 +6513,7 @@ GitHub issue 1217 has the full ticket. Draft built on `claude/gym-466-terms`. Wa
 GitHub issue 1218 has the full ticket. Built on `claude/gym-466-terms`. Waits for Ryan's review.
 
 ---
+## GYM-473 Workout timer at the top, beside your icon
+GitHub issue 1224 has the full ticket. Built on `claude/gym-471-time-only`, for Pixel build 1.7. Waits for Ryan's review.
+
+---
