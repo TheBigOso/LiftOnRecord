@@ -769,3 +769,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Past workouts, the smaller version: yes. Fix the sets of a finished workout and add a missed one, both on the day tapped in the calendar. No page of their own and no typing a workout as text. (GYM-912, issue 912)
 - Search that forgives typos and knows gym shorthand: yes, on Pick exercises and in Change exercise, over the whole library. Home's hidden box is left alone. (GYM-911, issue 911)
 - Catch wrong numbers: yes. A typed weight more than 15 percent off last time is asked about, and a decimal comma is read as a point. (GYM-917, issue 917)
+- Up to 20 sets for one exercise: yes, only the limit. The standard number of sets stays at most 10. (GYM-915, issue 915)

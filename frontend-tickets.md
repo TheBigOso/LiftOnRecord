@@ -6532,3 +6532,8 @@ GitHub issue 911 has the full ticket. Built on `claude/gym-911-search-typos`, on
 GitHub issue 917 has the full ticket. Built on `claude/gym-917-wrong-numbers`, on top of GYM-911. Waits for Ryan's review.
 
 ---
+
+## GYM-915 Up to 20 sets for one exercise
+GitHub issue 915 has the full ticket. Only the limit is built, on `claude/gym-915-twenty-sets`, on top of GYM-917. Waits for Ryan's review.
+
+---

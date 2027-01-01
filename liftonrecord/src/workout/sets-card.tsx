@@ -23,6 +23,7 @@ import {
   carryOn,
   countText,
   formatNumber,
+  maxSets,
   parseCount,
   parseReps,
   parseWeight,
@@ -219,8 +220,8 @@ export function SetsCard({
       if (countBox.current?.isFocused()) setTimeout(() => selectAgain(countBox), 50);
     }
     const rows = typedRows();
-    if (setCount(rows) + 1 > 10) {
-      setMessage('The most is 10 sets.');
+    if (setCount(rows) + 1 > maxSets) {
+      setMessage(`The most is ${maxSets} sets.`);
       return;
     }
     const comeBack = popRemoved(id);
@@ -265,7 +266,7 @@ export function SetsCard({
   const addBelow = () => {
     const typing = typingNow();
     more();
-    if (upNext === -1 && setCount(rows) + 1 <= 10) {
+    if (upNext === -1 && setCount(rows) + 1 <= maxSets) {
       if (typing) setLeaving(open);
       setOpen(rows[rows.length - 1]?.half ? rows.length - 1 : rows.length);
       setTypeIn(typing);
