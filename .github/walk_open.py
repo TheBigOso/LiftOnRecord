@@ -1,4 +1,4 @@
-"""Updating Ryan's phone from 1.6 to 1.7 with a finished workout and an open one (GYM-462), at the times Ryan trains.
+"""Updating Ryan's phone from 1.7 to 1.8 with a finished workout and an open one (GYM-462), at the times Ryan trains.
 open: updated two hours in, so it must carry on, and close by itself once it is left for 9 hours.
 close: updated the next day, so it must close at once, on the day it was done. Usage: walk_open.py OLD.apk NEW.apk open|close"""
 exec(open('.github/phone.py').read())
@@ -7,19 +7,15 @@ FIRST, A, B = 'barbell-bench-press', 'one-arm-dumbbell-row', '10-meter-fly'
 def ends(w): return datetime.datetime.fromtimestamp(w['finishedAt'] / 1000, LA).strftime('%a %d %b %H:%M')
 setup(OLD); launch()
 begin([FIRST]); log(1, 135); log(2, 140); scroll(12, up=True); tap('finish-workout', scrolls=0, wait=5); shot('finish-old'); tap('stats-done', scrolls=10, must=False, wait=4)
-before = loop(); ok(len(before['workout']['finished']) == 1, '1.6 saved a finished workout'); stop(); launch()
+before = loop(); ok(len(before['workout']['finished']) == 1, '1.7 saved a finished workout'); stop(); launch()
 begin([A, B]); log(1, 55); log(2, 60); before = loop(); stop()
-print('1.6 left open', rows(before, A), 'started', before['workout']['startedAt'], 'finished', [(w['name'], ends(w)) for w in before['workout']['finished']])
-ok(before['session']['workoutInProgress'] and rows(before, A)[:2] == [(55, True), (60, True)], '1.6 has an open workout with two checked sets')
+print('1.7 left open', rows(before, A), 'started', before['workout']['startedAt'], 'finished', [(w['name'], ends(w)) for w in before['workout']['finished']])
+ok(before['session']['workoutInProgress'] and rows(before, A)[:2] == [(55, True), (60, True)], '1.7 has an open workout with two checked sets')
 started = before['workout']['startedAt'] / 1000
 clock(started + (2 if mode == 'open' else 20) * 3600)
 adb('install', '-r', NEW, check=True); print('updated', version())
 ok(loop() == before, 'installing the update changes nothing that is saved')
-ANSWER = False; front()
-for _ in range(20):
-    if find('terms-ask'): break
-    time.sleep(2)
-shot('home-terms'); ok(find('terms-agree'), 'the terms show first'); ANSWER = True
+ANSWER = False; front(); time.sleep(6); ok(not find('terms-ask'), 'the terms agreed to in 1.7 are not asked again'); ANSWER = True
 launch(); time.sleep(4); shot('home-updated'); now = loop(); print('on Home', texts()[:40])
 same = [w for w in now['workout']['finished'] if w['finishedAt'] == before['workout']['finished'][0]['finishedAt']]
 ok(same and same[0]['exercises'] == before['workout']['finished'][0]['exercises'], 'the finished workout is exactly as it was')
