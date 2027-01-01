@@ -228,7 +228,7 @@ function Summary({
   const lines = [
     other ? `This is ${other === 'excel' ? 'an Excel' : other === 'xml' ? 'an XML' : 'a JSON'} file, so it was read as ${formatOf(other).label}.` : '',
     times.length > 0 ? `Found ${count(times.length, 'workout')}, ${dayName(first) === dayName(last) ? dayName(first) : `${dayName(first)} to ${dayName(last)}`}.` : '',
-    times.length > 0 ? `${count(plan.add.length, 'new workout')}, ${count(plan.sets, 'set')}.` : '',
+    times.length > 0 ? `${count(plan.add.length, 'new workout')}, ${count(plan.sets, 'set')}${plan.times > 0 ? `, ${count(plan.times, 'time')} in minutes` : ''}.` : '',
     plan.already > 0 ? `${count(plan.already, 'workout')} already in the app, skipped.` : '',
     plan.empty > 0 ? `${count(plan.empty, 'workout')} left out: none of the exercises were found.` : '',
     plan.units.length > 0 ? `Weights are in ${plan.units.map((unit) => (unit === 'lb' ? 'pounds' : 'kilos')).join(' and ')}.` : '',

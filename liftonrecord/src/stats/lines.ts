@@ -6,7 +6,7 @@
 import type { StatsWorkout } from './data';
 
 /** One time an exercise was done: how long ago, and its heaviest checked set. */
-export type LinePoint = { key: string; daysAgo: number; weight: number; reps: number };
+export type LinePoint = { key: string; daysAgo: number; weight: number; reps: number; minutes?: number };
 
 export type ExerciseLine = {
   id: string;
@@ -16,6 +16,8 @@ export type ExerciseLine = {
   points: LinePoint[];
   /** Done in the range, but always with bodyweight. */
   bodyweight: boolean;
+  /** Logged by time (GYM-471): the minutes in the range, in place of a line. */
+  minutes?: number;
 };
 
 /**
@@ -33,7 +35,7 @@ export function timesDone(workouts: StatsWorkout[], ids: string[]): Record<strin
       const done = workout.exercises.filter((exercise) => exercise.id === id).flatMap((exercise) => exercise.sets.filter((set) => set.done));
       if (done.length === 0) return [];
       const best = done.reduce((top, set) => (set.weight > top.weight || (set.weight === top.weight && set.reps > top.reps) ? set : top));
-      return [{ key: workout.key, daysAgo: workout.daysAgo, weight: best.weight, reps: best.reps }];
+      return [{ key: workout.key, daysAgo: workout.daysAgo, weight: best.weight, reps: best.reps, ...(done.some((set) => set.minutes !== undefined) ? { minutes: done.reduce((sum, set) => sum + (set.minutes ?? 0), 0) } : {}) }];
     });
   }
   return times;
@@ -45,7 +47,8 @@ export function exerciseLines(exercises: { id: string; name: string }[], times: 
   return once.map((exercise, index) => {
     const done = times[exercise.id] ?? [];
     const points = done.filter((point) => point.weight > 0);
-    return { id: exercise.id, name: exercise.name, color: lineColors[index] ?? laterColor, points, bodyweight: done.length > 0 && points.length === 0 };
+    const minutes = done.reduce((sum, point) => sum + (point.minutes ?? 0), 0);
+    return { ...(minutes > 0 ? { minutes } : {}), id: exercise.id, name: exercise.name, color: lineColors[index] ?? laterColor, points, bodyweight: done.length > 0 && points.length === 0 };
   });
 }
 

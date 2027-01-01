@@ -13,6 +13,8 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { isTimed, timedRows } from '@/exercises/timed';
+
 export type PlannedSet = {
   /** Weight in the person's unit (`units`). 0 is bodyweight. One decimal allowed, typed only. */
   weight: number;
@@ -22,6 +24,8 @@ export type PlannedSet = {
   done: boolean;
   /** The last row of a half set, like the 5th row of 4.5 sets (GYM-138). */
   half?: boolean;
+  /** An exercise logged by time (GYM-471): how many minutes. Its weight and reps are then 0. */
+  minutes?: number;
 };
 
 export type FinishedWorkout = {
@@ -116,7 +120,7 @@ export function useTodayWorkout(): TodayWorkout {
 }
 
 /** What was done last time: the count of sets with the heaviest one, and each checked set when they are known. */
-export type LastTime = { sets: number; reps: number; weight: number; rows?: { weight: number; reps: number; half?: boolean }[] };
+export type LastTime = { sets: number; reps: number; weight: number; rows?: { weight: number; reps: number; half?: boolean; minutes?: number }[] };
 
 /**
  * The sets an exercise starts with when it has none yet (GYM-183): last time's numbers when
@@ -125,7 +129,7 @@ export type LastTime = { sets: number; reps: number; weight: number; rows?: { we
  */
 export function startingSets(last: LastTime | undefined, workout: TodayWorkout = current): PlannedSet[] {
   const useLast = workout.useLastTime && last;
-  if (useLast && last.rows?.length) return last.rows.map((row) => ({ weight: row.weight, reps: row.reps, done: false, ...(row.half ? { half: true } : {}) }));
+  if (useLast && last.rows?.length) return last.rows.map((row) => ({ weight: row.weight, reps: row.reps, done: false, ...(row.half ? { half: true } : {}), ...(row.minutes === undefined ? {} : { minutes: row.minutes }) }));
   const from = useLast ? last : { sets: workout.standardSets, reps: workout.standardReps, weight: 0 };
   const perSet = useLast ? undefined : workout.standardRepsPerSet;
   const whole = Math.floor(from.sets);
@@ -138,8 +142,9 @@ export function startingSets(last: LastTime | undefined, workout: TodayWorkout =
   return rows;
 }
 
-/** One exercise's sets: the ones set already, or its starting sets. */
+/** One exercise's sets: the ones set already, or its starting sets. One logged by time gets its time (GYM-471). */
 export function setsFor(id: string, last?: LastTime, workout: TodayWorkout = current): PlannedSet[] {
+  if (isTimed(id)) return timedRows(workout.sets[id], workout.useLastTime ? last?.rows : undefined);
   return workout.sets[id] ?? startingSets(last, workout);
 }
 

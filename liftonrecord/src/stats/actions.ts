@@ -80,7 +80,7 @@ export function saveCopy(workout: StatsWorkout, units: 'lb' | 'kg'): { name: str
     units,
     exercises: workout.exercises.map((exercise) => ({
       id: exercise.id,
-      sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}) })),
+      sets: exercise.sets.map((set) => ({ weight: set.weight, reps: set.reps, done: false, ...(set.half ? { half: true } : {}), ...(set.minutes === undefined ? {} : { minutes: set.minutes }) })),
     })),
   });
   return { name, id: saved.id };

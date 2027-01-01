@@ -5,6 +5,7 @@
  */
 
 import { entryWeight, type HistoryEntry } from '@/home/history';
+import { areTimes, minutesIn, timeText } from '@/exercises/timed';
 import type { PlannedSet, TodayWorkout } from '@/state/today-workout';
 
 export type Units = TodayWorkout['units'];
@@ -158,6 +159,7 @@ export function resize(rows: PlannedSet[], count: number, stash: PlannedSet[]): 
 
 /** "5 sets: 40 x 10, 45 x 8, 50 x 8" (GYM-90). */
 export function summary(rows: PlannedSet[]): string {
+  if (areTimes(rows)) return timeText(minutesIn(rows));
   const count = countOf(rows);
   const word = count === 1 ? 'set' : 'sets';
   return `${show(count)} ${word}: ${rows.map((row) => `${show(row.weight)} x ${show(row.reps)}`).join(', ')}`;

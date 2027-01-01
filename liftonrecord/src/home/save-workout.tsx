@@ -24,7 +24,7 @@ function sameWorkout(saved: SavedWorkout, workout: StatsWorkout, units: 'lb' | '
     return exercise.sets
       .filter((set) => set.done)
       .every((set) => {
-        const at = left.findIndex((item) => item.reps === set.reps && !!item.half === !!set.half && Math.abs(pounds(item.weight, saved.units) - pounds(set.weight, units)) < 0.2);
+        const at = left.findIndex((item) => item.reps === set.reps && item.minutes === set.minutes && !!item.half === !!set.half && Math.abs(pounds(item.weight, saved.units) - pounds(set.weight, units)) < 0.2);
         if (at < 0) return false;
         left.splice(at, 1);
         return true;

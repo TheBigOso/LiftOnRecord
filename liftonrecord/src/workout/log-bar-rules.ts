@@ -5,6 +5,8 @@
 
 import type { PlannedSet } from '@/state/today-workout';
 
+import { timeText } from '../exercises/timed';
+
 import { formatNumber, upNextIndex } from './sets';
 
 /** The pinned logger shows once less than this much of the Sets and reps card is in view. */
@@ -17,7 +19,7 @@ export function upNextLine(rows: PlannedSet[], units: 'lb' | 'kg'): { index: num
   const row = rows[index];
   const weight = row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight';
   const setName = `Set ${index + 1} of ${rows.length}${row.half ? ', half set' : ''}`;
-  return { index, setName, numbers: `${weight} × ${formatNumber(row.reps)}` };
+  return { index, setName, numbers: row.minutes !== undefined ? timeText(row.minutes) : `${weight} × ${formatNumber(row.reps)}` };
 }
 
 /** The rows with the up next set checked off, or the same rows when every set is done. */

@@ -10,12 +10,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { areTimes } from '@/exercises/timed';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 import { ChangeDay } from '@/stats/change-day';
-import { allWorkouts, withPastWorkouts, type StatsWorkout } from '@/stats/data';
+import { allWorkouts, minutesText, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { ChangeInFinished } from '@/workout/change-exercise-sheet';
 import { Chip } from '@/workout/ui';
@@ -191,8 +192,8 @@ export function DayDetail({
               );
             })}
             <Text style={styles.total} testID={`day-total-${index}`}>
-              {movedText(workoutMoved(workout), units)}
-              {workout.minutes > 0 ? ` · ${workout.minutes} min` : ''}
+              {/* A workout of swims or cardio only moved no weight (GYM-471). */}
+              {workout.exercises.every((exercise) => areTimes(exercise.sets)) ? minutesText(workout.minutes) : `${movedText(workoutMoved(workout), units)}${workout.minutes > 0 ? ` · ${workout.minutes} min` : ''}`}
             </Text>
             <SaveWorkoutButton workout={workout} units={units} index={index} />
             {workout.today ? <ChangeDay workout={workout.today} testID={`day-change-${index}`} onMoved={(to) => setMoved({ from: day, to })} /> : null}

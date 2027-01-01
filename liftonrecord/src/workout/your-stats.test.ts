@@ -148,3 +148,11 @@ test('not enough history: a new exercise follows the range (GYM-358) and has no 
   assert.deepEqual([none.enoughHistory, none.bars.length, none.best, none.sessions], [false, 0, null, 0]);
   assert.equal(rangeStats(sessionsFor(history, BENCH, []), 90, 'lb', NOW).enoughHistory, true);
 });
+
+test('an exercise logged by time shows its minutes, without older sets (GYM-471)', () => {
+  const day = (daysAgo: number, sets: { weight: number; reps: number; done: boolean; minutes?: number }[]) => ({ key: `d${daysAgo}`, daysAgo, exercises: [{ id: 'run', sets }] });
+  const past = [day(2, [{ weight: 0, reps: 0, minutes: 20, done: true }]), day(4, [{ weight: 0, reps: 10, done: true }])];
+  const stats = rangeStats(sessionsFor(past, 'run', [{ weight: 0, reps: 0, minutes: 30, done: true }], true), 30, 'lb', undefined, true);
+  assert.deepEqual(stats.bars.map((bar) => bar.reps), [20, 30]);
+  assert.equal(stats.comparison, 'Today you are 10 min above where this range started.');
+});

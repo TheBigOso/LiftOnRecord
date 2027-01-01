@@ -31,7 +31,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = ['history/files/files.test.ts', 'save/saver.test.ts', 'save/saved-shape.test.ts', 'workout/sets.test.ts', 'workout/stop.test.ts']
+TESTS = ['history/files/files.test.ts', 'save/saver.test.ts', 'save/saved-shape.test.ts', 'workout/sets.test.ts', 'workout/stop.test.ts', 'exercises/timed.test.ts']
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8341')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 FORMATS = ('json', 'xml', 'excel')
@@ -333,7 +333,7 @@ async def run(size, reps, shots):
             blank = openpyxl.load_workbook(os.path.join(site, 'blank-log.xlsx'))
             blank.active.append([recent, t(6, 0), t(6, 30), 'Push-up', 2, 15, 0, 'lb'])
             blank.save(os.path.join(folder, 'filled.xlsx'))
-            for kind, file, want in (('excel', os.path.join(site, 'example-log.xlsx'), '2 new workouts, 12 sets'), ('json', os.path.join(site, 'example.json'), '1 new workout, 6 sets'),
+            for kind, file, want in (('excel', os.path.join(site, 'example-log.xlsx'), '2 new workouts, 12 sets, 1 time in minutes'), ('json', os.path.join(site, 'example.json'), '1 new workout, 6 sets'),
                                      ('xml', os.path.join(site, 'example.xml'), '1 new workout, 6 sets'), ('excel', os.path.join(folder, 'filled.xlsx'), '1 new workout, 2 sets')):
                 said = await choose(pg, kind, file)
                 ok(want in said and 'can’t' not in said and 'isn’t' not in said, f'the website file {os.path.basename(file)}: {said}')

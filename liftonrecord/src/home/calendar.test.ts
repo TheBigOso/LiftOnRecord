@@ -302,3 +302,10 @@ test('GYM-280 fix: the point of a tap is read from every shape an event comes in
     assert.equal(swipeBetween(null, { x: 1, y: 1 }), 0);
   }
 });
+
+test('an exercise logged by time reads as its time (GYM-471)', () => {
+  const time = (minutes: number, done = true) => ({ weight: 0, reps: 0, minutes, done });
+  assert.equal(setsLine([time(45)], 'lb'), '45 min');
+  assert.equal(setsLine([time(45, false)], 'lb'), 'No time logged');
+  assert.equal(setsLine([time(45), { weight: 0, reps: 8, done: true }], 'lb'), '45 min, 1 x 8 · bodyweight');
+});

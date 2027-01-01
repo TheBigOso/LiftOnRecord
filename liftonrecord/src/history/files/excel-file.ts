@@ -21,6 +21,7 @@ export const columns = [
   { key: 'reps', title: 'Reps', also: ['numberofreps', 'rep'], width: 7 },
   { key: 'weight', title: 'Weight', also: ['weightamount'], width: 9 },
   { key: 'unit', title: 'Unit', also: ['units', 'weightunit'], width: 6 },
+  { key: 'minutes', title: 'Minutes', also: ['minute', 'mins', 'min'], width: 9 },
   { key: 'half', title: 'Half set', also: ['half'], width: 9 },
   { key: 'done', title: 'Done', also: [], width: 7 },
   { key: 'stoppedEarly', title: 'Stopped early', also: [], width: 13 },
@@ -91,7 +92,7 @@ export function writeExcel(workouts: OutWorkout[]): Uint8Array {
     const line = (exercise: { id: string; name: string; swappedOut: boolean }, set: Cell[]) =>
       rows.push([...first, exercise.name, ...set, yes(workout.stoppedEarly), yes(exercise.swappedOut), exercise.id, workout.exactStart, workout.exactFinish]);
     for (const exercise of workout.exercises) {
-      for (const set of exercise.sets) line(exercise, [set.sets, set.reps, set.weight, set.unit, yes(set.half), yes(set.done)]);
+      for (const set of exercise.sets) line(exercise, [...(set.minutes === undefined ? [set.sets, set.reps, set.weight, set.unit, ''] : ['', '', '', set.unit, set.minutes]), yes(set.half), yes(set.done)]);
     }
   }
   return workbook(rows);
@@ -180,7 +181,8 @@ export function readExcel(bytes: Uint8Array): FileWorkout[] {
     const column = columns.find((item) => word(item.title) === said || (item.also as readonly string[]).includes(said));
     if (column && !place.has(column.key)) place.set(column.key, at);
   });
-  const missing = needed.filter((key) => !place.has(key)).map((key) => columns.find((column) => column.key === key)!.title);
+  // A log of swims and cardio only needs its minutes (GYM-471).
+  const missing = needed.filter((key) => !place.has(key) && !(place.has('minutes') && ['sets', 'reps', 'weight'].includes(key))).map((key) => columns.find((column) => column.key === key)!.title);
   if (missing.length > 0) throw new FileTrouble(`This Excel file can’t be imported. Its first row has no column for: ${missing.join(', ')}.`);
 
   const workouts = new Map<string, FileWorkout>();
@@ -207,7 +209,7 @@ export function readExcel(bytes: Uint8Array): FileWorkout[] {
       exercise = { where, id, name, swappedOut, sets: [] };
       workout.exercises.push(exercise);
     }
-    exercise.sets.push({ where, sets: get('sets'), weight: get('weight'), unit: get('unit'), reps: get('reps'), half: get('half'), done: get('done') });
+    exercise.sets.push({ where, sets: get('sets'), weight: get('weight'), unit: get('unit'), reps: get('reps'), minutes: get('minutes'), half: get('half'), done: get('done') });
   }
   return [...workouts.values()];
 }

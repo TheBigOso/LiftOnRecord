@@ -3,7 +3,7 @@
  * so the node unit test (change-exercise.test.ts) can run them. The store (./change-exercise-store.ts) saves the results.
  */
 
-type Row = { weight: number; reps: number; done: boolean; half?: boolean };
+type Row = { weight: number; reps: number; done: boolean; half?: boolean; minutes?: number };
 
 /**
  * The sets of an exercise joined by another one's checked sets, for when the right exercise is already in the workout:
@@ -12,7 +12,9 @@ type Row = { weight: number; reps: number; done: boolean; half?: boolean };
  */
 export function joinedSets<T extends Row>(right: T[], wrong: T[]): T[] {
   const rows = [...right.filter((row) => row.done), ...wrong.filter((row) => row.done), ...right.filter((row) => !row.done)];
-  return [...rows.filter((row) => !row.half), ...rows.filter((row) => row.half)];
+  // A time still to do is not needed beside one that was logged (GYM-471).
+  const kept = rows.some((row) => row.done) ? rows.filter((row) => row.done || row.minutes === undefined) : rows;
+  return [...kept.filter((row) => !row.half), ...kept.filter((row) => row.half)];
 }
 
 type Going<T extends Row> = { picks: string[]; sets: Record<string, T[]>; swappedOut: string[] };

@@ -9,14 +9,17 @@
 
 import { shareAsText, type ShareResult } from '@/pick/saved/share';
 
-import { doneCount, minutesText, numberText, type StatsWorkout } from './data';
+import { timeText } from '@/exercises/timed';
+
+import { doneCount, minutesText, numberText, timeDone, timedExercise, type StatsWorkout } from './data';
 
 /** "Workout done on Lift On Record: Chest and Arms, Dec 12. 3 exercises, 8 sets in 45 min." plus one line per exercise. */
 export function finishedText(workout: StatsWorkout): string {
-  const done = workout.exercises.filter((exercise) => doneCount(exercise) > 0);
+  const done = workout.exercises.filter((exercise) => doneCount(exercise) > 0 || timeDone(exercise) > 0);
   const sets = done.reduce((sum, exercise) => sum + doneCount(exercise), 0);
-  const head = `Workout done on Lift On Record: ${workout.name}. ${numberText(done.length)} ${done.length === 1 ? 'exercise' : 'exercises'}, ${numberText(sets)} ${sets === 1 ? 'set' : 'sets'} in ${minutesText(workout.minutes)}.`;
+  const head = `Workout done on Lift On Record: ${workout.name}. ${numberText(done.length)} ${done.length === 1 ? 'exercise' : 'exercises'}${sets > 0 ? `, ${numberText(sets)} ${sets === 1 ? 'set' : 'sets'}` : ''} in ${minutesText(workout.minutes)}.`;
   const lines = done.map((exercise) => {
+    if (timedExercise(exercise)) return `${exercise.name}: ${timeText(timeDone(exercise))}`;
     const count = doneCount(exercise);
     return `${exercise.name}: ${numberText(count)} ${count === 1 ? 'set' : 'sets'}`;
   });

@@ -9,6 +9,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
+import { timeText } from '@/exercises/timed';
+
 import { shortDate, weightText, type Units } from './data';
 import { linesFrame, place, type ExerciseLine } from './lines';
 
@@ -23,6 +25,7 @@ function times(count: number): string {
 
 /** "3 times, 110 lb to 120 lb (+10 lb)". */
 function progressText(line: ExerciseLine, units: Units): string {
+  if (line.minutes) return `${timeText(line.minutes)} in all`;
   if (line.bodyweight) return 'Bodyweight, so there is no weight to show';
   const first = line.points[0];
   const newest = line.points[line.points.length - 1];

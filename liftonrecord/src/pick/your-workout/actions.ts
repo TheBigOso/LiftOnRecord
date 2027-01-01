@@ -4,6 +4,7 @@
  */
 
 import { autoDownloads } from '@/exercises/auto-download';
+import { areTimes } from '@/exercises/timed';
 import type { HistoryEntry } from '@/home/history';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -43,7 +44,7 @@ export function changeCount(id: string, count: number, history: HistoryEntry[]) 
 }
 
 /** Changes one set only. */
-export function changeSet(id: string, index: number, change: Partial<Pick<PlannedSet, 'weight' | 'reps'>>, history: HistoryEntry[]) {
+export function changeSet(id: string, index: number, change: Partial<Pick<PlannedSet, 'weight' | 'reps' | 'minutes'>>, history: HistoryEntry[]) {
   const rows = rowsFor(id, history).map((row, at) => (at === index ? { ...row, ...change } : row));
   writeRows(id, rows);
 }
@@ -67,7 +68,9 @@ export function setTodayToStandard(picks: string[], history: HistoryEntry[]) {
   // Checked sets (from the Workout screen's gear) are never changed or removed (wire diagram): they stay first,
   // and only the unchecked ones follow the standard, so the total is the standard or the checked count if higher.
   for (const id of picks) {
-    sets[id] = standardKeepingChecked(rowsFor(id, history), workout.standardSets, workout.standardReps, workout.standardRepsPerSet);
+    const rows = rowsFor(id, history);
+    // A time has no sets or reps to set (GYM-471).
+    sets[id] = areTimes(rows) ? rows : standardKeepingChecked(rows, workout.standardSets, workout.standardReps, workout.standardRepsPerSet);
   }
   setTodayWorkout({ sets });
   setView({ openSet: null, stash: {} });

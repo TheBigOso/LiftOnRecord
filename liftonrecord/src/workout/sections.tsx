@@ -10,6 +10,7 @@ import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { areTimes, timeText as minutesText } from '@/exercises/timed';
 import type { Exercise } from '@/pick/library';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -84,17 +85,19 @@ export function YourStats({
     setStopState(next);
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
-  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows), days, units);
+  // Logged by time: the same card in minutes, where a bodyweight exercise shows reps (GYM-471).
+  const timed = areTimes(rows);
+  const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows, timed), days, units, undefined, timed);
   const { bars, best, bodyweight } = stats;
-  const spokenSet = (weight: number, reps: number) => (weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
-  const what = bodyweight ? 'Reps in the top set' : 'Top set';
+  const spokenSet = (weight: number, reps: number) => (timed ? minutesText(reps) : weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);
+  const what = timed ? 'Minutes' : bodyweight ? 'Reps in the top set' : 'Top set';
   const logged = bars.filter((bar) => !bar.blank);
   // Many sessions make thin bars with no room for words: the first and last date go under them instead (GYM-358).
   const crowded = bars.length > 8;
   const hasBlank = logged.length < bars.length;
   const valueText = (bar: StatsBar) => (bar.blank || crowded ? '' : formatNumber(bodyweight ? bar.reps : bar.weight));
   // A blank day has no reps, so with blanks the reps go under the date and not on a line.
-  const labelText = (bar: StatsBar) => (crowded ? '' : hasBlank && !bar.blank && !bodyweight ? `${bar.label}\n${formatNumber(bar.reps)} reps` : bar.label);
+  const labelText = (bar: StatsBar) => (crowded ? '' : timed && days <= 1 ? 'Today' : hasBlank && !bar.blank && !bodyweight ? `${bar.label}\n${formatNumber(bar.reps)} reps` : bar.label);
   return (
     <Section title="Your stats" testID="your-stats" onLayout={onLayout}>
       {stats.comparison ? (
@@ -106,17 +109,17 @@ export function YourStats({
         <RangeSlider value={stop} onChange={setStop} rangeWord={rangeWord} ids={rangeIds} />
       </View>
       <View style={styles.numbers} testID="stats-numbers">
-        <Stat label="Best set" testID="stats-best" value={best ? (best.weight > 0 ? `${formatNumber(best.weight)} ${units} × ${formatNumber(best.reps)}` : `Bodyweight × ${formatNumber(best.reps)}`) : 'None yet'} />
-        <Stat label="Est. one-rep max" testID="stats-one-rep-max" value={stats.oneRepMax > 0 ? `${formatNumber(stats.oneRepMax)} ${units}` : 'None yet'} />
+        <Stat label={timed ? 'Longest' : 'Best set'} testID="stats-best" value={best ? (timed ? minutesText(best.reps) : best.weight > 0 ? `${formatNumber(best.weight)} ${units} × ${formatNumber(best.reps)}` : `Bodyweight × ${formatNumber(best.reps)}`) : 'None yet'} />
+        {timed ? null : <Stat label="Est. one-rep max" testID="stats-one-rep-max" value={stats.oneRepMax > 0 ? `${formatNumber(stats.oneRepMax)} ${units}` : 'None yet'} />}
         <Stat label="Sessions" testID="stats-sessions" value={String(stats.sessions)} />
       </View>
       <BarChart
         framed={false}
         testID="stats-chart"
-        title={days <= 1 ? `Today's sets, ${name}` : `${what}, ${name}`}
+        title={days <= 1 && !timed ? `Today's sets, ${name}` : `${what}, ${name}`}
         note={stats.enoughHistory ? undefined : 'Do this exercise again to see your progress'}
-        emptyText={stats.enoughHistory ? 'Nothing logged in this range.' : 'Check off a set to see it here.'}
-        barLegend={bodyweight ? 'Bars: reps (bodyweight), today in orange' : `${units === 'lb' ? 'Pounds' : 'Kilograms'} (bars), today in orange`}
+        emptyText={stats.enoughHistory ? 'Nothing logged in this range.' : timed ? 'Log your time to see it here.' : 'Check off a set to see it here.'}
+        barLegend={timed ? 'Bars: minutes, today in orange' : bodyweight ? 'Bars: reps (bodyweight), today in orange' : `${units === 'lb' ? 'Pounds' : 'Kilograms'} (bars), today in orange`}
         lineLegend={bodyweight || crowded || hasBlank ? undefined : 'Reps (line)'}
         summary={`${what} of ${name}, ${rangeWord}: ${logged.length ? logged.map((bar) => `${bar.label} ${spokenSet(bar.weight, bar.reps)}`).join('; ') : 'nothing logged'}`}
         bars={bars.map((bar) => ({

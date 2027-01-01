@@ -9,6 +9,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
+import { areTimes, parseMinutes, stepMinutes } from '@/exercises/timed';
 import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 
@@ -26,6 +27,7 @@ export function ExerciseCard({ id, open, onToggle }: { id: string; open: boolean
   const exercise = exerciseById(id);
   const name = exercise?.name ?? id;
   const rows = rowsFor(id, session.history, workout);
+  const timed = areTimes(rows);
   const count = countOf(rows);
   const last = lastRows(lastTimeFor(session.history, id, workout.units));
   const units = workout.units;
@@ -66,9 +68,43 @@ export function ExerciseCard({ id, open, onToggle }: { id: string; open: boolean
             </Text>
           )}
         </View>
-        <Text style={styles.chevron}>{open ? 'Hide sets' : 'Show sets'}</Text>
+        <Text style={styles.chevron}>{timed ? (open ? 'Hide time' : 'Show time') : open ? 'Hide sets' : 'Show sets'}</Text>
       </Pressable>
-      {open ? (
+      {open && timed ? (
+        <View style={styles.body}>
+          {rows.map((row, index) => (
+            <Stepper
+              key={index}
+              title="Minutes"
+              value={row.minutes ?? 0}
+              less="Less time"
+              more="More time"
+              testID={`yw-minutes-${id}-${index}`}
+              onLess={() => {
+                say('');
+                changeSet(id, index, { minutes: stepMinutes(row.minutes ?? 0, -1) }, session.history);
+              }}
+              onMore={() => {
+                say('');
+                changeSet(id, index, { minutes: stepMinutes(row.minutes ?? 0, 1) }, session.history);
+              }}
+              onSame={() => say('')}
+              onCommit={(next) => {
+                const checked = parseMinutes(String(next));
+                if (checked && 'error' in checked) return say(checked.error);
+                say('');
+                if (checked) changeSet(id, index, { minutes: checked.value }, session.history);
+                return null;
+              }}
+            />
+          ))}
+          {message ? (
+            <Text accessibilityLiveRegion="polite" accessibilityRole="alert" style={styles.message} testID={`yw-message-${id}`}>
+              {message}
+            </Text>
+          ) : null}
+        </View>
+      ) : open ? (
         <View style={styles.body}>
           <Stepper
             title="Sets"

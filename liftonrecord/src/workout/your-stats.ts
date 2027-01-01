@@ -10,7 +10,7 @@
  * Pure functions with no app imports, so node runs your-stats.test.ts.
  */
 
-export type LoggedSet = { weight: number; reps: number; done: boolean };
+export type LoggedSet = { weight: number; reps: number; done: boolean; minutes?: number };
 
 /** A workout as the Stats page lists it (src/stats/data.ts allWorkouts): newest first, weights already in the person's unit. */
 export type PastWorkout = { key: string; daysAgo: number; exercises: readonly { id: string; sets: readonly LoggedSet[] }[] };
@@ -54,18 +54,21 @@ export function numberText(value: number): string {
 
 /**
  * The sessions of one exercise, oldest first: every listed workout with a checked set of it, then the workout in
- * progress (its checked rows) as today's newest session.
+ * progress (its checked rows) as today's newest session. With `timed`, for an exercise logged by time (GYM-471), only its
+ * times count, and their minutes stand where the reps do.
  */
-export function sessionsFor(workouts: readonly PastWorkout[], id: string, rows: readonly LoggedSet[]): Session[] {
+export function sessionsFor(workouts: readonly PastWorkout[], id: string, rows: readonly LoggedSet[], timed = false): Session[] {
+  const logged = (sets: readonly LoggedSet[]) =>
+    sets.filter((set) => set.done && (set.minutes !== undefined) === timed).map((set) => ({ weight: set.weight, reps: set.minutes ?? set.reps }));
   const sessions: Session[] = [];
   for (const workout of [...workouts].reverse()) {
     for (const exercise of workout.exercises) {
       if (exercise.id !== id) continue;
-      const sets = exercise.sets.filter((set) => set.done).map((set) => ({ weight: set.weight, reps: set.reps }));
+      const sets = logged(exercise.sets);
       if (sets.length > 0) sessions.push({ key: workout.key, daysAgo: workout.daysAgo, inProgress: false, sets });
     }
   }
-  const now = rows.filter((row) => row.done).map((row) => ({ weight: row.weight, reps: row.reps }));
+  const now = logged(rows);
   if (now.length > 0) sessions.push({ key: 'in-progress', daysAgo: 0, inProgress: true, sets: now });
   return sessions;
 }
@@ -111,12 +114,12 @@ export function barsFor(sessions: readonly Session[], days: number, now: Date = 
  * "Today you are 10 lb above where this range started." Today's top set against the top set of the first
  * session in the range; on 1 day, against today's first set. Bodyweight compares reps.
  */
-export function comparisonLine(sessions: readonly Session[], days: number, units: 'lb' | 'kg'): string | null {
+export function comparisonLine(sessions: readonly Session[], days: number, units: 'lb' | 'kg', timed = false): string | null {
   const inRange = sessions.filter((session) => session.daysAgo >= 0 && session.daysAgo < days && session.sets.length > 0);
   if (inRange.length === 0) return null;
   const todaySets = inRange.filter((session) => session.daysAgo === 0).flatMap((session) => session.sets);
   const today = topSet(todaySets);
-  if (!today) return 'Check off a set to see where today stands.';
+  if (!today) return timed ? 'Log your time to see where today stands.' : 'Check off a set to see where today stands.';
   let first: { weight: number; reps: number };
   if (days <= 1) first = todaySets[0];
   else if (inRange[0].daysAgo > 0) first = topSet(inRange[0].sets)!;
@@ -125,12 +128,12 @@ export function comparisonLine(sessions: readonly Session[], days: number, units
   const change = bodyweight ? today.reps - first.reps : today.weight - first.weight;
   if (Math.abs(change) < 0.05) return 'Today you are level with where this range started.';
   const size = Math.abs(change);
-  const amount = bodyweight ? `${numberText(size)} ${size === 1 ? 'rep' : 'reps'}` : `${numberText(size)} ${units}`;
+  const amount = timed ? `${numberText(size)} min` : bodyweight ? `${numberText(size)} ${size === 1 ? 'rep' : 'reps'}` : `${numberText(size)} ${units}`;
   return `Today you are ${amount} ${change > 0 ? 'above' : 'below'} where this range started.`;
 }
 
 /** Everything Your stats shows for one exercise and one range. */
-export function rangeStats(sessions: readonly Session[], days: number, units: 'lb' | 'kg', now: Date = new Date()): RangeStats {
+export function rangeStats(sessions: readonly Session[], days: number, units: 'lb' | 'kg', now: Date = new Date(), timed = false): RangeStats {
   const enoughHistory = sessions.some((session) => !session.inProgress && session.sets.length > 0);
   const inRange = sessions.filter((session) => session.daysAgo >= 0 && session.daysAgo < days && session.sets.length > 0);
   const sets = inRange.flatMap((session) => session.sets);
@@ -140,7 +143,7 @@ export function rangeStats(sessions: readonly Session[], days: number, units: 'l
     best: topSet(sets),
     oneRepMax: epley(sets),
     sessions: inRange.length,
-    comparison: enoughHistory ? comparisonLine(sessions, days, units) : null,
+    comparison: enoughHistory ? comparisonLine(sessions, days, units, timed) : null,
     enoughHistory,
     bodyweight: sets.length > 0 && bars.every((bar) => bar.weight === 0),
   };

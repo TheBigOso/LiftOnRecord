@@ -68,3 +68,9 @@ test('the same exercise, or one that is gone, changes nothing', () => {
   assert.equal(changedFinished(done, 0, { id: 'press', name: 'Press' }, groupOf), done);
   assert.equal(changedFinished(done, 7, { id: 'row', name: 'Row' }, groupOf), done);
 });
+
+test('a time still to do goes when one was logged (GYM-471)', () => {
+  const time = (minutes: number, done: boolean) => ({ weight: 0, reps: 0, minutes, done });
+  assert.deepEqual(joinedSets([time(30, false)], [time(20, true)]), [time(20, true)]);
+  assert.deepEqual(joinedSets([time(30, false)], []), [time(30, false)]);
+});

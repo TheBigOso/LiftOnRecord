@@ -9,6 +9,8 @@
  * Weeks start on Monday, as in the ticket and the openGym card Ryan liked (open point in GYM-272; one constant here).
  */
 
+import { areTimes, minutesIn, timeText } from '../exercises/timed';
+
 /** 1 is Monday. Change to 0 for weeks that start on Sunday. */
 export const weekStartsOn: 0 | 1 = 1;
 
@@ -261,7 +263,7 @@ export function longestGap<T>(days: Map<string, T[]>, keys: string[], today: str
 }
 
 /** One set as the history keeps it. Weights are in the person's unit. */
-export type DaySet = { weight: number; reps: number; done: boolean; half?: boolean };
+export type DaySet = { weight: number; reps: number; done: boolean; half?: boolean; minutes?: number };
 
 function amount(value: number): string {
   return (Math.round(value * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
@@ -269,11 +271,15 @@ function amount(value: number): string {
 
 /**
  * One exercise's line under a day: "3 x 5 · 245 lb" when every set was the same, "3 x 8 · bodyweight" with no
- * weight, else "5 sets · top 165 lb x 6". Only checked sets count; a half set counts as half.
+ * weight, "45 min" for an exercise logged by time (GYM-471), else "5 sets · top 165 lb x 6". Only checked sets count; a half set counts as half.
  */
 export function setsLine(sets: DaySet[], units: 'lb' | 'kg'): string {
   const done = sets.filter((set) => set.done);
-  if (done.length === 0) return 'No sets checked';
+  if (done.length === 0) return areTimes(sets) ? 'No time logged' : 'No sets checked';
+  if (done.some((set) => set.minutes !== undefined)) {
+    const others = done.filter((set) => set.minutes === undefined);
+    return `${timeText(minutesIn(done))}${others.length > 0 ? `, ${setsLine(others, units)}` : ''}`;
+  }
   const count = done.reduce((sum, set) => sum + (set.half ? 0.5 : 1), 0);
   const same = done.every((set) => set.weight === done[0].weight && set.reps === done[0].reps);
   if (same) {

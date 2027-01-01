@@ -6,6 +6,7 @@
  */
 
 import type { HistoryEntry, PastWorkout } from '@/home/history';
+import { areTimes, minutesIn, timeText } from '@/exercises/timed';
 import { exerciseById } from '@/pick/library';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
@@ -13,7 +14,8 @@ export { inRange } from './in-range';
 
 export type Units = 'lb' | 'kg';
 
-export type StatsSet = { weight: number; reps: number; done: boolean; half?: boolean };
+/** `minutes` is there for an exercise logged by time (GYM-471); its weight and reps are 0. */
+export type StatsSet = { weight: number; reps: number; done: boolean; half?: boolean; minutes?: number };
 export type StatsExercise = { id: string; name: string; sets: StatsSet[] };
 
 export type StatsWorkout = {
@@ -109,8 +111,9 @@ export function workoutName(name: string, groups: string[], daysAgo: number, now
   return name.trim() || `${joinGroups(groups)}, ${shortDate(daysAgo, now)}`;
 }
 
+/** A time is not a set (GYM-471). */
 function setCount(sets: StatsSet[]): number {
-  return sets.reduce((sum, set) => sum + (set.half ? 0.5 : 1), 0);
+  return sets.reduce((sum, set) => sum + (set.minutes !== undefined ? 0 : set.half ? 0.5 : 1), 0);
 }
 
 /** An exercise goes by the library's name today, also in a workout saved under an older name (GYM-367). */
@@ -125,12 +128,16 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     const exercises = workout.exercises.map((exercise) => ({
       id: exercise.id,
       name: shownName(exercise.id, exercise.name),
-      sets: exercise.sets.map((set: PlannedSet) => ({ weight: convert(set.weight, workout.units ?? units, units), reps: set.reps, done: set.done, half: set.half })),
+      sets: exercise.sets.map((set: PlannedSet) => ({ weight: convert(set.weight, workout.units ?? units, units), reps: set.reps, done: set.done, half: set.half, ...(set.minutes === undefined ? {} : { minutes: set.minutes }) })),
     }));
-    // Measured from the start when the finished workout has it (set at Finish), else 2.5 minutes a checked set.
+    // Measured from the start when the finished workout has it (set at Finish), else 2.5 minutes a checked set. Never
+    // less than the times logged in it: a swim is often typed in afterwards (GYM-471).
     const started = workout.startedAt;
     const allSets = exercises.flatMap((exercise) => exercise.sets);
-    const minutes = started && started < workout.finishedAt ? Math.round((workout.finishedAt - started) / 60000) : Math.round(setCount(allSets.filter((set) => set.done)) * 2.5);
+    const checked = allSets.filter((set) => set.done);
+    const timed = minutesIn(checked);
+    const measured = started && started < workout.finishedAt ? (workout.finishedAt - started) / 60000 : setCount(checked) * 2.5 + timed;
+    const minutes = Math.round(Math.max(measured, timed));
     return {
       key: `today-${workout.finishedAt}`,
       name: workoutName(workout.name, workout.groups, daysAgo, now),
@@ -213,7 +220,7 @@ export function moved(sets: StatsSet[]): number {
 }
 
 export function topSet(sets: StatsSet[]): StatsSet | null {
-  return sets.reduce<StatsSet | null>((best, set) => (!best || set.weight > best.weight || (set.weight === best.weight && set.reps > best.reps) ? set : best), null);
+  return sets.reduce<StatsSet | null>((best, set) => (!best || set.weight > best.weight || (set.weight === best.weight && (set.reps > best.reps || (set.reps === best.reps && (set.minutes ?? 0) > (best.minutes ?? 0)))) ? set : best), null);
 }
 
 /** Estimated one-rep max (Epley): weight times (1 + reps / 30). Stand-in until GYM-61 picks the formula. */
@@ -223,6 +230,7 @@ export function oneRepMax(sets: StatsSet[]): number {
 
 export function setText(set: StatsSet | null, units: Units): string {
   if (!set) return 'None';
+  if (set.minutes !== undefined) return timeText(set.minutes);
   return set.weight > 0 ? `${weightText(set.weight, units)} × ${numberText(set.reps)}` : `Bodyweight × ${numberText(set.reps)}`;
 }
 
@@ -307,6 +315,11 @@ export function lastTime(workouts: StatsWorkout[], shown: StatsWorkout, id: stri
 /** "+120 lb vs last time", "Same as last time" or "First time". */
 export function compareText(now: StatsExercise, before: StatsExercise | undefined, units: Units): string {
   if (!before) return 'First time';
+  if (timedExercise(now)) {
+    if (!timedExercise(before)) return 'First time';
+    const longer = minutesIn(doneSets(now)) - minutesIn(doneSets(before));
+    return Math.abs(longer) < 0.05 ? 'Same as last time' : `${longer > 0 ? '+' : '-'}${timeText(Math.abs(longer))} vs last time`;
+  }
   const a = moved(doneSets(now));
   const b = moved(doneSets(before));
   if (a === 0 && b === 0) {
@@ -319,6 +332,25 @@ export function compareText(now: StatsExercise, before: StatsExercise | undefine
   return `${change > 0 ? '+' : '-'}${weightText(Math.abs(change), units)} vs last time`;
 }
 
+/** True for an exercise logged by time (GYM-471). */
+export function timedExercise(exercise: StatsExercise): boolean {
+  return areTimes(exercise.sets);
+}
+
+/** The minutes logged in one exercise. */
+export function timeDone(exercise: StatsExercise): number {
+  return minutesIn(doneSets(exercise));
+}
+
+/** The time of one exercise in each workout of the range, oldest first, like exerciseStats (GYM-471). */
+export function timeStats(workouts: StatsWorkout[], id: string, now = new Date()): { total: number; longest: number; sessions: number; bars: { key: string; label: string; minutes: number }[] } {
+  const bars = workouts.flatMap((workout) => {
+    const minutes = minutesIn(workout.exercises.filter((exercise) => exercise.id === id).flatMap(doneSets));
+    return minutes > 0 ? [{ key: workout.key, label: shortDate(workout.daysAgo, now), minutes }] : [];
+  });
+  return { total: bars.reduce((sum, bar) => sum + bar.minutes, 0), longest: Math.max(0, ...bars.map((bar) => bar.minutes)), sessions: bars.length, bars };
+}
+
 export function doneCount(exercise: StatsExercise): number {
   return setCount(doneSets(exercise));
 }
@@ -326,7 +358,7 @@ export function doneCount(exercise: StatsExercise): number {
 /** Where you left off (GYM-142): only when the workout has a set not checked off. */
 export type LeftOff = {
   /** The last set checked off, in workout order. Null when none was checked. */
-  last: { exercise: StatsExercise; set: number; weight: number; reps: number } | null;
+  last: { exercise: StatsExercise; set: number; weight: number; reps: number; minutes?: number } | null;
   /** The first set not checked off: where Pick up where you left off lands. */
   next: { exercise: StatsExercise; set: number };
 };
@@ -337,7 +369,7 @@ export function leftOff(workout: StatsWorkout): LeftOff | null {
   for (const exercise of workout.exercises) {
     for (let index = 0; index < exercise.sets.length; index += 1) {
       const set = exercise.sets[index];
-      if (set.done) last = { exercise, set: index + 1, weight: set.weight, reps: set.reps };
+      if (set.done) last = { exercise, set: index + 1, weight: set.weight, reps: set.reps, minutes: set.minutes };
       else if (!next) next = { exercise, set: index + 1 };
     }
   }

@@ -62,3 +62,8 @@ test('pounds to kilos and back gives the same number, and last time shows in the
   assert.equal(lastFinished([{ ...workout, units: 'lb' as const }], 'a', 'lb')!.weight, 155);
   assert.equal(lastFinished([workout], 'a', 'kg')!.weight, 155);
 });
+
+test('last time keeps the minutes of an exercise logged by time (GYM-471)', () => {
+  const workout = { name: '', groups: [], finishedAt: 5, exercises: [{ id: 'run', name: 'Run', sets: [{ weight: 0, reps: 0, minutes: 42, done: true }] }] };
+  assert.deepEqual(lastFinished([workout], 'run', 'lb')?.rows, [{ weight: 0, reps: 0, minutes: 42 }]);
+});

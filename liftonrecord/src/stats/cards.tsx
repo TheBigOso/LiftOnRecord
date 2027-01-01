@@ -11,6 +11,8 @@ import { areaHidden } from '@/slim/slim-loop';
 import { Sheet } from '@/social/sheet';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
 
+import { timeText } from '@/exercises/timed';
+
 import { Toggle } from './controls';
 import type { FinishRecord } from './finish';
 import {
@@ -19,6 +21,8 @@ import {
   lastTime,
   numberText,
   setText,
+  timeDone,
+  timedExercise,
   topSet,
   weightText,
   type LeftOff,
@@ -66,6 +70,18 @@ export function ExercisesTable({ workouts, shown, units }: { workouts: StatsWork
       {shown.exercises.map((exercise) => {
         const before = lastTime(workouts, shown, exercise.id);
         const compare = compareText(exercise, before, units);
+        if (timedExercise(exercise)) {
+          const time = timeDone(exercise) > 0 ? timeText(timeDone(exercise)) : 'None';
+          return (
+            <View key={exercise.id} style={styles.row} testID={`stats-row-${exercise.id}`} accessible accessibilityLabel={`${exercise.name}. Time ${time}. ${compare}.`}>
+              <Text style={type.bodyBold}>{exercise.name}</Text>
+              <View style={styles.cells}>
+                <Cell label="Time" value={time} />
+                <Cell label="Vs last time" value={compare} accent={compare.startsWith('+')} />
+              </View>
+            </View>
+          );
+        }
         const top = setText(topSet(exercise.sets.filter((set) => set.done)), units);
         return (
           <View key={exercise.id} style={styles.row} testID={`stats-row-${exercise.id}`} accessible accessibilityLabel={`${exercise.name}. ${numberText(doneCount(exercise))} sets. Top set ${top}. ${compare}.`}>
@@ -355,7 +371,7 @@ export function DontSaveSheet({ sets, onKeep, onDiscard }: { sets: number; onKee
   return (
     <Sheet title="Don't save this workout?" onClose={onKeep} closeLabel="Keep the workout" closeTestID="dont-save-keep" testID="dont-save-sheet">
       <Text style={type.body} testID="dont-save-text">
-        {sets === 1 ? 'The set you checked off' : `The ${sets} sets you checked off`} will be lost, and this workout {"won't"} count in your stats or history.
+        {sets === 0 ? 'What you logged' : sets === 1 ? 'The set you checked off' : `The ${sets} sets you checked off`} will be lost, and this workout {"won't"} count in your stats or history.
       </Text>
       <Button label="Keep the workout" variant="primary" testID="dont-save-keep" onPress={onKeep} />
       <Button label="Don't save it" variant="secondary" testID="dont-save-yes" onPress={onDiscard} />
@@ -372,11 +388,11 @@ export function LeftOffCard({ left, units, onPickUp }: { left: LeftOff; units: U
       </Text>
       <Text style={type.body} testID="stats-left-off-last">
         {last
-          ? `Last set: ${last.exercise.name}, set ${last.set}, ${last.weight > 0 ? weightText(last.weight, units) : 'bodyweight'} × ${numberText(last.reps)}`
+          ? `Last set: ${last.exercise.name}, ${last.minutes !== undefined ? timeText(last.minutes) : `set ${last.set}, ${last.weight > 0 ? weightText(last.weight, units) : 'bodyweight'} × ${numberText(last.reps)}`}`
           : 'No sets checked off yet.'}
       </Text>
       <Text style={type.small} testID="stats-left-off-next">
-        Up next: {left.next.exercise.name}, set {left.next.set}
+        Up next: {left.next.exercise.name}{timedExercise(left.next.exercise) ? '' : `, set ${left.next.set}`}
       </Text>
       <Button label="Pick up where you left off" variant="primary" testID="stats-pick-up" onPress={onPickUp} />
     </Card>

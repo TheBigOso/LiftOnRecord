@@ -57,6 +57,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 
 ## Exercise page
 - Order: sets and reps, today's muscles, the 3D model, how to, why it works, your stats (GYM-283, GYM-351). Picked for today is hidden (GYM-357). Easier and harder versions and similar exercises come after that; comments are last (GYM-60).
+- Swimming and other cardio (54 exercises, listed in `liftonrecord/src/exercises/timed.ts`) are logged by minutes only: no sets, weight or reps (GYM-471).
 - On the phone, weight and reps sit side by side, in a different color from the sets.
 - Previous and Next go round in a circle; swiping stops at the first and last exercise (GYM-349). A short, quick or slightly slanted swipe counts (GYM-381). The big Finish workout button is white, shows on the last exercise only (GYM-374) and floats above the bottom bar, except while the Android keyboard is up (GYM-72, GYM-355).
 - The orange button at the top is Add more exercises (GYM-350). Done sets have a green check mark (GYM-354), and the next exercise's button waits for every set (GYM-356). On the last exercise that button is Add workout (GYM-373).

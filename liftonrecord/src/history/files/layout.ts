@@ -1,9 +1,9 @@
 /**
  * Workout history as a file (GYM-429 export, GYM-430 import): the facts a file holds, the same in JSON, XML and Excel,
- * and how a file is checked before anything is saved. Pure TypeScript: no imports that run, so node can test it.
+ * and how a file is checked before anything is saved. Pure TypeScript, so node can test it.
  *
  * A file holds workouts, a workout its exercises, an exercise its rows. A row is "this many sets of this many reps at
- * this weight": a run of sets that are the same is one row, and a new row starts when anything changes.
+ * this weight", or one time in minutes for an exercise logged by time (GYM-471): a run of sets that are the same is one row, and a new row starts when anything changes.
  *
  * TWO KINDS OF FILE come in. One the app made carries the exact moments ("Exact start", "Exact finish", with the
  * phone's distance from UTC), so a workout comes back to the millisecond and on its own day. One a person made only has
@@ -11,6 +11,7 @@
  * they typed wins over the exact moment.
  */
 
+import { maxMinutes } from '../../exercises/timed';
 import type { FinishedWorkout, PlannedSet } from '@/state/today-workout';
 
 export const layoutVersion = 1;
@@ -18,7 +19,7 @@ export const layoutVersion = 1;
 export type Units = 'lb' | 'kg';
 
 /** One row, as read. Values are what the file held: numbers, text or nothing. `where` says where it is, like "Row 12". */
-export type FileSet = { where: string; sets: unknown; weight: unknown; unit: unknown; reps: unknown; half: unknown; done: unknown };
+export type FileSet = { where: string; sets: unknown; weight: unknown; unit: unknown; reps: unknown; minutes?: unknown; half: unknown; done: unknown };
 export type FileExercise = { where: string; id: unknown; name: unknown; swappedOut: unknown; sets: FileSet[] };
 export type FileWorkout = {
   where: string;
@@ -33,7 +34,7 @@ export type FileWorkout = {
 };
 
 /** The rows of the file for one exercise, ready to write. */
-export type OutSet = { sets: number; weight: number; unit: Units; reps: number; half: boolean; done: boolean };
+export type OutSet = { sets: number; weight: number; unit: Units; reps: number; minutes?: number; half: boolean; done: boolean };
 export type OutExercise = { id: string; name: string; swappedOut: boolean; sets: OutSet[] };
 export type OutWorkout = {
   name: string;
@@ -79,7 +80,11 @@ function rowsOf(sets: PlannedSet[], unit: Units): OutSet[] {
   for (const set of sets) {
     const last = rows[rows.length - 1];
     const half = !!set.half;
-    if (last && last.weight === set.weight && last.reps === set.reps && last.half === half && last.done === set.done) last.sets += 1;
+    if (set.minutes !== undefined) {
+      rows.push({ sets: 1, weight: 0, unit, reps: 0, minutes: set.minutes, half: false, done: set.done });
+      continue;
+    }
+    if (last && last.minutes === undefined && last.weight === set.weight && last.reps === set.reps && last.half === half && last.done === set.done) last.sets += 1;
     else rows.push({ sets: 1, weight: set.weight, unit, reps: set.reps, half, done: set.done });
   }
   return rows;
@@ -240,6 +245,15 @@ function timesOf(workout: FileWorkout, now: number): Times {
 }
 
 function setsOf(row: FileSet, own: boolean): { sets: (PlannedSet & { unit: Units })[] } | { missing: string[] } | { why: string } {
+  // An exercise logged by time has minutes, and no sets, reps or weight (GYM-471).
+  if (!isBlank(row.minutes)) {
+    const minutes = numberOf(row.minutes);
+    if (minutes === null || minutes <= 0 || minutes > maxMinutes) return { why: `The minutes have to be a number above 0, up to ${maxMinutes}.` };
+    if (numberOf(row.reps) || numberOf(row.weight)) return { why: 'Write the minutes, or the sets, reps and weight, not both.' };
+    const done = yesNo(row.done, true);
+    if (done === null) return { why: 'Done has to be yes or no.' };
+    return { sets: [{ weight: 0, reps: 0, minutes, done, unit: unitOf(row.unit) ?? 'lb' }] };
+  }
   const missing = ([['Sets', row.sets], ['Reps', row.reps], ['Weight', row.weight]] as const).filter(([, value]) => isBlank(value)).map(([name]) => name);
   if (missing.length > 0) return { missing };
   const count = numberOf(row.sets);
@@ -324,6 +338,8 @@ export type Plan = {
   sets: number;
   /** Workouts already in the app, or twice in the file. */
   already: number;
+  /** Times in the added workouts: exercises logged by time (GYM-471). `sets` leaves them out. */
+  times: number;
   /** Workouts left with nothing in them, because none of their exercises were found. */
   empty: number;
   /** Names no exercise was found for, whether picked by now or not. */
@@ -366,11 +382,13 @@ export function planImport(
   let already = 0;
   let empty = 0;
   let sets = 0;
+  let times = 0;
   for (const workout of read) {
     const exercises: FinishedWorkout['exercises'] = [];
     const groups: string[] = [];
     // A workout has one unit. When a file mixes them, the first one is kept and the others are converted to it.
-    const unit = workout.exercises.flatMap((exercise) => exercise.sets)[0]?.unit ?? 'lb';
+    const all = workout.exercises.flatMap((exercise) => exercise.sets);
+    const unit = (all.find((set) => set.minutes === undefined) ?? all[0])?.unit ?? 'lb';
     for (const exercise of workout.exercises) {
       const key = askKey(exercise);
       const found = find(exercise.id, exercise.name);
@@ -382,7 +400,7 @@ export function planImport(
       const known = found ?? picked[key];
       if (!known) continue;
       const rows = exercise.sets.map(({ unit: own, ...set }) => ({ ...set, weight: inUnit(set.weight, own, unit) }));
-      exercise.sets.forEach((set) => units.add(set.unit));
+      exercise.sets.forEach((set) => set.minutes === undefined && units.add(set.unit));
       const before = exercises.find((item) => item.id === known.id && !!item.swappedOut === exercise.swappedOut);
       if (before) before.sets = [...before.sets, ...rows];
       else exercises.push({ id: known.id, name: known.name, sets: rows, ...(exercise.swappedOut ? { swappedOut: true } : {}) });
@@ -408,9 +426,12 @@ export function planImport(
     }
     keep(next);
     add.push(next);
-    sets += exercises.reduce((sum, exercise) => sum + exercise.sets.length, 0);
+    const rows = exercises.flatMap((exercise) => exercise.sets);
+    const timed = rows.filter((row) => row.minutes !== undefined).length;
+    sets += rows.length - timed;
+    times += timed;
   }
-  return { add, sets, already, empty, unknown: [...unknown.values()], units: [...units] };
+  return { add, sets, times, already, empty, unknown: [...unknown.values()], units: [...units] };
 }
 
 const kgToLb = 2.20462;

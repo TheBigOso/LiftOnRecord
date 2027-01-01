@@ -20,8 +20,8 @@ export function writeXml(workouts: OutWorkout[], exportedAt: string): string {
     lines.push(` <workout${attributes({ name, date, start, finish, exactStart, exactFinish, stoppedEarly: yes(stoppedEarly) })}>`);
     for (const exercise of exercises) {
       lines.push(`  <exercise${attributes({ name: exercise.name, id: exercise.id, swappedOut: yes(exercise.swappedOut) })}>`);
-      for (const { sets, reps, weight, unit, half, done } of exercise.sets) {
-        lines.push(`   <set${attributes({ sets, reps, weight, unit, half: yes(half), done: done ? undefined : 'no' })}/>`);
+      for (const { sets, reps, weight, unit, minutes, half, done } of exercise.sets) {
+        lines.push(`   <set${attributes({ ...(minutes === undefined ? { sets, reps, weight, unit } : { minutes, unit }), half: yes(half), done: done ? undefined : 'no' })}/>`);
       }
       lines.push('  </exercise>');
     }
@@ -54,7 +54,7 @@ export function readXml(text: string): FileWorkout[] {
           swappedOut: exercise.attributes.swappedOut,
           sets: childrenOf(exercise, 'set').map(({ attributes: set }, row) => ({
             where: `${place}, line ${row + 1}`,
-            sets: set.sets, weight: set.weight, unit: set.unit, reps: set.reps, half: set.half, done: set.done,
+            sets: set.sets, weight: set.weight, unit: set.unit, reps: set.reps, minutes: set.minutes, half: set.half, done: set.done,
           })),
         };
       }),

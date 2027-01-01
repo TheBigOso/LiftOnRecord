@@ -25,10 +25,7 @@ export function writeJson(workouts: OutWorkout[], exportedAt: string): string {
         id: exercise.id,
         ...(exercise.swappedOut ? { swappedOut: true } : {}),
         sets: exercise.sets.map((set) => ({
-          sets: set.sets,
-          reps: set.reps,
-          weight: set.weight,
-          unit: set.unit,
+          ...(set.minutes === undefined ? { sets: set.sets, reps: set.reps, weight: set.weight, unit: set.unit } : { minutes: set.minutes, unit: set.unit }),
           ...(set.half ? { half: true } : {}),
           ...(set.done ? {} : { done: false }),
         })),
@@ -74,7 +71,7 @@ export function readJson(text: string): FileWorkout[] {
           swappedOut: exercise.swappedOut,
           sets: list(exercise.sets).map((line, row) => {
             const set = record(line);
-            return { where: `${place}, line ${row + 1}`, sets: set.sets, weight: set.weight, unit: set.unit, reps: set.reps, half: set.half, done: set.done };
+            return { where: `${place}, line ${row + 1}`, sets: set.sets, weight: set.weight, unit: set.unit, reps: set.reps, minutes: set.minutes, half: set.half, done: set.done };
           }),
         };
       }),

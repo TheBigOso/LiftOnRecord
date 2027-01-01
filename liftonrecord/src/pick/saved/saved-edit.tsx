@@ -17,7 +17,7 @@ import { pickFirstPage } from '@/pick/first-page-switch';
 import { exerciseById } from '@/pick/library';
 import { useGoTo } from '@/shell/navigate';
 import { savedWorkoutsPath, screens } from '@/shell/routes';
-import { startingSets } from '@/state/today-workout';
+import { getTodayWorkout, setsFor } from '@/state/today-workout';
 import { exerciseName } from '@/workout/store';
 
 import { SavedLoading, SavedMissing, detailStyles, useViewingId } from './saved-detail';
@@ -103,7 +103,7 @@ function EditForm({ id, workout, wide }: { id: string; workout: SavedWorkout; wi
   const remove = (index: number) => change({ exercises: draft.exercises.filter((_, at) => at !== index) });
   const add = (exerciseId: string) => {
     if (draft.exercises.some((exercise) => exercise.id === exerciseId)) return;
-    change({ exercises: [...draft.exercises, { id: exerciseId, sets: startingSets(undefined) }] });
+    change({ exercises: [...draft.exercises, { id: exerciseId, sets: setsFor(exerciseId, undefined, { ...getTodayWorkout(), sets: {} }) }] });
   };
   const save = () => {
     if (draft.exercises.length === 0) {

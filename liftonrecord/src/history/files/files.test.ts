@@ -197,3 +197,41 @@ test('numbers and times people write', () => {
   assert.deepEqual(['1,055', '62,5', '.5', '', 'x', '1e3'].map(numberOf), [1055, 62.5, 0.5, null, null, null]);
   assert.deepEqual(['12:00 AM', '12:30 pm', '4:05 p.m.', '9:5', '13:00 PM'].map(secondsOf), [0, 45_000, 57_900, null, null]);
 });
+
+// ---- exercises logged by time (GYM-471) -----------------------------------------------------------------------------
+
+const swim: FinishedWorkout = {
+  ...history[0],
+  name: 'Pool',
+  groups: ['Chest'],
+  units: 'kg',
+  exercises: [
+    { id: 'push-up', name: 'Push-Up', sets: [{ weight: 0, reps: 0, minutes: 22.5, done: true }, { weight: 0, reps: 0, minutes: 22.5, done: true }, { weight: 0, reps: 0, minutes: 30, done: false }] },
+    { id: 'barbell-bench-press', name: 'Barbell Bench Press', sets: [{ weight: 60, reps: 8, done: true }] },
+  ],
+};
+
+for (const { key } of formats) {
+  test(`${key}: times come back exactly as they were, beside sets in kilos`, () => {
+    const { checked, plan } = through(key, [swim]);
+    assert.deepEqual(checked.problems, []);
+    assert.deepEqual(plan.add, [swim]);
+  });
+}
+
+test('Excel: minutes typed by hand, with or without the columns for sets', () => {
+  const row = ['2026-12-20', '4:05 PM', '16:58', 'Push-Up'];
+  const only = sheet(['Date', 'Start time', 'Finish time', 'Exercise', 'Minutes'], [[...row, 45]]);
+  assert.deepEqual(only.checked.problems, []);
+  assert.deepEqual(only.plan.add[0].exercises[0].sets, [{ weight: 0, reps: 0, minutes: 45, done: true }]);
+  const mixed = sheet([...seven, 'Unit', 'Minutes'], [[...row, '', '', '', '', 45], [...good, 'kg', '']]);
+  assert.deepEqual(mixed.checked.problems, []);
+  assert.deepEqual([mixed.plan.sets, mixed.plan.times], [3, 1]);
+  assert.deepEqual([mixed.plan.add[0].units, mixed.plan.add[0].exercises[1].sets[0].weight], ['kg', 155]);
+});
+
+test('Excel: minutes that make no sense are refused', () => {
+  const row = ['2026-12-20', '4:05 PM', '16:58', 'Push-Up'];
+  for (const minutes of [0, 1441, 'long']) assert.equal(sheet(['Date', 'Start time', 'Finish time', 'Exercise', 'Minutes'], [[...row, minutes]]).checked.problems.length, 1, String(minutes));
+  assert.equal(sheet([...seven, 'Minutes'], [[...good, 45]]).checked.problems.length, 1);
+});

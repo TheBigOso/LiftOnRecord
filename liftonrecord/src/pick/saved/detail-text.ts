@@ -3,6 +3,7 @@
  * the last done line, and the text Share sends.
  */
 
+import { areTimes, minutesIn, timeText } from '@/exercises/timed';
 import { exerciseName } from '@/workout/store';
 import type { PlannedSet } from '@/state/today-workout';
 
@@ -24,6 +25,7 @@ function weightText(weight: number, unit: 'lb' | 'kg'): string {
  */
 export function setsLine(sets: PlannedSet[], from: 'lb' | 'kg', to: 'lb' | 'kg', withWeights = true): string {
   if (sets.length === 0) return 'No sets';
+  if (areTimes(sets)) return timeText(minutesIn(sets));
   const rows = sets.map((set) => ({ reps: set.reps, weight: convertWeight(set.weight, from, to) }));
   const same = rows.every((row) => row.reps === rows[0].reps && (!withWeights || row.weight === rows[0].weight));
   if (same) {

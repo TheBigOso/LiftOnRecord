@@ -15,6 +15,7 @@ import { Button } from '@/components/button';
 import { Icon, Star } from '@/components/icon';
 import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { usePicture } from '@/exercises/stills';
+import { areTimes, isTimed } from '@/exercises/timed';
 import { BannerAd } from '@/home/banner-ad';
 import { openCoach, prepareCoach } from '@/coach/actions';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
@@ -39,6 +40,7 @@ import { setsMostlyOut, type SetsPlace } from './log-bar-rules';
 import { RecordMessageBox } from './record-message';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
+import { TimeCard } from './time-card';
 import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { tapAwayArea } from './tap-away';
@@ -351,7 +353,7 @@ export function WorkoutScreen() {
 
   const viewCard = viewing ? (
     <Section title="Not in today's workout" testID="view-card">
-      <Text style={type.body}>You are looking at {name}. Add it to log its sets.</Text>
+      <Text style={type.body}>You are looking at {name}. Add it to log {isTimed(current) ? 'your time' : 'its sets'}.</Text>
       <Button
         label="Add it to today's workout"
         variant="primary"
@@ -400,6 +402,22 @@ export function WorkoutScreen() {
       {viewing ? null : <RecordMessageBox />}
       {viewing ? (
         viewCard
+      ) : areTimes(rows) ? (
+        <TimeCard
+          key={current}
+          id={current}
+          name={name}
+          rows={rows}
+          last={last}
+          onReveal={reveal}
+          nextName={nextId ? exerciseName(nextId) : undefined}
+          onBeforeLog={() => {
+            if (!session.workoutInProgress) startWorkout();
+          }}
+          onNext={() => nextId && show(nextId)}
+          onAddWorkout={() => backToExerciseList(screens.workout.path)}
+          inProgress={session.workoutInProgress}
+        />
       ) : (
         <SetsCard
           key={current}

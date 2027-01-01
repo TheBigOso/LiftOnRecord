@@ -18,6 +18,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { timeText } from '@/exercises/timed';
 import { Favorites } from '@/home/exercise-lists';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useScreenSize } from '@/hooks/use-screen-size';
@@ -61,6 +62,7 @@ import { dayKey } from './adapter';
 import {
   allWorkouts,
   dateFor,
+  compareText,
   exerciseStats,
   inRange,
   lastTime,
@@ -70,6 +72,8 @@ import {
   numberText,
   rangeStops,
   showForOptions,
+  timedExercise,
+  timeStats,
   totalStats,
   weightText,
   workoutName,
@@ -338,6 +342,30 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
           <ScoreCard moved={total.moved} bestLift={total.bestLift} bodyWeight={bodyWeight} units={units} rangeWord={rangeWord} />
         </>
       );
+    } else if (timedExercise(exercise)) {
+      // Logged by time: minutes only, with no weights, reps or score (GYM-471).
+      const stats = timeStats(range, exercise.id);
+      numbers = (
+        <>
+          <Tiles
+            columns={wide ? 4 : 2}
+            tiles={[
+              { key: 'time-total', label: 'Total time', value: timeText(stats.total) },
+              { key: 'time-longest', label: 'Longest', value: timeText(stats.longest) },
+              { key: 'sessions', label: 'Sessions', value: numberText(stats.sessions) },
+              { key: 'time-change', label: 'This workout', value: compareText(exercise, lastTime(workouts, shown, exercise.id), units) },
+            ]}
+          />
+          <BarChart
+            title={`Minutes, ${exercise.name}`}
+            testID="stats-chart"
+            barLegend="Bars: minutes"
+            latestLegend="Orange: newest session"
+            summary={`Minutes of ${exercise.name}, by session, ${rangeWord}: ${stats.bars.map((bar) => `${bar.label} ${timeText(bar.minutes)}`).join('; ')}`}
+            bars={stats.bars.map((bar) => ({ key: bar.key, label: bar.label, value: bar.minutes, valueText: numberText(bar.minutes), spoken: `${bar.label}: ${timeText(bar.minutes)}` }))}
+          />
+        </>
+      );
     } else {
       const stats = liveExercise ?? exerciseStats(range, exercise.id);
       const bodyweight = stats.bars.length > 0 && stats.top === 0;
@@ -494,7 +522,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
       </ScrollView>
       {askDontSave && showDone && shown ? (
         <DontSaveSheet
-          sets={shown.exercises.reduce((sum, exercise) => sum + exercise.sets.filter((set) => set.done).length, 0)}
+          sets={shown.exercises.reduce((sum, exercise) => sum + exercise.sets.filter((set) => set.done && set.minutes === undefined).length, 0)}
           onKeep={() => setAskDontSave(false)}
           onDiscard={() => {
             setAskDontSave(false);

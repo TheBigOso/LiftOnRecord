@@ -92,7 +92,7 @@ export function lastFinished(finished: FinishedWorkout[], id: string, units?: 'l
   }
   if (!newest) return undefined;
   const from = newest.units ?? units;
-  const rows = newest.rows.map(({ weight, reps, half }) => ({ weight: from && units ? changeUnit(weight, from, units) : weight, reps, ...(half ? { half } : {}) }));
+  const rows = newest.rows.map(({ weight, reps, half, minutes }) => ({ weight: from && units ? changeUnit(weight, from, units) : weight, reps, ...(half ? { half } : {}), ...(minutes === undefined ? {} : { minutes }) }));
   const top = rows.reduce((a, b) => (b.weight > a.weight || (b.weight === a.weight && b.reps > a.reps) ? b : a));
   return { sets: rows.reduce((n, row) => n + (row.half ? 0.5 : 1), 0), reps: top.reps, weight: top.weight, rows };
 }
