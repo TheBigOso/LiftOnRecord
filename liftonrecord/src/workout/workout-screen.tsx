@@ -14,6 +14,7 @@ import { Animated, Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, 
 import { Button } from '@/components/button';
 import { Icon, Star } from '@/components/icon';
 import { colors, layout, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { isRecovery } from '@/exercises/recovery';
 import { usePicture } from '@/exercises/stills';
 import { areTimes, isTimed } from '@/exercises/timed';
 import { BannerAd } from '@/home/banner-ad';
@@ -391,7 +392,9 @@ export function WorkoutScreen() {
   const tiles = !viewing && picks.length > 0 && !areaHidden('exercisePicked') ? (
     <TodayTiles ids={picks} names={names} current={current} doneCounts={doneCounts} onPick={show} onEdit={() => toPick('exercises')} onAddMore={() => toPick('exercises')} />
   ) : null;
-  const howTo = (
+  // A sauna has no steps or muscles to explain (GYM-472).
+  const recovery = isRecovery(current);
+  const howTo = recovery ? null : (
     <View ref={howRef}>
       <HowTo id={current} name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
     </View>
@@ -450,7 +453,7 @@ export function WorkoutScreen() {
       )}
     </View>
   );
-  const why = (
+  const why = recovery ? null : (
     <View ref={whyRef}>
       <WhyItWorks key={current} id={current} name={name} />
     </View>

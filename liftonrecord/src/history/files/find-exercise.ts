@@ -1,7 +1,7 @@
 /** The library exercise a file means (GYM-430): by id, by name, or by another name the app knows. Never a guess. */
 
 import { otherNames } from '@/exercises/other-names';
-import { muscleGroups } from '@/home/groups';
+import { allCategories } from '@/home/groups';
 import { exerciseById, exerciseByName, exercisesIn } from '@/pick/library';
 
 import type { LibraryExercise } from './layout';
@@ -13,7 +13,7 @@ let byPlain: Map<string, LibraryExercise | null> | null = null;
 
 function load(): Map<string, LibraryExercise | null> {
   if (byPlain) return byPlain;
-  const all = exercisesIn(muscleGroups);
+  const all = exercisesIn(allCategories);
   const add = (into: Map<string, LibraryExercise | null>, name: string, exercise: LibraryExercise) => {
     const key = plain(name);
     if (key) into.set(key, into.has(key) && into.get(key)?.id !== exercise.id ? null : exercise);

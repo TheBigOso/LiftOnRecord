@@ -5,6 +5,8 @@
  * are in the same list.
  */
 
+import { recoveryNames } from './recovery';
+
 let names: Record<string, string[]> | null = null;
 
 function load(): Record<string, string[]> {
@@ -14,7 +16,7 @@ function load(): Record<string, string[]> {
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export function otherNames(id: string): readonly string[] {
-  return load()[id] ?? [];
+  return load()[id] ?? recoveryNames(id);
 }
 
 /** Whether the typed text is exactly another name of this exercise, apart from case and punctuation. */

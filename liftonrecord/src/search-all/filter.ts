@@ -7,7 +7,7 @@
 
 import { otherNames } from '@/exercises/other-names';
 import { oldSpellings } from '@/exercises/spelling';
-import { extraCategoryWords, muscleGroups } from '@/home/groups';
+import { allCategories, extraCategoryWords } from '@/home/groups';
 import type { HistoryEntry } from '@/home/history';
 import { exercisesIn, extrasOf, type Exercise } from '@/pick/library';
 
@@ -52,7 +52,7 @@ function searchText(): Map<string, string> {
 
 /** Every exercise in the library, A to Z. */
 export function libraryAll(): Exercise[] {
-  return exercisesIn(muscleGroups);
+  return exercisesIn(allCategories);
 }
 
 /** The real number of exercises in the library. It never changes with the search or the filter. */

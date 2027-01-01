@@ -13,7 +13,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-import { isTimed, timedRows } from '@/exercises/timed';
+import { isTimed, startFor, timedRows } from '@/exercises/timed';
 
 export type PlannedSet = {
   /** Weight in the person's unit (`units`). 0 is bodyweight. One decimal allowed, typed only. */
@@ -144,7 +144,7 @@ export function startingSets(last: LastTime | undefined, workout: TodayWorkout =
 
 /** One exercise's sets: the ones set already, or its starting sets. One logged by time gets its time (GYM-471). */
 export function setsFor(id: string, last?: LastTime, workout: TodayWorkout = current): PlannedSet[] {
-  if (isTimed(id)) return timedRows(workout.sets[id], workout.useLastTime ? last?.rows : undefined);
+  if (isTimed(id)) return timedRows(workout.sets[id], workout.useLastTime ? last?.rows : undefined, startFor(id));
   return workout.sets[id] ?? startingSets(last, workout);
 }
 

@@ -9,6 +9,8 @@ import { isOtherName, otherNames } from '@/exercises/other-names';
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 
+import { recoveryExercises } from '@/exercises/recovery';
+
 import { allCategories, extraCategoryWords } from './groups';
 
 type Entry = [id: string, name: string, aliases: string[]];
@@ -33,7 +35,8 @@ function words(text: string): string[] {
 function load() {
   if (!index) {
     const entries = require('@/data/exercise-index.json') as Entry[];
-    index = entries.filter(([id]) => !hiddenCopies[id]).map(([id, name, aliases]) => {
+    const recovery = recoveryExercises.map(({ id, name, others }): Entry => [id, name, [...others]]);
+    index = [...entries, ...recovery].filter(([id]) => !hiddenCopies[id]).map(([id, name, aliases]) => {
       const shown = nextDisplayName(id) ?? name;
       const entry: Entry = [id, shown, shown === name ? aliases : [name, ...aliases]];
       return { entry, text: ` ${words([entry[1], ...entry[2], ...otherNames(id), oldSpellings[id] ?? ''].join(' ')).join(' ')}` };

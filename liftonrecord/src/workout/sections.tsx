@@ -10,7 +10,7 @@ import { Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
-import { areTimes, timeText as minutesText } from '@/exercises/timed';
+import { areTimes, isTimed, timeText as minutesText } from '@/exercises/timed';
 import type { Exercise } from '@/pick/library';
 import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -86,7 +86,7 @@ export function YourStats({
   };
   const { days, spoken: rangeWord } = rangeStops[stop];
   // Logged by time: the same card in minutes, where a bodyweight exercise shows reps (GYM-471).
-  const timed = areTimes(rows);
+  const timed = areTimes(rows) || (rows.length === 0 && isTimed(id));
   const stats = rangeStats(sessionsFor(allWorkouts(today.finished, session.history, units), id, rows, timed), days, units, undefined, timed);
   const { bars, best, bodyweight } = stats;
   const spokenSet = (weight: number, reps: number) => (timed ? minutesText(reps) : weight > 0 ? `${formatNumber(weight)} ${units} for ${formatNumber(reps)} reps` : `bodyweight for ${formatNumber(reps)} reps`);

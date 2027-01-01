@@ -13,7 +13,7 @@ import { useDownload } from '@/exercises/model-source';
 import { usePictureState } from '@/exercises/stills';
 import { getSession, setSession } from '@/state/session';
 
-import { equipmentNames, type Exercise } from './library';
+import { kindLine, type Exercise } from './library';
 import { pictureSide, type ListSize } from './list-size';
 import { togglePick, toggleStarred } from './picks';
 
@@ -28,7 +28,7 @@ function pickProps(exercise: Exercise, picked: boolean) {
   };
   return {
     accessibilityRole: 'checkbox',
-    accessibilityLabel: `${exercise.name}. ${exercise.group}, ${equipmentNames[exercise.equipment]}`,
+    accessibilityLabel: `${exercise.name}. ${kindLine(exercise, ', ')}`,
     accessibilityState: { checked: picked },
     'aria-checked': picked,
     testID: `ex-pick-${exercise.id}`,
@@ -136,7 +136,7 @@ export function ExerciseRow({ size, exercise, picked, starred, onDetails }: Prop
           </Text>
           {thin ? null : (
             <Text style={type.small}>
-              {exercise.group} · {equipmentNames[exercise.equipment]}
+              {kindLine(exercise)}
             </Text>
           )}
         </View>

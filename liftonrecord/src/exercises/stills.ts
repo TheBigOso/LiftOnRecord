@@ -9,10 +9,12 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { readPack } from './pack-file';
 import { openPack, packFor, pictureIn, type Pack } from './picture-pack';
 import { firsts, packs } from './picture-packs';
+import { recoveryPictures } from './recovery-pictures';
 
-type Picture = { uri: string };
+/** A number is a drawn picture that is a file of its own (GYM-472). */
+type Picture = { uri: string } | number;
 /** null: the app has no picture of it. */
-const pictures = new Map<string, Picture | null>();
+const pictures = new Map<string, Picture | null>(Object.entries(recoveryPictures));
 /** The packs read last; a pack is about 0.2 MB, so not all of them are kept. */
 const KEPT = 24;
 const open = new Map<number, Promise<Pack>>();

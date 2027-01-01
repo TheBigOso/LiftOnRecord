@@ -17,8 +17,9 @@ export type MuscleGroup = (typeof muscleGroups)[number];
 /**
  * Kinds of training that cut across the muscle groups (Ryan, 2026-12-29, GYM-418). They are a second label: a push-up
  * stays a Chest exercise and is in Calisthenics too, so Stats and Not trained lately keep counting muscles.
+ * Recovery (GYM-472) is the one exception: its four exercises have no muscle group, it is their only group.
  */
-export const extraCategories = ['Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed'] as const;
+export const extraCategories = ['Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed', 'Recovery'] as const;
 
 export type Category = MuscleGroup | (typeof extraCategories)[number];
 
@@ -34,6 +35,7 @@ export const extraCategoryWords: Record<(typeof extraCategories)[number], string
   Plyometrics: 'plyometrics plyo jumps',
   Yoga: 'yoga',
   'Agility and speed': 'agility and speed',
+  Recovery: 'recovery',
 };
 
 /**

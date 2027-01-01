@@ -5,11 +5,12 @@
  * The server catalog (GYM-18, GYM-54) replaces both.
  */
 
+import { recoveryExercises, recoveryGroup } from '@/exercises/recovery';
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
 import { extraCategories, muscleGroups } from '@/home/groups';
 
-import { equipmentOf } from './equipment';
+import { equipmentNames, equipmentOf } from './equipment';
 
 export { equipmentFilters, equipmentNames } from './equipment';
 
@@ -30,6 +31,11 @@ function load(): Exercise[] {
     all = names
       .filter(([id]) => sorted[id])
       .map(([id, name]) => ({ id, name: nextDisplayName(id) ?? name, group: muscleGroups[sorted[id][0]], ...equipmentOf(sorted[id].slice(1)) }));
+    // The four Recovery ones are not in the data files (GYM-472). Equipment 5 is Other.
+    for (const { id, name } of recoveryExercises) {
+      const at = all.findIndex((exercise) => exercise.name.toLowerCase() > name.toLowerCase());
+      all.splice(at, 0, { id, name, group: recoveryGroup, equipment: 5, uses: [5] });
+    }
     byId = new Map(all.map((exercise) => [exercise.id, exercise]));
     oldNames = new Map(names.filter(([id, name]) => byId!.get(id) && byId!.get(id)!.name !== name).map(([id, name]) => [name.toLowerCase(), byId!.get(id)!]));
     for (const [copy, shown] of Object.entries(hiddenCopies)) {
@@ -51,10 +57,15 @@ export function extrasOf(id: string): string[] {
     extras = new Map();
     const lists = require('@/data/exercise-categories.json') as Record<string, string[]>;
     for (const category of extraCategories) {
-      for (const each of lists[category]) extras.set(each, [...(extras.get(each) ?? []), category]);
+      for (const each of lists[category] ?? []) extras.set(each, [...(extras.get(each) ?? []), category]);
     }
   }
   return extras.get(id) ?? [];
+}
+
+/** The line under a name in the lists: "Chest · Barbell", or only "Recovery" (GYM-472). */
+export function kindLine({ group, equipment }: Exercise, between = ' · '): string {
+  return group === recoveryGroup ? group : `${group}${between}${equipmentNames[equipment]}`;
 }
 
 /** Whether the exercise belongs to one of these muscle groups or extra categories. */

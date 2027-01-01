@@ -6,7 +6,7 @@ import { areTimes, isTimed, parseMinutes, stepMinutes, timedIds, timedRows, time
 const set = (weight: number, reps: number, done = false): { weight: number; reps: number; done: boolean; minutes?: number } => ({ weight, reps, done });
 
 test('swims and cardio go by time, floor swimming and jump rope do not', () => {
-  assert.equal(timedIds.length, 54);
+  assert.equal(timedIds.length, 58);
   for (const id of ['swimming-breaststroke', 'run-on-treadmill', 'rowing-machine']) assert.ok(isTimed(id), id);
   for (const id of ['swimming', 'swimming-all-fours', 'jump-rope', 'barbell-bench-press']) assert.ok(!isTimed(id), id);
 });

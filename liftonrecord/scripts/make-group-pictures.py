@@ -1,4 +1,4 @@
-"""Draws the nine muscle group pictures (GYM-236) and the seven extra category pictures (GYM-418) as small SVG files in assets/groups/<group>.svg.
+"""Draws the nine muscle group pictures (GYM-236) and the extra category pictures (GYM-418, GYM-472) as small SVG files in assets/groups/<group>.svg.
 
 Original drawings made for this app: a plain, rounded body outline (front or back view, whichever shows the group)
 in grey, with the group's area in the app's orange (#FF7A1A). Cardio is a running figure with a heart, Stretching a
@@ -159,6 +159,13 @@ def agility():
     return [f'<g transform="translate(4 -8) scale(0.92)">{"".join(running()).replace(HI, BODY)}</g>', cone(14), cone(86), cone(50)]
 
 
+def recovery():
+    """Sitting in a tub with the water in orange and steam above."""
+    steam = lambda x, y: f'<path d="M{x} {y} q-7 -8 0 -16 q7 -8 0 -16" stroke="{HI}" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    return [steam(18, 62), steam(82, 62), f'<path d="M30 66 Q50 59 70 66 L68 110 L32 110 Z" fill="{BODY}"/>', head(50, 46), limb(32, 70, 14, 92, 7.5), limb(68, 70, 86, 92, 7.5),
+            f'<rect x="8" y="98" width="84" height="16" fill="{HI}"/>', f'<path d="M4 108 L96 108 L88 152 Q50 160 12 152 Z" fill="{BODY}"/>']
+
+
 PICTURES = {
     'Chest': standing({'chest'}),
     'Back': standing({'back'}, back=True),
@@ -178,6 +185,7 @@ PICTURES = {
     'Plyometrics': plyometrics(),
     'Yoga': yoga(),
     'Agility and speed': agility(),
+    'Recovery': recovery(),
 }
 
 EXTRA = {'Strongman', 'Calisthenics', 'Jump rope', 'Olympic lifts', 'Plyometrics', 'Yoga', 'Agility and speed'}
@@ -187,7 +195,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for name, parts in PICTURES.items():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 100 168" width="100" height="168">'
-               f'<!-- Lift On Record muscle group picture: {name} ({"GYM-418" if name in EXTRA else "GYM-236"}), drawn by scripts/make-group-pictures.py -->'
+               f'<!-- Lift On Record muscle group picture: {name} ({"GYM-472" if name == "Recovery" else "GYM-418" if name in EXTRA else "GYM-236"}), drawn by scripts/make-group-pictures.py -->'
                + ''.join(parts) + '</svg>\n')
         with open(os.path.join(OUT, f'{name.lower().replace(" ", "-")}.svg'), 'w') as f:
             f.write(svg)

@@ -36,7 +36,7 @@ with sync_playwright() as p:
 
     page.goto(f'{BASE}/muscle-group?noAds=1', wait_until='networkidle'); page.wait_for_timeout(400); P = '[data-testid="screen-14"] '
     ok(tiles() == 9, f'{tiles()} tiles while folded'); shot('1-folded', 'more-categories')
-    page.click(T('more-categories')); ok(tiles() == 16, f'{tiles()} tiles while open'); shot('2-open', 'more-categories')
+    page.click(T('more-categories')); ok(tiles() == 17, f'{tiles()} tiles while open'); shot('2-open', 'more-categories')
     for tile in page.locator(P + '[data-testid^="group-"]').all():
         box = tile.bounding_box(); ok(box['x'] >= 0 and box['x'] + box['width'] <= SIZES[size][0], 'a tile runs off the page')
         ok(tile.evaluate('e => [...e.querySelectorAll("*")].every(c => c.scrollWidth <= c.clientWidth + 1)'), f"{tile.get_attribute('aria-label')}: the name does not fit")

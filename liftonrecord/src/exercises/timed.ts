@@ -24,6 +24,8 @@ const timed: ReadonlySet<string> = new Set([
   'ski-ergometer', 'kneeling-skierg', 'seated-position-skierg-technique', 'hip-dominant-skierg',
   // Outdoors
   'skiing', 'double-poling', 'inline-skating', 'stand-up-paddleboarding',
+  // Recovery (recovery.ts, GYM-472)
+  'sauna', 'steam-room', 'hot-tub', 'cold-plunge',
 ]);
 
 export function isTimed(id: string): boolean {
@@ -34,6 +36,9 @@ export const timedIds: readonly string[] = [...timed];
 
 /** What a time starts at when there is no last time, and how far plus and minus go. */
 export const startMinutes = 30;
+/** Nobody starts with half an hour in ice water (GYM-472). */
+const shorter: Readonly<Record<string, number>> = { sauna: 15, 'steam-room': 15, 'hot-tub': 15, 'cold-plunge': 5 };
+export const startFor = (id: string): number => shorter[id] ?? startMinutes;
 export const maxMinutes = 1440;
 const step = 5;
 
@@ -51,11 +56,11 @@ export function minutesIn(rows: readonly { minutes?: number }[]): number {
 
 /**
  * The rows of an exercise logged by time. Times stay as they are. Sets checked off before times came (or moved here
- * from another exercise) stay as sets, so nothing logged is lost. Anything else becomes one time, last time's or 30.
+ * from another exercise) stay as sets, so nothing logged is lost. Anything else becomes one time, last time's or `start`.
  */
-export function timedRows<T extends Row>(rows: T[] | undefined, last?: readonly { minutes?: number }[]): (T | Row)[] {
+export function timedRows<T extends Row>(rows: T[] | undefined, last?: readonly { minutes?: number }[], start = startMinutes): (T | Row)[] {
   if (rows && (areTimes(rows) || rows.some((row) => row.done))) return rows;
-  return [{ weight: 0, reps: 0, minutes: minutesIn(last ?? []) || startMinutes, done: false }];
+  return [{ weight: 0, reps: 0, minutes: minutesIn(last ?? []) || start, done: false }];
 }
 
 /** Plus and minus go to the next 5 minutes, and never under 1. */

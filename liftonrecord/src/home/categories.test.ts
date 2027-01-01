@@ -18,7 +18,7 @@ const lists: Record<string, string[]> = read('exercise-categories.json');
 const groups: Record<string, [number, number]> = read('exercise-groups.json');
 
 test('every extra category has exercises, each once, and each one keeps its muscle group', () => {
-  assert.deepEqual(Object.keys(lists), [...extraCategories]);
+  assert.deepEqual(Object.keys(lists), extraCategories.filter((category) => category !== 'Recovery'));
   for (const [category, ids] of Object.entries(lists)) {
     assert.ok(ids.length >= 100, `${category} has ${ids.length}`);
     assert.equal(new Set(ids).size, ids.length, category);
@@ -35,7 +35,7 @@ test('well-known exercises are where people look for them', () => {
 
 test('the extra tiles stay folded until opened, except a starred or selected one', () => {
   assert.deepEqual(orderedGroups([]), { tiles: [...muscleGroups], folded: [...extraCategories] });
-  assert.equal(orderedGroups([], [], true).tiles.length, 16);
+  assert.equal(orderedGroups([], [], true).tiles.length, 17);
   const some = orderedGroups(['Yoga', 'Back'], ['Strongman']);
   assert.deepEqual(some.tiles.slice(0, 2), ['Back', 'Yoga']);
   assert.equal(some.tiles.at(-1), 'Strongman');

@@ -14,7 +14,7 @@ import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { usePictureState } from '@/exercises/stills';
 import { setsLine } from '@/home/calendar';
-import { equipmentNames, exerciseById, type Exercise } from '@/pick/library';
+import { exerciseById, kindLine, type Exercise } from '@/pick/library';
 import { order } from '@/pick/order';
 import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
 import { OverSheet } from '@/shell/over-sheet';
@@ -117,7 +117,7 @@ function FindRight({ from, there, onChange }: FindProps) {
                 key={exercise.id}
                 id={exercise.id}
                 name={exercise.name}
-                line={`${exercise.group} · ${equipmentNames[exercise.equipment]}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
+                line={`${kindLine(exercise)}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
                 testID={`change-to-${exercise.id}`}
                 onPress={() => pick(exercise)}
               />

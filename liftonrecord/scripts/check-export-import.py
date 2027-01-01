@@ -31,7 +31,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-TESTS = ['history/files/files.test.ts', 'save/saver.test.ts', 'save/saved-shape.test.ts', 'workout/sets.test.ts', 'workout/stop.test.ts', 'exercises/timed.test.ts']
+TESTS = ['history/files/files.test.ts', 'save/saver.test.ts', 'save/saved-shape.test.ts', 'workout/sets.test.ts', 'workout/stop.test.ts', 'exercises/timed.test.ts', 'exercises/recovery.test.ts']
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8341')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 FORMATS = ('json', 'xml', 'excel')
@@ -70,7 +70,7 @@ def unit_tests():
                     open(path, 'w').write(re.sub(r'(require\(["\'])@/([^"\']+)(["\']\))', rel, text))
         total = 0
         for zone in ('America/Los_Angeles', 'Pacific/Auckland'):
-            r = subprocess.run(['node', '--test', '--test-reporter=tap'] + [os.path.join(out, t[:-3] + '.js') for t in TESTS], capture_output=True, text=True, cwd=out, env={**os.environ, 'TZ': zone})
+            r = subprocess.run(['node', '--test', '--test-reporter=tap'] + [os.path.join(out, t[:-3] + '.js') for t in TESTS], capture_output=True, text=True, cwd=out, env={**os.environ, 'TZ': zone, 'GYM_APP': ROOT})
             got = int((re.search(r'^# pass (\d+)', r.stdout, re.M) or [0, 0])[1])
             total += got
             checks += got

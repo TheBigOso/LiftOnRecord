@@ -6,12 +6,14 @@
  * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
+import { Image } from 'expo-image';
 import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
 import { useVerdict } from '@/exercises/auto-download';
 import { DataWarning } from '@/exercises/data-warning';
+import { isRecovery } from '@/exercises/recovery';
 import { stepsFor } from '@/exercises/steps';
 import { usePicture } from '@/exercises/stills';
 import { modelFor } from '@/exercises/top50';
@@ -70,6 +72,14 @@ export function ModelBox({
   const moved = real
     ? [turnText(model.turn), tiltText(model.tilt, real.frame.views[viewKey(model.angle)].pitch)].filter(Boolean).map((words) => `${words}, `).join('')
     : '';
+  // A sauna has one drawn picture: nothing to play, turn or download, and no working muscles (GYM-472).
+  if (isRecovery(slug)) {
+    return (
+      <View style={styles.drawing} testID="model-drawing">
+        <Image source={picture} style={styles.drawn} contentFit="contain" accessibilityLabel={`Drawing of ${name}`} />
+      </View>
+    );
+  }
   const length = real ? real.frame.clipSeconds : clipLength;
   return (
     <View style={styles.wrap} testID="model-box">
@@ -169,6 +179,8 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
     backgroundColor: '#161616',
   },
+  drawing: { height: 300, alignItems: 'center', borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surface },
+  drawn: { height: 300, aspectRatio: 1 },
   waiting: { height: 300, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, backgroundColor: colors.surface },
   tag: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 2 },
   tagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },

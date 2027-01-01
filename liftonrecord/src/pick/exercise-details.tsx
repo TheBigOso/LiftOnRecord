@@ -9,6 +9,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { spacing, type } from '@/constants/theme';
+import { isRecovery } from '@/exercises/recovery';
 import { useOpenGoPro } from '@/shell/navigate';
 import { OverSheet } from '@/shell/over-sheet';
 import { useSession } from '@/state/session';
@@ -19,7 +20,7 @@ import { HowTo } from '@/workout/today-tiles';
 import { Section } from '@/workout/ui';
 import { WatchItDone } from '@/workout/watch-it-done';
 
-import { equipmentNames, type Exercise } from './library';
+import { kindLine, type Exercise } from './library';
 import { togglePick } from './picks';
 
 export function ExerciseDetails({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
@@ -36,7 +37,7 @@ export function ExerciseDetails({ exercise, onClose }: { exercise: Exercise; onC
 }
 
 function Details({ exercise }: { exercise: Exercise }) {
-  const { id, name, group, equipment } = exercise;
+  const { id, name, group } = exercise;
   const session = useSession();
   const today = useTodayWorkout();
   const openGoPro = useOpenGoPro();
@@ -56,7 +57,7 @@ function Details({ exercise }: { exercise: Exercise }) {
     <ScrollView contentContainerStyle={styles.body} testID="details-scroll">
       <View style={styles.top}>
         <Text style={type.small}>
-          {group} · {equipmentNames[equipment]}
+          {kindLine(exercise)}
         </Text>
         <Button
           label={picked ? 'Remove from today' : 'Pick this exercise'}
@@ -66,12 +67,17 @@ function Details({ exercise }: { exercise: Exercise }) {
         />
       </View>
       <ModelBox slug={id} name={name} group={group} model={model} onModel={(change) => setModel((m) => ({ ...m, ...change }))} />
-      <HowTo id={id} name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
-      <WhyItWorks id={id} name={name} />
-      {/* Watch it done is off the Workout page for now (GYM-332). Ryan asked for the videos here (2026-12-26). */}
-      <Section title="Watch it done" testID="details-videos">
-        <WatchItDone exerciseId={id} name={name} />
-      </Section>
+      {/* A sauna has no steps, muscles or videos (GYM-472). */}
+      {isRecovery(id) ? null : (
+        <>
+          <HowTo id={id} name={name} open={howOpen} onToggle={() => setHowOpen(!howOpen)} onJump={(at) => setModel((m) => ({ ...m, at }))} />
+          <WhyItWorks id={id} name={name} />
+          {/* Watch it done is off the Workout page for now (GYM-332). Ryan asked for the videos here (2026-12-26). */}
+          <Section title="Watch it done" testID="details-videos">
+            <WatchItDone exerciseId={id} name={name} />
+          </Section>
+        </>
+      )}
       <YourStats plan={session.plan} id={id} name={name} units={today.units} rows={today.sets[id] ?? []} onGoPro={openGoPro} />
     </ScrollView>
   );

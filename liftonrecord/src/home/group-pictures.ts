@@ -25,4 +25,5 @@ export const groupPictures: Record<Category, number> = {
   Plyometrics: require('@/assets/groups/plyometrics.svg'),
   Yoga: require('@/assets/groups/yoga.svg'),
   'Agility and speed': require('@/assets/groups/agility-and-speed.svg'),
+  Recovery: require('@/assets/groups/recovery.svg'),
 };
