@@ -12,7 +12,12 @@ for i in range(times):
     time.sleep(1); log = adb('logcat', '-d', '-s', 'ReactNativeJS')
     bad = 'ERR_OPEN_DATABASE' in log or 'gymbro-terms.db' not in kept or 'gymbro-save.db' not in kept
     refused += bad
-    if bad: print('start', i + 1, 'refused:', kept.split(), log[-600:])
+    if bad:
+        print('start', i + 1, 'refused:', kept.split(), 'pid', pid(), '| top', sh('dumpsys activity activities | grep -i topResumed')[:160].strip(), '| js', log[-500:].strip())
+        for l in adb('logcat', '-d').splitlines():
+            if re.search(r'liftonrecord|AndroidRuntime|monkey|Monkey|ReactNative|SoLoader', l): print('   ', l[:230])
+        shot('model-stuck'); front(); time.sleep(8); again = adb('logcat', '-d', '-s', 'ReactNativeJS')
+        print('   opened once more: pid', pid(), sh(f'ls {HOME}/files/SQLite').split(), again[-200:].strip(), flush=True)
 ok(not refused, f'a database was refused in {refused} of {times} first starts')
 ANSWER = False; front(); start_pid = pid(); tap('terms-agree', scrolls=0, wait=4); stop(); front(); time.sleep(5); ok(find('home-start-workout') and not find('terms-ask'), 'I agree is kept after a restart')
 done('fresh')
