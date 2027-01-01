@@ -10,6 +10,7 @@ The gray clay athlete, with the working muscles in red. The phone app downloads 
 - `exercises.csv`: every new exercise with its number, name, file name, type, body part and equipment. It opens in Excel. Some numbers are not used: those names turned out to be repeats.
 - `list.json`: the same list for the viewer, with the camera views and the short cues.
 - `library.json`: the camera views of the library's exercises.
+- `recovery.json`: the camera views of Sauna, Steam Room, Hot Tub and Cold Plunge (GYM-472). Their files are in `models/`, with nothing in red.
 - `files.json`: every exercise's folder, the size and check code (the first 12 letters of its sha256) of its two files, and its length in seconds. A corrected model has its new file name at the end of its row. `liftonrecord/scripts/make-exercise-models.mjs` makes the app's list from these.
 - `index.html`: a viewer of the new exercises with search, Play, slow motion and turning.
 

@@ -3,7 +3,8 @@
  * ones (../new-models). Run it from liftonrecord/, after scripts/make-exercise-groups.py:
  *     node scripts/make-exercise-models.mjs [folder of new-models, default ../new-models]
  *
- * Reads new-models/list.json, library.json and files.json, and writes in src/data:
+ * Reads new-models/list.json, library.json, recovery.json (the four of src/exercises/recovery.ts: only their models, GYM-472)
+ * and files.json, and writes in src/data:
  * - exercise-index.json: [id, name, other names from the library], A to Z by the name the app shows, so the app does
  *   not sort 12,000 names on the phone.
  * - exercise-models.json: per exercise the folder, the size and check code of its two files, the clip length and the
@@ -25,6 +26,7 @@ const json = JSON.stringify;
 const files = read(path.join(from, 'files.json'));
 const list = read(path.join(from, 'list.json'));
 const library = read(path.join(from, 'library.json'));
+const recovery = read(path.join(from, 'recovery.json'));
 
 // The names. The library keeps the names it has in the list (some were corrected there); one it lacks is read from its file.
 const names = new Map(read(data('exercise-index.json')).map((row) => [row[0], row]));
@@ -42,7 +44,7 @@ write('exercise-index.json', [...names.values()].sort((a, b) => order.compare(ti
 // The models. A view that has the usual angle is written as its width only.
 const usual = { front: [0, 8], side: [90, 6], back: [180, 14] };
 const view = (key, [yaw, pitch, width]) => (yaw === usual[key][0] && pitch === usual[key][1] ? width : [yaw, pitch, width]);
-const rows = [...list, ...library].sort((a, b) => (a.id < b.id ? -1 : 1));
+const rows = [...list, ...library, ...recovery].sort((a, b) => (a.id < b.id ? -1 : 1));
 write(
   'exercise-models.json',
   rows.map((row) => {

@@ -1,0 +1,6 @@
+[
+{"id":"cold-plunge","mid":0.57,"h":1.1,"x":0,"z":0.1,"v":{"front":[0,20,1.05],"side":[90,12,1.5],"back":[180,22,1.05]},"hides":{"front":["PlungeFront_1","PlungeFront_2"],"side":["PlungeLeft_1","PlungeLeft_2"],"back":["PlungeBack_1","PlungeBack_2"]}},
+{"id":"hot-tub","mid":0.67,"h":1.35,"x":0,"z":0.15,"v":{"front":[0,16,1.9],"side":[90,14,1.9],"back":[180,18,1.9]},"hides":{"front":["TubFrontL_1","TubFrontL_2","TubFrontL_3","TubFrontR_1","TubFrontR_2","TubFrontR_3"],"side":["TubFrontL_1","TubFrontL_2","TubFrontL_3","TubBackL_1","TubBackL_2","TubBackL_3"],"back":["TubBackL_1","TubBackL_2","TubBackL_3","TubBackR_1","TubBackR_2","TubBackR_3"]}},
+{"id":"sauna","mid":0.72,"h":1.5,"x":0.2,"z":0,"v":{"front":[0,8,1.8],"side":[90,6,1.3],"back":[180,14,1.8]},"hides":{"front":[],"side":["SaunaStove_1","SaunaStove_2","SaunaStove_3","SaunaStove_4"],"back":["SaunaWall"]}},
+{"id":"steam-room","mid":0.76,"h":1.5,"x":0,"z":0,"v":{"front":[0,8,1.8],"side":[90,6,1.3],"back":[180,14,1.8]},"hides":{"front":[],"side":[],"back":["SteamWall_1","SteamWall_2","SteamBench_1","SteamBench_2"]}}
+]

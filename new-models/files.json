@@ -12044,5 +12044,9 @@
 "ytw":["models",48520,"598401234cb2",5684,"c07cd6682622",5.667],
 "zig-zag-cone-drill-run":["models",81308,"0d380889646a",16244,"4b351e70e0a7",5.6],
 "zig-zag-cone-drill-shuffle":["models",83900,"b26ed4337d04",16244,"4b351e70e0a7",6.0],
-"zigzag-hops":["models",52608,"d5d82a84d57c",13386,"bf055ceaca71",4.8]
+"zigzag-hops":["models",52608,"d5d82a84d57c",13386,"bf055ceaca71",4.8],
+"cold-plunge":["models",190284,"7cefe88d755f",277,"3ceafed9523b",8],
+"hot-tub":["models",678236,"6c3121c8f0c4",277,"3ceafed9523b",8],
+"sauna":["models",466936,"04237edc52e7",277,"3ceafed9523b",8],
+"steam-room":["models",1057164,"0c1b2ab54491",277,"3ceafed9523b",8]
 }

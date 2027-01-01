@@ -1,8 +1,9 @@
 """Checks Sauna, Steam Room, Hot Tub and Cold Plunge (GYM-472): found by name, by other names and under Recovery, logged in
-minutes, with a drawn picture and nothing about muscles, and not counted as muscle work. In Chrome, with saving on (`?save=on`).
+minutes, with a 3D model that plays and nothing about muscles, and not counted as muscle work. In Chrome, with saving on (`?save=on`).
 
-Build a TEST build and serve it first:
-    EXPO_PUBLIC_TEST_BUILD=1 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 8102
+Serve the models, then build a TEST build that reads them from there, and serve it:
+    (cd ../new-models && npx http-server -p 8721 --cors -s) &
+    EXPO_PUBLIC_TEST_BUILD=1 EXPO_PUBLIC_MODELS_URL=http://localhost:8721 npx expo export -p web --clear && node node_modules/expo/bin/cli serve --port 8102
 Then, once per size, and optionally a folder for screenshots:
     GYM_BASE=http://localhost:8102 python3 scripts/check-recovery.py phone
 """
@@ -27,7 +28,7 @@ def ok(good, what):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(channel='chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(channel='chrome', args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
 
         async def scenario(name, body):
             w, h = SIZES[size]
@@ -49,6 +50,7 @@ async def main():
                 async def drawn(self, tid): return await self.one(tid).locator('img').first.evaluate('e => e.complete && e.naturalWidth > 0')
                 async def shot(self, what):
                     if SHOTS: os.makedirs(SHOTS, exist_ok=True); await pg.screenshot(path=f'{SHOTS}/{what}-{size}.png')
+                async def ready(self): await self.one('model-drag').wait_for(); await pg.locator('[data-testid="model-loading"]').locator('visible=true').first.wait_for(state='hidden'); await pg.wait_for_timeout(600)
                 def ok(self, good, what): ok(good, f'{size} {name}: {what}')
 
             a = A()
@@ -71,8 +73,8 @@ async def main():
                 a.ok('Recovery' in await a.text(f'ex-row-{id_}') and 'Other' not in await a.text(f'ex-row-{id_}'), f'{id_}: {await a.text(f"ex-row-{id_}")}')
             await a.shot('1-search-recovery')
             await a.tap('ex-details-sauna')
-            a.ok(await a.count('model-drawing') == 1 and await a.drawn('model-drawing'), 'details show the drawing')
-            for gone in ('model-box', 'model-play', 'working-muscles', 'how-to', 'details-videos', 'model-stand-in'): a.ok(await a.count(gone) == 0, f'details have no {gone}')
+            await a.ready(); a.ok(await a.count('model-drag') == 1, 'details show the 3D model')
+            for gone in ('working-muscles', 'how-to', 'details-videos', 'model-stand-in'): a.ok(await a.count(gone) == 0, f'details have no {gone}')
             a.ok('rep' not in (await a.text('your-stats')).lower(), 'its stats are in minutes'); await a.shot('2-details')
 
         async def category(a):
@@ -83,21 +85,37 @@ async def main():
             rows = await a.page.locator('[data-testid="screen-4"] [data-testid^="ex-pick-"]').evaluate_all('l => l.map(e => e.dataset.testid.slice(8))')
             a.ok(rows == sorted(NAMES), f'the list under Recovery: {rows}'); await a.shot('4-recovery-list')
 
+        def plays(id_):
+            async def run(a):
+                name = NAMES[id_][0]; pictures = []
+                await a.go(f'/workout?selected=Recovery&workout=1&exercises={id_}'); await a.ready()
+                a.ok(await a.text('exercise-name') == name, f'{name} is open')
+                for angle in ('Front', 'Side', 'Back'):
+                    await a.tap(f'model-angle-{angle}'); await a.shot(f'8-{id_}-{angle.lower()}')
+                    pictures.append(await a.one('model-player').screenshot())
+                a.ok(len(set(pictures)) == 3, f'{name} looks different from the front, side and back')
+                await a.tap('model-angle-Front'); before = await a.one('model-player').screenshot()
+                if 'paused' in await a.text('model-status'): await a.tap('model-play')
+                await a.page.wait_for_timeout(1500)
+                a.ok('playing' in await a.text('model-status') and await a.one('model-player').screenshot() != before, f'{name} moves: {await a.text("model-status")}')
+            return run
+
         async def log(a):
             await a.go('/workout?selected=Chest&workout=1&exercises=push-up,' + ','.join(NAMES))
-            await a.tap('strip-next')
             a.requests.clear()
+            await a.tap('strip-next')
             for id_, (name, _, start) in NAMES.items():
                 a.ok(await a.text('exercise-name') == name, f'{name} is open')
                 a.ok(await a.count('time-card') == 1 and await a.count('sets-card') == 0, f'{name} asks for minutes only')
                 a.ok(await a.one('set-minutes-1').input_value() == start, f'{name} starts at {start}')
-                a.ok(await a.drawn('model-drawing'), f'{name} shows its drawing')
-                for gone in ('model-box', 'working-muscles', 'how-to', 'why-it-works'): a.ok(await a.count(gone) == 0, f'{name} has no {gone}')
+                await a.ready()
+                a.ok(await a.count('model-drag') == 1 and await a.count('model-error') == 0, f'{name} shows its 3D model')
+                for gone in ('working-muscles', 'how-to', 'why-it-works'): a.ok(await a.count(gone) == 0, f'{name} has no {gone}')
                 if id_ == 'sauna': await a.one('set-minutes-1').fill('20')
                 await a.tap('time-done-1')
                 await a.page.evaluate('() => document.activeElement?.blur()'); await a.shot(f'5-{id_}')
                 if id_ != 'cold-plunge': await a.tap('strip-next')
-            a.ok(not [url for url in a.requests if '.glb' in url or '.mask' in url], f'nothing is downloaded: {a.requests[:3]}')
+            for id_ in NAMES: a.ok([any(url.endswith(f'/models/{id_}.{end}') for url in a.requests) for end in ('glb', 'mask')] == [True, True], f'{id_}: its two files are downloaded')
             await a.tap('finish-workout')
             a.ok('20 min' in await a.text('stats-row-sauna'), f'Stats row: {await a.text("stats-row-sauna")}')
             a.ok(await a.text('stats-tile-sets') == 'Sets done 0', f'no sets are counted: {await a.text("stats-tile-sets")}')
@@ -131,7 +149,7 @@ async def main():
             await a.tap('ex-pick-sauna'); await a.tap('lets-go')
             a.ok(await a.text('time-last') == 'Last time: 15 min', 'next time shows last time')
 
-        await asyncio.gather(*[scenario(*each) for each in (('find', find), ('category', category), ('log', log), ('alone', alone))])
+        await asyncio.gather(*[scenario(*each) for each in (('find', find), ('category', category), ('log', log), *((f'plays {id_}', plays(id_)) for id_ in NAMES), ('alone', alone))])
         await b.close()
 
 

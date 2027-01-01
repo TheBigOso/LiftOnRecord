@@ -6,7 +6,6 @@
  * all the way around (GYM-52.1); Front, Side and Back go back to that straight angle.
  */
 
-import { Image } from 'expo-image';
 import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
@@ -72,14 +71,6 @@ export function ModelBox({
   const moved = real
     ? [turnText(model.turn), tiltText(model.tilt, real.frame.views[viewKey(model.angle)].pitch)].filter(Boolean).map((words) => `${words}, `).join('')
     : '';
-  // A sauna has one drawn picture: nothing to play, turn or download, and no working muscles (GYM-472).
-  if (isRecovery(slug)) {
-    return (
-      <View style={styles.drawing} testID="model-drawing">
-        <Image source={picture} style={styles.drawn} contentFit="contain" accessibilityLabel={`Drawing of ${name}`} />
-      </View>
-    );
-  }
   const length = real ? real.frame.clipSeconds : clipLength;
   return (
     <View style={styles.wrap} testID="model-box">
@@ -145,20 +136,23 @@ export function ModelBox({
           <Chip key={speed} label={speed === '0.5x' ? '0.5×' : '1×'} accessibilityLabel={`Speed ${speed === '0.5x' ? 'half' : 'normal'}`} testID={`model-speed-${speed}`} selected={model.speed === speed} onPress={() => onModel({ speed })} />
         ))}
       </View>
-      <Section title="Working muscles" testID="working-muscles">
-        <Text style={type.body} testID="muscles-main">
-          <Text style={styles.main}>Main: </Text>
-          {muscles.main.join(', ')}
-        </Text>
-        {muscles.helping.length > 0 ? (
-          <Text style={type.body} testID="muscles-helping">
-            <Text style={styles.helping}>Helping: </Text>
-            {muscles.helping.join(', ')}
+      {/* A sauna works no muscles (GYM-472). */}
+      {isRecovery(slug) ? null : (
+        <Section title="Working muscles" testID="working-muscles">
+          <Text style={type.body} testID="muscles-main">
+            <Text style={styles.main}>Main: </Text>
+            {muscles.main.join(', ')}
           </Text>
-        ) : null}
-        {known ? null : <Text style={type.small}>Stand-in list by muscle group until each exercise has its own (GYM-07).</Text>}
-        {onChangeGroups ? <LinkButton label="Change today's muscle groups" testID="change-groups" onPress={onChangeGroups} /> : null}
-      </Section>
+          {muscles.helping.length > 0 ? (
+            <Text style={type.body} testID="muscles-helping">
+              <Text style={styles.helping}>Helping: </Text>
+              {muscles.helping.join(', ')}
+            </Text>
+          ) : null}
+          {known ? null : <Text style={type.small}>Stand-in list by muscle group until each exercise has its own (GYM-07).</Text>}
+          {onChangeGroups ? <LinkButton label="Change today's muscle groups" testID="change-groups" onPress={onChangeGroups} /> : null}
+        </Section>
+      )}
     </View>
   );
 }
@@ -179,8 +173,6 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
     backgroundColor: '#161616',
   },
-  drawing: { height: 300, alignItems: 'center', borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surface },
-  drawn: { height: 300, aspectRatio: 1 },
   waiting: { height: 300, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, backgroundColor: colors.surface },
   tag: { borderRadius: radius.sm, backgroundColor: colors.accent, paddingHorizontal: 8, paddingVertical: 2 },
   tagText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.onAccent },

@@ -770,4 +770,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Search that forgives typos and knows gym shorthand: yes, on Pick exercises and in Change exercise, over the whole library. Home's hidden box is left alone. (GYM-911, issue 911)
 ## 2027-01-01 (chat: Cursor's review)
 - Yes to five fixes: made-up workouts out, no flash after Finish, different menu icons, README and project report up to date, security updates. (GYM-474 to GYM-478, issues 1225 to 1229)
+- "ok is there a 3d modle for all 4", then "Yeah, let's build them.": Sauna, Steam Room, Hot Tub and Cold Plunge get 3D models in place of the drawn pictures, with no muscles in red. (GYM-472, issue 1222)
 - "I STILL DONT WANT TO HAVE TO LOGIN BECAUSE WE ARE STILL WORKING ON THE APP": builds keep opening without a login.

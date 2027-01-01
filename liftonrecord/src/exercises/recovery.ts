@@ -1,7 +1,7 @@
 /**
  * Sauna, Steam Room, Hot Tub and Cold Plunge (Ryan, 2026-12-31, GYM-472): logged in minutes (timed.ts), in a category of
- * their own, Recovery, so they never count as muscle work or cardio. They have a drawn picture (recovery-pictures.ts) and
- * no 3D model, steps or muscles. They are written here, beside the data files that scripts make for the other exercises.
+ * their own, Recovery, so they never count as muscle work or cardio. They have a 3D model with nothing in red, and no
+ * steps or muscles. They are written here; only their models are in the data files scripts make (new-models/recovery.json).
  * No imports, so the node unit tests can load it.
  */
 export const recoveryGroup = 'Recovery';
