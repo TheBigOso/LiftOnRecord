@@ -155,7 +155,8 @@ async def run(size, reps, shots):
             await pg.fill(box, was); await pg.evaluate('document.activeElement.blur()')
 
             # Green check mark (GYM-354) and Next only when every set is checked (GYM-356)
-            mark = lambda n: pg.locator(T(f'set-{n}')).evaluate('e => getComputedStyle(e.firstElementChild).backgroundColor')
+            # A done set's mark is a button of its own, beside the one that opens the set (GYM-468).
+            mark = lambda n: pg.locator(f'{T(f"set-uncheck-{n}")}, {T(f"set-{n}")}').first.evaluate('e => getComputedStyle(e.firstElementChild).backgroundColor')
             ok(await mark(1) != GREEN, f'{size} set 1 is green before it is done')
             n = await pg.locator('[data-testid="screen-5"] [data-testid^="set-row-"]').count()
             for i in range(1, n + 1):

@@ -13,6 +13,14 @@ if forced:
     for name, value in (('sample_rate', 40), ('process_sampling', 1), ('max_allocs', 30000)):
         sh(f'setprop libc.debug.gwp_asan.{name}.app_default {value}'); print(name, sh(f'getprop libc.debug.gwp_asan.{name}.app_default').strip())
 time.sleep(20); closed = 0
+if kind == 'new':
+    # The terms are answered first (GYM-467), so that every counted start opens the whole app.
+    sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
+    for _ in range(20):
+        time.sleep(3); sh('uiautomator dump --compressed /sdcard/ui.xml')
+        box = re.search(r'resource-id="terms-agree"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', sh('cat /sdcard/ui.xml'))
+        if box: l, t, r, b = map(int, box.groups()); sh(f'input tap {(l + r) // 2} {(t + b) // 2}'); time.sleep(6); break
+    else: print('RESULT the terms did not show'); sys.exit(1)
 for i in range(times):
     adb('logcat', '-b', 'all', '-c'); sh('am force-stop ' + APP); time.sleep(1)
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1')
