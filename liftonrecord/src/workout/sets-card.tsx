@@ -1,8 +1,8 @@
 /**
  * Sets and reps for the exercise on screen (GYM-55, GYM-88, GYM-91, GYM-138, GYM-90).
  * Every set starts unchecked; the first unchecked set is "Up next" and is already open (Ryan, 2026-12-23, GYM-343).
- * Tap a set to open its editor, one at a time; a closed set is one line. A checked set cannot be unchecked, only corrected. One fewer set keeps the removed
- * set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
+ * Tap a set to open its editor, one at a time; a closed set is one line. Pressing the green check
+ * of a done set makes it not done again, with its numbers kept (GYM-468). One fewer set keeps the removed set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
  */
 
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -31,6 +31,7 @@ import {
   stepWeight,
   upNextIndex,
 } from './sets';
+import { closeRecordMessage } from './records';
 import { clearRemoved, keepTaken, popRemoved, pushRemoved, saveRows, useWorkoutScreenState } from './store';
 import { lastTimeText, suggestedLabel, suggestedRepsText, suggestedWeightText, type Suggestion } from './suggested';
 import { NumberLine } from './number-line';
@@ -280,6 +281,18 @@ export function SetsCard({
     setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
   };
 
+  // The green check pressed: the set is not done again, keeps its weight and reps, and is open with its Done button, so
+  // one more tap puts it back (Ryan, 2026-12-31, GYM-468).
+  const uncheck = (index: number) => {
+    change(index, { done: false });
+    closeRecordMessage();
+    if (open !== index) {
+      setOpen(index);
+      setTypeIn(false);
+    }
+    setMessage(`${rowName(rows, index)} is not done now.`);
+  };
+
   const undo = kept ? (
     <View style={styles.undo} testID="set-removed">
       <Text accessibilityLiveRegion="polite" style={styles.undoText}>
@@ -373,6 +386,7 @@ export function SetsCard({
               }}
               onChange={(patch) => change(index, patch)}
               onDone={() => checkOff(index)}
+              onUncheck={() => uncheck(index)}
               onRemove={removeAt(rows, index) ? () => takeAway(index) : undefined}
               onMessage={setMessage}
             />
@@ -416,6 +430,7 @@ function SetRow({
   onAway,
   onChange,
   onDone,
+  onUncheck,
   onRemove,
   onMessage,
 }: {
@@ -438,6 +453,8 @@ function SetRow({
   onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
+  /** The green check was pressed: not done after all (GYM-468). */
+  onUncheck: () => void;
   /** Takes this set away. Undefined for the only set (GYM-441). */
   onRemove?: () => void;
   onMessage: (text: string) => void;
@@ -478,55 +495,74 @@ function SetRow({
   return (
     // collapsable: Android must not rebuild the boxes when the look of the set changes, or the keyboard goes (GYM-440).
     <View ref={box} collapsable={false} {...(open ? tapInside : {})} style={[styles.row, row.done && styles.rowDone, upNext && styles.rowNext, open && styles.rowOpen]} testID={`set-row-${index + 1}`}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={
-          open
-            ? `Close ${label}`
-            : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}.${suggestion ? ` ${suggestedLabel(suggestion, units)}.` : ''} Change weight and reps`
-        }
-        accessibilityState={{ expanded: open }}
-        aria-expanded={open}
-        testID={`set-${index + 1}`}
-        onPress={onToggle}
-        style={({ pressed }) => [styles.rowHead, pressed && ui.pressed]}>
-        <View style={[styles.check, row.done && styles.checkOn]}>
-          {row.done ? <Text style={styles.checkMark}>{'✓'}</Text> : <Text style={styles.checkNumber}>{index + 1}</Text>}
-        </View>
-        <View style={styles.rowText}>
-          <View style={styles.rowTitleLine}>
-            {/* One line per set: sets in orange, weight and reps in white, so they read apart (GYM-283, GYM-343). */}
-            <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
-              {label}
-            </Text>
-            <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
-              {numbers}
-            </Text>
-            {upNext ? (
-              <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
-                <Text style={styles.badgeText}>Up next</Text>
+      <View style={styles.headLine}>
+        {/* Its own button, beside the one that opens the set: a done set can be made not done (GYM-468). */}
+        {row.done ? (
+          <View {...keepsCursor} style={styles.uncheckBox}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${label} is done. Make it not done`}
+              testID={`set-uncheck-${index + 1}`}
+              onPress={onUncheck}
+              style={({ pressed }) => [styles.uncheck, pressed && ui.pressed]}>
+              <View style={[styles.check, styles.checkOn]}>
+                <Text style={styles.checkMark}>{'✓'}</Text>
+              </View>
+            </Pressable>
+          </View>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            open
+              ? `Close ${label}`
+              : `${label}: ${numbers}${row.done ? ', done' : upNext ? ', up next' : ''}.${suggestion ? ` ${suggestedLabel(suggestion, units)}.` : ''} Change weight and reps`
+          }
+          accessibilityState={{ expanded: open }}
+          aria-expanded={open}
+          testID={`set-${index + 1}`}
+          onPress={onToggle}
+          style={({ pressed }) => [styles.rowHead, row.done && styles.rowHeadDone, pressed && ui.pressed]}>
+          {row.done ? null : (
+            <View style={styles.check}>
+              <Text style={styles.checkNumber}>{index + 1}</Text>
+            </View>
+          )}
+          <View style={styles.rowText}>
+            <View style={styles.rowTitleLine}>
+              {/* One line per set: sets in orange, weight and reps in white, so they read apart (GYM-283, GYM-343). */}
+              <Text style={styles.setLabel} testID={`set-label-${index + 1}`}>
+                {label}
+              </Text>
+              <Text style={styles.setNumbers} testID={`set-numbers-${index + 1}`}>
+                {numbers}
+              </Text>
+              {upNext ? (
+                <View style={styles.badge} testID={`set-up-next-${index + 1}`}>
+                  <Text style={styles.badgeText}>Up next</Text>
+                </View>
+              ) : null}
+            </View>
+            {/* The suggestion and last time show on the open set only, so the other sets stay one line (GYM-343). */}
+            {open && suggestion ? (
+              // The suggested weight beside the suggested reps, from the goal and style (GYM-282).
+              // The pair keeps the weight and the reps on one line, even at 320 px (GYM-282.1).
+              <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
+                <Text style={styles.suggestedLabel}>Suggested</Text>
+                <View style={styles.suggestedPair}>
+                  <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-weight-${index + 1}`}>
+                    {suggestedWeightText(suggestion, units)}
+                  </Text>
+                  <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-reps-${index + 1}`}>
+                    {suggestedRepsText(suggestion)}
+                  </Text>
+                </View>
               </View>
             ) : null}
+            {open ? <Text style={type.small}>{lastLine}</Text> : null}
           </View>
-          {/* The suggestion and last time show on the open set only, so the other sets stay one line (GYM-343). */}
-          {open && suggestion ? (
-            // The suggested weight beside the suggested reps, from the goal and style (GYM-282).
-            // The pair keeps the weight and the reps on one line, even at 320 px (GYM-282.1).
-            <View style={styles.suggested} testID={`set-suggested-${index + 1}`}>
-              <Text style={styles.suggestedLabel}>Suggested</Text>
-              <View style={styles.suggestedPair}>
-                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-weight-${index + 1}`}>
-                  {suggestedWeightText(suggestion, units)}
-                </Text>
-                <Text style={styles.suggestedValue} numberOfLines={1} testID={`set-suggested-reps-${index + 1}`}>
-                  {suggestedRepsText(suggestion)}
-                </Text>
-              </View>
-            </View>
-          ) : null}
-          {open ? <Text style={type.small}>{lastLine}</Text> : null}
-        </View>
-      </Pressable>
+        </Pressable>
+      </View>
       {open || leaving ? (
         <View
           collapsable={false}
@@ -614,7 +650,12 @@ const styles = StyleSheet.create({
   rowDone: { borderColor: '#3A3A3A' },
   rowNext: { borderColor: colors.accent },
   rowOpen: { backgroundColor: '#202020' },
-  rowHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
+  headLine: { flexDirection: 'row', alignItems: 'stretch' },
+  // The check with the space around it, so it is easy to hit; the words beside it stay where they were.
+  uncheckBox: { width: touchTarget },
+  uncheck: { flex: 1, minHeight: touchTarget, paddingLeft: 10, justifyContent: 'center' },
+  rowHeadDone: { paddingLeft: 10 + 28 + spacing.sm - touchTarget },
+  rowHead: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
   check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   // Green once the set is done (Ryan, 2026-12-23, GYM-354).
   checkOn: { backgroundColor: colors.done, borderColor: colors.done },

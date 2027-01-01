@@ -755,3 +755,6 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "We need a setting where we can turn on and off the image download", read as the 3D animation, since the pictures are inside the app. Then: "We also need warning to the user about the data being used", read as mobile data. Then: "Let's start these 4 tickets". Claude's calls: a third choice, Wi-Fi only; the warning shows once to everybody, not only on mobile data; the down arrow always downloads the one exercise. (GYM-464, issue 1215, and GYM-465, issue 1216)
 ## 2026-12-31 (chat, at the gym on Pixel build 1.6, then a tap: swimming and cardio by time)
 - "Swimming doesn't have the right scale. There is no sets and reps there is only time you went swimming". He tapped "Swimming only", then wrote "No we need to do other workouts", read as swimming and other cardio. Claude's calls: the list of 54 exercises, starting at 30 minutes, steps of 5, and time training is never less than the times logged. (GYM-471, issue 1223)
+
+## 2026-12-31 (chat: unchecking a set)
+- "I want to be able to press the green check mark" and the set is not done again. Keeping the weight and reps, and opening the set, were Claude's choices. (GYM-468, issue 1219)

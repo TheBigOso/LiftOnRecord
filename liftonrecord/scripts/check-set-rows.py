@@ -1,6 +1,7 @@
 """The sets on the Workout page (2026-12-26): last time comes back set by set (GYM-376), tapping away closes the open
 set (GYM-377), and picking a set puts the cursor in its weight (GYM-378). The keyboard itself (GYM-375) only exists on
-a phone; that part is tried on an Android emulator. Also tapping the 3D model (GYM-379) and its switch (GYM-380).
+a phone; that part is tried on an Android emulator. Also tapping the 3D model (GYM-379) and its switch (GYM-380),
+and pressing the green check of a done set (GYM-468).
 
 Usage: python3 check-set-rows.py <phone|narrow|tablet|desktop> [reps] [screenshots folder]
 Needs the test build on GYM_BASE (default http://localhost:8102). Prints the number of checks and every failure.
@@ -178,6 +179,30 @@ async def run(size, reps, shots):
             await tap('sets-more'); ok(await done_count() == '3 of 3', f'{size} plus after minus on a done set: {await done_count()}')
             await tap('sets-fewer'); await tap('sets-fewer'); await tap('set-1')
             ok(await is_open(1) and not await seen('set-remove-1').count(), f'{size} the only set can be removed')
+
+            # The green check of a done set makes it not done, numbers kept; Done puts it back (GYM-468)
+            await pg.goto(f'{BASE}/workout?save=on&noAds=1&selected=Shoulders&workout=1&exercises={SECOND}', wait_until='networkidle'); await pg.wait_for_timeout(600)
+            async def total(): return (await seen('sets-summary').first.inner_text()).split(' sets')[0]
+            count = await pg.locator(T('sets-card')).locator('visible=true').locator('[data-testid^="set-row-"]').count()
+            for n, lb in ((1, '225'), (2, '265'), (3, '305')):
+                if not await is_open(n): await tap(f'set-{n}')
+                await seen(f'set-weight-{n}').first.click(); await pg.wait_for_timeout(100); await pg.keyboard.type(lb, delay=40); await tap(f'set-done-{n}')
+            for n in range(4, count + 1): await tap(f'set-done-{n}')
+            ok(await seen('sets-add').count() == 1 and await total() == f'{count} of {count}', f'{size} every set done: {await total()}')
+            before = [await numbers(n) for n in range(1, count + 1)]
+            await seen('set-2').first.evaluate("e => e.scrollIntoView({block: 'center'})"); await pg.wait_for_timeout(200); await shot('10-before-uncheck')
+            hit = await seen('set-uncheck-2').first.bounding_box(); ok(hit['width'] >= 44 and hit['height'] >= 44, f'{size} the check is small to hit: {hit}')
+            await tap('set-uncheck-2'); await shot('11-unchecked')
+            ok(await total() == f'{count - 1} of {count}' and [await numbers(n) for n in range(1, count + 1)] == before, f'{size} unchecked: {await total()}, {[await numbers(n) for n in range(1, count + 1)]}')
+            ok(await seen('set-uncheck-2').count() == 0 and await seen('set-up-next-2').count() == 1 and await is_open(2) and await seen('set-done-2').count() == 1, f'{size} set 2 is not up next and open')
+            ok(await seen('sets-add').count() == 0, f'{size} Add workout shows with a set not done')
+            await pg.wait_for_timeout(800); await pg.goto(f'{BASE}/workout?save=on&noAds=1', wait_until='networkidle'); await pg.wait_for_timeout(600)
+            ok(await total() == f'{count - 1} of {count}', f'{size} after opening the app again: {await total()}')
+            await tap('set-done-2'); ok(await total() == f'{count} of {count}' and [await numbers(n) for n in range(1, count + 1)] == before, f'{size} done again: {await total()}')
+            # An open done set, while typing in it, as in Ryan's screenshot: it stays open, and what was typed stays
+            await tap('set-3'); await pg.keyboard.type('310', delay=40); await tap('set-uncheck-3')
+            ok(await is_open(3) and (await numbers(3)).startswith('310 lb') and await seen('set-done-3').count() == 1 and await cursor() == 'set-weight-3', f'{size} unchecked while typing: {await numbers(3)}, cursor {await cursor()}')
+            await tap('set-1'); ok(await is_open(1) and await total() == f'{count - 1} of {count}', f'{size} tapping the words of a done set unchecks it')
             ok(not errors, f'{size} page errors {errors[:3]}')
             await ctx.close()
         await b.close()
