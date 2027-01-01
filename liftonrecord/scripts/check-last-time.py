@@ -63,7 +63,7 @@ async def run(size, reps, shots):
             async def from_saved():
                 await load(); await tap('next-pick'); await tap('lets-go', '[data-testid="screen-4"]')
                 first = await numbers()
-                if shots: os.makedirs(shots, exist_ok=True); await pg.screenshot(path=f'{shots}/saved-workout-opened-{size}.png')
+                if shots: os.makedirs(shots, exist_ok=True); await pg.screenshot(path=f'{shots}/{name.replace(" ", "-")}-first-{size}.png')
                 await tap('strip-next')
                 return first, await numbers()
             async def cleared():
