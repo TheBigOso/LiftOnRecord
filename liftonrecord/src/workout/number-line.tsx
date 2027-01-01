@@ -23,6 +23,7 @@ export function NumberLine({
   moreLabel,
   boxRef,
   onSubmit,
+  onLeave,
 }: {
   what: 'weight' | 'reps' | 'minutes';
   label: string;
@@ -42,6 +43,8 @@ export function NumberLine({
   /** The keyboard's check mark key (Enter on a computer) goes on from here, and the keyboard stays up (GYM-469).
       Without it the key closes the keyboard. */
   onSubmit?: () => void;
+  /** The cursor left the box. */
+  onLeave?: () => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   // Going into the box or typing clears the old line, so a refusal never sits over a good number (GYM-283 validation,
@@ -111,7 +114,10 @@ export function NumberLine({
           autoFocus={autoFocus}
           onChangeText={typeNumber}
           onFocus={enter}
-          onBlur={commit}
+          onBlur={() => {
+            commit();
+            onLeave?.();
+          }}
           onSubmitEditing={onSubmit ? submit : commit}
           {...(onSubmit ? staysUp : {})}
           inputMode="decimal"

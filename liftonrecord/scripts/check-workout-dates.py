@@ -23,6 +23,8 @@ from zoneinfo import ZoneInfo
 
 from playwright.async_api import async_playwright
 
+from keep_typed import keep_typed
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 TESTS = ['workout/auto-close.test.ts', 'stats/move-day.test.ts', 'workout/stop.test.ts']
@@ -72,6 +74,7 @@ async def tap(pg, tid, root=''):
     ok(e is not None, f'there is no {tid} to tap')
     if e:
         await e.click()
+        await keep_typed(pg, tid)
         await pg.wait_for_timeout(300)
 
 

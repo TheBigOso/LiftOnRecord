@@ -29,6 +29,8 @@ import sys
 import tempfile
 
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -151,6 +153,7 @@ async def tap(pg, tid, root=''):
     if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed()
     await e.click()
+    await keep_typed(pg, tid)
     await pg.wait_for_timeout(300)
     return True
 

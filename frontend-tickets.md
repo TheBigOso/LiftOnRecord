@@ -6527,3 +6527,8 @@ GitHub issue 912 has the full ticket. The smaller version is built on `claude/gy
 GitHub issue 911 has the full ticket. Built on `claude/gym-911-search-typos`, on top of GYM-912. Waits for Ryan's review.
 
 ---
+
+## GYM-917 Catch wrong numbers
+GitHub issue 917 has the full ticket. Built on `claude/gym-917-wrong-numbers`, on top of GYM-911. Waits for Ryan's review.
+
+---

@@ -5,6 +5,8 @@
 
 import type { FinishedWorkout, LastTime, PlannedSet } from '@/state/today-workout';
 
+import { normalizeDecimal } from '../numbers/trusted';
+
 export const maxSets = 10;
 export const maxReps = 999;
 export const maxWeight = { lb: 9999, kg: 4500 } as const;
@@ -126,7 +128,7 @@ export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean, un
 
 /** What the count of sets box accepts: a whole number or a half, 1 to 10 (GYM-138). */
 export function parseCount(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   if (!/^\d{1,2}(\.\d)?$/.test(clean)) return { error: 'Sets can be a whole number or a half.' };
   const value = Number(clean);
@@ -192,9 +194,9 @@ export function stepReps(reps: number, direction: 1 | -1): number {
   return Math.min(maxReps, Math.max(1, next));
 }
 
-/** A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number. */
+/** A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number. "62,5" is 62.5 (GYM-917). */
 export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number } | { error: string } | null {
-  const clean = typed.trim().replace(/,/g, '');
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
   if (clean.startsWith('-')) return { error: 'Weight cannot be below zero.' };
@@ -206,7 +208,7 @@ export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number 
 
 /** A typed reps number: one decimal digit, 1 to 999. */
 export function parseReps(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
   if (clean.startsWith('-')) return { error: 'Reps cannot be below zero.' };

@@ -10,6 +10,8 @@ import os
 import asyncio, sys, json, datetime
 from playwright.async_api import async_playwright
 
+from keep_typed import keep_typed
+
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8108')
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
 fails = []; checks = 0
@@ -37,7 +39,7 @@ async def el(pg, tid, root=None, wait=2500):
 async def tap(pg, tid, root=None):
     e = await el(pg, tid, root)
     if not e: return False
-    await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
+    await e.scroll_into_view_if_needed(); await e.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(250); return True
 
 async def has(pg, tid, root=None, wait=600):
     return await el(pg, tid, root, wait) is not None

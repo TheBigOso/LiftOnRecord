@@ -34,6 +34,8 @@ import os
 import sys
 
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8321')
@@ -106,6 +108,7 @@ async def tap(pg, sel, wait=3000):
     if re.search(r'"set-\d+"\]$', sel) and await e.get_attribute('aria-expanded') == 'true': return True
     await e.scroll_into_view_if_needed()
     await e.click()
+    await keep_typed(pg, sel)
     await pg.wait_for_timeout(400)
     return True
 

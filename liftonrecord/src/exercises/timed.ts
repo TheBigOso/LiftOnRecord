@@ -1,8 +1,11 @@
 /**
  * Exercises logged by time only: how many minutes, with no sets, weight or reps (Ryan, 2026-12-31, GYM-471).
  * Plain ids, so more can be added: nothing here needs the exercise to be in the Cardio group or to have a 3D model.
- * No imports, so the node unit tests can load it.
+ * No app imports, so the node unit tests can load it.
  */
+
+import { normalizeDecimal } from '../numbers/trusted';
+
 const timed: ReadonlySet<string> = new Set([
   // Swimming. "swimming" and "swimming-all-fours" are floor exercises and keep their sets.
   'swimming-backstroke', 'swimming-breaststroke', 'swimming-butterfly', 'swimming-crawl-style', 'swim-kick-drill', 'swim-pull-drill',
@@ -71,7 +74,7 @@ export function stepMinutes(minutes: number, direction: 1 | -1): number {
 
 /** Typed minutes: one decimal digit, above 0, a day at most. An empty box or a lone point keeps the old number. */
 export function parseMinutes(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim().replace(/,/g, '');
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   if (!/^\d*(\.\d)?$/.test(clean)) return { error: 'Minutes can have one decimal digit.' };
   const value = Number(clean);

@@ -14,6 +14,8 @@
 import asyncio, os, sys
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
@@ -31,7 +33,7 @@ def ok(c, m):
 def T(t): return f'[data-testid="{t}"]:visible'
 async def count(pg, t): return await pg.locator(T(t)).count()
 async def text(pg, t): return await pg.locator(T(t)).last.inner_text() if await count(pg, t) else ''
-async def tap(pg, t): await pg.locator(T(t)).last.click(timeout=5000); await pg.wait_for_timeout(500)
+async def tap(pg, t): await pg.locator(T(t)).last.click(timeout=5000); await keep_typed(pg, t); await pg.wait_for_timeout(500)
 def path(pg): return urlparse(pg.url).path
 async def go(pg, p): await pg.goto(BASE + p, wait_until='networkidle'); await pg.wait_for_timeout(600)
 

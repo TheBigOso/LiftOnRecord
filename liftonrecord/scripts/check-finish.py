@@ -13,6 +13,8 @@ Prints the number of checks and every failure.
 import os
 import asyncio, sys, json, re
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:9570')
@@ -48,7 +50,7 @@ async def tap(pg, tid, root=''):
     if not e: return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
     if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
-    await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(300); return True
+    await e.scroll_into_view_if_needed(); await e.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(300); return True
 
 
 async def text(pg, tid, root=''):

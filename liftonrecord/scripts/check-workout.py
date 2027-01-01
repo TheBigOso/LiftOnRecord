@@ -12,6 +12,8 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
@@ -46,7 +48,7 @@ async def tap(pg, tid, root=True):
         if await e.is_visible():
             # A set that is already open stays open (the one up next opens by itself, GYM-343).
             if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
-            await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
+            await e.scroll_into_view_if_needed(); await e.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(250); return True
     return False
 
 async def text(pg, tid):
