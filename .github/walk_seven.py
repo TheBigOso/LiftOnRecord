@@ -22,7 +22,31 @@ if find('workout-start'): tap('workout-start', scrolls=0, must=False)
 log(1, 135); shot('model-set-1-done'); ok(rows(loop(), W)[0] == (135, True), 'set 1 is done')
 scroll(12, up=True); tap('set-uncheck-1', scrolls=6, wait=2.5, low=1850); hide_keys(); time.sleep(1.5); shot('model-unchecked'); ok(rows(loop(), W)[0] == (135, False), f'pressing the green check makes it not done, with its weight: {rows(loop(), W)}')
 tap('set-done-1', scrolls=6, wait=2.5, low=1850); hide_keys(); ok(rows(loop(), W)[0] == (135, True), 'and done again')
-# KEYBOARD
+# The keyboard's own check mark key (GYM-469): weight, reps, the next set; after the bottom set the keyboard closes
+def keyboard_top():
+    out = adb('shell', 'dumpsys', 'window')
+    for m in re.finditer(r'type=ime[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\][^\n]*?visible=true', out):
+        if int(m[4]) - int(m[2]) > 300: return int(m[2])
+    return None
+def cursor(): return next((a.get('resource-id') for a in nodes() if a.get('focused') == 'true' and 'EditText' in a.get('class', '')), None)
+def check_key(name, want):
+    top = keyboard_top()
+    if not top: ok(False, f'{name}: the keyboard is not up'); return
+    adb('logcat', '-c'); adb('shell', 'input', 'tap', '945', str(int(top + (2337 - top) * .75))); time.sleep(2.5); alive(name)
+    hides = len(re.findall(r'onRequestHide|onHidden', adb('logcat', '-d', '-s', 'ImeTracker'))); now, at = keyboard_top(), cursor(); shot('model-key-' + name)
+    if want is None: ok(not now, f'{name}: the keyboard closed'); return
+    box = find(want); ok(now and at == want and hides == 0, f'{name}: cursor in {at}, wanted {want}; keyboard up {bool(now)}, asked to close {hides} times')
+    ok(box and now and box['b'][3] <= now, f"{name}: the box is above the keyboard: {box and box['b']}, keyboard at {now}")
+def type_(text): adb('shell', 'input', 'text', text); time.sleep(1.5)
+saved_row = lambda n: loop()['workout']['sets'][W][n - 1]
+total = len(rows(loop(), W)); print('sets', total)
+if not find('set-weight-2'): tap('set-2', scrolls=5, wait=2.5, low=1900)
+tap('set-weight-2', scrolls=5, wait=2.5, low=1700); shot('model-key-before')
+for n in range(2, total + 1):
+    type_(str(140 + 5 * n)); check_key(f'weight-{n}', f'set-reps-{n}'); ok(not saved_row(n)['done'], f'set {n} is not done yet after its weight')
+    type_(str(4 + n)); check_key(f'reps-{n}', f'set-weight-{n + 1}' if n < total else None); r = saved_row(n)
+    ok((r['weight'], r['reps'], r['done']) == (140 + 5 * n, 4 + n, True), f'set {n} is saved as typed and done: {r}')
+hide_keys()
 # Change the exercise (GYM-463)
 kept = rows(loop(), W); scroll(12, up=True); tap('exercise-change', scrolls=2, wait=3); tap('change-find', scrolls=2, wait=2); adb('shell', 'input', 'text', 'one%sarm%sdumbbell%srow'); time.sleep(3); shot('model-change-list')
 a = find('change-to-' + TO); ok(a, 'the right exercise is found with the keyboard open')
