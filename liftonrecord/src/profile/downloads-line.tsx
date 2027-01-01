@@ -1,7 +1,6 @@
 /**
- * Downloaded exercises (GYM-241), in the Settings card on Profile (the wire diagram sends the Settings menu line to
- * Profile): how much space the saved 3D animations use, and Clear, which removes them all (each downloads again the
- * next time its exercise is opened).
+ * When 3D exercises download by themselves (GYM-464), and the downloaded ones (GYM-241), in the Settings card on Profile (the wire diagram sends the Settings menu line to
+ * Profile): how much space the saved 3D animations use, and Clear, which removes them all.
  */
 
 import { useFocusEffect } from 'expo-router';
@@ -9,13 +8,18 @@ import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { spacing, type } from '@/constants/theme';
+import { setAutoDownload } from '@/exercises/auto-download';
+import { autoDownloadChoices, DATA_USE } from '@/exercises/auto-rule';
 import { sizeText } from '@/exercises/model-core';
 import { clearDownloads, refreshUsage, useDownloads } from '@/exercises/model-source';
 
-import { Message, SmallButton, shared } from './ui';
+import { useSession } from '@/state/session';
+
+import { Choice, Message, SmallButton, shared } from './ui';
 
 export function DownloadsLine() {
   const downloads = useDownloads();
+  const { autoDownload } = useSession();
   const [clearing, setClearing] = useState(false);
   useFocusEffect(
     useCallback(() => {
@@ -34,6 +38,11 @@ export function DownloadsLine() {
   const empty = usage !== null && usage.counted && usage.bytes === 0;
   return (
     <View style={styles.group} testID="downloads">
+      <Text style={type.fieldLabel}>Download 3D exercises automatically</Text>
+      <Choice label="Download 3D exercises automatically" testID="auto-download" value={autoDownload} onChange={setAutoDownload} options={[...autoDownloadChoices]} />
+      <Text style={type.small} testID="auto-download-about">
+        {autoDownloadChoices.find((choice) => choice.key === autoDownload)?.about} {DATA_USE}
+      </Text>
       <View style={shared.row}>
         <Text style={[type.bodyBold, shared.grow]} testID="downloads-line" accessibilityLiveRegion="polite">
           {line}

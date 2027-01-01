@@ -18,6 +18,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { standInFavorites, standInHistory, type HistoryEntry, type PastWorkout } from '@/home/history';
+import { autoDownloadFor, type AutoDownload } from '@/exercises/auto-rule';
 import { listSizeFor, type ListSize } from '@/pick/list-size';
 import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
 
@@ -120,6 +121,10 @@ export type Session = {
   tapToPlay: boolean;
   /** Workout settings: how big the exercises on Pick exercises are (GYM-448). Kept on the device; read it with listSizeFor. */
   exerciseListSize: ListSize;
+  /** Settings on Profile: whether 3D exercises download by themselves (GYM-464). Kept on the device. */
+  autoDownload: AutoDownload;
+  /** The warning that downloads use data was answered (GYM-465). Kept on the device. */
+  dataWarned: boolean;
   /** Muscle groups planned on today or days still to come, by local day ("2026-12-12": ['Legs']) (GYM-280). */
   plannedDays: Record<string, string[]>;
   /** The saved workout planned on today or a day still to come, by local day and saved workout id (GYM-306). */
@@ -201,6 +206,9 @@ function startingSession(): Session {
     showPplTags: false,
     tapToPlay: true,
     exerciseListSize: 'small',
+    autoDownload: 'on',
+    // The check scripts start as somebody who answered it; ?dataWarning=1 shows it.
+    dataWarned: builtForChecks,
     plannedDays: {},
     plannedSaved: {},
   };
@@ -253,6 +261,10 @@ function startingSession(): Session {
     // ?listSize=tiles shows the exercise list in that size (check scripts, GYM-448).
     const listSize = query.get('listSize');
     if (listSize) session.exerciseListSize = listSizeFor(listSize);
+    // ?downloads=off or wifi sets when 3D exercises download, ?dataWarning=1 is a phone that never saw the warning (GYM-464, GYM-465).
+    const downloads = query.get('downloads');
+    if (downloads) session.autoDownload = autoDownloadFor(downloads);
+    if (query.get('dataWarning') === '1') session.dataWarned = false;
     if (query.get('noAds') === '1' && !fromServer) session.noAdsToday = true;
     // Test builds also take 0, the last day ("Pro ends today").
     const proEndsText = query.get('proEnds');

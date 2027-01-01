@@ -69,19 +69,32 @@ export function useDownload(slug: string): DownloadStatus {
 }
 
 const queue: string[] = [];
+/** Those in the queue that nobody tapped for, so turning downloads off takes them out again (GYM-464). */
+const byItself = new Set<string>();
 let working = false;
 
 /**
- * Downloads these exercises one after another, without anything waiting for it (GYM-426, GYM-435): selecting an exercise
- * calls it, Add exercise too, and it is also the Try again. An exercise already saved or under way is left alone.
+ * Downloads these exercises one after another, without anything waiting for it (GYM-426, GYM-435). The down arrow and its
+ * try again call it; what the app starts by itself goes through autoDownloads (auto-download.ts). An exercise already saved
+ * or under way is left alone.
  */
-export function startDownloads(slugs: string[]): void {
+export function startDownloads(slugs: string[], automatic = false): void {
   for (const slug of slugs) {
+    if (!automatic) byItself.delete(slug);
     if (!source.has(slug) || queue.includes(slug) || ['saved', 'downloading'].includes(statuses.get(slug)?.state ?? '')) continue;
     queue.push(slug);
+    if (automatic) byItself.add(slug);
     setStatus(slug, 'waiting');
   }
   if (!working) void work();
+}
+
+/** Takes the automatic downloads that have not begun out of the queue (GYM-464). The one under way finishes. */
+export function dropWaiting(): void {
+  for (const slug of queue.splice(1)) {
+    if (byItself.delete(slug)) setStatus(slug, 'none');
+    else queue.push(slug);
+  }
 }
 
 async function work() {
@@ -95,6 +108,7 @@ async function work() {
       if (kind === 'offline' || kind === 'slow' || kind === 'full') queue.splice(1).forEach((other) => setStatus(other, 'failed', 0, message));
     }
     queue.shift();
+    byItself.delete(slug);
   }
   working = false;
   await refreshUsage();
@@ -167,6 +181,6 @@ export async function clearDownloads(): Promise<void> {
   await models.clear();
   statuses.clear();
   statusListeners.forEach((listen) => listen());
-  set({ note: 'Downloaded exercises cleared. Each one downloads again the next time you open it.', noteTone: 'info', noteFor: 'clear' });
+  set({ note: 'Downloaded exercises cleared.', noteTone: 'info', noteFor: 'clear' });
   await refreshUsage();
 }

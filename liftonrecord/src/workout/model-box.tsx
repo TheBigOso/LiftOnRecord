@@ -10,6 +10,8 @@ import { lazy, Suspense, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, type } from '@/constants/theme';
+import { useVerdict } from '@/exercises/auto-download';
+import { DataWarning } from '@/exercises/data-warning';
 import { stepsFor } from '@/exercises/steps';
 import { usePicture } from '@/exercises/stills';
 import { modelFor } from '@/exercises/top50';
@@ -51,13 +53,14 @@ export function ModelBox({
   /** A tap on the 3D model (GYM-379). Missing when it is switched off in Workout settings (GYM-380). */
   onTap?: () => void;
   onChangeGroups?: () => void;
-  /** Shows the down-arrow button on the 3D box (GYM-434). */
+  /** Shows the down-arrow button on the 3D box (GYM-434). It always shows while exercises don't download by themselves (GYM-464). */
   downloadButton?: boolean;
 }) {
   const real = slug ? modelFor(slug) : undefined;
   // Goes up when the download button tries again, so the player opens the model anew.
   const [retry, setRetry] = useState(0);
   const picture = usePicture(slug ?? '');
+  const byItself = useVerdict() === 'go';
   const listed = real?.exercise;
   // The top 250 and the newer exercises list their own muscles; the rest keep the stand-in list by group until GYM-07.
   const own = listed ? undefined : stepsFor(slug)?.muscles;
@@ -90,7 +93,7 @@ export function ModelBox({
               onTap={onTap}
             />
           </Suspense>
-          {downloadButton ? (
+          {downloadButton || !byItself ? (
             <View style={styles.download}>
               <DownloadButton slug={slug} name={name} onRetry={() => setRetry(retry + 1)} />
             </View>
@@ -113,6 +116,7 @@ export function ModelBox({
         </View>
       </View>
       )}
+      <DataWarning />
       <Text style={type.small} testID="model-status" accessibilityLiveRegion="none">
         {model.angle} view, {moved}{model.speed === '0.5x' ? 'half speed' : 'normal speed'}, {model.playing ? 'playing' : 'paused'} at {timeText(model.at)} of {timeText(length)}
       </Text>

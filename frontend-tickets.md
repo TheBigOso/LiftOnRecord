@@ -6489,3 +6489,11 @@ GitHub issue 1214 has the full ticket. Built on `claude/gym-463-change-exercise`
 GitHub issue 1221 has the full ticket. Built on `claude/gym-470-saved-last-time`. Waits for Ryan's review.
 
 ---
+## GYM-464 Setting to turn automatic 3D exercise downloads on and off
+GitHub issue 1215 has the full ticket. Built on `claude/gym-464-download-setting`. Waits for Ryan's review.
+
+---
+## GYM-465 Warn that exercise downloads use mobile data
+GitHub issue 1216 has the full ticket. Built on `claude/gym-464-download-setting`. Waits for Ryan's review.
+
+---

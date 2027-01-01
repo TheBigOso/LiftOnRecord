@@ -52,6 +52,9 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   tapToPlay?: boolean;
   /** How big the exercise list is (GYM-448). Not in a copy written before then. */
   exerciseListSize?: Session['exerciseListSize'];
+  /** When 3D exercises download by themselves, and whether the data warning was answered (GYM-464, GYM-465). Not in a copy written before then. */
+  autoDownload?: Session['autoDownload'];
+  dataWarned?: boolean;
 };
 
 /** The saved workouts store's kept fields. `asking`, `loaded` and `viewing` are about the screen, not the data. */

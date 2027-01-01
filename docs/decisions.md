@@ -751,3 +751,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - The button is an arrow going round backwards, so it doesn't take up room from the workout. (GYM-463)
 ## 2026-12-31 (chat, at the gym on Pixel build 1.6, then a tap: last time's numbers)
 - "It would be nice to remember what I did last time by remembering what I did and leave the number or reps sets and weight the same as last time". Tapped "Build it for 1.7": a saved workout opens with last time's sets, weight and reps for exercises done before, and with the saved numbers for the others. (GYM-470, issue 1221)
+## 2026-12-31 (chat: turning downloads off, and the data warning)
+- "We need a setting where we can turn on and off the image download", read as the 3D animation, since the pictures are inside the app. Then: "We also need warning to the user about the data being used", read as mobile data. Then: "Let's start these 4 tickets". Claude's calls: a third choice, Wi-Fi only; the warning shows once to everybody, not only on mobile data; the down arrow always downloads the one exercise. (GYM-464, issue 1215, and GYM-465, issue 1216)

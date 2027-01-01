@@ -29,6 +29,7 @@ import * as THREE from 'three';
 
 import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, type } from '@/constants/theme';
+import { useMayLoad, useVerdict } from '@/exercises/auto-download';
 import { KEY_LIGHT, placeCamera, SCENE_BACKGROUND, SKY_LIGHT } from '@/exercises/scene';
 import { ModelError, sizeText, type PlayFiles, type Progress } from '@/exercises/model-core';
 import { models, refreshUsage } from '@/exercises/model-source';
@@ -285,6 +286,9 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
   // A download in progress for the newest attempt (none for a bundled or saved model).
   const [download, setDownload] = useState<{ key: string; progress: Progress } | null>(null);
   const key = `${slug}:${attempt}`;
+  // Held back while exercises don't download by themselves (GYM-464): the picture shows until the down arrow is tapped.
+  const may = useMayLoad(slug);
+  const verdict = useVerdict();
   const loaded = result.key === key ? (result.loaded ?? null) : null;
   const error = drawError || (result.key === key ? (result.error ?? '') : '');
   const offline = !drawError && result.key === key && Boolean(result.offline);
@@ -400,6 +404,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
         };
 
   useEffect(() => {
+    if (may !== 'go') return;
     let live = true;
     let fetched = false;
     models
@@ -426,7 +431,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     return () => {
       live = false;
     };
-  }, [slug, key]);
+  }, [slug, key, may]);
 
   // The model's GPU memory goes when another model (or Try again) replaces it, or the player closes.
   useEffect(() => (loaded ? () => disposeModel(loaded.scene) : undefined), [loaded]);
@@ -463,7 +468,7 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
     onTime(at);
   };
   const running = model.playing && onScreen && foreground && focused;
-  const state = error ? (offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : progress ? 'downloading' : 'loading';
+  const state = error ? (offline ? 'offline' : 'error') : loaded ? (running ? 'playing' : 'paused') : may === 'held' ? 'held' : progress ? 'downloading' : 'loading';
   const percent = progress && progress.total > 0 ? Math.min(100, Math.floor((progress.received / progress.total) * 100)) : 0;
 
   return (
@@ -529,10 +534,14 @@ export function ModelPlayer({ slug, name, picture, frame, model, onTime, onTurn,
             <View collapsable={false} style={styles.cover} testID="model-loading">
               {picture !== undefined ? <Image source={picture} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} /> : null}
               <View style={styles.loadingTag}>
-                <ActivityIndicator color={colors.accent} />
+                {may === 'held' ? null : <ActivityIndicator color={colors.accent} />}
                 {progress ? (
                   <Text style={styles.loadingText} testID="model-download-progress" accessibilityLiveRegion="polite">
                     Downloading the 3D animation, {percent}% of {sizeText(progress.total)}
+                  </Text>
+                ) : may === 'held' ? (
+                  <Text style={styles.loadingText} testID="model-held">
+                    {verdict === 'wifi' ? 'Waiting for Wi-Fi. Tap the arrow to download it now' : 'Tap the arrow to download the 3D animation'}
                   </Text>
                 ) : (
                   <Text style={styles.loadingText}>Loading the 3D animation</Text>

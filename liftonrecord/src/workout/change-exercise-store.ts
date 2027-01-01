@@ -5,7 +5,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-import { startDownloads } from '@/exercises/model-source';
+import { autoDownloads } from '@/exercises/auto-download';
 import { exerciseById } from '@/pick/library';
 import { setPicked, updateDay } from '@/pick/picks';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
@@ -66,7 +66,7 @@ export function changeInWorkout(from: string, to: string) {
   setPicked(picks);
   updateDay();
   setSession({ loadedExercises: session.loadedExercises.map((id) => (id === from ? to : id)) });
-  startDownloads([to]);
+  autoDownloads([to]);
   keep({ kind: 'going', from, to, sets, picks, before });
 }
 
