@@ -47,11 +47,11 @@ def answered(xml):
         return True
     return False
 
+import phone_screen
 def nodes():
     for _ in range(12):
         adb('shell', 'rm', '-f', '/sdcard/ui.xml')  # while the model plays a dump can fail, and the old one would be read
-        adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
-        xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        xml = phone_screen.read(adb)
         if answered(xml): continue
         if '<node' in xml: break
         time.sleep(1)

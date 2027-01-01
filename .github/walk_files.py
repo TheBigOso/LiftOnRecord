@@ -2,10 +2,6 @@
 them (place), and what a full phone does (full). Usage: walk_files.py OLD.apk NEW.apk place|full-old|full-new"""
 import sqlite3, tempfile
 src = open('.github/walk.py').read().split("\nmode = sys.argv[3]")[0]
-a, b = "adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')", "adb('shell', 'cat', '/sdcard/ui.xml')"
-assert a in src and b in src
-# The page is read without writing a file on the phone, which a full one would refuse.
-src = src.replace(a, 'pass').replace(b, "adb('exec-out', 'uiautomator', 'dump', '--compressed', '/dev/tty')")
 src = src.replace('capture_output=True, text=text, timeout=400)', "capture_output=True, text=text, timeout=400, **({'errors': 'replace'} if text else {}))")
 exec(src)
 OLD, NEW, mode = sys.argv[1:4]

@@ -48,10 +48,10 @@ def answered(xml):
         return True
     return False
 
+import phone_screen
 def nodes():
     for _ in range(8):
-        adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
-        xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        xml = phone_screen.read(adb)
         box = re.search(r'resource-id="android:id/aerr_wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
         if box:  # another program on the slow emulator is "not responding": close Android's box and look again
             print('box closed:', re.findall(r'text="([^"]*)"', xml)[:1])

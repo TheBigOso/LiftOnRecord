@@ -33,9 +33,19 @@ scroll(12, up=True); tap('strip-next', scrolls=0, wait=6); shot('model-sauna'); 
 tap('time-done-1', scrolls=6, wait=3, low=1850); got = loop()['workout']['sets'].get('sauna', []); ok(got and got[0].get('minutes') == 15 and got[0]['done'], f'the sauna is saved: {got}')
 scroll(12, up=True); tap('strip-next', scrolls=0, wait=6); tap('set-minutes-1', scrolls=5, wait=2, low=1700); adb('shell', 'input', 'text', '25'); time.sleep(1.5); shot('model-swim-typing'); hide_keys()
 tap('time-done-1', scrolls=6, wait=3, low=1850); got = loop()['workout']['sets'].get(SWIM, []); ok(got and got[0].get('minutes') == 25 and got[0]['done'], f'the swim is saved: {got}'); shot('model-swim')
-# TIMER
+# The timer beside the icon (GYM-473): from the workout's start, also after the app was closed
+def timer():
+    said = (find('workout-timer') or {}).get('text', ''); parts = [int(x) for x in said.split(':')] if re.fullmatch(r'[\d:]+', said) else []
+    return sum(x * 60 ** i for i, x in enumerate(reversed(parts))) if parts else None
+def right(): return abs((timer() or -999) - (phone_now() - loop()['workout']['startedAt'] / 1000)) < 12
+ok(right(), f'the timer counts from the start: {timer()}'); shot('model-timer'); stop(); launch(); ok(right(), f'and after the app was closed: {timer()}'); shot('home-timer')
+adb('shell', 'input', 'keyevent', '3'); time.sleep(40); front(); ok(right(), f'and after 40 seconds in the background: {timer()}')
+tap('resume-bar-resume|main-workout', scrolls=0, must=False, wait=6)
+for _ in range(3):
+    if find('finish-workout'): break
+    tap('strip-next', scrolls=0, must=False, wait=5)
 # Finish, then put it on yesterday (GYM-461)
-scroll(12, up=True); tap('finish-workout', scrolls=0, wait=5); shot('finish'); said = ' '.join(texts()); ok('25' in said, 'the page after Finish shows the minutes'); was = loop()['workout']['finished'][0]
+scroll(12, up=True); tap('finish-workout', scrolls=0, wait=5); shot('finish'); ok(not find('workout-timer'), 'the timer is gone after Finish'); said = ' '.join(texts()); ok('25' in said, 'the page after Finish shows the minutes'); was = loop()['workout']['finished'][0]
 yesterday = datetime.datetime.fromtimestamp(was['finishedAt'] / 1000, LA) - datetime.timedelta(days=1)
 tap('stats-change-day', scrolls=14, wait=2.5, low=1850); scroll(1)
 if yesterday.day > datetime.datetime.fromtimestamp(was['finishedAt'] / 1000, LA).day: tap('stats-change-day-earlier', scrolls=3, low=1850)
