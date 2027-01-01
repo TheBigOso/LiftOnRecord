@@ -152,11 +152,11 @@ export function ScoreCard({ moved, bestLift, bodyWeight, units, rangeWord }: { m
           <Text style={type.label}>Weight moved</Text>
           <Text style={styles.tileValue}>{weightText(moved, units)}</Text>
         </View>
-        <View style={styles.scoreCell} testID="stats-score-ratio" accessible accessibilityLabel={`Best lift divided by body weight: ${ratio.toFixed(2)}`}>
+        <View style={styles.scoreCell} testID="stats-score-ratio" accessible accessibilityLabel={bodyWeight > 0 ? `Best lift divided by body weight: ${ratio.toFixed(2)}` : 'Best lift divided by body weight: no body weight yet. Log it in Profile.'}>
           <Text style={type.fieldLabel}>Best lift ÷ body weight</Text>
-          <Text style={styles.tileValue}>{ratio.toFixed(2)}</Text>
+          <Text style={styles.tileValue}>{bodyWeight > 0 ? ratio.toFixed(2) : 'None'}</Text>
           <Text style={type.small}>
-            {weightText(bestLift, units)} ÷ {weightText(bodyWeight, units)}
+            {bodyWeight > 0 ? `${weightText(bestLift, units)} ÷ ${weightText(bodyWeight, units)}` : 'Log your body weight in Profile'}
           </Text>
         </View>
       </View>

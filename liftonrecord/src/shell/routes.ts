@@ -269,7 +269,7 @@ export const allMenuLines: MenuLine[] = [
   { key: 'friends', label: 'Friends', icon: 'social', path: screens.social.path },
   { key: 'stats', label: 'Stats', icon: 'chart', path: screens.stats.path },
   // Settings and Privacy live in Profile (GYM-95): each opens at its own part, not the top of Profile (GYM-252).
-  { key: 'settings', label: 'Settings', icon: 'gear', path: `${screens.profile.path}?part=settings` },
+  { key: 'settings', label: 'Settings', icon: 'sliders', path: `${screens.profile.path}?part=settings` },
   { key: 'privacy', label: 'Privacy', icon: 'shield', path: `${screens.profile.path}?part=privacy` },
   {
     key: 'developer',

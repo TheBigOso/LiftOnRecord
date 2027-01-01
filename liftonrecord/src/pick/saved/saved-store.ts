@@ -1,6 +1,6 @@
 /**
  * Saved workouts on Pick exercises (GYM-81.4, GYM-125, GYM-126, GYM-127, GYM-128, GYM-177, GYM-192).
- * STAND-IN: two saved workouts and an empty AI coach row. The server (saved_workouts and
+ * STAND-IN, in the check scripts' build only (GYM-474): two saved workouts and an empty AI coach row. The server (saved_workouts and
  * saved_workout_exercises, GYM-192) replaces this store; its shape follows what Save as a workout stores.
  * On the web a test can set the starting values in the address:
  * ?saved=0 is a person with nothing saved, ?coach=1 fills the AI coach row with a stand-in.
@@ -21,6 +21,8 @@ import { useAuth } from '@/server/auth';
 import type { Session } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, startingSets, type PlannedSet } from '@/state/today-workout';
 import { lastTime } from '@/workout/store';
+
+import { withoutSamples } from './samples';
 
 export type SavedExercise = { id: string; sets: PlannedSet[] };
 
@@ -76,6 +78,9 @@ export type SavedStore = {
   /** The workout the detail screen shows: the one last opened, so a back button without ?id= lands on it. */
   viewing: string;
 };
+
+/** The check scripts' build. Nobody else is given the sample workouts below. */
+const builtForChecks = process.env.EXPO_PUBLIC_TEST_BUILD === '1';
 
 function sets(count: number, reps: number, weight: number): PlannedSet[] {
   return Array.from({ length: count }, () => ({ weight, reps, done: false }));
@@ -159,11 +164,12 @@ const standInLastDone: Record<string, string> = { 'saved-push-day': '2026-12-05'
 function starting(): SavedStore {
   if (live?.serverOn()) return { saved: [], coachWorkout: null, asking: false, removed: [], lastDone: {}, loaded: false, viewing: '' };
   const store: SavedStore = {
-    saved: standInSaved,
+    // The samples are for the check scripts only (GYM-474).
+    saved: builtForChecks ? standInSaved : [],
     coachWorkout: null,
     asking: false,
-    removed: standInRemoved(),
-    lastDone: { ...standInLastDone },
+    removed: builtForChecks ? standInRemoved() : [],
+    lastDone: builtForChecks ? { ...standInLastDone } : {},
     loaded: true,
     viewing: '',
   };
@@ -260,7 +266,8 @@ export function subscribeSaved(listener: () => void): () => void {
  * person's own data: `asking`, `loaded` and `viewing` are about the screen and are left as they are.
  */
 export function hydrateSaved(part: Pick<SavedStore, 'saved' | 'removed' | 'lastDone'>) {
-  update({ saved: part.saved, removed: part.removed, lastDone: part.lastDone });
+  const own = builtForChecks ? part : withoutSamples(part, standInSaved, standInLastDone);
+  update({ saved: own.saved, removed: own.removed, lastDone: own.lastDone });
 }
 
 export function setSavedAsking(asking: boolean) {

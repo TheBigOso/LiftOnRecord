@@ -28,8 +28,8 @@ import { backToExerciseList, open, openAfterFinish, useGoTo, useOpenGoPro } from
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { areaHidden } from '@/slim/slim-loop';
-import { setSession, useSession } from '@/state/session';
-import { setsFor, setTodayWorkout, useTodayWorkout } from '@/state/today-workout';
+import { getSession, setSession, useSession, type Session } from '@/state/session';
+import { setsFor, setTodayWorkout, useTodayWorkout, type TodayWorkout } from '@/state/today-workout';
 import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
 import { ChangedLine, ChangeExerciseSheet } from './change-exercise-sheet';
@@ -68,9 +68,14 @@ const jumps: { key: Jump; label: string }[] = [
 ];
 
 export function WorkoutScreen() {
-  const session = useSession();
+  // Finish clears the picks before the summary has opened. This page keeps what it showed until it is left, so it never
+  // says "Nothing picked for today yet" in between (GYM-475).
+  const [leaving, setLeaving] = useState<{ session: Session; today: TodayWorkout } | null>(null);
+  const liveSession = useSession();
+  const liveToday = useTodayWorkout();
+  const session = leaving?.session ?? liveSession;
+  const today = leaving?.today ?? liveToday;
   const keyboardOpen = useKeyboardOpen();
-  const today = useTodayWorkout();
   const size = useScreenSize();
   const wide = size !== 'phone';
   const goTo = useGoTo();
@@ -122,6 +127,7 @@ export function WorkoutScreen() {
         // What is picked from here on is new to this workout (GYM-386).
         setSession({ openedExercise: '', picksBefore: null });
         setHowOpen(false);
+        setLeaving(null);
       },
       []
     )
@@ -197,7 +203,9 @@ export function WorkoutScreen() {
   // Stats reads the newest finished workout and can reopen it (reopenWorkout in src/stats/actions.ts).
   const finish = () => {
     // Finish can be undone on Stats (Ryan, 2026-12-08).
-    if (!finishWorkout(session, { undo: true })) return;
+    // A second tap while the summary opens must not finish it twice.
+    if (!getSession().workoutInProgress || !finishWorkout(session, { undo: true })) return;
+    setLeaving({ session, today });
     // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
     openAfterFinish(`${screens.stats.path}?from=finish`);
   };

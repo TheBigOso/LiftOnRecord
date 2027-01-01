@@ -1,8 +1,23 @@
-# Gym app (name to be decided)
+# Lift On Record: project report
 
-A gym and fitness app built around our own library of **2,871+ custom 3D exercise animations**, each performed by the light-gray **Studio clay** athlete with the working muscles highlighted. Users browse by muscle group, watch the exercise from any angle, log their sets, follow a routine, track progress, and train with friends.
+A workout logging app built around our own library of custom 3D exercise animations, each performed by the light-gray **Studio clay** athlete with the working muscles highlighted. Pick exercises, watch them from any angle, log your sets, and see your history and stats.
 
-> **Status (November 29, 2026):** the exercise library is built. The app is fully planned and mocked up, and **nothing has been built yet**. Next up: the four start-up steps (see [Getting started](#getting-started)).
+> **Status (January 1, 2027):** the app is built and in daily use on Ryan's own Android phone, through test builds. It is not in the app stores and has no public users yet.
+
+## Where it stands
+
+| Part | Status |
+|---|---|
+| Exercise library | 12,034 exercises with a 3D model in the app |
+| Home, muscle groups, picking exercises, logging sets, Finish, Stats, history, saved workouts, Profile, Workout settings | Built and on |
+| Export and import of workout history, sauna and cold plunge, cardio logged by time, workout timer | Built, in Pixel build 1.7, not on `main` yet |
+| Saving | On the phone only |
+| Real accounts, online saving, app stores | Waiting: Ryan wants the app itself right first (#889, #879, #878) |
+| Social, Leaderboard, AI coach, Pro and ads, progress photos | Hidden and in the backlog since December 21, 2026. Everything is free |
+
+What has been decided since is in [`decisions-summary.md`](decisions-summary.md), which wins over anything below.
+
+**Everything below is the original plan from November 29, 2026**, kept as a record. Names, counts, fonts, steps and features in it may be out of date.
 
 ---
 

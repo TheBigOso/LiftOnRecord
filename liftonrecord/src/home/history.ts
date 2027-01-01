@@ -44,7 +44,7 @@ export function entryWeight(entry: HistoryEntry, units: 'lb' | 'kg'): number {
   return Math.round((entry.kg * 2.20462) / 5) * 5;
 }
 
-/** Most recent first. */
+/** Sample workouts for the check scripts, never in a normal build (GYM-474). Most recent first. */
 export const standInHistory: HistoryEntry[] = [
   { id: 'barbell-bench-press', name: 'Barbell Bench Press', daysAgo: 1, sets: 4, reps: 8, kg: 70 },
   { id: 'push-up', name: 'Push-up', daysAgo: 1, sets: 3, reps: 15, kg: 0 },

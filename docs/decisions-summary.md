@@ -45,7 +45,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Recent means the last 30 days, newest first (GYM-129). A Starred only switch starts off (GYM-206).
 - On Home, a saved workout opens in place and shows its exercises and sets. Load workout goes to the Muscle group page with its groups on, then Next shows its exercises, already picked (GYM-362). It replaces today's picks after asking (GYM-125).
 - The first page of Pick exercises (Give me a workout, Saved workouts, Workout ideas, muscle groups) is hidden and flagged for removal, not deleted (GYM-362, `gymbro/src/pick/first-page-switch.ts`). The exercise list stays.
-- No Download for offline button (GYM-124). Equipment types and My gym are not approved (#910).
+- No Download for offline button on the list (GYM-124). The Workout page has a small down arrow on the 3D demo instead (GYM-434). Equipment types and My gym are not approved (#910).
 
 ## Sets, reps and weight
 - Tap a set to open it, with big plus and minus. One exercise open at a time (GYM-51).

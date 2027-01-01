@@ -1,56 +1,46 @@
-# Welcome to your Expo app 👋
+# Lift On Record: the app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The workout logging app behind liftonrecord.com. Pick muscle groups and exercises, log sets, reps and weight beside a 3D demo of each exercise, finish, and see your history and stats. One React Native codebase (Expo 58, Expo Router, TypeScript) for Android, iPhone and the web.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm ci
+npx expo start --web     # or: npx expo start, then pick a device
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+No keys or accounts are needed. The server is off, so workouts are saved on the device and the app opens signed in.
 
-### Other setup steps
+## Build switches
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Set these before `npx expo start` or `npx expo export`. All are off in a normal build.
 
-## Learn more
+| Switch | What it does |
+| --- | --- |
+| `EXPO_PUBLIC_TEST_BUILD=1` | The build the check scripts use: sample workouts, a test box on Sign in, and address switches such as `?saved=0`. Never give this one to people. |
+| `EXPO_PUBLIC_USE_SERVER=1` | Turns on the Supabase server and real accounts. Not in use yet. |
+| `EXPO_PUBLIC_USE_SERVER_AUTH=1` | Turns on real sign-in alone. |
 
-To learn more about developing your project with Expo, look at the following resources:
+Use `--clear` when you change a switch, or the last build's value can stay in the cache.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Where things are
 
-## Join the community
+| Path | What it is |
+| --- | --- |
+| `src/app/` | The screens' addresses, one thin file each |
+| `src/pick/`, `src/workout/`, `src/stats/`, `src/history/`, `src/home/`, `src/profile/` | The features behind them |
+| `src/slim/slim-loop.ts` | The one switch that hides parts of the app (Social, Leaderboard, AI coach and more) |
+| `src/save/` | Saving on the device |
+| `src/sync/`, `src/server/` | The server side of the app, off for now |
+| `scripts/check-*.py` | Checks that use the app in a real browser; each file says how to run it |
 
-Join our community of developers creating universal apps.
+## Before you hand over a change
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx tsc --noEmit
+npx expo lint
+```
+
+Then run the check scripts for the screens you touched. `.github/workflows/core-loop.yml` runs one whole workout on GitHub.
+
+Read [`../CLAUDE.md`](../CLAUDE.md) for the project's rules and [`../docs/decisions-summary.md`](../docs/decisions-summary.md) for what has been decided.

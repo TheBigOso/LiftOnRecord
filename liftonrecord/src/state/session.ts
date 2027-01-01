@@ -188,7 +188,9 @@ function startingSession(): Session {
     todayMessage: '',
     searchText: '',
     openedExercise: '',
-    history: standInHistory,
+    // The sample workouts are for the check scripts only. Anyone using the app starts with none, so the calendar, Stats
+    // and last time's weights hold only what the person logged (GYM-474).
+    history: builtForChecks ? standInHistory : [],
     pastWorkouts: [],
     // The sample stars are for the check scripts only. Anyone using the app starts with none, so nothing looks chosen
     // before they choose it (GYM-341).

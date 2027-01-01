@@ -13,6 +13,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { exerciseById } from '@/pick/library';
+import { useProfile } from '@/profile/store';
 import { currentUserId } from '@/server/auth';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
 
@@ -207,11 +208,17 @@ export function useLatestWeighIn(version = ''): { weight: number; unit: Units } 
 
 /**
  * Body weight in `units` for best lift divided by body weight: the newest weigh-in from the server in a server
- * build (0 when none is logged yet), else the stand-in.
+ * build, else the newest one logged on this phone. 0 when none is logged yet: never a made-up weight (GYM-474). The
+ * check scripts keep the stand-in.
  */
 export function useBodyWeight(units: Units, version = ''): number {
   const on = !!live?.isLive();
   const latest = useAnswer(on ? `body-weight/${version}` : null, () => (live ? live.bodyWeight() : Promise.resolve(null)));
-  if (!on) return convert(standInBodyWeightKg, 'kg', units);
+  const { weighIns } = useProfile();
+  if (!on) {
+    if (process.env.EXPO_PUBLIC_TEST_BUILD === '1') return convert(standInBodyWeightKg, 'kg', units);
+    const newest = weighIns.reduce<(typeof weighIns)[number] | null>((best, entry) => (!best || entry.day >= best.day ? entry : best), null);
+    return newest ? convert(newest.weight.value, newest.weight.unit, units) : 0;
+  }
   return latest ? convert(latest.weight, latest.unit, units) : 0;
 }

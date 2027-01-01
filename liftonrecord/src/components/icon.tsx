@@ -20,6 +20,7 @@ const sources = {
   save: require('@/assets/icons/save.svg'),
   search: require('@/assets/icons/search.svg'),
   shield: require('@/assets/icons/shield.svg'),
+  sliders: require('@/assets/icons/sliders.svg'),
   social: require('@/assets/icons/social.svg'),
   star: require('@/assets/icons/star.svg'),
   starOn: require('@/assets/icons/star-on.svg'),

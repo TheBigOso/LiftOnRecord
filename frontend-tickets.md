@@ -6527,3 +6527,24 @@ GitHub issue 912 has the full ticket. The smaller version is built on `claude/gy
 GitHub issue 911 has the full ticket. Built on `claude/gym-911-search-typos`, on top of GYM-912. Waits for Ryan's review.
 
 ---
+
+## GYM-474 Take the made-up sample workouts out of the app
+GitHub issue 1225 has the full ticket. Built on `claude/gym-474-cursor-review-fixes`. Waits for Ryan's review.
+
+---
+## GYM-475 No "Nothing picked for today yet" flash after Finish workout
+GitHub issue 1226 has the full ticket. Built on `claude/gym-474-cursor-review-fixes`. Waits for Ryan's review.
+
+---
+## GYM-476 Menu: Workout settings and Settings get different icons
+GitHub issue 1227 has the full ticket. Built on `claude/gym-474-cursor-review-fixes`. Waits for Ryan's review.
+
+---
+## GYM-477 Bring the app README and project report up to date
+GitHub issue 1228 has the full ticket. Built on `claude/gym-474-cursor-review-fixes`. Waits for Ryan's review.
+
+---
+## GYM-478 Security updates for outside packages
+GitHub issue 1229 has the full ticket. Built on `claude/gym-474-cursor-review-fixes`. Waits for Ryan's review.
+
+---
