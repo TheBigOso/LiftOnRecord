@@ -168,6 +168,9 @@ export const screens = {
     frame: 'full',
     back: { label: 'Home', path: '/' },
   },
+  // GYM-466. Not on the wire diagram yet: 15 and 16 are new numbers. Readable signed out too (shell.tsx).
+  terms: { number: '15', name: 'Terms of service', path: '/terms', frame: 'full', back: { label: 'Profile', path: '/profile' } },
+  privacy: { number: '16', name: 'Privacy policy', path: '/privacy', frame: 'full', back: { label: 'Profile', path: '/profile' } },
   menu: { number: '13', name: 'Menu', path: '/menu', frame: 'full' },
 } as const satisfies Record<string, ScreenInfo>;
 

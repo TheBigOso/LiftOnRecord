@@ -6499,7 +6499,17 @@ GitHub issue 1215 has the full ticket. Built on `claude/gym-464-download-setting
 ---
 ## GYM-465 Warn that exercise downloads use mobile data
 GitHub issue 1216 has the full ticket. Built on `claude/gym-464-download-setting`. Waits for Ryan's review.
+
+---
 ## GYM-468 Press the green check to make a set not done
 GitHub issue 1219 has the full ticket. Built on `claude/gym-468-uncheck-set`. Waits for Ryan's review.
+
+---
+## GYM-466 Write the terms of service
+GitHub issue 1217 has the full ticket. Draft built on `claude/gym-466-terms`. Waits for Ryan's blanks and a lawyer.
+
+---
+## GYM-467 First open: ask people to accept the terms of service
+GitHub issue 1218 has the full ticket. Built on `claude/gym-466-terms`. Waits for Ryan's review.
 
 ---

@@ -11,6 +11,7 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { spacing } from '@/constants/theme';
 import { useInert } from '@/hooks/use-inert';
 import { useScreenSize } from '@/hooks/use-screen-size';
+import { LegalCard } from '@/legal/legal-card';
 import { open } from '@/shell/navigate';
 import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
@@ -99,6 +100,7 @@ export function ProfileScreen() {
       <View ref={suggestionsRef} testID="profile-suggestions-part">
         <SuggestionsCard />
       </View>
+      <LegalCard />
       <DeleteAccountCard />
     </>
   );

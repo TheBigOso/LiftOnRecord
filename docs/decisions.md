@@ -758,3 +758,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2026-12-31 (chat: unchecking a set)
 - "I want to be able to press the green check mark" and the set is not done again. Keeping the weight and reps, and opening the set, were Claude's choices. (GYM-468, issue 1219)
+## 2026-12-31 (chat: terms of service)
+- "when I Install a program it usually tells are you ok with our terms and service", "Ticket make a terms and service", then "Let's start these 4 tickets". The app asks once, before anything else. Claude's calls: one I agree button, asking again when the terms change in a way that matters, and everything the text says. The text is a draft until Ryan fills the blanks and a lawyer has read it. (GYM-466, GYM-467, issues 1217 and 1218)
