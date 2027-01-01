@@ -6,7 +6,7 @@ os.makedirs('proof', exist_ok=True)
 n = 0
 
 def adb(*a, text=True, check=False):
-    r = subprocess.run(['adb', *a], capture_output=True, text=text, timeout=400)
+    r = subprocess.run(['adb', *a], capture_output=True, text=text, errors='replace' if text else None, timeout=400)
     if check and r.returncode: sys.exit(f'adb {a} failed: {r.stdout} {r.stderr}')
     return r.stdout
 

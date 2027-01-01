@@ -170,7 +170,7 @@ for round_ in range(4):
         fresh.append((typed, (find(f'set-reps-{k}') or {}).get('text'), words(f'set-numbers-{k}')))
 ok(fresh and all(t == b and (n or '').endswith('× ' + t) for t, b, n in fresh), f'first time in a box: {sum(t == b for t, b, _ in fresh)} of {len(fresh)}: {fresh}'); shot('fresh')
 if keyboard_top(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1)
-if not find('set-weight-1'): tap('set-1', wait=3)
+if not find('set-weight-1'): [adb('shell', 'input', 'swipe', '30', '900', '30', '1500', '300') for _ in range(6)]; time.sleep(1); tap('set-1', wait=3)  # the rows are taller since 1.9, so set 1 can be above the screen
 # Typing into Weight and Reps, many times, at different speeds (GYM-390), and plus with the keyboard up (GYM-391)
 def middle(p):
     a = find(p)
