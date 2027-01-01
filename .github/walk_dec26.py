@@ -34,10 +34,24 @@ start_pid = ''
 def alive(after):
     if pid() != start_pid: finish(1, f'the app died after: {after}')
 
+# Pixel 1.7 opens on the terms (GYM-467) and warns once about data (GYM-465). Both are answered wherever they show, unless
+# a walk is about them and sets ANSWER to False.
+ANSWER = True
+def answered(xml):
+    for name in ('terms-agree', 'data-warning-ok'):
+        box = ANSWER and re.search(f'resource-id="{name}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"', xml)
+        if not box: continue
+        l, t, r, b = map(int, box.groups())
+        if r - l < 4 or b - t < 60 or t < 300 or (t + b) // 2 > 2330: continue
+        print('answered', name, flush=True); adb('shell', 'input', 'tap', str((l + r) // 2), str((t + b) // 2)); time.sleep(2.5)
+        return True
+    return False
+
 def nodes():
-    for _ in range(4):
+    for _ in range(8):
         adb('shell', 'uiautomator', 'dump', '--compressed', '/sdcard/ui.xml')
         xml = adb('shell', 'cat', '/sdcard/ui.xml')
+        if answered(xml): continue
         if '<node' in xml: break
         time.sleep(1)
     out = []

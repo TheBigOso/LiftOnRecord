@@ -4,16 +4,16 @@
 name: Android app file
 on:
   push:
-    branches: ['claude/try-build-1.6']
+    branches: ['claude/try-build-1.7']
     paths: ['liftonrecord/**', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 concurrency:
-  group: android-apk-1-6
+  group: android-apk-1-7
   cancel-in-progress: true
 env:
-  APP_VERSION: '1.6'
-  APP_VERSION_CODE: '7'
+  APP_VERSION: '1.7'
+  APP_VERSION_CODE: '8'
 jobs:
   build:
     name: Build (${{ matrix.file }})
@@ -23,16 +23,16 @@ jobs:
       fail-fast: false
       matrix:
         # arm64-v8a is the phone; x86_64 is only for the emulator check below. "old" is the code of the build already on
-        # the phone (1.5), to check that the new one installs over it and keeps the workouts.
+        # the phone (1.6), to check that the new one installs over it and keeps the workouts.
         include:
           - { file: phone, abi: arm64-v8a, ref: '' }
           - { file: emulator, abi: x86_64, ref: '' }
-          - { file: old, abi: x86_64, ref: d7c3b5ac09ba962ff8829d31f8227463e17a796c }
+          - { file: old, abi: x86_64, ref: 24cf96719efc6d63d5933524374bdda3886aca0f }
     env:
       APP: liftonrecord
       # The models come from this very commit of the public repo: the new and corrected ones are not on main yet.
       # So this branch must not be deleted while someone uses this build.
-      EXPO_PUBLIC_MODELS_URL: ${{ matrix.file != 'old' && format('https://raw.githubusercontent.com/{0}/{1}/new-models', github.repository, github.sha) || '' }}
+      EXPO_PUBLIC_MODELS_URL: ${{ format('https://raw.githubusercontent.com/{0}/{1}/new-models', github.repository, matrix.ref || github.sha) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,7 +57,7 @@ jobs:
         env:
           KIND: ${{ matrix.file }}
         run: |
-          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.5':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?6:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f)),e=j.expo;e.android.package='com.liftonrecord.trial';const old=process.env.KIND==='old',v=old?'1.6':process.env.APP_VERSION;e.name='LiftOnRecord '+v;e.version=v+'.0';e.android.versionCode=old?7:Number(process.env.APP_VERSION_CODE);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
           CI=1 npx expo prebuild --platform android --no-install
       # The code shrinker (R8) is off: it removes the constructor of expo-gl's GLView, which extends TextureView and
       # so misses Expo's keep rules, and the app then dies as soon as a 3D model is shown.
@@ -78,7 +78,7 @@ jobs:
         with:
           name: ${{ matrix.file == 'phone' && format('LiftOnRecord-{0}', env.APP_VERSION) || format('check-{0}', matrix.file) }}
           path: out/*.apk
-          retention-days: ${{ matrix.file == 'phone' && 3 || 1 }}
+          retention-days: ${{ matrix.file == 'phone' && 7 || 1 }}
           compression-level: 0
   start:
     name: Walk a workout on an emulator
@@ -98,7 +98,9 @@ jobs:
           - { name: full, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk full-new }
           - { name: warn, run: python3 .github/walk_files.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk warn }
           - { name: starts, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 60 }
-          - { name: starts-old, run: python3 .github/walk_starts.py LiftOnRecord-old.apk old 12 forced }
+          - { name: open, run: python3 .github/walk_open.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk open }
+          - { name: close, run: python3 .github/walk_open.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk close }
+          - { name: seven, run: python3 .github/walk_seven.py LiftOnRecord-emulator.apk }
           - { name: starts-forced, run: python3 .github/walk_starts.py LiftOnRecord-emulator.apk new 12 forced }
     runs-on: ubuntu-latest
     timeout-minutes: 45
