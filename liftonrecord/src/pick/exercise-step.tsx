@@ -19,7 +19,7 @@ import { PlaceholderButton } from '@/shell/placeholder';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
 
-import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
+import { finder, libraryAll, matcher } from '@/search-all/filter';
 import { GroupFilter } from '@/search-all/group-filter';
 
 import { Dropdown } from './dropdown';
@@ -119,8 +119,10 @@ export function ExerciseStep({ find, onFind }: { find: string; onFind: (text: st
       if (session.loadedExercises.length > 0) list = [...list].sort((a, b) => at(a.id) - at(b.id));
     }
     // Search results: starred first (GYM-427), then matches in the name before matches in a nickname, and today's muscle groups first in each.
+    // Found only by forgiving a typo: after all of those (GYM-911).
     if (finding && !pickedOnly) {
-      const rank = new Map(list.map((e) => [e.id, (session.starredExercises.includes(e.id) ? 0 : 4) + (nameMatches(e, find) ? 0 : 2) + (isIn(e, listable) ? 0 : 1)]));
+      const found = finder(find);
+      const rank = new Map(list.map((e) => [e.id, (session.starredExercises.includes(e.id) ? 0 : 4) + [0, 2, 8, 10][Math.max(found(e), 0)] + (isIn(e, listable) ? 0 : 1)]));
       list = [...list].sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
     return list;

@@ -6522,3 +6522,8 @@ GitHub issue 1224 has the full ticket. Built on `claude/gym-471-time-only`, for 
 GitHub issue 912 has the full ticket. The smaller version is built on `claude/gym-912-fix-past-workouts`. Waits for Ryan's review.
 
 ---
+
+## GYM-911 Search that forgives typos
+GitHub issue 911 has the full ticket. Built on `claude/gym-911-search-typos`, on top of GYM-912. Waits for Ryan's review.
+
+---

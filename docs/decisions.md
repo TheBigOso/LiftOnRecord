@@ -767,3 +767,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "I should have a timer", "at the very top, right next to my icon". Then: "the timer should be your full workout. And it should just be up top", and "why can't we include it with 1.7?". Still no rest timer (GYM-85). Counting seconds, and nothing to tap or pause, were Claude's choices. (GYM-473, issue 1224)
 ## 2027-01-01 (chat: the ten older features, one by one)
 - Past workouts, the smaller version: yes. Fix the sets of a finished workout and add a missed one, both on the day tapped in the calendar. No page of their own and no typing a workout as text. (GYM-912, issue 912)
+- Search that forgives typos and knows gym shorthand: yes, on Pick exercises and in Change exercise, over the whole library. Home's hidden box is left alone. (GYM-911, issue 911)

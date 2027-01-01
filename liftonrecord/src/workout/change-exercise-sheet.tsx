@@ -16,7 +16,7 @@ import { usePictureState } from '@/exercises/stills';
 import { setsLine } from '@/home/calendar';
 import { exerciseById, kindLine, type Exercise } from '@/pick/library';
 import { order } from '@/pick/order';
-import { libraryAll, matcher, nameMatches } from '@/search-all/filter';
+import { finder, libraryAll, matcher } from '@/search-all/filter';
 import { OverSheet } from '@/shell/over-sheet';
 import { useTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
 
@@ -99,8 +99,9 @@ export function ExerciseFinder({ intro, from, there, find, onFind, onPick }: { i
     const near = (exercise: Exercise) => (wrong ? (exercise.group === wrong.group ? 0 : 2) + (exercise.equipment === wrong.equipment ? 0 : 1) : 0);
     const all = libraryAll().filter((exercise) => exercise.id !== from);
     const found = typed ? all.filter(matcher(find)) : all.filter((exercise) => !wrong || exercise.group === wrong.group);
-    // A name that matches comes before a nickname that does; then the most like the wrong one, then the most common.
-    const rank = new Map(found.map((exercise) => [exercise.id, (typed && !nameMatches(exercise, find) ? 4 : 0) + near(exercise)]));
+    // A name that matches comes before a nickname that does, and both before one with a typo (GYM-911); then the most like the wrong one, then the most common.
+    const how = finder(typed ? find : '');
+    const rank = new Map(found.map((exercise) => [exercise.id, 4 * Math.max(how(exercise), 0) + near(exercise)]));
     return found.sort((a, b) => rank.get(a.id)! - rank.get(b.id)! || order(a.id) - order(b.id));
   }, [find, typed, from, wrong]);
   return (

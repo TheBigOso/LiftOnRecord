@@ -11,6 +11,8 @@ import { allCategories, extraCategoryWords } from '@/home/groups';
 import type { HistoryEntry } from '@/home/history';
 import { exercisesIn, extrasOf, type Exercise } from '@/pick/library';
 
+import { makeSearch, searchText, words, type Found } from './forgiving';
+
 type Entry = [id: string, name: string, aliases: string[]];
 
 /** Everyday muscle words that point at a muscle group, so "pecs" finds Chest exercises. */
@@ -26,28 +28,47 @@ const muscleWords: Record<string, string> = {
   Stretching: 'stretching stretch',
 };
 
-function words(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .split(' ')
-    .filter(Boolean);
-}
+type Texts = { name: string; all: string };
+let index: Map<string, Texts> | null = null;
+let search: ReturnType<typeof makeSearch> | null = null;
 
-let index: Map<string, string> | null = null;
-
-function searchText(): Map<string, string> {
+function texts(): Map<string, Texts> {
   if (!index) {
     const aliases = new Map((require('@/data/exercise-index.json') as Entry[]).map(([id, , names]) => [id, names]));
     index = new Map(
       libraryAll().map((exercise) => [
         exercise.id,
-        ` ${words([exercise.name, ...(aliases.get(exercise.id) ?? []), ...otherNames(exercise.id), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group, ...extrasOf(exercise.id).map((category) => extraCategoryWords[category as keyof typeof extraCategoryWords])].join(' ')).join(' ')}`,
+        {
+          name: searchText([exercise.name]),
+          all: searchText([exercise.name, ...(aliases.get(exercise.id) ?? []), ...otherNames(exercise.id), oldSpellings[exercise.id] ?? '', muscleWords[exercise.group] ?? exercise.group, ...extrasOf(exercise.id).map((category) => extraCategoryWords[category as keyof typeof extraCategoryWords])]),
+        },
       ])
     );
   }
   return index;
+}
+
+/** The last words typed and what they found, since a list is first narrowed and then put in order by the same words. */
+let last: { text: string; found: (exercise: Exercise) => Found } | null = null;
+
+/** How well an exercise matches typed words: in its name, in another name or muscle word, or only with a typo (GYM-911). */
+export function finder(text: string): (exercise: Exercise) => Found {
+  if (last?.text === text) return last.found;
+  const all = texts();
+  search ??= makeSearch([...all.values()].map((each) => each.all));
+  const find = search(text);
+  const seen = new Map<string, Found>();
+  const found = (exercise: Exercise): Found => {
+    let how = seen.get(exercise.id);
+    if (how === undefined) {
+      const own = all.get(exercise.id);
+      how = own ? find(own.name, own.all) : -1;
+      seen.set(exercise.id, how);
+    }
+    return how;
+  };
+  last = { text, found };
+  return found;
 }
 
 /** Every exercise in the library, A to Z. */
@@ -65,21 +86,11 @@ export type SheetList = { starred: Exercise[]; recent: Exercise[]; rest: Exercis
 /** How many days back Recent reaches (GYM-129). */
 export const recentDays = 30;
 
-/** Tests an exercise against typed words: every word must start a word of the name, a nickname or a muscle word. */
+/** Tests an exercise against typed words: every word must be in the name, a nickname or a muscle word, a typo allowed. */
 export function matcher(text: string): (exercise: Exercise) => boolean {
-  const typed = words(text);
-  if (typed.length === 0) return () => true;
-  const lookup = searchText();
-  return (exercise) => {
-    const haystack = lookup.get(exercise.id) ?? '';
-    return typed.every((word) => haystack.includes(` ${word}`));
-  };
-}
-
-/** Whether every typed word starts a word of the name itself, not only of a nickname or muscle word. */
-export function nameMatches(exercise: Exercise, text: string): boolean {
-  const name = ` ${words(exercise.name).join(' ')}`;
-  return words(text).every((word) => name.includes(` ${word}`));
+  if (words(text).length === 0) return () => true;
+  const found = finder(text);
+  return (exercise) => found(exercise) >= 0;
 }
 
 export function sheetList(text: string, groups: readonly string[], starredIds: readonly string[], history: readonly HistoryEntry[]): SheetList {
