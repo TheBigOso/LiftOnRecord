@@ -34,6 +34,8 @@ function pickByHand(ids: string[]) {
   const { workoutInProgress, picksBefore, pickedExercises } = getSession();
   setSession({ picksBefore: workoutInProgress ? (picksBefore ?? pickedExercises) : null });
   setPicked(ids);
+  // Nothing picked any more: the sets of a plan that was never started must not wait for the next pick (GYM-470).
+  if (ids.length === 0 && !workoutInProgress) setTodayWorkout({ sets: {} });
   updateDay();
 }
 

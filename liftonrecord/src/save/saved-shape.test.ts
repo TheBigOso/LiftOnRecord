@@ -169,8 +169,19 @@ test('a leftover name does not reach the next workout (GYM-344)', () => {
   assert.equal(workoutAtStart(loop, loop.savedAt + day).name, 'Push day');
   // An older copy still held the name of a workout already finished.
   assert.equal(workoutAtStart(older, older.savedAt).name, '');
-  // Nothing else changes, and the finished workouts keep theirs.
-  assert.deepEqual({ ...workoutAtStart(idle, idle.savedAt + day), name: 'Push day' }, idle.workout);
+  // Nothing else changes but the sets (below), and the finished workouts keep theirs.
+  assert.deepEqual({ ...workoutAtStart(idle, idle.savedAt + day), name: 'Push day', sets: idle.workout.sets }, idle.workout);
+});
+
+test('the sets of a plan never started go with its picks, those of a workout in progress stay (GYM-470)', () => {
+  const loop = aLoop();
+  const day = 24 * 60 * 60 * 1000;
+  const idle: SavedLoop = { ...loop, session: { ...loop.session, workoutInProgress: false, starredExercises: [], starredGroups: [] } };
+  const going: SavedLoop = { ...idle, session: { ...idle.session, workoutInProgress: true } };
+  assert.notDeepEqual(idle.workout.sets, {});
+  assert.deepEqual(workoutAtStart(idle, idle.savedAt).sets, idle.workout.sets);
+  assert.deepEqual(workoutAtStart(idle, idle.savedAt + day).sets, {});
+  assert.deepEqual(workoutAtStart(going, going.savedAt + day).sets, idle.workout.sets);
 });
 
 test('stars come back, and a copy from before they were saved does not touch them (GYM-341)', () => {

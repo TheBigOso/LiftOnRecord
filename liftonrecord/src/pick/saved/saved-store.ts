@@ -19,7 +19,8 @@ import { showSavedLoaded } from '@/pick/show-loaded';
 import { areaHidden } from '@/slim/slim-loop';
 import { useAuth } from '@/server/auth';
 import type { Session } from '@/state/session';
-import { getTodayWorkout, setTodayWorkout, type PlannedSet } from '@/state/today-workout';
+import { getTodayWorkout, setTodayWorkout, startingSets, type PlannedSet } from '@/state/today-workout';
+import { lastTime } from '@/workout/store';
 
 export type SavedExercise = { id: string; sets: PlannedSet[] };
 
@@ -458,15 +459,19 @@ export type LoadResult = 'blocked' | 'ask' | 'loaded';
  * Loads a saved workout as today's workout (GYM-125, GYM-126): blocked while a workout is in progress,
  * asks first when exercises are already picked (unless `replace`), else replaces today's picks, their sets
  * and today's muscle groups with the saved ones and opens the Muscle group page with those groups on (GYM-362). The saved workout is not changed.
+ * An exercise done before starts with last time's sets instead of the saved ones, unless "Use what I did last time" is off
+ * (Ryan, 2026-12-31, GYM-470).
  */
-export function loadSaved(workout: SavedWorkout, session: Pick<Session, 'workoutInProgress' | 'pickedExercises'>, replace = false): LoadResult {
+export function loadSaved(workout: SavedWorkout, session: Pick<Session, 'workoutInProgress' | 'pickedExercises' | 'history'>, replace = false): LoadResult {
   if (session.workoutInProgress) return 'blocked';
   if (session.pickedExercises.length > 0 && !replace) return 'ask';
   const ids = workout.exercises.map((exercise) => exercise.id);
   const loaded: Record<string, PlannedSet[]> = {};
-  const units = getTodayWorkout().units;
+  const today = getTodayWorkout();
+  const { units } = today;
   for (const exercise of workout.exercises) {
-    loaded[exercise.id] = exercise.sets.map((set) => ({ ...set, weight: convertWeight(set.weight, workout.units, units), done: false }));
+    const last = today.useLastTime ? lastTime(session, exercise.id, units, today.finished) : undefined;
+    loaded[exercise.id] = last ? startingSets(last, today) : exercise.sets.map((set) => ({ ...set, weight: convertWeight(set.weight, workout.units, units), done: false }));
   }
   setTodayWorkout({ name: workout.name.trim(), sets: loaded, currentExercise: '' });
   setPicked(ids);

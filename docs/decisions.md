@@ -749,3 +749,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 ## 2026-12-31 (voice, then a tap: change an exercise)
 - A friend told him his machine has another name, "but I already have all these reps and sets and everything attached to it": change the exercise to the right one and keep its sets, during a workout and on finished ones. Claude's calls: where the buttons are, asking before joining two exercises, and one workout at a time. (GYM-463, issue 1214)
 - The button is an arrow going round backwards, so it doesn't take up room from the workout. (GYM-463)
+## 2026-12-31 (chat, at the gym on Pixel build 1.6, then a tap: last time's numbers)
+- "It would be nice to remember what I did last time by remembering what I did and leave the number or reps sets and weight the same as last time". Tapped "Build it for 1.7": a saved workout opens with last time's sets, weight and reps for exercises done before, and with the saved numbers for the others. (GYM-470, issue 1221)

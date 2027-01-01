@@ -6485,3 +6485,7 @@ GitHub issue 1213 has the full ticket. Built on `claude/gym-461-workout-dates`. 
 GitHub issue 1214 has the full ticket. Built on `claude/gym-463-change-exercise`. Waits for Ryan's review.
 
 ---
+## GYM-470 Saved workouts open with last time's sets, weight and reps
+GitHub issue 1221 has the full ticket. Built on `claude/gym-470-saved-last-time`. Waits for Ryan's review.
+
+---

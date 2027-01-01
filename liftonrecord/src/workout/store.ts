@@ -98,7 +98,7 @@ export function getSwappedOut(): string[] {
  * Last time's numbers for an exercise, in the person's unit: from the workouts finished on this device, set by set
  * (GYM-376), else from the history (stand-in, or the server's). A render passes `finished` from useTodayWorkout().
  */
-export function lastTime(session: Session, id: string, units: 'lb' | 'kg', finished: FinishedWorkout[] = getTodayWorkout().finished): LastTime | undefined {
+export function lastTime(session: Pick<Session, 'history'>, id: string, units: 'lb' | 'kg', finished: FinishedWorkout[] = getTodayWorkout().finished): LastTime | undefined {
   const here = lastFinished(finished, id, units);
   if (here) return here;
   const entry = session.history.find((item) => item.id === id);
