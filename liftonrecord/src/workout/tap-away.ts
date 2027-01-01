@@ -34,7 +34,8 @@ export const tapAwayArea: { onTouchStart?: (e: GestureResponderEvent) => void; o
         },
       };
 
-/** Phones: on the open set, and on the 3D model, which has a tap of its own. Their touch end comes before the page's. */
+/** Phones: on the open set, on the one-tap buttons of the other sets (GYM-916), and on the 3D model, which has a tap of
+    its own. Their touch end comes before the page's. */
 export const tapInside: { onTouchEnd?: () => void } =
   Platform.OS === 'web'
     ? {}
@@ -65,7 +66,7 @@ export function useTapAway(openId: string, onAway: () => void) {
     };
     const click = (e: MouseEvent) => {
       const target = e.target as Element | null;
-      if (!target?.closest?.('[data-testid="workout-swipe"]') || target.closest(`[data-testid="${openId}"], [data-testid="model-drag"]`)) return;
+      if (!target?.closest?.('[data-testid="workout-swipe"]') || target.closest(`[data-testid="${openId}"], [data-testid="model-drag"], [data-testid^="set-tick-"], [data-testid^="set-quick-"]`)) return;
       // A click made with the keyboard has no place of its own, so only a mouse or finger can have dragged.
       if (e.detail > 0 && Math.hypot(e.clientX - from.x, e.clientY - from.y) > slack) return;
       // After the button under it has done its work.

@@ -18,6 +18,7 @@ import { startSavedLoop, useSavedLoopReady } from '@/save/saved-loop';
 import { useAuthReady } from '@/server/auth';
 import { FrameCoverProvider } from '@/shell/frame-cover';
 import { Shell } from '@/shell/shell';
+import { KeepAwake } from '@/workout/keep-awake';
 import { AutoClose } from '@/workout/use-auto-close';
 
 const navigationTheme = {
@@ -77,6 +78,7 @@ export default function RootLayout() {
           {/* Native gestures, such as dragging the 3D model (GYM-398), work inside this view only. */}
           <GestureHandlerRootView>
             <AutoClose />
+            <KeepAwake />
             <Shell>
               <Stack
                 screenOptions={{

@@ -4,6 +4,8 @@
  * Tap a set to open its editor, one at a time; a closed set is one line. Pressing the green check
  * of a done set makes it not done again, with its numbers kept (GYM-468). One fewer set keeps the removed set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
  * A typed weight far off last time is asked about before the set is done (GYM-917).
+ * The circle of a set not done logs it in one tap at the numbers shown, and a closed one has plus and minus for weight
+ * and reps on its row (GYM-916).
  * The keyboard's check mark key goes from the weight to the reps, then checks the set and opens the one below (GYM-469).
  */
 
@@ -44,6 +46,9 @@ import { selectAgain, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
 import { keepsCursor, typingNow } from './typing';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
+
+/** What happens after a set is done: the set to open (-1 for none), and whether it was the circle, so no keyboard. */
+type AfterDone = { opens?: number; oneTap?: boolean };
 
 function rowName(rows: PlannedSet[], index: number) {
   return rows[index]?.half ? `Set ${index + 1}, half set` : `Set ${index + 1}`;
@@ -136,14 +141,14 @@ export function SetsCard({
 
   /** Sets whose weight was typed and not yet answered for. Plus and minus are never asked about (GYM-917). */
   const typedWeights = useRef(new Set<number>());
-  /** The set whose weight is asked about: Done waits for the answer. `opens` is the set to open after it, as for checkOff. */
-  const [asking, setAsking] = useState<{ index: number; question: string; opens?: number } | null>(null);
+  /** The set whose weight is asked about: Done waits for the answer, then goes on as checkOff was asked to. */
+  const [asking, setAsking] = useState<({ index: number; question: string } & AfterDone) | null>(null);
   const stopAsking = () => {
     typedWeights.current.clear();
     setAsking(null);
   };
   /** Asks when the set's typed weight is far off last time. True when it asked. */
-  const ask = (index: number, opens?: number): boolean => {
+  const ask = (index: number, after: AfterDone = {}): boolean => {
     const rows = latestRows();
     if (!rows[index] || !typedWeights.current.has(index)) return false;
     const today = rows.filter((row, i) => row.done && i !== index && !typedWeights.current.has(i)).map((row) => row.weight);
@@ -152,14 +157,14 @@ export function SetsCard({
       typedWeights.current.delete(index);
       return false;
     }
-    setAsking({ index, question, opens });
+    setAsking({ index, question, ...after });
     return true;
   };
   const keepWeight = () => {
     if (!asking) return;
     typedWeights.current.delete(asking.index);
     setAsking(null);
-    if (!latestRows()[asking.index]?.done) checkOff(asking.index, asking.opens);
+    if (!latestRows()[asking.index]?.done) checkOff(asking.index, asking);
   };
   const fixWeight = () => {
     if (!asking) return;
@@ -298,8 +303,15 @@ export function SetsCard({
   const change = (index: number, patch: Partial<PlannedSet>) => save(latestRows().map((row, i) => (i === index ? { ...row, ...patch } : row)));
 
   /** Leaves a set for the next one, which opens ready for its weight with the keyboard up. With no next one (-1) the
-      keyboard closes (Ryan, 2026-12-26, GYM-388). */
-  const goTo = (from: number, next: number) => {
+      keyboard closes (Ryan, 2026-12-26, GYM-388). After a one-tap set the next one opens without the keyboard. */
+  const goTo = (from: number, next: number, oneTap = false) => {
+    if (oneTap) {
+      Keyboard.dismiss();
+      setLeaving(-1);
+      setOpen(next);
+      setTypeIn(false);
+      return;
+    }
     movedOn.current = true;
     setTimeout(() => {
       movedOn.current = false;
@@ -316,12 +328,12 @@ export function SetsCard({
     const rows = latestRows();
     const below = index + 1 < rows.length ? index + 1 : -1;
     if (rows[index].done) goTo(index, below);
-    else checkOff(index, below);
+    else checkOff(index, { opens: below });
   };
 
   /** Set done goes on with the first set that is not done; the keyboard's key gives the set to open, -1 for none. */
-  const checkOff = (index: number, opens?: number) => {
-    if (ask(index, opens)) {
+  const checkOff = (index: number, { opens, oneTap }: AfterDone = {}) => {
+    if (ask(index, { opens, oneTap })) {
       // The question stands where the keyboard is.
       Keyboard.dismiss();
       return;
@@ -336,13 +348,13 @@ export function SetsCard({
     onChecked?.(index + 1);
     const waiting = upNextIndex(next);
     const after = opens ?? waiting;
-    goTo(index, after);
+    goTo(index, after, oneTap);
     // The Done button goes away, so keyboard focus moves on: the next set's weight, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
         const root = document.querySelector('[data-testid="screen-5"]');
         const pick = (tid: string) => root?.querySelector<HTMLElement>(`[data-testid="${tid}"]`) ?? null;
-        (after !== -1 ? pick(`set-weight-${after + 1}`) : opens === -1 ? pick(`set-${index + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
+        (after !== -1 ? pick(`${oneTap ? 'set-tick' : 'set-weight'}-${after + 1}`) : opens === -1 ? pick(`set-${index + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
       }, 50);
     }
     setMessage(waiting === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${waiting + 1} is up next.`);
@@ -468,6 +480,7 @@ export function SetsCard({
               onKeep={keepWeight}
               onFix={fixWeight}
               onDone={() => checkOff(index)}
+              onTick={() => checkOff(index, { oneTap: true })}
               onKeyDone={() => keyDone(index)}
               onUncheck={() => uncheck(index)}
               onRemove={removeAt(rows, index) ? () => takeAway(index) : undefined}
@@ -519,6 +532,7 @@ function SetRow({
   onKeep,
   onFix,
   onDone,
+  onTick,
   onKeyDone,
   onUncheck,
   onRemove,
@@ -551,6 +565,8 @@ function SetRow({
   onKeep: () => void;
   onFix: () => void;
   onDone: () => void;
+  /** The circle was pressed: done in one tap, at the numbers shown (GYM-916). */
+  onTick: () => void;
   /** The keyboard's check mark key was pressed in the reps (GYM-469). */
   onKeyDone: () => void;
   /** The green check was pressed: not done after all (GYM-468). */
@@ -603,6 +619,11 @@ function SetRow({
     }, 350);
     return () => clearTimeout(shown);
   }, [question]);
+  /** One tap on plus or minus also closes the keyboard, as in the open set (GYM-391). */
+  const quick = (step: () => void) => {
+    step();
+    Keyboard.dismiss();
+  };
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
@@ -624,7 +645,20 @@ function SetRow({
               </View>
             </Pressable>
           </View>
-        ) : null}
+        ) : (
+          <View {...keepsCursor} {...tapInside} style={styles.uncheckBox}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${label} done at ${numbers}`}
+              testID={`set-tick-${index + 1}`}
+              onPress={onTick}
+              style={({ pressed }) => [styles.uncheck, pressed && ui.pressed]}>
+              <View style={styles.check}>
+                <Text style={styles.checkNumber}>{index + 1}</Text>
+              </View>
+            </Pressable>
+          </View>
+        )}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={
@@ -636,12 +670,7 @@ function SetRow({
           aria-expanded={open}
           testID={`set-${index + 1}`}
           onPress={onToggle}
-          style={({ pressed }) => [styles.rowHead, row.done && styles.rowHeadDone, pressed && ui.pressed]}>
-          {row.done ? null : (
-            <View style={styles.check}>
-              <Text style={styles.checkNumber}>{index + 1}</Text>
-            </View>
-          )}
+          style={({ pressed }) => [styles.rowHead, pressed && ui.pressed]}>
           <View style={styles.rowText}>
             <View style={styles.rowTitleLine}>
               {/* One line per set: sets in orange, weight and reps in white, so they read apart (GYM-283, GYM-343). */}
@@ -677,6 +706,21 @@ function SetRow({
           </View>
         </Pressable>
       </View>
+      {/* Plus and minus on every set that is not done, without opening it (Ryan, 2027-01-01, GYM-916). */}
+      {open || leaving || row.done || question ? null : (
+        <View {...tapInside} style={styles.quick} testID={`set-quick-${index + 1}`}>
+          <View style={styles.quickPair}>
+            <StepButton small sign="-" label={`Less weight, set ${index + 1}`} testID={`set-quick-weight-less-${index + 1}`} onPress={() => quick(() => onWeight(stepWeight(row.weight, units, -1), false))} />
+            <Text style={styles.quickWord} numberOfLines={1} maxFontSizeMultiplier={1.2}>{units}</Text>
+            <StepButton small sign="+" label={`More weight, set ${index + 1}`} testID={`set-quick-weight-more-${index + 1}`} onPress={() => quick(() => onWeight(stepWeight(row.weight, units, 1), false))} />
+          </View>
+          <View style={styles.quickPair}>
+            <StepButton small sign="-" label={`Less reps, set ${index + 1}`} testID={`set-quick-reps-less-${index + 1}`} onPress={() => quick(() => onChange({ reps: stepReps(row.reps, -1) }))} />
+            <Text style={styles.quickWord} numberOfLines={1} maxFontSizeMultiplier={1.2}>reps</Text>
+            <StepButton small sign="+" label={`More reps, set ${index + 1}`} testID={`set-quick-reps-more-${index + 1}`} onPress={() => quick(() => onChange({ reps: stepReps(row.reps, 1) }))} />
+          </View>
+        </View>
+      )}
       {open || leaving ? (
         <View
           collapsable={false}
@@ -796,8 +840,10 @@ const styles = StyleSheet.create({
   // The check with the space around it, so it is easy to hit; the words beside it stay where they were.
   uncheckBox: { width: touchTarget },
   uncheck: { flex: 1, minHeight: touchTarget, paddingLeft: 10, justifyContent: 'center' },
-  rowHeadDone: { paddingLeft: 10 + 28 + spacing.sm - touchTarget },
-  rowHead: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: 10, paddingVertical: 6, minHeight: touchTarget },
+  rowHead: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: 10 + 28 + spacing.sm - touchTarget, paddingRight: 10, paddingVertical: 6, minHeight: touchTarget },
+  quick: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: 10, paddingBottom: spacing.sm },
+  quickPair: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center' },
+  quickWord: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.bodySemiBold, fontSize: 14, color: colors.textMuted },
   check: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   // Green once the set is done (Ryan, 2026-12-23, GYM-354).
   checkOn: { backgroundColor: colors.done, borderColor: colors.done },

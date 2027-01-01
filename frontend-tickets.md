@@ -6562,3 +6562,8 @@ GitHub issue 915 has the full ticket. Only the limit is built, on `claude/gym-91
 GitHub issue 1132 has the full ticket. Built on `claude/gym-397-saved-on-this-phone`, on top of `claude/try-build-1.8`. Waits for Ryan's review.
 
 ---
+
+## GYM-916 One-tap sets, plus and minus on every set, screen stays on
+GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on top of GYM-397. Waits for Ryan's review.
+
+---

@@ -777,3 +777,4 @@ Steve (the project manager) checks every change against this file. Newest entry 
 
 ## 2027-01-01 (chat: three more of the ten older features, for the build after 1.8)
 - After Finish, say the workout is saved on this phone only: yes ("Okay, sounds good."). Ryan asked for it on 2026-12-27: "A message needs to Tell the user after finishing a workout. That the data is saved on the phone and not on the cloud", then "Make it a ticket". Claude's call: the wording, that it stays on the page, that it shows after every workout, and that it steps aside while saving fails. (GYM-397, issue 1132)
+- One-tap sets, plus and minus for weight and reps on every set, and the screen staying on in a workout: yes, the full version ("lets get both add everything"). Claude's call: after one tap the next set opens without the keyboard, and no setting for the screen. (GYM-916, issue 916)

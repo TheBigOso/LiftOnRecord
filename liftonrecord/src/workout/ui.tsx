@@ -48,6 +48,7 @@ export function StepButton({
   testID,
   disabled,
   round,
+  small,
 }: {
   sign: '-' | '+';
   label: string;
@@ -56,6 +57,8 @@ export function StepButton({
   disabled?: boolean;
   /** Round and white: the count of sets, so it does not look like weight and reps (GYM-384). */
   round?: boolean;
+  /** On the line of a closed set, where four of them share the width (GYM-916). */
+  small?: boolean;
 }) {
   return (
     <Pressable
@@ -65,7 +68,7 @@ export function StepButton({
       disabled={disabled}
       testID={testID}
       onPress={onPress}
-      style={({ pressed }) => [styles.step, round && styles.stepRound, disabled && styles.disabled, pressed && styles.pressed]}>
+      style={({ pressed }) => [styles.step, round && styles.stepRound, small && styles.stepSmall, disabled && styles.disabled, pressed && styles.pressed]}>
       <Text style={styles.stepText}>{sign === '-' ? '−' : '+'}</Text>
     </Pressable>
   );
@@ -200,6 +203,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stepRound: { width: touchTarget + 4, borderRadius: radius.full, borderWidth: 1, borderColor: colors.text, backgroundColor: colors.background },
+  stepSmall: { width: touchTarget, height: touchTarget, borderWidth: 1 },
   stepText: { fontFamily: fonts.bodyBold, fontSize: 30, color: colors.text, lineHeight: 34 },
   switchRow: { minHeight: touchTarget, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   track: { width: 46, height: 28, borderRadius: 14, backgroundColor: colors.line, padding: 3 },
