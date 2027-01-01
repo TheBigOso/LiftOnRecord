@@ -10,6 +10,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type StyleProp,
   type ViewStyle,
@@ -30,6 +31,7 @@ import { areaHidden, hiddenAreaForPath } from '@/slim/slim-loop';
 import { stepShown } from '@/pick/step-shown';
 import { useSession } from '@/state/session';
 import { ResumeBar } from '@/workout/resume-bar';
+import { useWorkoutStart, WorkoutTimer } from '@/workout/workout-timer';
 
 import { ChangeMuscles } from './change-muscles';
 import { useFrameCovered } from './frame-cover';
@@ -245,6 +247,9 @@ function TopBar({ screen, size, covered }: FrameProps) {
   const back = useBackTarget(screen);
   const goBack = useGoBack();
   const pathname = usePathname();
+  const { width } = useWindowDimensions();
+  // The timer and Add more exercises only just miss each other on a narrow phone, so both are a little smaller (GYM-473).
+  const tight = useWorkoutStart() > 0 && width < 380;
   // On a phone the Workout page's name sits under the row: beside the back button it looked like a button (GYM-350).
   const titleBelow = size === 'phone' && back !== undefined && screen?.path === screens.workout.path;
   // Pick exercises has its search box on the page, so this bar is outside it; on a wide first step the box is in here (GYM-433).
@@ -266,7 +271,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
             onPress={() => (back.action ? backToExerciseList(pathname) : goBack(back.path))}
             style={({ pressed }) => [styles.backChip, back.action && styles.backChipAction, pressed && styles.pressed]}>
             <Icon name="back" size={20} color={back.action ? colors.onAccent : colors.text} />
-            <Text numberOfLines={1} style={[type.bodyBold, back.action && styles.backActionText]}>
+            <Text numberOfLines={1} style={[type.bodyBold, back.action && styles.backActionText, back.action && tight && styles.backActionTight]}>
               {back.label}
             </Text>
           </Pressable>
@@ -288,6 +293,7 @@ function TopBar({ screen, size, covered }: FrameProps) {
         {/* On tablet and computer the search box sits in the top bar on these screens (GYM-96, GYM-122, wire diagram). */}
         {/* The exercise step of Pick exercises has its own search box above Search all exercises (GYM-329), so one is enough. */}
         {size !== 'phone' && screen && searchInTopBar.has(screen.number) && !(screen.number === screens.pickExercises.number && pickStep !== 'groups') && <SearchBox floating />}
+        <WorkoutTimer tight={tight} />
         {size === 'phone' && <ProfileButton />}
       </View>
       {titleBelow ? (
@@ -395,6 +401,7 @@ const styles = StyleSheet.create({
   titleBelow: { ...type.title, fontSize: 18, lineHeight: 21, paddingHorizontal: spacing.lg },
   backChipAction: { maxWidth: 220, flexShrink: 1, backgroundColor: colors.accent },
   backActionText: { flexShrink: 1, fontSize: 15, color: colors.onAccent },
+  backActionTight: { fontSize: 14 },
   backChip: {
     minHeight: touchTarget,
     flexDirection: 'row',

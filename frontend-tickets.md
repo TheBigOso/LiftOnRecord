@@ -6501,3 +6501,7 @@ GitHub issue 1215 has the full ticket. Built on `claude/gym-464-download-setting
 GitHub issue 1216 has the full ticket. Built on `claude/gym-464-download-setting`. Waits for Ryan's review.
 
 ---
+## GYM-473 Workout timer at the top, beside your icon
+GitHub issue 1224 has the full ticket. Built on `claude/gym-471-time-only`, for Pixel build 1.7. Waits for Ryan's review.
+
+---
