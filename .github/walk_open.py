@@ -36,7 +36,7 @@ if mode == 'open':
     closed(loop(), [(55, True), (60, True), (65, True)], last + 15 * 60, 'after 9 hours')
 else:
     said = ' '.join(texts()); ok('left open' in said, 'Home says it was closed')
-    closed(now, [(55, True), (60, True)], started + 2 * 150, 'updated the next day')
+    closed(now, [(55, True), (60, True)], before['workout']['lastEntryAt'] / 1000 + 15 * 60, 'updated the next day')
 # And the next workout is logged and kept as usual.
 stop(); launch(); shot('home-after-restart'); count = len(loop()['workout']['finished'])
 begin([FIRST]); at = [a.get('text') for a in nodes() if re.fullmatch(r'set-numbers-\d', a.get('resource-id', ''))]

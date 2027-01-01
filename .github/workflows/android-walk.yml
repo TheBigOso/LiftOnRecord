@@ -15,10 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mode: after-1, from: '53085275349', run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 50 }
-          - { mode: after-2, from: '53085275349', run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 50 }
-          - { mode: before-1, from: '53082605947', run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 50 }
-          - { mode: before-2, from: '53082605947', run: python3 .github/walk_fresh.py LiftOnRecord-emulator.apk 50 }
+          - { mode: close, from: '', run: python3 .github/walk_open.py LiftOnRecord-old.apk LiftOnRecord-emulator.apk close }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github }
