@@ -3,6 +3,7 @@
  * Every set starts unchecked; the first unchecked set is "Up next" and is already open (Ryan, 2026-12-23, GYM-343).
  * Tap a set to open its editor, one at a time; a closed set is one line. Pressing the green check
  * of a done set makes it not done again, with its numbers kept (GYM-468). One fewer set keeps the removed set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
+ * A typed weight far off last time is asked about before the set is done (GYM-917).
  * The keyboard's check mark key goes from the weight to the reps, then checks the set and opens the one below (GYM-469).
  */
 
@@ -15,11 +16,14 @@ import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/t
 import { areaHidden } from '@/slim/slim-loop';
 import { getTodayWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 
+import { setWeightQuestion } from '../numbers/trusted';
+
 import {
   addOne,
   carryOn,
   countText,
   formatNumber,
+  maxSets,
   parseCount,
   parseReps,
   parseWeight,
@@ -53,6 +57,7 @@ export function SetsCard({
   last,
   carry,
   onReveal,
+  onRevealQuestion,
   nextName,
   onBeforeLog,
   onNext,
@@ -73,6 +78,8 @@ export function SetsCard({
   carry?: 'both' | 'weight';
   /** Brings the open set, with its buttons, above the phone's keyboard (GYM-375). */
   onReveal: (row: React.ComponentRef<typeof View>) => void;
+  /** Brings a question about a set into sight (GYM-917). */
+  onRevealQuestion: (row: React.ComponentRef<typeof View>) => void;
   /** The next exercise's name, or undefined on the last exercise. */
   nextName?: string;
   /** Called before a set is checked: starts the workout when none is in progress. */
@@ -127,6 +134,40 @@ export function SetsCard({
 
   const save = (next: PlannedSet[]) => saveRows(id, next);
 
+  /** Sets whose weight was typed and not yet answered for. Plus and minus are never asked about (GYM-917). */
+  const typedWeights = useRef(new Set<number>());
+  /** The set whose weight is asked about: Done waits for the answer. `opens` is the set to open after it, as for checkOff. */
+  const [asking, setAsking] = useState<{ index: number; question: string; opens?: number } | null>(null);
+  const stopAsking = () => {
+    typedWeights.current.clear();
+    setAsking(null);
+  };
+  /** Asks when the set's typed weight is far off last time. True when it asked. */
+  const ask = (index: number, opens?: number): boolean => {
+    const rows = latestRows();
+    if (!rows[index] || !typedWeights.current.has(index)) return false;
+    const today = rows.filter((row, i) => row.done && i !== index && !typedWeights.current.has(i)).map((row) => row.weight);
+    const question = setWeightQuestion((last?.rows?.[index] ?? last)?.weight, rows[index].weight, units, today);
+    if (!question) {
+      typedWeights.current.delete(index);
+      return false;
+    }
+    setAsking({ index, question, opens });
+    return true;
+  };
+  const keepWeight = () => {
+    if (!asking) return;
+    typedWeights.current.delete(asking.index);
+    setAsking(null);
+    if (!latestRows()[asking.index]?.done) checkOff(asking.index, asking.opens);
+  };
+  const fixWeight = () => {
+    if (!asking) return;
+    setAsking(null);
+    setOpen(asking.index);
+    setTypeIn(true);
+  };
+
   /** The set just taken away with Remove set. Its Undo stands in its place while there is room for it (GYM-441). */
   const kept = useWorkoutScreenState().taken[id];
   const back = kept ? putBack(rows, kept) : null;
@@ -148,6 +189,7 @@ export function SetsCard({
     clearRemoved(id);
     keepTaken(id);
     if (parsed.value === setCount(rows)) return rows;
+    stopAsking();
     return resizeRows(rows, parsed.value, () => undefined).rows;
   };
 
@@ -161,6 +203,7 @@ export function SetsCard({
     }
     pushRemoved(id, result.removed);
     keepTaken(id);
+    stopAsking();
     if (open >= result.rows.length || open === result.index) setOpen(-1);
     save(result.rows);
     setMessage(`Set ${result.index + 1} removed. Press plus to bring it back exactly as it was.`);
@@ -177,8 +220,8 @@ export function SetsCard({
       if (countBox.current?.isFocused()) setTimeout(() => selectAgain(countBox), 50);
     }
     const rows = typedRows();
-    if (setCount(rows) + 1 > 10) {
-      setMessage('The most is 10 sets.');
+    if (setCount(rows) + 1 > maxSets) {
+      setMessage(`The most is ${maxSets} sets.`);
       return;
     }
     const comeBack = popRemoved(id);
@@ -200,6 +243,7 @@ export function SetsCard({
     const last = !result.taken.row.half && !now.slice(index + 1).some((row) => !row.half);
     if (last) pushRemoved(id, result.taken.row);
     keepTaken(id, { ...result.taken, last });
+    stopAsking();
     setLeaving(-1);
     setOpen(-1);
     save(result.rows);
@@ -212,6 +256,7 @@ export function SetsCard({
     if (!result) return;
     if (kept.last) popRemoved(id);
     keepTaken(id);
+    stopAsking();
     setOpen(-1);
     save(result.rows);
     setMessage(`${rowName(result.rows, result.index)} is back exactly as it was.`);
@@ -221,7 +266,7 @@ export function SetsCard({
   const addBelow = () => {
     const typing = typingNow();
     more();
-    if (upNext === -1 && setCount(rows) + 1 <= 10) {
+    if (upNext === -1 && setCount(rows) + 1 <= maxSets) {
       if (typing) setLeaving(open);
       setOpen(rows[rows.length - 1]?.half ? rows.length - 1 : rows.length);
       setTypeIn(typing);
@@ -242,6 +287,7 @@ export function SetsCard({
     clearRemoved(id);
     keepTaken(id);
     if (open >= next.length) setOpen(-1);
+    stopAsking();
     save(next);
     setMessage('');
   };
@@ -275,6 +321,11 @@ export function SetsCard({
 
   /** Set done goes on with the first set that is not done; the keyboard's key gives the set to open, -1 for none. */
   const checkOff = (index: number, opens?: number) => {
+    if (ask(index, opens)) {
+      // The question stands where the keyboard is.
+      Keyboard.dismiss();
+      return;
+    }
     onBeforeLog();
     const rows = latestRows();
     const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
@@ -300,6 +351,7 @@ export function SetsCard({
   // The green check pressed: the set is not done again, keeps its weight and reps, and is open with its Done button, so
   // one more tap puts it back (Ryan, 2026-12-31, GYM-468).
   const uncheck = (index: number) => {
+    setAsking(null);
     change(index, { done: false });
     closeRecordMessage();
     if (open !== index) {
@@ -395,12 +447,26 @@ export function SetsCard({
               onTyping={() => setLeaving(-1)}
               typeIn={typeIn}
               onReveal={onReveal}
+              onRevealQuestion={onRevealQuestion}
               onToggle={() => pickSet(index)}
               // When the tap opened another set, that one stays open.
               onAway={() => {
                 if (!addedWhileTyping.current) setOpen((now) => (now === index ? -1 : now));
               }}
               onChange={(patch) => change(index, patch)}
+              onWeight={(weight, typed) => {
+                if (typed) typedWeights.current.add(index);
+                else typedWeights.current.delete(index);
+                if (asking?.index === index) setAsking(null);
+                change(index, { weight });
+              }}
+              // A set that is done already is asked about when the cursor leaves its weight.
+              onWeightLeft={() => {
+                if (latestRows()[index]?.done) ask(index);
+              }}
+              question={asking?.index === index ? asking.question : undefined}
+              onKeep={keepWeight}
+              onFix={fixWeight}
               onDone={() => checkOff(index)}
               onKeyDone={() => keyDone(index)}
               onUncheck={() => uncheck(index)}
@@ -443,9 +509,15 @@ function SetRow({
   typeIn,
   onTyping,
   onReveal,
+  onRevealQuestion,
   onToggle,
   onAway,
   onChange,
+  onWeight,
+  onWeightLeft,
+  question,
+  onKeep,
+  onFix,
   onDone,
   onKeyDone,
   onUncheck,
@@ -467,9 +539,17 @@ function SetRow({
   /** Opened by a tap or by Set done: the cursor goes to the weight. */
   typeIn: boolean;
   onReveal: (row: React.ComponentRef<typeof View>) => void;
+  onRevealQuestion: (row: React.ComponentRef<typeof View>) => void;
   onToggle: () => void;
   onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
+  /** A new weight, typed or by plus and minus. */
+  onWeight: (weight: number, typed: boolean) => void;
+  onWeightLeft: () => void;
+  /** The typed weight is far off last time: keep it or change it (GYM-917). */
+  question?: string;
+  onKeep: () => void;
+  onFix: () => void;
   onDone: () => void;
   /** The keyboard's check mark key was pressed in the reps (GYM-469). */
   onKeyDone: () => void;
@@ -481,6 +561,7 @@ function SetRow({
 }) {
   const label = rowName(rows, index);
   const box = useRef<React.ComponentRef<typeof View>>(null);
+  const weightBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   const repsBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   // A tap anywhere else closes the open set (GYM-377). A set scrolled out of sight stays as it is, because closing it
   // would move the page under the finger.
@@ -510,6 +591,18 @@ function SetRow({
     const shown = Keyboard.addListener('keyboardDidShow', () => latestReveal.current());
     return () => shown.remove();
   }, [open]);
+  // After the keyboard has gone and the row has grown.
+  const latestRevealQuestion = useRef(onRevealQuestion);
+  useEffect(() => {
+    latestRevealQuestion.current = onRevealQuestion;
+  });
+  useEffect(() => {
+    if (!question) return;
+    const shown = setTimeout(() => {
+      if (box.current && !Keyboard.isVisible?.()) latestRevealQuestion.current(box.current);
+    }, 350);
+    return () => clearTimeout(shown);
+  }, [question]);
   const numbers = `${row.weight > 0 ? `${formatNumber(row.weight)} ${units}` : 'Bodyweight'} × ${formatNumber(row.reps)}`;
   // Last time once: the row already shows its own numbers, so an untouched row says so in words (GYM-282.1).
   const lastLine = lastTimeText(row, units, last);
@@ -600,9 +693,11 @@ function SetRow({
               label={`Weight, ${units}`}
               value={row.weight}
               index={index}
-              onStep={(direction) => onChange({ weight: stepWeight(row.weight, units, direction) })}
+              onStep={(direction) => onWeight(stepWeight(row.weight, units, direction), false)}
               parse={(typed) => parseWeight(typed, units)}
-              onValue={(weight) => onChange({ weight })}
+              onValue={(weight) => onWeight(weight, true)}
+              onLeave={onWeightLeft}
+              boxRef={weightBox}
               onMessage={onMessage}
               lessLabel="Less weight"
               moreLabel="More weight"
@@ -624,12 +719,32 @@ function SetRow({
               onSubmit={onKeyDone}
             />
           </View>
-          {row.done && areaHidden('exerciseCloseSet') ? null : <View style={styles.editorButtons}>
-            {!row.done ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
+          {(row.done || question) && areaHidden('exerciseCloseSet') ? null : <View style={styles.editorButtons}>
+            {!row.done && !question ? <Button label={`${label} done`} variant="primary" testID={`set-done-${index + 1}`} onPress={onDone} style={styles.grow} /> : null}
             {/* Hidden (GYM-382): one line in src/slim/slim-loop.ts brings it back. */}
             {areaHidden('exerciseCloseSet') ? null : <Button label={`Close set ${index + 1}`} variant="secondary" testID={`set-close-${index + 1}`} onPress={onToggle} style={styles.grow} />}
           </View>}
-          {onRemove ? <LinkButton label={`Remove ${label.replace('Set', 'set')}`} testID={`set-remove-${index + 1}`} onPress={onRemove} /> : null}
+          {onRemove && !question ? <LinkButton label={`Remove ${label.replace('Set', 'set')}`} testID={`set-remove-${index + 1}`} onPress={onRemove} /> : null}
+        </View>
+      ) : null}
+      {question ? (
+        <View style={styles.ask} testID={`set-ask-${index + 1}`}>
+          <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={type.bodyBold} testID={`set-question-${index + 1}`}>
+            {question}
+          </Text>
+          <View style={styles.askButtons}>
+            <Button label="Keep it" variant="secondary" testID={`set-keep-${index + 1}`} onPress={onKeep} style={styles.askButton} />
+            <Button
+              label="Change it"
+              variant="primary"
+              testID={`set-fix-${index + 1}`}
+              onPress={() => {
+                onFix();
+                weightBox.current?.focus();
+              }}
+              style={styles.askButton}
+            />
+          </View>
         </View>
       ) : null}
     </View>
@@ -638,6 +753,9 @@ function SetRow({
 
 const styles = StyleSheet.create({
   leaving: { position: 'absolute', left: 0, right: 0, top: 0, opacity: 0, pointerEvents: 'none' },
+  ask: { gap: spacing.sm, margin: spacing.sm, marginTop: 0, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accent, backgroundColor: colors.background },
+  askButtons: { flexDirection: 'row', gap: spacing.sm },
+  askButton: { flex: 1 },
   card: { padding: spacing.md, gap: spacing.sm },
   gear: { width: touchTarget, height: touchTarget, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full, backgroundColor: colors.surfaceRaised },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

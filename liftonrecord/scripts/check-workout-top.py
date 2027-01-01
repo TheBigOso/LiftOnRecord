@@ -14,6 +14,8 @@ Serve a TEST build first (see check-exercise-order.py), then:
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
@@ -161,7 +163,7 @@ async def run(size, reps, shots):
             n = await pg.locator('[data-testid="screen-5"] [data-testid^="set-row-"]').count()
             for i in range(1, n + 1):
                 ok(not await shown(T('sets-next')), f'{size} Next shows with {n - i + 1} sets left')
-                await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
+                await pg.click(T(f'set-done-{i}')); await keep_typed(pg, 'set-done-'); await pg.wait_for_timeout(120)
                 ok(await mark(i) == GREEN, f'{size} the check mark of set {i} is {await mark(i)}')
             ok(await shown(T('sets-next')), f'{size} no Next with every set done')
             ok(await pg.locator(T('sets-next')).evaluate('e => [...e.querySelectorAll("*")].every(n => n.scrollWidth <= n.clientWidth + 1)'), f'{size} Next is cut off')
@@ -186,7 +188,7 @@ async def run(size, reps, shots):
             ok(not await shown(T('stats-chart-empty')), f'{size} 7 days with nothing logged shows words, not a blank')
             await pg.locator(T('your-stats')).scroll_into_view_if_needed(); await shot('3-stats-empty-week')
             for i in (1, 2):
-                await pg.fill(T(f'set-weight-{i}'), str(20 + 5 * i)); await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
+                await pg.fill(T(f'set-weight-{i}'), str(20 + 5 * i)); await pg.click(T(f'set-done-{i}')); await keep_typed(pg, 'set-done-'); await pg.wait_for_timeout(120)
             labels = lambda: pg.locator('[data-testid="screen-5"] [data-testid="stats-chart-label"]').all_inner_texts()
             ok(await pg.get_attribute(T('range-slider'), 'aria-valuetext') == 'Last 7 days', f'{size} the stats do not open on 7 days')
             await pg.click(T('range-1d')); one = await labels()
@@ -200,7 +202,7 @@ async def run(size, reps, shots):
                 ok(not await shown(T('sets-add')), f'{size} Add workout shows before set {i} is done')
                 # Tapping Your stats closed the open set (GYM-377)
                 if not await shown(T(f'set-done-{i}')): await pg.click(T(f'set-{i}'))
-                await pg.click(T(f'set-done-{i}')); await pg.wait_for_timeout(120)
+                await pg.click(T(f'set-done-{i}')); await keep_typed(pg, 'set-done-'); await pg.wait_for_timeout(120)
             ok(await shown(T('sets-add')) and (await pg.inner_text(T('sets-add'))).strip() == 'Add workout', f'{size} no Add workout with every set done')
             ok(await style(T('sets-add'), 'backgroundColor') == ORANGE, f'{size} Add workout is not orange')
             ok(await shown(T('finish-workout')), f'{size} no Finish workout beside Add workout')

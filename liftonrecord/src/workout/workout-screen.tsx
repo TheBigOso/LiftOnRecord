@@ -179,6 +179,15 @@ export function WorkoutScreen() {
       if (hidden > 0) scroll.current?.scrollTo({ y: geo.current.scrollY + hidden, animated: true });
     });
   };
+  /** With the keyboard closed: brings a question about a set above the Finish button (GYM-917). */
+  const revealQuestion = (row: React.ComponentRef<typeof View>) => {
+    frame.current?.measureInWindow((_fx, top, _fw, height) => {
+      row.measureInWindow((_x, y, _w, rowHeight) => {
+        const hidden = y + rowHeight + spacing.md - (top + height - (wide ? 0 : 96));
+        if (hidden > 0) scroll.current?.scrollTo({ y: geo.current.scrollY + hidden, animated: true });
+      });
+    });
+  };
   const swipe = useExerciseSwipe({
     page: content,
     frame,
@@ -438,6 +447,7 @@ export function WorkoutScreen() {
           units={today.units}
           last={last}
           carry={today.useLastTime && last ? undefined : today.standardRepsPerSet ? 'weight' : 'both'}
+          onRevealQuestion={revealQuestion}
           onReveal={reveal}
           nextName={nextId ? exerciseName(nextId) : undefined}
           onBeforeLog={() => {

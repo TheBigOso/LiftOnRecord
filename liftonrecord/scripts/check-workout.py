@@ -12,6 +12,8 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise, workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8104')
@@ -46,7 +48,7 @@ async def tap(pg, tid, root=True):
         if await e.is_visible():
             # A set that is already open stays open (the one up next opens by itself, GYM-343).
             if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
-            await e.scroll_into_view_if_needed(); await e.click(); await pg.wait_for_timeout(250); return True
+            await e.scroll_into_view_if_needed(); await e.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(250); return True
     return False
 
 async def text(pg, tid):
@@ -288,7 +290,9 @@ async def run(size, reps):
             await tap(pg, 'sets-fewer'); await typein(pg, 'sets-count', '1'); await tap(pg, 'sets-more')
             m = await text(pg, 'sets-message') or ''
             ok('added' in m and 'back' not in m, f'{size} plus after a typed count brought a removed set back: {m!r}')
-            await typein(pg, 'sets-count', '10'); await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '10' and await text(pg, 'sets-message') == 'The most is 10 sets.', f'{size} over 10 sets')
+            await typein(pg, 'sets-count', '19'); await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '20', f'{size} the 20th set (GYM-915)')
+            await tap(pg, 'sets-more'); ok(await attr(pg, 'sets-count', 'value') == '20' and await text(pg, 'sets-message') == 'The most is 20 sets.', f'{size} over 20 sets')
+            await typein(pg, 'sets-count', '21'); ok(await attr(pg, 'sets-count', 'value') == '20' and await text(pg, 'sets-message') == 'The most is 20 sets.', f'{size} 21 typed')
             await typein(pg, 'sets-count', str(max(2, n)))
 
             # 9 leaving and coming back keeps checked sets (GYM-88), Next names the next exercise

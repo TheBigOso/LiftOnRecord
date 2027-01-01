@@ -772,3 +772,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - Yes to five fixes: made-up workouts out, no flash after Finish, different menu icons, README and project report up to date, security updates. (GYM-474 to GYM-478, issues 1225 to 1229)
 - "ok is there a 3d modle for all 4", then "Yeah, let's build them.": Sauna, Steam Room, Hot Tub and Cold Plunge get 3D models in place of the drawn pictures, with no muscles in red. (GYM-472, issue 1222)
 - "I STILL DONT WANT TO HAVE TO LOGIN BECAUSE WE ARE STILL WORKING ON THE APP": builds keep opening without a login.
+- Catch wrong numbers: yes. A typed weight more than 15 percent off last time is asked about, and a decimal comma is read as a point. (GYM-917, issue 917)
+- Up to 20 sets for one exercise: yes, only the limit. The standard number of sets stays at most 10. (GYM-915, issue 915)

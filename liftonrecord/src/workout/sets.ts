@@ -5,7 +5,10 @@
 
 import type { FinishedWorkout, LastTime, PlannedSet } from '@/state/today-workout';
 
-export const maxSets = 10;
+import { normalizeDecimal } from '../numbers/trusted';
+
+/** Sets of one exercise: up to 20, was 10 (Ryan, 2027-01-01, GYM-915). */
+export const maxSets = 20;
 export const maxReps = 999;
 export const maxWeight = { lb: 9999, kg: 4500 } as const;
 export const weightStep = { lb: 5, kg: 2.5 } as const;
@@ -45,7 +48,7 @@ export function removeOne(rows: PlannedSet[]): { rows: PlannedSet[]; removed: Pl
 
 /**
  * One more set: adds a full row before a typed half row (GYM-138). A removed set comes back exactly
- * as it was (GYM-91); a new set starts like the last full set. Null when 10 would be passed.
+ * as it was (GYM-91); a new set starts like the last full set. Null when 20 would be passed.
  */
 export function addOne(rows: PlannedSet[], comeBack?: PlannedSet): { rows: PlannedSet[]; index: number } | null {
   if (setCount(rows) + 1 > maxSets) return null;
@@ -71,7 +74,7 @@ export function removeAt(rows: PlannedSet[], index: number): { rows: PlannedSet[
   return { rows: next, taken: { row, index } };
 }
 
-/** Undo for removeAt: the set goes back to its place, before a half set. Null when 10 would be passed. */
+/** Undo for removeAt: the set goes back to its place, before a half set. Null when 20 would be passed. */
 export function putBack(rows: PlannedSet[], { row, index }: TakenAway): { rows: PlannedSet[]; index: number } | null {
   if (setCount(rows) + (row.half ? 0.5 : 1) > maxSets) return null;
   const full = rows.filter((item) => !item.half).length;
@@ -124,9 +127,9 @@ export function carryOn(rows: PlannedSet[], index: number, keepReps: boolean, un
   });
 }
 
-/** What the count of sets box accepts: a whole number or a half, 1 to 10 (GYM-138). */
+/** What the count of sets box accepts: a whole number or a half, 1 to 20 (GYM-138, GYM-915). */
 export function parseCount(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   if (!/^\d{1,2}(\.\d)?$/.test(clean)) return { error: 'Sets can be a whole number or a half.' };
   const value = Number(clean);
@@ -192,9 +195,9 @@ export function stepReps(reps: number, direction: 1 | -1): number {
   return Math.min(maxReps, Math.max(1, next));
 }
 
-/** A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number. */
+/** A typed weight: one decimal digit, 0 to the most. An empty box or a lone point keeps the old number. "62,5" is 62.5 (GYM-917). */
 export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number } | { error: string } | null {
-  const clean = typed.trim().replace(/,/g, '');
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
   if (clean.startsWith('-')) return { error: 'Weight cannot be below zero.' };
@@ -206,7 +209,7 @@ export function parseWeight(typed: string, units: 'lb' | 'kg'): { value: number 
 
 /** A typed reps number: one decimal digit, 1 to 999. */
 export function parseReps(typed: string): { value: number } | { error: string } | null {
-  const clean = typed.trim();
+  const clean = normalizeDecimal(typed);
   if (clean === '' || clean === '.') return null;
   // A minus number says why it was refused, instead of the decimal message (GYM-283 validation, problem 2).
   if (clean.startsWith('-')) return { error: 'Reps cannot be below zero.' };

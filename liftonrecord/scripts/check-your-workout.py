@@ -11,6 +11,8 @@ import re
 import os
 import asyncio, sys, json
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import workout_going
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
@@ -56,7 +58,7 @@ async def tap(pg, tid, scope='[data-testid="screen-4"]'):
     if not e: return False
     # A set that is already open stays open (the one up next opens by itself, GYM-343).
     if re.fullmatch(r'set-\d+', tid) and await e.get_attribute('aria-expanded') == 'true': return True
-    await center(e); await e.click(); await pg.wait_for_timeout(180); return True
+    await center(e); await e.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(180); return True
 async def ptap(pg, tid): return await tap(pg, tid, PANEL)
 async def txt(pg, tid, scope='[data-testid="screen-4"]'):
     e = await el(pg, tid, scope)
@@ -199,9 +201,9 @@ async def run(size, reps):
             ok(len(await rows(pg, BENCH)) == 4, f'{size} One fewer set')
             await tap(pg, f'yw-sets-{BENCH}-more')
             ok((await rows(pg, BENCH))[4] == '200 lb x 8', f'{size} removed set did not return with its numbers {await rows(pg, BENCH)}')
-            for _ in range(8): await tap(pg, f'yw-sets-{BENCH}-more')
-            ok(len(await rows(pg, BENCH)) == 10 and await sets_value(pg, BENCH) == '10', f'{size} sets stop at 10: {len(await rows(pg, BENCH))}')
-            for _ in range(12): await tap(pg, f'yw-sets-{BENCH}-less')
+            for _ in range(18): await tap(pg, f'yw-sets-{BENCH}-more')
+            ok(len(await rows(pg, BENCH)) == 20 and await sets_value(pg, BENCH) == '20', f'{size} sets stop at 20: {len(await rows(pg, BENCH))}')
+            for _ in range(22): await tap(pg, f'yw-sets-{BENCH}-less')
             ok(len(await rows(pg, BENCH)) == 1, f'{size} sets stop at 1: {len(await rows(pg, BENCH))}')
             await typein(pg, f'yw-sets-{BENCH}-value', '4.5')
             r = await rows(pg, BENCH); hv = await halves(pg, BENCH)
@@ -214,8 +216,8 @@ async def run(size, reps):
             await typein(pg, f'yw-sets-{BENCH}-value', '4.3')
             ok(await txt(pg, f'yw-message-{BENCH}') == 'Sets can be a whole number or a half.', f'{size} 4.3 sets message {await txt(pg, f"yw-message-{BENCH}")!r}')
             ok(await sets_value(pg, BENCH) == '3.5', f'{size} 4.3 changed the sets')
-            await typein(pg, f'yw-sets-{BENCH}-value', '11')
-            ok(await txt(pg, f'yw-message-{BENCH}') == 'The most is 10 sets.', f'{size} 11 sets message')
+            await typein(pg, f'yw-sets-{BENCH}-value', '21')
+            ok(await txt(pg, f'yw-message-{BENCH}') == 'The most is 20 sets.', f'{size} 21 sets message')
             await typein(pg, f'yw-sets-{BENCH}-value', '1.5'); await tap(pg, f'yw-sets-{BENCH}-less')
             ok(await sets_value(pg, BENCH) == '1.5', f'{size} minus on 1.5 did something: {await sets_value(pg, BENCH)}')
             await typein(pg, f'yw-sets-{BENCH}-value', '5')

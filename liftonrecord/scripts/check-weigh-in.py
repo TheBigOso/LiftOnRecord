@@ -16,6 +16,8 @@ import sys
 
 from playwright.async_api import async_playwright
 
+from keep_typed import keep_typed
+
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8361')
 SIZES = {'phone': (390, 844), 'tablet': (820, 1180), 'desktop': (1440, 900)}
 ROOT = '[data-testid="screen-9"]'
@@ -50,6 +52,7 @@ async def points(pg):
 async def log(pg, value):
     await pg.fill(f'{ROOT} [data-testid="weight-box"]', value)
     await pg.click(f'{ROOT} [data-testid="log-weight"]')
+    await keep_typed(pg, 'log-weight')
     await pg.wait_for_timeout(700)  # past the 200 ms the saving waits
 
 

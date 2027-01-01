@@ -19,6 +19,8 @@ import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 import { switchUnits } from '@/workout/store';
 
+import { weighInQuestion } from '../numbers/trusted';
+
 import { addWeighIn, getProfile, setHeight, useProfile } from './store';
 import { Card, Choice, Message, SmallButton, shared } from './ui';
 import {
@@ -34,6 +36,7 @@ import {
   weightText,
   weightValue,
   type Units,
+  type Weight,
 } from './units';
 
 type Note = { text: string; warn: boolean };
@@ -98,6 +101,8 @@ export function BodyCard() {
   const [weight, setWeight] = useState('');
   const [weightNote, setWeightNote] = useState<Note | null>(null);
   const [unusual, setUnusual] = useState(false);
+  /** A weigh-in far off the last one waits here for an answer (GYM-917). */
+  const [asked, setAsked] = useState<{ weight: Weight; question: string } | null>(null);
 
   // Leaving the page saves a changed height, or puts it back (GYM-165).
   const draftRef = useRef({ height, units });
@@ -127,12 +132,25 @@ export function BodyCard() {
     setWeight('');
     setWeightNote(null);
     setUnusual(false);
+    setAsked(null);
   };
 
   const logWeight = () => {
     const parsed = parseWeight(weight, units);
     setUnusual(false);
+    setAsked(null);
     if (!parsed) return setWeightNote({ text: weightMessage, warn: true });
+    const before = getProfile().weighIns.at(-1);
+    const question = before ? weighInQuestion(weightValue(before.weight, units), parsed.value, units) : null;
+    if (question) {
+      setWeightNote(null);
+      return setAsked({ weight: parsed, question });
+    }
+    saveWeight(parsed);
+  };
+
+  const saveWeight = (parsed: Weight) => {
+    setAsked(null);
     setUnusual(weightUnusual(parsed));
     const day = today();
     addWeighIn(day, parsed);
@@ -194,7 +212,10 @@ export function BodyCard() {
           <TextField
             label={`Body weight today (${units})`}
             value={weight}
-            onChangeText={setWeight}
+            onChangeText={(text) => {
+              setWeight(text);
+              setAsked(null);
+            }}
             keyboardType="decimal-pad"
             inputMode="decimal"
             placeholder={units === 'lb' ? 'For example 205.5' : 'For example 93.2'}
@@ -205,6 +226,24 @@ export function BodyCard() {
         <SmallButton label="Log weight" primary testID="log-weight" style={styles.inlineButton} onPress={logWeight} />
       </View>
       <Message text={weightNote?.text ?? ''} tone={weightNote?.warn ? 'warn' : 'info'} testID="weight-message" />
+      {asked ? (
+        <View style={styles.ask} testID="weight-ask">
+          <Message text={asked.question} tone="warn" testID="weight-question" />
+          <View style={styles.askButtons}>
+            <SmallButton label="Save it" testID="weight-keep" style={styles.askButton} onPress={() => saveWeight(asked.weight)} />
+            <SmallButton
+              label="Change it"
+              primary
+              testID="weight-fix"
+              style={styles.askButton}
+              onPress={() => {
+                setAsked(null);
+                setWeightNote({ text: 'Not logged. Change the number, then Log weight.', warn: false });
+              }}
+            />
+          </View>
+        </View>
+      ) : null}
       <Message text={unusual ? unusualWeightMessage : ''} tone="warn" testID="weight-unusual" />
       <Text style={type.bodyBold} testID="latest-weigh-in">
         {latest ? `Latest weigh-in: ${weightText(latest.weight, units)} on ${dayText(latest.day)}` : 'No weigh-ins yet'}
@@ -231,6 +270,9 @@ export function BodyCard() {
 
 const styles = StyleSheet.create({
   inline: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
+  ask: { gap: spacing.sm },
+  askButtons: { flexDirection: 'row', gap: spacing.sm },
+  askButton: { flex: 1, minHeight: 48 },
   inlineButton: { minHeight: 52, minWidth: 72 },
   chart: { flexDirection: 'row', height: 132, gap: spacing.sm, paddingTop: spacing.xs },
   chartScale: { justifyContent: 'space-between', paddingVertical: 2 },

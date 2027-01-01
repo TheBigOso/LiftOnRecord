@@ -12,7 +12,10 @@ export type Units = TodayWorkout['units'];
 
 export const limits = {
   minSets: 1,
-  maxSets: 10,
+  /** Sets of one exercise: up to 20, was 10 (Ryan, 2027-01-01, GYM-915). */
+  maxSets: 20,
+  /** The standard number of sets, for every exercise, stays at most 10. */
+  maxStandardSets: 10,
   minReps: 1,
   maxReps: 999,
   minStandardReps: 1,
@@ -79,10 +82,10 @@ export function checkReps(value: number): Checked {
   return { value };
 }
 
-/** A count of sets is a whole number or ends in .5, from 1 to 10 (GYM-138, GYM-89). */
-export function checkSets(value: number): Checked {
+/** A count of sets is a whole number or ends in .5, from 1 to 20 (GYM-138, GYM-89, GYM-915). The standard gives its own most, 10. */
+export function checkSets(value: number, most: number = limits.maxSets): Checked {
   if (Math.round(value * 2) !== value * 2) return { message: 'Sets can be a whole number or a half.' };
-  if (value > limits.maxSets) return { message: `The most is ${limits.maxSets} sets.` };
+  if (value > most) return { message: `The most is ${most} sets.` };
   if (value < limits.minSets) return { message: 'The least is 1 set.' };
   return { value };
 }
@@ -116,10 +119,10 @@ export function stepReps(reps: number, by: 1 | -1): number {
   return Math.min(next, limits.maxReps);
 }
 
-/** Plus or minus on a count of sets: whole steps, a half stays, 1 to 10. From 1.5 minus does nothing. */
-export function stepSets(count: number, by: 1 | -1): number {
+/** Plus or minus on a count of sets: whole steps, a half stays, 1 to 20 (the standard gives 10). From 1.5 minus does nothing. */
+export function stepSets(count: number, by: 1 | -1, most: number = limits.maxSets): number {
   const next = count + by;
-  if (next < limits.minSets || next > limits.maxSets) return count;
+  if (next < limits.minSets || next > most) return count;
   return next;
 }
 

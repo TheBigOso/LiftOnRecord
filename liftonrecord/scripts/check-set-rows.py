@@ -8,6 +8,8 @@ Needs the test build on GYM_BASE (default http://localhost:8102). Prints the num
 """
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
+
+from keep_typed import keep_typed
 from last_exercise import to_last_exercise
 
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8102')
@@ -35,7 +37,7 @@ async def run(size, reps, shots):
             seen = lambda tid: pg.locator(T(tid)).locator('visible=true')
             async def numbers(n): return (await seen(f'set-numbers-{n}').first.inner_text()).strip()
             async def is_open(n): return await seen(f'set-editor-{n}').count() == 1
-            async def tap(tid): await seen(tid).first.click(); await pg.wait_for_timeout(250)
+            async def tap(tid): await seen(tid).first.click(); await keep_typed(pg, tid); await pg.wait_for_timeout(250)
             async def cursor(): return await pg.evaluate('document.activeElement && document.activeElement.dataset.testid')
             async def shot(name):
                 if shots and rep == 0:

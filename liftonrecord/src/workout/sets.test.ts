@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { carryOn, changeUnit, lastFinished, putBack, removeAt, weightStep } from './sets';
+import { addOne, carryOn, changeUnit, lastFinished, parseCount, putBack, removeAt, rowsForCount, weightStep } from './sets';
 
 const row = (weight: number, reps: number, done = false) => ({ weight, reps, done });
 const workout = (finishedAt: number, id: string, sets: ReturnType<typeof row>[]) => ({ name: '', groups: [], finishedAt, exercises: [{ id, name: id, sets }] });
@@ -48,7 +48,7 @@ test('any set can be taken away, and Undo puts it back in its place exactly as i
   assert.equal(removeAt([rows[0], half], 0), null);
   assert.deepEqual(removeAt([rows[0], half], 1)!.rows, [rows[0]]);
   assert.deepEqual(putBack([rows[0], half], { row: rows[1], index: 4 }), { rows: [rows[0], rows[1], half], index: 1 });
-  assert.equal(putBack(Array(10).fill(rows[0]), { row: rows[1], index: 1 }), null);
+  assert.equal(putBack(Array(20).fill(rows[0]), { row: rows[1], index: 1 }), null);
 });
 
 test('pounds to kilos and back gives the same number, and last time shows in the unit being used (GYM-432)', () => {
@@ -66,4 +66,17 @@ test('pounds to kilos and back gives the same number, and last time shows in the
 test('last time keeps the minutes of an exercise logged by time (GYM-471)', () => {
   const workout = { name: '', groups: [], finishedAt: 5, exercises: [{ id: 'run', name: 'Run', sets: [{ weight: 0, reps: 0, minutes: 42, done: true }] }] };
   assert.deepEqual(lastFinished([workout], 'run', 'lb')?.rows, [{ weight: 0, reps: 0, minutes: 42 }]);
+});
+
+test('GYM-915: up to 20 sets, no more', () => {
+  const twenty = rowsForCount([row(100, 5)], 20);
+  assert.equal(twenty.length, 20);
+  assert.equal(addOne(twenty), null);
+  assert.equal(addOne(twenty.slice(1))?.rows.length, 20);
+  assert.equal(addOne(rowsForCount([row(100, 5)], 19.5)), null, '20.5 is too many');
+  assert.deepEqual(parseCount('20'), { value: 20 });
+  assert.deepEqual(parseCount('21'), { error: 'The most is 20 sets.' });
+  const gone = removeAt(twenty, 4)!;
+  assert.equal(putBack(gone.rows, gone.taken)?.rows.length, 20);
+  assert.equal(putBack(twenty, gone.taken), null);
 });

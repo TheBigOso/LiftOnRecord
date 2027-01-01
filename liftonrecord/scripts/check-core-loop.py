@@ -29,6 +29,8 @@ import sys
 
 from playwright.async_api import async_playwright, expect
 
+from keep_typed import keep_typed
+
 BASE = os.environ.get('GYM_BASE', 'http://localhost:8341')
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'desktop': (1440, 900)}
 FRAME = {'phone': 'bottom-bar', 'tablet': 'rail', 'desktop': 'side-menu'}
@@ -57,6 +59,7 @@ class Loop:
 
     async def tap(self, test_id, inside=''):
         await self.at(test_id, inside).click()
+        await keep_typed(self.page, test_id)
 
     async def open(self, where='/'):
         """Opens the app from scratch, with saving on. On the web a full load is closing the app and opening it."""
