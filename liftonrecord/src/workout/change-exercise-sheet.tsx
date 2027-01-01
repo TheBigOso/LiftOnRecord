@@ -61,72 +61,87 @@ export function ChangeExerciseSheet({ onClose, ...find }: FindProps & { onClose:
 /** Finds the right exercise. `there` are the exercises already in the workout, which are asked about first. */
 function FindRight({ from, there, onChange }: FindProps) {
   const [find, setFind] = useState('');
-  const [shown, setShown] = useState(pageSize);
   const [asking, setAsking] = useState<Exercise | null>(null);
-  const wrong = exerciseById(from);
+  if (asking) {
+    return (
+      <View style={styles.body} testID="change-join">
+        <Text style={type.bodyBold}>{asking.name} is already in this workout.</Text>
+        <Text style={type.body}>The checked sets of {exerciseName(from)} go together with the sets it has.</Text>
+        <Button label="Put the sets together" variant="primary" testID="change-join-yes" onPress={() => onChange(asking.id)} />
+        <Button label="Pick another exercise" variant="secondary" testID="change-join-no" onPress={() => setAsking(null)} />
+      </View>
+    );
+  }
+  return (
+    <ExerciseFinder
+      intro={`Tap the right exercise. The sets of ${exerciseName(from)} move to it.`}
+      from={from}
+      there={there}
+      find={find}
+      onFind={setFind}
+      onPick={(exercise) => {
+        if (there.includes(exercise.id)) setAsking(exercise);
+        else onChange(exercise.id);
+      }}
+    />
+  );
+}
+
+/**
+ * The list of exercises with its search box. With `from` it leaves that one out and lists the most like it first;
+ * without it, every exercise, the most common first. Ones already in the workout (`there`) say so.
+ */
+export function ExerciseFinder({ intro, from, there, find, onFind, onPick }: { intro: string; from?: string; there: string[]; find: string; onFind: (text: string) => void; onPick: (exercise: Exercise) => void }) {
+  const [shown, setShown] = useState(pageSize);
+  const wrong = from === undefined ? undefined : exerciseById(from);
   const typed = find.trim() !== '';
   const list = useMemo(() => {
-    const near = (exercise: Exercise) => (exercise.group === wrong?.group ? 0 : 2) + (exercise.equipment === wrong?.equipment ? 0 : 1);
+    const near = (exercise: Exercise) => (wrong ? (exercise.group === wrong.group ? 0 : 2) + (exercise.equipment === wrong.equipment ? 0 : 1) : 0);
     const all = libraryAll().filter((exercise) => exercise.id !== from);
     const found = typed ? all.filter(matcher(find)) : all.filter((exercise) => !wrong || exercise.group === wrong.group);
     // A name that matches comes before a nickname that does; then the most like the wrong one, then the most common.
     const rank = new Map(found.map((exercise) => [exercise.id, (typed && !nameMatches(exercise, find) ? 4 : 0) + near(exercise)]));
     return found.sort((a, b) => rank.get(a.id)! - rank.get(b.id)! || order(a.id) - order(b.id));
   }, [find, typed, from, wrong]);
-  const pick = (exercise: Exercise) => {
-    if (there.includes(exercise.id)) setAsking(exercise);
-    else onChange(exercise.id);
-  };
   return (
-    <>
-      {asking ? (
-        <View style={styles.body} testID="change-join">
-          <Text style={type.bodyBold}>{asking.name} is already in this workout.</Text>
-          <Text style={type.body}>The checked sets of {exerciseName(from)} go together with the sets it has.</Text>
-          <Button label="Put the sets together" variant="primary" testID="change-join-yes" onPress={() => onChange(asking.id)} />
-          <Button label="Pick another exercise" variant="secondary" testID="change-join-no" onPress={() => setAsking(null)} />
-        </View>
+    <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" testID="change-scroll">
+      <Text style={type.body}>{intro}</Text>
+      <View style={styles.field}>
+        <Icon name="search" size={20} color={colors.textMuted} />
+        <TextInput
+          testID="change-find"
+          accessibilityLabel="Search exercises by name"
+          placeholder="Search exercises by name"
+          placeholderTextColor={colors.textMuted}
+          value={find}
+          onChangeText={(text) => {
+            onFind(text);
+            setShown(pageSize);
+          }}
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType="search"
+          style={styles.input}
+        />
+      </View>
+      {list.length === 0 ? (
+        <Text style={type.body} testID="change-none" accessibilityLiveRegion="polite">
+          No exercises match “{find.trim()}”.
+        </Text>
       ) : (
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" testID="change-scroll">
-          <Text style={type.body}>Tap the right exercise. The sets of {exerciseName(from)} move to it.</Text>
-          <View style={styles.field}>
-            <Icon name="search" size={20} color={colors.textMuted} />
-            <TextInput
-              testID="change-find"
-              accessibilityLabel="Search exercises by name"
-              placeholder="Search exercises by name"
-              placeholderTextColor={colors.textMuted}
-              value={find}
-              onChangeText={(text) => {
-                setFind(text);
-                setShown(pageSize);
-              }}
-              autoCapitalize="none"
-              autoCorrect={false}
-              returnKeyType="search"
-              style={styles.input}
-            />
-          </View>
-          {list.length === 0 ? (
-            <Text style={type.body} testID="change-none" accessibilityLiveRegion="polite">
-              No exercises match “{find.trim()}”.
-            </Text>
-          ) : (
-            list.slice(0, shown).map((exercise) => (
-              <Row
-                key={exercise.id}
-                id={exercise.id}
-                name={exercise.name}
-                line={`${kindLine(exercise)}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
-                testID={`change-to-${exercise.id}`}
-                onPress={() => pick(exercise)}
-              />
-            ))
-          )}
-          {list.length > shown ? <Button label={`Show more (${list.length - shown} left)`} variant="secondary" testID="change-more" onPress={() => setShown(shown + pageSize)} /> : null}
-        </ScrollView>
+        list.slice(0, shown).map((exercise) => (
+          <Row
+            key={exercise.id}
+            id={exercise.id}
+            name={exercise.name}
+            line={`${kindLine(exercise)}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
+            testID={`change-to-${exercise.id}`}
+            onPress={() => onPick(exercise)}
+          />
+        ))
       )}
-    </>
+      {list.length > shown ? <Button label={`Show more (${list.length - shown} left)`} variant="secondary" testID="change-more" onPress={() => setShown(shown + pageSize)} /> : null}
+    </ScrollView>
   );
 }
 

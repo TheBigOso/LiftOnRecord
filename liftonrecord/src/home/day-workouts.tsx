@@ -19,6 +19,7 @@ import { ChangeDay } from '@/stats/change-day';
 import { allWorkouts, minutesText, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { ChangeInFinished } from '@/workout/change-exercise-sheet';
+import { AddMissed, FixSets } from '@/workout/past-workout-sheet';
 import { Chip } from '@/workout/ui';
 
 import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
@@ -196,11 +197,14 @@ export function DayDetail({
               {workout.exercises.every((exercise) => areTimes(exercise.sets)) ? minutesText(workout.minutes) : `${movedText(workoutMoved(workout), units)}${workout.minutes > 0 ? ` · ${workout.minutes} min` : ''}`}
             </Text>
             <SaveWorkoutButton workout={workout} units={units} index={index} />
+            {workout.today ? <FixSets workout={workout.today} testID={`day-fix-${index}`} /> : null}
             {workout.today ? <ChangeDay workout={workout.today} testID={`day-change-${index}`} onMoved={(to) => setMoved({ from: day, to })} /> : null}
             {workout.today ? <ChangeInFinished workout={workout.today} testID={`day-change-exercise-${index}`} /> : null}
           </View>
         ))
       )}
+      {/* A day gone by can get a workout that was never logged (GYM-912). Today has the workout itself. */}
+      {!planning && daysFrom(day, today) > 0 ? <AddMissed key={day} day={day} another={workouts.length > 0} testID="day-add" /> : null}
     </View>
   );
 }
