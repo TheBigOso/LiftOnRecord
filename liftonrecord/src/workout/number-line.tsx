@@ -1,7 +1,7 @@
-/** One number of a set with its minus and plus (GYM-343, GYM-355, GYM-390, GYM-391). Used for weight, reps and minutes. */
+/** One number of a set with its minus and plus (GYM-343, GYM-355, GYM-390, GYM-391, GYM-469). Used for weight, reps and minutes. */
 
-import { useRef, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRef, useState, type RefObject } from 'react';
+import { Keyboard, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 
@@ -21,6 +21,8 @@ export function NumberLine({
   onMessage,
   lessLabel,
   moreLabel,
+  boxRef,
+  onSubmit,
 }: {
   what: 'weight' | 'reps' | 'minutes';
   label: string;
@@ -35,6 +37,11 @@ export function NumberLine({
   onMessage: (text: string) => void;
   lessLabel: string;
   moreLabel: string;
+  /** For putting the cursor in this box from outside. */
+  boxRef?: RefObject<React.ComponentRef<typeof TextInput> | null>;
+  /** The keyboard's check mark key (Enter on a computer) goes on from here, and the keyboard stays up (GYM-469).
+      Without it the key closes the keyboard. */
+  onSubmit?: () => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   // Going into the box or typing clears the old line, so a refusal never sits over a good number (GYM-283 validation,
@@ -52,7 +59,8 @@ export function NumberLine({
     // Also when it equals the number on the page, which can still be the one before the last key.
     onValue(next);
   };
-  const box = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const ownBox = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const box = boxRef ?? ownBox;
   const [entered, setEntered] = useState(false);
   const enter = () => {
     before.current = value;
@@ -79,6 +87,17 @@ export function NumberLine({
     // Already saved while typing. Saving it again here could undo a plus pressed just before.
     if (parsed.value !== value) onValue(parsed.value);
   };
+  // A refused number keeps the cursor here, with its message and the number before it selected.
+  const submit = () => {
+    const parsed = draft === null ? null : parse(draft);
+    setDraft(null);
+    if (parsed && 'error' in parsed) {
+      onMessage(parsed.error);
+      setTimeout(() => selectAgain(box), 50);
+      return;
+    }
+    onSubmit?.();
+  };
   return (
     <View style={styles.numberLine} testID={`set-${what}-line-${index + 1}`}>
       <Text style={[type.label, styles.numberLabel]}>{label}</Text>
@@ -93,7 +112,8 @@ export function NumberLine({
           onChangeText={typeNumber}
           onFocus={enter}
           onBlur={commit}
-          onSubmitEditing={commit}
+          onSubmitEditing={onSubmit ? submit : commit}
+          {...(onSubmit ? staysUp : {})}
           inputMode="decimal"
           keyboardType="decimal-pad"
           selectTextOnFocus={selectOnFocus(entered)}
@@ -107,6 +127,9 @@ export function NumberLine({
     </View>
   );
 }
+
+/** The key must not close the keyboard before the next box has the cursor. The web version only knows the older name. */
+const staysUp = Platform.OS === 'web' ? { blurOnSubmit: false } : { submitBehavior: 'submit' as const };
 
 const styles = StyleSheet.create({
   // Wide enough that two only share a line where both fit; it still shrinks on the narrowest phone.

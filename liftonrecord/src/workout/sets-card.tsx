@@ -3,6 +3,7 @@
  * Every set starts unchecked; the first unchecked set is "Up next" and is already open (Ryan, 2026-12-23, GYM-343).
  * Tap a set to open its editor, one at a time; a closed set is one line. Pressing the green check
  * of a done set makes it not done again, with its numbers kept (GYM-468). One fewer set keeps the removed set so One more set brings it back exactly as it was. Remove set, in the open set, takes away that one, with Undo in its place (GYM-441).
+ * The keyboard's check mark key goes from the weight to the reps, then checks the set and opens the one below (GYM-469).
  */
 
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -250,7 +251,30 @@ export function SetsCard({
 
   const change = (index: number, patch: Partial<PlannedSet>) => save(latestRows().map((row, i) => (i === index ? { ...row, ...patch } : row)));
 
-  const checkOff = (index: number) => {
+  /** Leaves a set for the next one, which opens ready for its weight with the keyboard up. With no next one (-1) the
+      keyboard closes (Ryan, 2026-12-26, GYM-388). */
+  const goTo = (from: number, next: number) => {
+    movedOn.current = true;
+    setTimeout(() => {
+      movedOn.current = false;
+    }, 800);
+    if (next !== -1) setLeaving(from);
+    setOpen(next);
+    setTypeIn(next !== -1);
+    if (next === -1) Keyboard.dismiss();
+  };
+
+  /** The keyboard's check mark key in the reps: the set is done and the one below opens, also when that one is done
+      already. A set that was done stays done, and at the bottom nothing opens (Ryan, 2026-12-31, GYM-469). */
+  const keyDone = (index: number) => {
+    const rows = latestRows();
+    const below = index + 1 < rows.length ? index + 1 : -1;
+    if (rows[index].done) goTo(index, below);
+    else checkOff(index, below);
+  };
+
+  /** Set done goes on with the first set that is not done; the keyboard's key gives the set to open, -1 for none. */
+  const checkOff = (index: number, opens?: number) => {
     onBeforeLog();
     const rows = latestRows();
     const checked = rows.map((row, i) => (i === index ? { ...row, done: true } : row));
@@ -259,26 +283,18 @@ export function SetsCard({
     // Going on with the next set is the end of Undo.
     keepTaken(id);
     onChecked?.(index + 1);
-    const after = upNextIndex(next);
-    // The next set opens ready for its weight, with the keyboard up; after the last one the keyboard closes (Ryan,
-    // 2026-12-26, GYM-388).
-    movedOn.current = true;
-    setTimeout(() => {
-      movedOn.current = false;
-    }, 800);
-    if (after !== -1) setLeaving(index);
-    setOpen(after);
-    setTypeIn(after !== -1);
-    if (after === -1) Keyboard.dismiss();
+    const waiting = upNextIndex(next);
+    const after = opens ?? waiting;
+    goTo(index, after);
     // The Done button goes away, so keyboard focus moves on: the next set's weight, else Next or Finish (validation, GYM-88).
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       setTimeout(() => {
         const root = document.querySelector('[data-testid="screen-5"]');
         const pick = (tid: string) => root?.querySelector<HTMLElement>(`[data-testid="${tid}"]`) ?? null;
-        (after !== -1 ? pick(`set-weight-${after + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
+        (after !== -1 ? pick(`set-weight-${after + 1}`) : opens === -1 ? pick(`set-${index + 1}`) : (pick('sets-next') ?? pick('sets-add') ?? pick(`set-${index + 1}`)))?.focus();
       }, 50);
     }
-    setMessage(after === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${after + 1} is up next.`);
+    setMessage(waiting === -1 ? `${rowName(rows, index)} done. Every set is done.` : `${rowName(rows, index)} done. Set ${waiting + 1} is up next.`);
   };
 
   // The green check pressed: the set is not done again, keeps its weight and reps, and is open with its Done button, so
@@ -386,6 +402,7 @@ export function SetsCard({
               }}
               onChange={(patch) => change(index, patch)}
               onDone={() => checkOff(index)}
+              onKeyDone={() => keyDone(index)}
               onUncheck={() => uncheck(index)}
               onRemove={removeAt(rows, index) ? () => takeAway(index) : undefined}
               onMessage={setMessage}
@@ -430,6 +447,7 @@ function SetRow({
   onAway,
   onChange,
   onDone,
+  onKeyDone,
   onUncheck,
   onRemove,
   onMessage,
@@ -453,6 +471,8 @@ function SetRow({
   onAway: () => void;
   onChange: (patch: Partial<PlannedSet>) => void;
   onDone: () => void;
+  /** The keyboard's check mark key was pressed in the reps (GYM-469). */
+  onKeyDone: () => void;
   /** The green check was pressed: not done after all (GYM-468). */
   onUncheck: () => void;
   /** Takes this set away. Undefined for the only set (GYM-441). */
@@ -461,6 +481,7 @@ function SetRow({
 }) {
   const label = rowName(rows, index);
   const box = useRef<React.ComponentRef<typeof View>>(null);
+  const repsBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   // A tap anywhere else closes the open set (GYM-377). A set scrolled out of sight stays as it is, because closing it
   // would move the page under the finger.
   useTapAway(open ? `set-row-${index + 1}` : '', () => {
@@ -585,6 +606,7 @@ function SetRow({
               onMessage={onMessage}
               lessLabel="Less weight"
               moreLabel="More weight"
+              onSubmit={() => repsBox.current?.focus()}
             />
             <NumberLine
               what="reps"
@@ -598,6 +620,8 @@ function SetRow({
               onMessage={onMessage}
               lessLabel="Less reps"
               moreLabel="More reps"
+              boxRef={repsBox}
+              onSubmit={onKeyDone}
             />
           </View>
           {row.done && areaHidden('exerciseCloseSet') ? null : <View style={styles.editorButtons}>

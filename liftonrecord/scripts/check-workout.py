@@ -60,7 +60,9 @@ async def attr(pg, tid, a):
 async def typein(pg, tid, value):
     e = await q(pg, tid)
     if not e: return False
-    await e.scroll_into_view_if_needed(); await e.click(); await e.fill(value); await e.press('Enter'); await pg.wait_for_timeout(250)
+    await e.scroll_into_view_if_needed(); await e.click(); await e.fill(value)
+    # Enter in the reps marks the set done (GYM-469), so a set's numbers are left with Tab.
+    await e.press('Tab' if tid.startswith('set-') else 'Enter'); await pg.wait_for_timeout(250)
     return True
 
 async def path(pg): return await pg.evaluate('location.pathname')

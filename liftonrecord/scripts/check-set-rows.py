@@ -1,7 +1,7 @@
 """The sets on the Workout page (2026-12-26): last time comes back set by set (GYM-376), tapping away closes the open
 set (GYM-377), and picking a set puts the cursor in its weight (GYM-378). The keyboard itself (GYM-375) only exists on
 a phone; that part is tried on an Android emulator. Also tapping the 3D model (GYM-379) and its switch (GYM-380),
-and pressing the green check of a done set (GYM-468).
+pressing the green check of a done set (GYM-468), and the keyboard's check mark key, which is Enter here (GYM-469).
 
 Usage: python3 check-set-rows.py <phone|narrow|tablet|desktop> [reps] [screenshots folder]
 Needs the test build on GYM_BASE (default http://localhost:8102). Prints the number of checks and every failure.
@@ -203,6 +203,44 @@ async def run(size, reps, shots):
             await tap('set-3'); await pg.keyboard.type('310', delay=40); await tap('set-uncheck-3')
             ok(await is_open(3) and (await numbers(3)).startswith('310 lb') and await seen('set-done-3').count() == 1 and await cursor() == 'set-weight-3', f'{size} unchecked while typing: {await numbers(3)}, cursor {await cursor()}')
             await tap('set-1'); ok(await is_open(1) and await total() == f'{count - 1} of {count}', f'{size} tapping the words of a done set unchecks it')
+            # The keyboard's check mark key, Enter here: weight, reps, done, and the set below (GYM-469)
+            async def enter(): await pg.keyboard.press('Enter'); await pg.wait_for_timeout(250)
+            async def type_in(n, lb):
+                if not await is_open(n): await tap(f'set-{n}')
+                await seen(f'set-weight-{n}').first.click(); await pg.wait_for_timeout(100); await pg.keyboard.type(lb, delay=40)
+            # A phone of its own, so that no set is done yet.
+            await ctx.close()
+            ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=size in ('phone', 'narrow'), device_scale_factor=2)
+            pg = await ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)[:200]))
+            await pg.goto(f'{BASE}/workout?save=on&noAds=1&selected=Shoulders&workout=1&exercises={FIRST},{SECOND}', wait_until='networkidle'); await pg.wait_for_timeout(600)
+            count = await pg.locator(T('sets-card')).locator('visible=true').locator('[data-testid^="set-row-"]').count()
+            await type_in(1, '45'); await enter()
+            ok(await cursor() == 'set-reps-1' and not await seen('set-uncheck-1').count() and (await numbers(1)).startswith('45 lb'), f'{size} Enter in the weight: cursor {await cursor()}, {await total()}, {await numbers(1)}')
+            await shot('12-key-reps')
+            await pg.keyboard.type('12', delay=40); await enter()
+            ok(await numbers(1) == '45 lb × 12' and await total() == f'1 of {count}' and await is_open(2) and not await is_open(1) and await cursor() == 'set-weight-2', f'{size} Enter in the reps: {await numbers(1)}, {await total()}, cursor {await cursor()}')
+            await shot('13-key-next-set')
+            await pg.keyboard.type('10000', delay=40); await enter()
+            ok(await cursor() == 'set-weight-2' and await total() == f'1 of {count}' and await seen('sets-message').count() == 1, f'{size} Enter on a refused weight: cursor {await cursor()}, {await total()}')
+            await pg.keyboard.type('55', delay=40); await enter(); await enter()
+            ok((await numbers(2)).startswith('55 lb') and await total() == f'2 of {count}' and await cursor() == 'set-weight-3', f'{size} set 2 by key: {await numbers(2)}, {await total()}, cursor {await cursor()}')
+            # Sets that are done stay done and move on the same way, also to one that is done (Ryan's screenshot)
+            await type_in(1, '50'); await enter(); await enter()
+            ok(await numbers(1) == '50 lb × 12' and await total() == f'2 of {count}' and await cursor() == 'set-weight-2', f'{size} a done set by key: {await numbers(1)}, {await total()}, cursor {await cursor()}')
+            # The bottom set, with set 3 skipped: only its check, and no set added or opened. Then again, as a done set
+            await type_in(count, '70'); await enter(); await enter()
+            opened = [n for n in range(1, count + 1) if await is_open(n)]
+            ok(await total() == f'3 of {count}' and await seen(f'set-uncheck-{count}').count() == 1 and not opened and not str(await cursor()).startswith(('set-weight', 'set-reps')), f'{size} the bottom set by key: {await total()}, open {opened}, cursor {await cursor()}')
+            await shot('14-key-bottom')
+            await type_in(count, '75'); await enter(); await enter()
+            opened = [n for n in range(1, count + 1) if await is_open(n)]
+            ok((await numbers(count)).startswith('75 lb') and await total() == f'3 of {count}' and not opened, f'{size} the done bottom set by key: {await total()}, open {opened}')
+            # Every set done at the bottom: still the same exercise. Set done still goes back to a skipped set
+            name = await seen('sets-for').first.inner_text()
+            await tap(f'set-uncheck-{count}'); await tap(f'set-done-{count}'); ok(await is_open(3), f'{size} Set done does not go to the skipped set 3')
+            for n in range(3, count): await type_in(n, '60'); await enter(); await enter()
+            await tap(f'set-uncheck-{count}'); await type_in(count, '80'); await enter(); await enter()
+            ok(await total() == f'{count} of {count}' and await seen('sets-for').first.inner_text() == name and await seen('sets-next').count() == 1, f'{size} every set done by key: {await total()}, {await seen("sets-for").first.inner_text()}')
             ok(not errors, f'{size} page errors {errors[:3]}')
             await ctx.close()
         await b.close()
