@@ -751,3 +751,5 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - The button is an arrow going round backwards, so it doesn't take up room from the workout. (GYM-463)
 ## 2026-12-31 (chat, at the gym on Pixel build 1.6, then a tap: last time's numbers)
 - "It would be nice to remember what I did last time by remembering what I did and leave the number or reps sets and weight the same as last time". Tapped "Build it for 1.7": a saved workout opens with last time's sets, weight and reps for exercises done before, and with the saved numbers for the others. (GYM-470, issue 1221)
+## 2026-12-31 (chat: terms of service)
+- "when I Install a program it usually tells are you ok with our terms and service", "Ticket make a terms and service", then "Let's start these 4 tickets". The app asks once, before anything else. Claude's calls: one I agree button, asking again when the terms change in a way that matters, and everything the text says. The text is a draft until Ryan fills the blanks and a lawyer has read it. (GYM-466, GYM-467, issues 1217 and 1218)

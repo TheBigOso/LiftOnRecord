@@ -63,6 +63,11 @@ export function Shell({ children }: { children: ReactNode }) {
     return <View style={styles.root} />;
   }
 
+  // The terms and the privacy policy can be read signed out, with no frame around them (GYM-466).
+  if (!session.signedIn && (screen?.path === screens.terms.path || screen?.path === screens.privacy.path)) {
+    return <KeyboardRoom style={styles.root}>{children}</KeyboardRoom>;
+  }
+
   if (!session.signedIn && screen?.path !== screens.signIn.path) {
     return <Redirect href={href(screens.signIn.path)} />;
   }

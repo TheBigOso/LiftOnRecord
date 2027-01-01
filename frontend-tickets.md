@@ -6489,3 +6489,11 @@ GitHub issue 1214 has the full ticket. Built on `claude/gym-463-change-exercise`
 GitHub issue 1221 has the full ticket. Built on `claude/gym-470-saved-last-time`. Waits for Ryan's review.
 
 ---
+## GYM-466 Write the terms of service
+GitHub issue 1217 has the full ticket. Draft built on `claude/gym-466-terms`. Waits for Ryan's blanks and a lawyer.
+
+---
+## GYM-467 First open: ask people to accept the terms of service
+GitHub issue 1218 has the full ticket. Built on `claude/gym-466-terms`. Waits for Ryan's review.
+
+---
