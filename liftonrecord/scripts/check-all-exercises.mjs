@@ -25,6 +25,8 @@ const read = (name) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname,
 const index = read('exercise-index.json');
 const others = Object.entries(read('other-names.json'));
 const steps = read('exercise-steps.json');
+const models = read('exercise-models.json');
+const fromLibrary = (slug) => models[slug][0] === 1 || String(models[slug][0]).startsWith('library/');
 const names = new Map(index.map(([id, name]) => [id, name]));
 /** `count` items spread evenly over a list. */
 const spread = (list, count) => Array.from({ length: Math.min(count, list.length) }, (_, i) => list[Math.floor((i * list.length) / count)]);
@@ -105,7 +107,8 @@ async function model(slug) {
     await page.waitForTimeout(1200);
     ok(!still.equals(await player.screenshot()), `${slug}: Play does not move it`);
     const muscles = await page.locator(id('muscles-main')).innerText();
-    ok(!steps[slug]?.[0] || muscles.includes(steps[slug][0]), `${slug}: muscles ${muscles}`);
+    // The library's exercises show their own, finer list.
+    ok(!steps[slug]?.[0] || fromLibrary(slug) || muscles.includes(steps[slug][0]), `${slug}: muscles ${muscles}`);
     // Kept on the device: with the models' address blocked it opens again.
     await page.route(/\.(glb|mask)(\?|$)/, (route) => (/\/(models|library)\//.test(route.request().url()) ? route.abort() : route.continue()));
     await page.reload();
