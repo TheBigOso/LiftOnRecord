@@ -6572,3 +6572,8 @@ GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on
 GitHub issue 908 has the full ticket. Built on `claude/gym-908-fresh-ideas-and-never-tried`, on top of GYM-916. Waits for Ryan's review.
 
 ---
+
+## GYM-491 Alternating versions of machines whose two sides move separately
+GitHub issue 1242 has the full ticket. The 23 confirmed by a maker are built on `claude/gym-491-alternating-machines`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
+
+---

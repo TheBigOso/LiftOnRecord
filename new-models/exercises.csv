@@ -9127,3 +9127,26 @@ Number,Name,File name,Type,Body part,Equipment
 10352,"Machine Preacher Curl (plate loaded, straight bar)",machine-preacher-curl-plate-loaded-straight-bar,Machine,Arms,Plate loaded machine
 10353,Machine Triceps Extension (straight bar),machine-triceps-extension-straight-bar,Machine,Arms,Machine with square weights
 10354,"Machine Triceps Extension (plate loaded, straight bar)",machine-triceps-extension-plate-loaded-straight-bar,Machine,Arms,Plate loaded machine
+10355,Machine Alternating Chest Press,machine-alternating-chest-press,Machine,Chest,Machine with square weights
+10356,Machine Alternating Chest Press (plate loaded),machine-alternating-chest-press-plate-loaded,Machine,Chest,Plate loaded machine
+10357,Machine Alternating Stack Seated Incline Chest Press,machine-alternating-stack-seated-incline-chest-press,Machine,Chest,Machine with square weights
+10358,Machine Alternating Incline Bench Press,machine-alternating-incline-bench-press,Machine,Chest,Plate loaded machine
+10359,Machine Alternating Decline Chest Press,machine-alternating-decline-chest-press,Machine,Chest,Machine with square weights
+10360,Machine Alternating Wide Chest Press,machine-alternating-wide-chest-press,Machine,Chest,Plate loaded machine
+10361,Machine Alternating Super Incline Press,machine-alternating-super-incline-press,Machine,Shoulders,Plate loaded machine
+10362,Machine Alternating Lying Chest Press (plate loaded),machine-alternating-lying-chest-press-plate-loaded,Machine,Chest,Plate loaded machine
+10363,Machine Alternating Stack Seated Shoulders Press,machine-alternating-stack-seated-shoulders-press,Machine,Shoulders,Machine with square weights
+10364,Machine Alternating Military Press (plate loaded),machine-alternating-military-press-plate-loaded,Machine,Shoulders,Plate loaded machine
+10365,Machine Alternating Standing Lateral Raise,machine-alternating-standing-lateral-raise,Machine,Shoulders,Machine
+10366,Machine Alternating Seated Lateral Raise with Elbow Pads,machine-alternating-seated-lateral-raise-with-elbow-pads,Machine,Shoulders,Machine with square weights
+10367,Machine Alternating Front Pulldown,machine-alternating-front-pulldown,Machine,Back,Plate loaded machine
+10368,Machine Alternating Seated Wide Lat Pulldown,machine-alternating-seated-wide-lat-pulldown,Machine,Back,Plate loaded machine
+10369,Machine Alternating High Row (overhand),machine-alternating-high-row,Machine,Back,Plate loaded machine
+10370,Machine Alternating Low Row (Plate Loaded),machine-alternating-low-row-plate-loaded,Machine,Back,Plate loaded machine
+10371,Machine Alternating Neutral Grip Seated Row (plate loaded),machine-alternating-neutral-grip-seated-row-plate-loaded,Machine,Back,Plate loaded machine
+10372,Machine Alternating Stack Seated Low Row,machine-alternating-stack-seated-low-row,Machine,Back,Machine with square weights
+10373,Machine Alternating Bicep Curl,machine-alternating-bicep-curl,Machine,Arms,Machine with square weights
+10374,Machine Alternating Triceps Extension,machine-alternating-triceps-extension,Machine,Arms,Machine with square weights
+10375,Machine Alternating Seated Fly,machine-alternating-seated-fly,Machine,Chest,Machine with square weights
+10376,Machine Alternating Seated Reverse Fly,machine-alternating-seated-reverse-fly,Machine,Shoulders,Machine with square weights
+10377,Machine Alternating Leg Extension (weight stack),machine-alternating-leg-extension-weight-stack,Machine,Legs,Machine with square weights
