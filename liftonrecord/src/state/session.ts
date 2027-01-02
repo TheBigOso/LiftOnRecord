@@ -18,6 +18,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 import { standInFavorites, standInHistory, type HistoryEntry, type PastWorkout } from '@/home/history';
+import { startGroupsFor, dayAtStart, type StartGroups } from '@/home/start-groups';
 import { autoDownloadFor, type AutoDownload } from '@/exercises/auto-rule';
 import { listSizeFor, type ListSize } from '@/pick/list-size';
 import { yourWorkoutPage } from '@/pick/your-workout/page-switch';
@@ -121,6 +122,8 @@ export type Session = {
   tapToPlay: boolean;
   /** Workout settings: how big the exercises on Pick exercises are (GYM-448). Kept on the device; read it with listSizeFor. */
   exerciseListSize: ListSize;
+  /** The gear on Pick exercises: the muscle groups picking starts with (GYM-495). Kept on the device; read it with startGroupsFor. */
+  startGroups: StartGroups;
   /** Settings on Profile: whether 3D exercises download by themselves (GYM-464). Kept on the device. */
   autoDownload: AutoDownload;
   /** The warning that downloads use data was answered (GYM-465). Kept on the device. */
@@ -208,6 +211,7 @@ function startingSession(): Session {
     showPplTags: false,
     tapToPlay: true,
     exerciseListSize: 'small',
+    startGroups: 'all',
     autoDownload: 'on',
     // The check scripts start as somebody who answered it; ?dataWarning=1 shows it.
     dataWarned: builtForChecks,
@@ -285,6 +289,12 @@ function startingSession(): Session {
     else if (step === 'workout') session.pickStep = 'exercises';
     const selected = query.get('selected');
     if (selected) session.selectedGroups = selected.split(',').filter(Boolean);
+    // ?startGroups=none or Chest,Back is what picking starts with (check scripts, GYM-495).
+    const startGroups = query.get('startGroups');
+    if (startGroups) {
+      session.startGroups = startGroupsFor(startGroups === 'none' ? startGroups : startGroups.split(','));
+      if (!selected && !session.workoutInProgress && session.pickedExercises.length === 0) Object.assign(session, dayAtStart(session.startGroups));
+    }
   }
   return session;
 }
@@ -343,8 +353,7 @@ if (fromServer && live) {
       Object.assign(change, SIGNED_OUT_FACTS, {
         signedIn: userId !== null && snap.stage === 'ready',
         workoutInProgress: false,
-        selectedGroups: [],
-        groupsFromPicks: [],
+        ...dayAtStart(startGroupsFor(current.startGroups)),
         pickedToday: {},
         pickedExercises: [],
         loadedExercises: [],

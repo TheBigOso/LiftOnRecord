@@ -6592,3 +6592,18 @@ GitHub issue 1233 has the full ticket. Built on `claude/gym-480-exercise-picking
 GitHub issue 1234 has the full ticket. Built on `claude/gym-480-exercise-picking`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
 
 ---
+
+## GYM-493 Pick exercises: a gear at the left for list settings, Filters at the right
+GitHub issue 1244 has the full ticket. Built on `claude/gym-493-list-gear`, on top of `claude/gym-480-exercise-picking`. Waits for Ryan's review.
+
+---
+
+## GYM-494 Change the exercise list size from the gear too
+GitHub issue 1245 has the full ticket. Built on `claude/gym-493-list-gear`, on top of `claude/gym-480-exercise-picking`. Waits for Ryan's review.
+
+---
+
+## GYM-495 Choose which muscle groups are selected by default, also none
+GitHub issue 1246 has the full ticket. Built on `claude/gym-493-list-gear`, on top of `claude/gym-480-exercise-picking`. Waits for Ryan's review.
+
+---

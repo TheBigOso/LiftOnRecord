@@ -52,6 +52,8 @@ export type SavedSessionPart = Pick<Session, 'workoutInProgress' | 'pickedExerci
   tapToPlay?: boolean;
   /** How big the exercise list is (GYM-448). Not in a copy written before then. */
   exerciseListSize?: Session['exerciseListSize'];
+  /** The muscle groups picking starts with (GYM-495). Not in a copy written before then. */
+  startGroups?: Session['startGroups'];
   /** When 3D exercises download by themselves, and whether the data warning was answered (GYM-464, GYM-465). Not in a copy written before then. */
   autoDownload?: Session['autoDownload'];
   dataWarned?: boolean;

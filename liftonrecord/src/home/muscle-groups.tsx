@@ -1,6 +1,6 @@
 /**
  * The nine muscle group tiles, and the seven extra categories behind More categories (GYM-418) (GYM-86, GYM-87, GYM-123, GYM-92):
- * after an All tile in the upper left (Ryan, 2026-12-30, GYM-396), on until a group is picked; tapping it takes the picked ones off.
+ * after an All tile in the upper left (Ryan, 2026-12-30, GYM-396), on until a group is picked unless the gear on Pick exercises says otherwise (GYM-495); tapping it takes the picked ones off.
  * Its star keeps it there; without the star it goes to the very end (GYM-445).
  * Tap to select, tap again to unselect, star to move a group to the top. Nothing opens until Next.
  * Each tile shows its group's picture (GYM-236): an original body outline with the group's area in orange.
@@ -14,10 +14,12 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/button';
 import { Star } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { dayInUse } from '@/pick/start-day';
 import { getSession, setSession, useSession } from '@/state/session';
 
 import { everyGroupPicture, groupPictures } from './group-pictures';
 import { allOn, orderedGroups, toggled } from './groups';
+import { dayOnOpen, startGroupsFor } from './start-groups';
 
 /** A tile is a tick box: on the web, Space toggles it. */
 function keyboardToggle(toggle: () => void) {
@@ -85,10 +87,12 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
   const columns = width > 0 ? Math.max(2, Math.min(maxColumns, Math.floor((width + spacing.md) / (minTileWidth + spacing.md)))) : maxColumns;
   const tileWidth = width > 0 ? Math.floor((width - spacing.md * (columns - 1)) / columns) : undefined;
 
-  // All is selected again each time the page opens with no group picked (GYM-445).
+  // With nothing selected, what the person starts with is selected again each time the page opens (GYM-445, GYM-495).
   useFocusEffect(
     useCallback(() => {
-      if (getSession().allOff) setSession({ allOff: false });
+      const now = getSession();
+      const day = dayOnOpen(now, startGroupsFor(now.startGroups), dayInUse());
+      if (day) setSession(day);
     }, [])
   );
 
@@ -115,7 +119,11 @@ export function MuscleGroups({ maxColumns }: { maxColumns: number }) {
         {groups.map((group) => {
           const on = session.selectedGroups.includes(group);
           const starred = session.starredGroups.includes(group);
-          const toggle = () => pick(toggled(session.selectedGroups, group));
+          const toggle = () => {
+            const next = toggled(session.selectedGroups, group);
+            // The last one taken off leaves All on, or nothing for someone who starts with none (GYM-495).
+            pick(next, next.length === 0 && session.startGroups === 'none');
+          };
           return (
             <View key={group} style={[styles.tileWrap, { width: tileWidth }]}>
               <Tile label={group} on={on} picture={groupPictures[group]} testID={`group-${group}`} pictureTestID={`muscle-picture-${group}`} onToggle={toggle} />

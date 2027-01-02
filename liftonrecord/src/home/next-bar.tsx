@@ -61,7 +61,7 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
           variant="quiet"
           testID="clear-groups"
           style={styles.clear}
-          onPress={() => setSession({ selectedGroups: [], allOff: false, todayMessage: '' })}
+          onPress={() => setSession({ selectedGroups: [], allOff: session.startGroups === 'none', todayMessage: '' })}
         />
       </View>
       {asking ? (
@@ -84,7 +84,8 @@ export function NextBar({ onPick }: { onPick?: () => void }) {
             style={styles.stop}
             onPress={() => {
               // The checked sets are saved to Stats before the workout ends (GYM-92.2).
-              stopWorkout(session);
+              // The muscle groups just chosen here are for the new picks, so they stay (GYM-495).
+              stopWorkout(session, { keepGroups: true });
               setSession({ pickStep: 'exercises' });
               goTo(screens.pickExercises.path);
             }}

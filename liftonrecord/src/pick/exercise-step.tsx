@@ -30,10 +30,12 @@ import { Dropdown } from './dropdown';
 import { ExerciseDetails } from './exercise-details';
 import { ExerciseRow, ExerciseTile } from './exercise-row';
 import { FindBox } from './find-box';
+import { RowSpot } from './keep-row';
 import { keyboardStays } from './keyboard-away';
 import { equipmentOptions } from './equipment';
 import { exerciseById, exercisesIn, isIn, type Exercise } from './library';
 import { chosenGroups, enterList, pageSize, setPlace, useListPlace } from './list-place';
+import { ListSettings } from './list-settings';
 import { listSizeFor, tileLines } from './list-size';
 import { order } from './order';
 import { countWithExtras } from './picks';
@@ -62,7 +64,7 @@ function OnlyChip({ label, on, testID, onPress }: { label: string; on: boolean; 
   );
 }
 
-export function ExerciseStep() {
+export function ExerciseStep({ onSettings }: { onSettings: () => void }) {
   const session = useSession();
   // The search, the filters and how many rows show stay as they were left, whichever way the person comes back (GYM-481).
   const { find, findGroups, ownChecks, takenOff, equipment, starredOnly, pickedOnly, neverOnly, filtersOpen, shown } = useListPlace();
@@ -83,9 +85,12 @@ export function ExerciseStep() {
     setDetails(exercise);
   }, []);
   const closeDetails = useCallback(() => setDetails(null), []);
+  // The gear's settings over the list (GYM-493).
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const screen = useScreenSize();
   const phone = screen === 'phone';
-  // How big the exercises are: Workout settings (GYM-448).
+  // How big the exercises are: Workout settings (GYM-448) or the gear (GYM-494).
   const listSize = listSizeFor(session.exerciseListSize);
   const across = phone ? 2 : screen === 'tablet' ? 4 : 5;
   const listable = session.selectedGroups;
@@ -132,6 +137,11 @@ export function ExerciseStep() {
     return list;
   }, [ownChecks, everything, equipment, starredOnly, pickedOnly, neverOnly, last, find, finding, findGroups, listable, session.pickedExercises, session.loadedExercises, session.starredExercises]);
 
+  const openSettings = () => {
+    onSettings();
+    setSettingsOpen(true);
+  };
+
   /** A new search or filter starts the list at its first rows again. */
   const reset = (change: Parameters<typeof setPlace>[0]) => setPlace({ ...change, shown: pageSize });
 
@@ -146,7 +156,7 @@ export function ExerciseStep() {
     <View style={styles.step} testID="pick-exercises-step">
       {/* The filters start closed, so starred exercises are near the top. Closing them keeps what is set. */}
       <View {...keyboardStays}>
-        <FindBox value={find} onChange={(text) => reset({ find: text, findGroups: session.selectedGroups })} filtersOpen={filtersOpen} onFilters={(open) => setPlace({ filtersOpen: open })} filtersOn={inUse} />
+        <FindBox value={find} onChange={(text) => reset({ find: text, findGroups: session.selectedGroups })} filtersOpen={filtersOpen} onFilters={(open) => setPlace({ filtersOpen: open })} filtersOn={inUse} onSettings={openSettings} />
       </View>
       {filtersOpen ? (
         <View style={styles.step} testID="filters-area">
@@ -195,29 +205,32 @@ export function ExerciseStep() {
         <View style={styles.list} testID="exercise-list">
           {listSize === 'tiles'
             ? tileLines(filtered.slice(0, shown), across).map((line) => (
-                <View key={line[0].id} style={styles.tiles}>
-                  {line.map((exercise) => (
-                    <ExerciseTile
-                      key={exercise.id}
-                      exercise={exercise}
-                      picked={session.pickedExercises.includes(exercise.id)}
-                      starred={session.starredExercises.includes(exercise.id)}
-                      onDetails={openDetails}
-                    />
-                  ))}
-                  {/* Keeps the tiles of a line that is not full as wide as the others. */}
-                  {line.length < across ? <View style={{ flex: across - line.length, marginLeft: spacing.sm * (across - line.length - 1) }} /> : null}
-                </View>
+                <RowSpot key={line[0].id} ids={line.map((exercise) => exercise.id).join(' ')}>
+                  <View style={styles.tiles}>
+                    {line.map((exercise) => (
+                      <ExerciseTile
+                        key={exercise.id}
+                        exercise={exercise}
+                        picked={session.pickedExercises.includes(exercise.id)}
+                        starred={session.starredExercises.includes(exercise.id)}
+                        onDetails={openDetails}
+                      />
+                    ))}
+                    {/* Keeps the tiles of a line that is not full as wide as the others. */}
+                    {line.length < across ? <View style={{ flex: across - line.length, marginLeft: spacing.sm * (across - line.length - 1) }} /> : null}
+                  </View>
+                </RowSpot>
               ))
             : filtered.slice(0, shown).map((exercise) => (
-                <ExerciseRow
-                  key={exercise.id}
-                  size={listSize}
-                  exercise={exercise}
-                  picked={session.pickedExercises.includes(exercise.id)}
-                  starred={session.starredExercises.includes(exercise.id)}
-                  onDetails={openDetails}
-                />
+                <RowSpot key={exercise.id} ids={exercise.id}>
+                  <ExerciseRow
+                    size={listSize}
+                    exercise={exercise}
+                    picked={session.pickedExercises.includes(exercise.id)}
+                    starred={session.starredExercises.includes(exercise.id)}
+                    onDetails={openDetails}
+                  />
+                </RowSpot>
               ))}
           {filtered.length > shown ? (
             <Button
@@ -229,6 +242,7 @@ export function ExerciseStep() {
           ) : null}
         </View>
       )}
+      {settingsOpen ? <ListSettings onClose={closeSettings} /> : null}
       {details ? <ExerciseDetails exercise={details} onClose={closeDetails} /> : null}
       {/* Test builds only: the Workout page with these picks, not started. It sat on Your workout before GYM-327. */}
       {testBuild && !yourWorkoutPage() ? (

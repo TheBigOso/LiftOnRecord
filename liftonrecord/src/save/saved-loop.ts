@@ -25,6 +25,7 @@ import { AppState, Platform } from 'react-native';
 
 import { withImported } from '@/history/files/layout';
 import { getSaved, hydrateSaved, subscribeSaved } from '@/pick/saved/saved-store';
+import { startDay } from '@/pick/start-day';
 import { getProfile, setProfile, subscribeProfile } from '@/profile/store';
 import { currentUserId } from '@/server/auth';
 import { getSession, setSession, subscribeSession } from '@/state/session';
@@ -112,6 +113,7 @@ function snapshotNow(): SavedLoop {
       allStarred: session.allStarred,
       tapToPlay: session.tapToPlay,
       exerciseListSize: session.exerciseListSize,
+      startGroups: session.startGroups,
       autoDownload: session.autoDownload,
       dataWarned: session.dataWarned,
     },
@@ -215,6 +217,8 @@ async function read(): Promise<void> {
   setTodayWorkout(workout);
   if (Array.isArray(swappedOut)) swappedOut.forEach(markSwappedOut);
   setSession(sessionAtStart(answer.loop, now));
+  // Nothing chosen yet: the muscle groups the person starts with (GYM-495).
+  if (getSession().selectedGroups.length === 0) startDay();
   hydrateSaved(saved);
   const weighIns = weighInsAtStart(answer.loop);
   if (weighIns) setProfile({ weighIns });

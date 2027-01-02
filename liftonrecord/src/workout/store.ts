@@ -10,6 +10,7 @@ import { useSyncExternalStore } from 'react';
 import { entryWeight } from '@/home/history';
 import { exerciseById } from '@/pick/library';
 import { startListOver } from '@/pick/list-place';
+import { startDay } from '@/pick/start-day';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 import { getSession, setSession, type Session } from '@/state/session';
 
@@ -135,7 +136,7 @@ export function startWorkout() {
  * This is the mirror of reopenWorkout (src/stats/actions.ts): every picked exercise is saved with all its
  * sets, in the order picked, so Stats can put them back.
  */
-export function finishWorkout(session: Session, options: { undo?: boolean } = {}): boolean {
+export function finishWorkout(session: Session, options: { undo?: boolean; keepGroups?: boolean } = {}): boolean {
   // Nothing to finish unless a workout is going: never saves an empty workout (validation, GYM-88).
   if (!session.workoutInProgress) return false;
   const today = getTodayWorkout();
@@ -156,7 +157,7 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   // record below is cleared.
   live()?.workoutEnded('finished', { session, today, swappedOut: current.swappedOut, at: workout.finishedAt });
   // What Undo on Stats needs to put the workout back exactly as it was (Ryan, 2026-12-08).
-  lastFinish = options.undo ? { workout, currentExercise: today.currentExercise, removed: current.removed, at: Date.now() } : null;
+  lastFinish = options.undo ? { workout, currentExercise: today.currentExercise, removed: current.removed, at: Date.now(), groups: { selectedGroups: session.selectedGroups, groupsFromPicks: session.groupsFromPicks } } : null;
   setTodayWorkout({
     finished: newestFirst([workout, ...today.finished]),
     justFinished: workout.finishedAt,
@@ -170,6 +171,8 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   // The picks belonged to this workout: the next one starts with nothing selected (Ryan, 2026-12-22, GYM-341).
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {} });
   startListOver();
+  // The next one starts with the person's own muscle groups (GYM-495), unless they were just chosen for it.
+  if (!options.keepGroups) startDay();
   return true;
 }
 
@@ -177,10 +180,10 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
  * Stop workout (GYM-92.2): Stop workout on Home, "Stop it and pick new exercises" on Home's Next bar, and
  * "Finish it now" on the Unfinished workout card (`how: 'finished'`). The sets already checked off go to the
  * front of today's finished list for Stats (only the checked ones; nothing is saved when none were checked), the
- * workout in progress ends and Home shows `message`. The muscle groups stay as they were, so Home keeps the
- * groups selected; the picked exercises are cleared, as after Finish (GYM-341). Returns how many checked sets were saved.
+ * workout in progress ends and Home shows `message`. The muscle groups stay as they were, or go back to
+ * the ones the person starts with (GYM-495); the picked exercises are cleared, as after Finish (GYM-341). Returns how many checked sets were saved.
  */
-export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished'; at?: number; message?: (saved: number) => string } = {}): number {
+export function stopWorkout(session: Session, options: { how?: 'stopped' | 'finished'; keepGroups?: boolean; at?: number; message?: (saved: number) => string } = {}): number {
   const how = options.how ?? 'stopped';
   // Nothing to stop unless a workout is going or one from an earlier day is still open.
   if (!session.workoutInProgress && !session.unfinishedEarlier) return 0;
@@ -214,6 +217,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
   set({ removed: {}, taken: {}, swappedOut: [] });
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: options.message?.(saved) ?? stopMessage(how, saved) });
   startListOver();
+  if (!options.keepGroups) startDay();
   return saved;
 }
 
@@ -238,7 +242,7 @@ export function closeForgotten(now: number = Date.now()): boolean {
  * for about 8 seconds and until the person leaves Stats. This keeps what Finish saved and what it cleared
  * (the open exercise and the sets waiting from One fewer set), so Undo can put the workout back as it was.
  */
-export type FinishUndo = { workout: FinishedWorkout; currentExercise: string; removed: Record<string, PlannedSet[]>; at: number };
+export type FinishUndo = { workout: FinishedWorkout; currentExercise: string; removed: Record<string, PlannedSet[]>; at: number; groups: Pick<Session, 'selectedGroups' | 'groupsFromPicks'> };
 
 let lastFinish: FinishUndo | null = null;
 

@@ -786,3 +786,9 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - "When I pick multiple excerise it should list them and show me I'm adding two or more". Claude's call: two names and "+3 more", a tap shows all with a cross to remove each, and the button says "Add 3 exercises". (GYM-482, issue 1233)
 - "I would like to number the workouts example #12001 or #2". Read as every exercise in the library. Claude's call: the 250 most common first, the rest A to Z, new ones after the last number. (GYM-483, issue 1234)
 - "Just be complete. All the open tickets that we created last night": read as the go to build these four and the workout time tickets.
+
+## 2027-01-02 (chat: the gear on Pick exercises)
+- "Let's move the word filters over to the right. And on the left-hand side, can we have a gearbox that would basically be the settings for the muscles?" Claude's call: a sheet called List settings, with a button to all workout settings at the end, and the app's gear drawing got teeth, in the menu too, because it looked like a sun. (GYM-493, issue 1244)
+- "We also have where the settings of the icons where they currently are. I think that's a good spot. But there needs to be a second location". One setting in two places. (GYM-494, issue 1245)
+- "setting default muscle groups and being able to uncheck all as the default and set something else as the default". Claude's call, not answered by Ryan: with None the list still shows every exercise. Also Claude's call: a new default shows at once when nothing was chosen for today, and applies again after Finish and Stop; with All, the groups of the last workout stay selected after Finish, as before. (GYM-495, issue 1246)
+- "Yes build out the gear ticket": the go for these three.

@@ -5,7 +5,7 @@
  */
 
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/constants/theme';
@@ -21,7 +21,9 @@ import { getSession, setSession, useSession } from '@/state/session';
 
 import { ExerciseBar } from './exercise-bar';
 import { ExerciseStep } from './exercise-step';
+import { noteTopRow, topRowMoved } from './keep-row';
 import { keyboardAway } from './keyboard-away';
+import { listSizeFor } from './list-size';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
 import { getDown, setDown, useListPlace } from './list-place';
 import { useSaved } from './saved/saved-store';
@@ -71,6 +73,32 @@ export function PickScreen() {
   useEffect(() => {
     if (!onList) scroller.current?.scrollTo({ y: 0, animated: false });
   }, [onList]);
+  // In another size the rows are taller or lower: the exercise at the top stays there (GYM-494).
+  const listSize = listSizeFor(session.exerciseListSize);
+  const view = useRef<ComponentRef<typeof View>>(null);
+  const content = useRef<ComponentRef<typeof View>>(null);
+  const resting = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const padding = wide ? spacing.xl : spacing.lg;
+  const noteTop = useCallback(() => noteTopRow(view.current, listSize), [listSize]);
+  const keepTop = useCallback(() => {
+    const moved = topRowMoved(content.current, listSize);
+    if (moved === null) return;
+    const y = Math.round(moved + padding);
+    waiting.current = null;
+    if (resting.current) clearTimeout(resting.current);
+    setDown(y);
+    const go = () => scroller.current?.scrollTo({ y, animated: false });
+    go();
+    // Once more when the new rows are on the screen: until then a phone may not scroll that far.
+    requestAnimationFrame(go);
+  }, [listSize, padding]);
+  useLayoutEffect(keepTop, [keepTop]);
+  useEffect(
+    () => () => {
+      if (resting.current) clearTimeout(resting.current);
+    },
+    []
+  );
   // Only the page in sight says where the list is: one that stays loaded under another page keeps quiet.
   const inSight = useRef(false);
   useFocusEffect(
@@ -78,6 +106,8 @@ export function PickScreen() {
       inSight.current = true;
       waiting.current = onList ? getDown() : null;
       restore();
+      // The size may have been changed in Workout settings meanwhile.
+      const sized = requestAnimationFrame(keepTop);
       // A list that got shorter meanwhile never reaches that far: then its end is as close as it gets.
       const giveUp = setTimeout(() => {
         if (waiting.current !== null) scroller.current?.scrollToEnd({ animated: false });
@@ -85,9 +115,10 @@ export function PickScreen() {
       }, 1500);
       return () => {
         clearTimeout(giveUp);
+        cancelAnimationFrame(sized);
         inSight.current = false;
       };
-    }, [onList, restore])
+    }, [onList, restore, keepTop])
   );
   useEffect(() => {
     if (toTop === 0 || !onList) return;
@@ -99,13 +130,16 @@ export function PickScreen() {
   const next = () => setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
 
   return (
-    <View style={styles.root} testID={`screen-${screens.pickExercises.number}`} {...(pickStep === 'exercises' ? keyboardAway : {})}>
+    <View ref={view} style={styles.root} testID={`screen-${screens.pickExercises.number}`} {...(pickStep === 'exercises' ? keyboardAway : {})}>
       <ScrollView
         ref={scroller}
         contentContainerStyle={[styles.body, wide && styles.bodyWide]}
         scrollEventThrottle={64}
         onScroll={({ nativeEvent }) => {
-          if (inSight.current && onList && waiting.current === null) setDown(nativeEvent.contentOffset.y);
+          if (!inSight.current || !onList || waiting.current !== null) return;
+          setDown(nativeEvent.contentOffset.y);
+          if (resting.current) clearTimeout(resting.current);
+          resting.current = setTimeout(noteTop, 150);
         }}
         onScrollBeginDrag={() => {
           // The person's own scrolling wins over a place still waiting for the list to be drawn.
@@ -121,7 +155,7 @@ export function PickScreen() {
         }}
         // With the keyboard up, the first tap on a filter or a result counts (GYM-371).
         keyboardShouldPersistTaps="handled">
-        <View style={styles.stack}>
+        <View ref={content} style={styles.stack}>
           {/* The Groups and Exercises line is gone (Ryan, 2026-12-22, GYM-341). The three-step one comes back with Your workout. */}
           {yourWorkoutPage() ? <StepSwitch /> : null}
           {pickStep === 'groups' ? (
@@ -134,7 +168,7 @@ export function PickScreen() {
               <MuscleGroups maxColumns={wide ? 3 : 2} />
             </>
           ) : pickStep === 'exercises' ? (
-            <ExerciseStep />
+            <ExerciseStep onSettings={noteTop} />
           ) : (
             <YourWorkoutStep />
           )}

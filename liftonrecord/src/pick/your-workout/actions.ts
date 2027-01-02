@@ -125,7 +125,7 @@ export function startNewWorkout(session: Session) {
     if (rows.some((row) => row.done)) done.push(id);
     planned[id] = rows.map((row) => ({ ...row, done: false }));
   }
-  finishWorkout({ ...session, pickedExercises: done.length > 0 ? done : picks });
+  finishWorkout({ ...session, pickedExercises: done.length > 0 ? done : picks }, { keepGroups: true });
   // Finish clears the picks; these are the new workout's.
   setPicked(picks);
   setTodayWorkout({ sets: planned, startedAt: Date.now(), currentExercise: picks[0] });

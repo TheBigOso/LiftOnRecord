@@ -3,9 +3,10 @@
  * Navigation itself is left to the caller (useGoTo), so these stay plain functions.
  */
 
+import { sameAsStart, startGroupsFor } from '@/home/start-groups';
 import { setPicked } from '@/pick/picks';
 import { addSaved, findSaved, renameSaved } from '@/pick/saved/saved-store';
-import { setSession } from '@/state/session';
+import { getSession, setSession } from '@/state/session';
 import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/today-workout';
 import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, replaceFinished, restoreRemoved } from '@/workout/store';
 
@@ -39,6 +40,9 @@ export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerci
   });
   const ids = workout.exercises.filter((exercise) => !exercise.swappedOut).map((exercise) => exercise.id);
   setPicked([...ids, ...picked.filter((id) => !ids.includes(id))]);
+  // The groups picking starts with (GYM-495) are for a next workout, not for this one.
+  const { selectedGroups, startGroups } = getSession();
+  if (sameAsStart(selectedGroups, startGroupsFor(startGroups))) setSession({ selectedGroups: [], groupsFromPicks: [] });
   setSession({ workoutInProgress: true });
 }
 
@@ -56,6 +60,7 @@ export function undoFinish(picked: string[], unfinishedId?: string): boolean {
   const stay = !unfinishedId || !!openAtFinish?.sets.some((set) => !set.done);
   reopenWorkout(undo.workout, picked, stay ? undo.currentExercise : unfinishedId);
   restoreRemoved(undo.removed);
+  setSession(undo.groups);
   return true;
 }
 

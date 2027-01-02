@@ -12,7 +12,7 @@ import { Button } from '@/components/button';
 import { colors, fonts, radius, spacing, textSize, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 
-import { listSizeFor, listSizes } from '@/pick/list-size';
+import { ListSizeChoice } from '@/pick/list-size-choice';
 import { SwitchRow } from '@/profile/ui';
 import { setSession, useSession } from '@/state/session';
 
@@ -112,33 +112,6 @@ export function WorkoutSettingsScreen() {
     </View>
   );
 
-  // How big the exercises on Pick exercises are (GYM-448). Not part of Save: it changes right away.
-  const listSize = listSizeFor(session.exerciseListSize);
-  const listSizeChips = (
-    <View accessibilityRole="radiogroup" aria-label="Exercise list" style={styles.chips} testID="list-size-chips">
-      {listSizes.map((item) => {
-        const on = item.key === listSize;
-        const pick = () => setSession({ exerciseListSize: item.key });
-        return (
-          <Pressable
-            key={item.key}
-            accessibilityRole="radio"
-            accessibilityLabel={`${item.label}. ${item.about}`}
-            accessibilityState={{ checked: on }}
-            aria-checked={on}
-            testID={`list-size-${item.key}`}
-            onPress={pick}
-            {...(keyboardPick(pick) as object)}
-            style={({ pressed }) => [styles.chip, on && styles.on, pressed && styles.pressed]}>
-            <Text numberOfLines={1} style={[styles.chipText, on && styles.onText]}>
-              {item.label}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-
   const styleNumbers = (
     <View style={styles.numbers} testID="style-numbers">
       {workoutStyles.map((item) => {
@@ -206,15 +179,8 @@ export function WorkoutSettingsScreen() {
             {styleNumbers}
           </View>
 
-          <View style={styles.section} testID="list-size-section">
-            <Text accessibilityRole="header" style={type.heading}>
-              Exercise list
-            </Text>
-            {listSizeChips}
-            <Text accessibilityLiveRegion="polite" style={type.small} testID="list-size-about">
-              {listSizes.find((item) => item.key === listSize)?.about} Changes right away.
-            </Text>
-          </View>
+          {/* Not part of Save: it changes right away. Also in the gear on Pick exercises (GYM-494). */}
+          <ListSizeChoice />
 
           <View style={styles.section} testID="ppl-section">
             <Text accessibilityRole="header" style={type.heading}>
