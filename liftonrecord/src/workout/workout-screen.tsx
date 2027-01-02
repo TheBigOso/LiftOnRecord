@@ -30,6 +30,7 @@ import { screens } from '@/shell/routes';
 import { areaHidden } from '@/slim/slim-loop';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 import { setsFor, setTodayWorkout, useTodayWorkout, type TodayWorkout } from '@/state/today-workout';
+import { setStats } from '@/stats/store';
 import { defaultGoal, goalFromInline } from '@/workout-settings/options';
 
 import { ChangedLine, ChangeExerciseSheet } from './change-exercise-sheet';
@@ -215,6 +216,8 @@ export function WorkoutScreen() {
     // A second tap while the summary opens must not finish it twice.
     if (!getSession().workoutInProgress || !finishWorkout(session, { undo: true })) return;
     setLeaving({ session, today });
+    // The summary starts on this workout, wherever its slider was left (GYM-488, GYM-489).
+    setStats({ range: 0 });
     // The summary opens on top of Home, so Back from it never reopens the workout just finished (GYM-253).
     openAfterFinish(`${screens.stats.path}?from=finish`);
   };

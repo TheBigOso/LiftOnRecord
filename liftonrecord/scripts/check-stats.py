@@ -300,7 +300,7 @@ async def run(size, reps):
             ok(await absent(pg, 'stats-undo-bar'), f'{size} Undo offered without a Finish')
             ok(await absent(pg, 'stats-date'), f'{size} date line shown for today')
             ok((await text(pg, 'stats-workout-name')) == f'Chest and Arms, {day(0, "short")}', f'{size} today name {await text(pg, "stats-workout-name")!r}')
-            ok((await text(pg, 'stats-range-word')) == 'Today', f'{size} range word for today {await text(pg, "stats-range-word")!r}')
+            ok((await text(pg, 'stats-range-word')) == 'This workout', f'{size} range word right after Finish {await text(pg, "stats-range-word")!r}')
             t = await tiles(pg)
             ok(t.get('moved') == '6,400 lb' and t.get('sets') == '8.5' and t.get('workouts') == '1', f'{size} finish tiles {t}')
             ok(await count(pg, 'stats-chart-bar') == 3, f'{size} finish chart bars')

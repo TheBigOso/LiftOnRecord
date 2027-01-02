@@ -60,12 +60,12 @@ import { exerciseLines, timesDone } from './lines';
 import { RangeSlider } from './range-slider';
 import { ShowFor } from './controls';
 import { dayKey } from './adapter';
+import { countedWorkouts } from './in-range';
 import {
   allWorkouts,
   dateFor,
   compareText,
   exerciseStats,
-  inRange,
   lastTime,
   leftOff,
   longDate,
@@ -113,6 +113,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     if (focusKey) setStats({ view: focusKey });
   }, [focusKey]);
   const fromFinish = from === 'finish' && !!shown?.today && !state.closed.includes(shown.key);
+  // After Finish the slider's first stop is this workout alone, not the whole day (GYM-488, GYM-489).
+  const onlyShown = fromFinish && state.range === 0;
   const savedAs = shown ? state.savedAs[shown.key] : undefined;
   const save = () => shown && saveAsWorkout(shown, units);
   // Finish with no set checked off: nothing to show and nothing counted (GYM-253).
@@ -238,7 +240,7 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
   // Server build: the range shown, asked of the server (null answers keep the numbers added up on the device).
   const liveView = shown && showForOptions(shown).some((option) => option.key === state.view) ? state.view : 'total';
   const liveQuery =
-    shown && isPro ? { today: dayKey(dateFor(shown.daysAgo)), days: rangeStops[state.range].days, unit: units, version: `${today.finished.length}/${session.history.length}` } : null;
+    shown && isPro && !onlyShown ? { today: dayKey(dateFor(shown.daysAgo)), days: rangeStops[state.range].days, unit: units, version: `${today.finished.length}/${session.history.length}` } : null;
   const liveTotal = useLiveTotal(liveView === 'total' ? liveQuery : null);
   const liveTimes = useLiveTimes(liveView === 'total' ? liveQuery : null, shown ? shown.exercises.map((item) => item.id) : []);
   const liveExercise = useLiveExercise(liveView === 'total' ? null : liveQuery, liveView === 'total' ? undefined : liveView);
@@ -300,8 +302,8 @@ export function StatsScreen({ inSheet = false, focusExercise }: { inSheet?: bool
     const options = showForOptions(shown);
     const view = options.some((option) => option.key === state.view) ? state.view : 'total';
     const stop = rangeStops[state.range];
-    const rangeWord = state.range === 0 ? (shown.daysAgo === 0 ? 'Today' : 'That day') : stop.spoken;
-    const range = inRange(workouts, shown.daysAgo, stop.days);
+    const rangeWord = onlyShown ? 'This workout' : state.range === 0 ? (shown.daysAgo === 0 ? 'Today' : 'That day') : stop.spoken;
+    const range = countedWorkouts(workouts, shown, stop.days, onlyShown);
     const left = shown.today ? leftOff(shown) : null;
     const exercise = view === 'total' ? undefined : shown.exercises.find((item) => item.id === view);
 
