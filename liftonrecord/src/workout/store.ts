@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react';
 
 import { entryWeight } from '@/home/history';
 import { exerciseById } from '@/pick/library';
-import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
+import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet, type TodayWorkout } from '@/state/today-workout';
 import { getSession, setSession, type Session } from '@/state/session';
 
 import { dayKeyAt, longDay, todayKey } from '@/home/calendar';
@@ -17,6 +17,7 @@ import { newestFirst } from '@/stats/move-day';
 
 import { closedMessage, forgottenEnd } from './auto-close';
 import { changeUnit, fromKg, lastFinished, type TakenAway } from './sets';
+import { charge, clockOf, stampSets } from './times';
 import { savedSetCount, stopMessage, stoppedWorkout } from './stop';
 
 /**
@@ -115,7 +116,21 @@ export function saveRows(id: string, rows: PlannedSet[]) {
   const today = getTodayWorkout();
   const checked = (list: PlannedSet[] = []) => list.filter((row) => row.done).length;
   const logged = checked(rows) > checked(today.sets[id]);
-  setTodayWorkout({ sets: { ...today.sets, [id]: rows }, ...(logged ? { lastEntryAt: Date.now() } : {}) });
+  const now = Date.now();
+  const clock = logged ? clockOf(today) : null;
+  setTodayWorkout({
+    sets: { ...today.sets, [id]: stampSets(today.sets[id] ?? rows.map((row) => ({ ...row, done: false })), rows, now) },
+    // The time since the last set of the workout is this exercise's (GYM-487).
+    ...(logged ? { lastEntryAt: now, ...(clock ? { exerciseClock: charge(clock, id, now) } : {}) } : {}),
+  });
+}
+
+/** The time each exercise had when the workout ends by hand. The time since the last set goes to the one that is open. */
+function timesAtEnd(today: TodayWorkout, picked: string[], at: number): Record<string, number> {
+  const clock = clockOf(today);
+  if (!clock) return {};
+  const open = today.currentExercise || picked[0];
+  return picked.includes(open) ? charge(clock, open, at).ms : clock.ms;
 }
 
 /** Starts a workout in progress with every set unchecked (GYM-88). */
@@ -138,19 +153,23 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   // Nothing to finish unless a workout is going: never saves an empty workout (validation, GYM-88).
   if (!session.workoutInProgress) return false;
   const today = getTodayWorkout();
+  const finishedAt = Date.now();
+  const times = timesAtEnd(today, session.pickedExercises, finishedAt);
+  const took = (id: string) => (times[id] ? { tookMs: times[id] } : {});
   const exercises: FinishedWorkout['exercises'] = session.pickedExercises.map((id) => ({
     id,
     name: exerciseName(id),
     sets: setsFor(id, lastTime(session, id, today.units, today.finished), today),
+    ...took(id),
   }));
   // A swapped-out exercise adds only its checked sets, after today's picks.
   for (const id of current.swappedOut) {
     if (session.pickedExercises.includes(id)) continue;
     const done = (today.sets[id] ?? []).filter((row) => row.done);
-    if (done.length > 0) exercises.push({ id, name: exerciseName(id), sets: done, swappedOut: true });
+    if (done.length > 0) exercises.push({ id, name: exerciseName(id), sets: done, swappedOut: true, ...took(id) });
   }
   const groups = Array.from(new Set(exercises.map((item) => exerciseById(item.id)?.group).filter((g): g is string => Boolean(g))));
-  const workout: FinishedWorkout = { name: today.name, groups, finishedAt: Date.now(), ...(today.startedAt > 0 ? { startedAt: today.startedAt } : {}), exercises, units: today.units };
+  const workout: FinishedWorkout = { name: today.name, groups, finishedAt, ...(today.startedAt > 0 ? { startedAt: today.startedAt } : {}), exercises, units: today.units };
   // Server builds: the last state of the sets is saved and the session marked finished (GYM-92.3), before the
   // record below is cleared.
   live()?.workoutEnded('finished', { session, today, swappedOut: current.swappedOut, at: workout.finishedAt });
@@ -195,6 +214,8 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
     nameOf: exerciseName,
     groupOf: (id) => exerciseById(id)?.group,
     units: today.units,
+    // One that closed by itself ends at a guess, so nothing is counted after its last set (GYM-462).
+    times: options.at === undefined ? timesAtEnd(today, session.pickedExercises, at) : (clockOf(today)?.ms ?? {}),
   });
   const saved = savedSetCount(workout);
   // Server builds: the last state of the sets is saved and the session marked stopped (or finished), before the

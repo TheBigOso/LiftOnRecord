@@ -92,6 +92,7 @@ function snapshotNow(): SavedLoop {
       startedAt: workout.startedAt,
       lastEntryAt: workout.lastEntryAt,
       reopened: workout.reopened,
+      exerciseClock: workout.exerciseClock,
       swappedOut: getSwappedOut(),
       standardSets: workout.standardSets,
       standardReps: workout.standardReps,

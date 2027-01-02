@@ -25,6 +25,8 @@ export type StopInput = {
   groupOf: (id: string) => string | undefined;
   /** The unit the weights are in. */
   units?: 'lb' | 'kg';
+  /** The time each exercise had, by id, in milliseconds (GYM-487). */
+  times?: Record<string, number>;
 };
 
 /**
@@ -40,7 +42,7 @@ export function stoppedWorkout(input: StopInput): FinishedWorkout | null {
     seen.add(id);
     const done = (input.sets[id] ?? []).filter((row) => row.done).map((row) => ({ ...row }));
     if (done.length === 0) return;
-    exercises.push({ id, name: input.nameOf(id), sets: done, ...(swappedOut ? { swappedOut: true } : {}) });
+    exercises.push({ id, name: input.nameOf(id), sets: done, ...(swappedOut ? { swappedOut: true } : {}), ...(input.times?.[id] ? { tookMs: input.times[id] } : {}) });
   };
   for (const id of input.picked) add(id, false);
   for (const id of input.swappedOut) add(id, true);

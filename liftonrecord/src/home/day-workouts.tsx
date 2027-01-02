@@ -19,7 +19,9 @@ import { ChangeDay } from '@/stats/change-day';
 import { allWorkouts, minutesText, withPastWorkouts, type StatsWorkout } from '@/stats/data';
 
 import { ChangeInFinished } from '@/workout/change-exercise-sheet';
+import { ChangeTimes } from '@/workout/change-times-sheet';
 import { AddMissed, FixSets } from '@/workout/past-workout-sheet';
+import { clockText } from '@/workout/workout-time';
 import { Chip } from '@/workout/ui';
 
 import { addDays, byDay, dayKeyAt, daysFrom, fullDay, longDay, movedBy, movedText, msToNextDay, setsLine, todayKey } from './calendar';
@@ -167,13 +169,14 @@ export function DayDetail({
                 {workout.typedName}
               </Text>
             ) : null}
-            {workout.exercises.map((exercise) => {
+            {workout.exercises.map((exercise, place) => {
+              const took = workout.today?.exercises[place]?.tookMs;
               const line = setsLine(exercise.sets, units);
               return (
                 <Pressable
                   key={exercise.id}
                   accessibilityRole="button"
-                  accessibilityLabel={`${exercise.name}. ${line}. Open the Exercise page`}
+                  accessibilityLabel={`${exercise.name}. ${line}.${took ? ` Time ${clockText(took)}.` : ''} Open the Exercise page`}
                   testID={`day-exercise-${exercise.id}`}
                   onPress={() => open(exercise.id)}
                   style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
@@ -188,6 +191,11 @@ export function DayDetail({
                       {line}
                     </Text>
                   </View>
+                  {took ? (
+                    <Text style={styles.took} testID={`day-time-${exercise.id}`}>
+                      {clockText(took)}
+                    </Text>
+                  ) : null}
                   <ForwardIcon />
                 </Pressable>
               );
@@ -198,6 +206,7 @@ export function DayDetail({
             </Text>
             <SaveWorkoutButton workout={workout} units={units} index={index} />
             {workout.today ? <FixSets workout={workout.today} testID={`day-fix-${index}`} /> : null}
+            {workout.today ? <ChangeTimes workout={workout.today} minutes={workout.minutes} testID={`day-times-${index}`} /> : null}
             {workout.today ? <ChangeDay workout={workout.today} testID={`day-change-${index}`} onMoved={(to) => setMoved({ from: day, to })} /> : null}
             {workout.today ? <ChangeInFinished workout={workout.today} testID={`day-change-exercise-${index}`} /> : null}
           </View>
@@ -227,6 +236,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   mark: { width: 36, height: 36, borderRadius: radius.sm, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
   ring: { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: colors.accent },
+  took: { ...type.small, flexShrink: 0, fontVariant: ['tabular-nums'] },
   rowText: { flex: 1, minWidth: 0, gap: 1 },
   name: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.text },
   total: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent, marginTop: spacing.xs },

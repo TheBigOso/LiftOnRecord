@@ -27,6 +27,7 @@ export function TimeCard({
   onNext,
   onAddWorkout,
   inProgress,
+  timer,
 }: {
   id: string;
   name: string;
@@ -40,6 +41,8 @@ export function TimeCard({
   onNext: () => void;
   onAddWorkout: () => void;
   inProgress: boolean;
+  /** The time of this exercise, in the upper right (GYM-487). */
+  timer?: React.ReactNode;
 }) {
   const [message, setMessage] = useState('');
   const box = useRef<React.ComponentRef<typeof View>>(null);
@@ -79,13 +82,16 @@ export function TimeCard({
 
   return (
     <Section testID="time-card" style={styles.card}>
-      <View>
-        <Text accessibilityRole="header" style={type.heading}>
-          Time
-        </Text>
-        <Text style={styles.forName} numberOfLines={2} testID="time-for">
-          {name}
-        </Text>
+      <View style={styles.head}>
+        <View style={styles.headText}>
+          <Text accessibilityRole="header" style={type.heading}>
+            Time
+          </Text>
+          <Text style={styles.forName} numberOfLines={2} testID="time-for">
+            {name}
+          </Text>
+        </View>
+        {timer}
       </View>
       <Text style={type.small} testID="time-last">
         {before > 0 ? `Last time: ${timeText(before)}` : 'Not timed before'}
@@ -130,6 +136,8 @@ export function TimeCard({
 
 const styles = StyleSheet.create({
   card: { padding: spacing.md, gap: spacing.sm },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  headText: { flex: 1, minWidth: 0 },
   forName: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.accent },
   times: { gap: spacing.sm },
   // A row, because the box's line asks for a width to start from, which in a column would be its height.

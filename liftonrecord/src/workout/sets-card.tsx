@@ -45,6 +45,8 @@ import { NumberLine } from './number-line';
 import { selectAgain, selectOnFocus, tapAgain } from './select-number';
 import { tapInside, useTapAway } from './tap-away';
 import { keepsCursor, typingNow } from './typing';
+import { SetTime, SetTimer } from './running-time';
+import { lastDoneAt } from './times';
 import { LinkButton, Note, Section, StepButton, styles as ui } from './ui';
 
 /** What happens after a set is done: the set to open (-1 for none), and whether it was the circle, so no keyboard. */
@@ -70,6 +72,7 @@ export function SetsCard({
   onGear,
   onAskCoach,
   inProgress,
+  timer,
   onChecked,
   openRequest,
   suggested,
@@ -96,6 +99,8 @@ export function SetsCard({
   onAskCoach: () => void;
   /** A workout is going. Add workout shows only then (validation, GYM-88). */
   inProgress: boolean;
+  /** The time of this exercise, in the upper right (GYM-487). */
+  timer?: React.ReactNode;
   /** After a set is checked off, with its number from 1 (the record message, GYM-203). */
   onChecked?: (setNumber: number) => void;
   /** Opens a set's editor from outside, for example the pinned logger's set line (GYM-250). */
@@ -134,6 +139,8 @@ export function SetsCard({
   const addedWhileTyping = useRef(false);
   const countBox = useRef<React.ComponentRef<typeof TextInput>>(null);
   const upNext = upNextIndex(rows);
+  /** The time between sets runs on the set that is up next (GYM-484). */
+  const since = inProgress ? lastDoneAt(rows) : 0;
   const done = rows.filter((row) => row.done);
   const moved = done.reduce((sum, row) => sum + row.weight * row.reps, 0);
 
@@ -394,6 +401,7 @@ export function SetsCard({
             {name}
           </Text>
         </View>
+        {timer}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Standard sets and reps"
@@ -454,6 +462,7 @@ export function SetsCard({
               last={last?.rows?.[index] ?? last}
               suggestion={suggested?.[index]}
               upNext={index === upNext}
+              since={index === upNext ? since : 0}
               open={open === index}
               leaving={leaving === index && open !== index}
               onTyping={() => setLeaving(-1)}
@@ -517,6 +526,7 @@ function SetRow({
   last,
   suggestion,
   upNext,
+  since,
   open,
   leaving,
   typeIn,
@@ -545,6 +555,8 @@ function SetRow({
   last?: { reps: number; weight: number };
   suggestion?: Suggestion;
   upNext: boolean;
+  /** When the set before was done, 0 to show no running time (GYM-484). */
+  since: number;
   open: boolean;
   /** Closed, but its boxes stay unseen for a moment: they hold the keyboard until the next set takes over (GYM-440). */
   leaving: boolean;
@@ -705,6 +717,8 @@ function SetRow({
             {open ? <Text style={type.small}>{lastLine}</Text> : null}
           </View>
         </Pressable>
+        {/* Beside the button and not in it: a tap on a time changes nothing. */}
+        {row.done ? row.betweenMs === undefined ? null : <SetTime ms={row.betweenMs} open={open} testID={`set-time-${index + 1}`} /> : since > 0 ? <SetTimer since={since} open={open} /> : null}
       </View>
       {/* Plus and minus on every set that is not done, without opening it (Ryan, 2027-01-01, GYM-916). */}
       {open || leaving || row.done || question ? null : (

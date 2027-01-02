@@ -36,7 +36,7 @@ export function changedGoing<T extends Row>(going: Going<T>, from: string, to: s
   return { picks, sets: { ...others, [to]: joins ? joinedSets(going.sets[to] ?? rowsOf(to), wrong) : wrong } };
 }
 
-type Exercise<T extends Row> = { id: string; name: string; sets: T[]; swappedOut?: boolean };
+type Exercise<T extends Row> = { id: string; name: string; sets: T[]; swappedOut?: boolean; tookMs?: number };
 type Finished<T extends Row> = { groups: string[]; exercises: Exercise<T>[] };
 
 /** A finished workout with the exercise at `index` changed to `to`, and its muscle groups following. */
@@ -48,7 +48,8 @@ export function changedFinished<T extends Row, W extends Finished<T>>(workout: W
   if (there < 0) exercises = workout.exercises.map((exercise, at) => (at === index ? { ...exercise, id: to.id, name: to.name } : exercise));
   else {
     const { swappedOut, ...right } = workout.exercises[there];
-    const joined = { ...right, sets: joinedSets(right.sets, wrong.sets), ...(swappedOut && wrong.swappedOut ? { swappedOut } : {}) };
+    const took = (right.tookMs ?? 0) + (wrong.tookMs ?? 0);
+    const joined = { ...right, ...(took > 0 ? { tookMs: took } : {}), sets: joinedSets(right.sets, wrong.sets), ...(swappedOut && wrong.swappedOut ? { swappedOut } : {}) };
     exercises = workout.exercises.map((exercise, at) => (at === there ? joined : exercise)).filter((_, at) => at !== index);
   }
   const now = new Set(exercises.map((exercise) => groupOf(exercise.id)));

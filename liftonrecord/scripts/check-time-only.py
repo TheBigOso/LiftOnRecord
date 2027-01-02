@@ -84,7 +84,8 @@ async def run(size, reps, shots):
             a.ok('50 min' in await a.text('stats-tile-time'), 'time training counts the swim')
             await a.one('stats-row-' + SWIM).scroll_into_view_if_needed(); await a.shot('3-finished')
             sets = (await a.kept())['workout']['finished'][0]['exercises'][0]['sets']
-            a.ok(sets == [{'weight': 0, 'reps': 0, 'minutes': 50, 'done': True}], f'saved as {sets}')
+            # When it was checked off is kept too since GYM-484.
+            a.ok([{k: v for k, v in row.items() if k != 'doneAt'} for row in sets] == [{'weight': 0, 'reps': 0, 'minutes': 50, 'done': True}], f'saved as {sets}')
             await a.tap('stats-done')
             await a.by_hand()
             a.ok(await a.one('set-minutes-1').input_value() == '50' and await a.text('time-last') == 'Last time: 50 min', 'next time starts at 50')

@@ -14,6 +14,7 @@
 import { useSyncExternalStore } from 'react';
 
 import { isTimed, startFor, timedRows } from '@/exercises/timed';
+import type { ExerciseClock } from '@/workout/times';
 
 export type PlannedSet = {
   /** Weight in the person's unit (`units`). 0 is bodyweight. One decimal allowed, typed only. */
@@ -26,6 +27,9 @@ export type PlannedSet = {
   half?: boolean;
   /** An exercise logged by time (GYM-471): how many minutes. Its weight and reps are then 0. */
   minutes?: number;
+  /** When it was checked off (Date.getTime()), and how long after the set before it, in milliseconds (GYM-484). Missing when not known. */
+  doneAt?: number;
+  betweenMs?: number;
 };
 
 export type FinishedWorkout = {
@@ -35,11 +39,13 @@ export type FinishedWorkout = {
   finishedAt: number;
   /** When it was started (today-workout.startedAt at Finish), as a Date.getTime() number. Stats measures time training with it. */
   startedAt?: number;
+  /** The total time was typed in by hand, so it is shown as typed (GYM-485). */
+  timeEdited?: boolean;
   /**
    * Today's picks in the order picked, then any exercise swapped out during the workout (`swappedOut`), with only
-   * its checked sets. A swapped-out exercise is counted here but is not put back into the picks when reopened.
+   * its checked sets. `tookMs` is the time it had, in milliseconds (GYM-487). A swapped-out exercise is counted here but is not put back into the picks when reopened.
    */
-  exercises: { id: string; name: string; sets: PlannedSet[]; swappedOut?: boolean }[];
+  exercises: { id: string; name: string; sets: PlannedSet[]; swappedOut?: boolean; tookMs?: number }[];
   /** The unit its weights are in (GYM-432, GYM-202). Missing on a workout from before: then it is the app's unit. */
   units?: 'lb' | 'kg';
   /** Ended with Stop workout (GYM-92.2): it holds only the sets that were checked off. */
@@ -57,6 +63,8 @@ export type TodayWorkout = {
   startedAt: number;
   /** When a set was last checked off, 0 when unknown (GYM-462). A time from before `startedAt` belongs to an earlier workout. */
   lastEntryAt: number;
+  /** The time each exercise has had (GYM-487). Read it with clockOf: it can be from an earlier workout. */
+  exerciseClock?: ExerciseClock;
   /** A finished workout that was opened again: when that was, and when it had ended (GYM-462). */
   reopened?: { at: number; end: number };
   /** Standard sets and reps panel (GYM-89, GYM-183). */

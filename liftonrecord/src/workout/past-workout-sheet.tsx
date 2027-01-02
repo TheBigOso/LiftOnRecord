@@ -32,7 +32,7 @@ const canChange = process.env.EXPO_PUBLIC_USE_SERVER !== '1';
 export function FixSets({ workout, testID }: { workout: FinishedWorkout; testID: string }) {
   const { units } = useTodayWorkout();
   const [open, setOpen] = useState(false);
-  const just = useJustFixed(workout);
+  const just = useJustFixed(workout, 'sets');
   if (!canChange) return null;
   return (
     <View style={styles.wrap}>

@@ -10,6 +10,7 @@ import { getTodayWorkout, setTodayWorkout, type FinishedWorkout } from '@/state/
 import { clearFinishUndo, discardOnServer, getFinishUndo, markSwappedOut, renameFinished, replaceFinished, restoreRemoved } from '@/workout/store';
 
 import { changeUnit } from '@/workout/sets';
+import { clockOf, shiftSets } from '@/workout/times';
 
 import { workoutName, type StatsWorkout } from './data';
 import { movedTo } from './move-day';
@@ -26,13 +27,18 @@ export function reopenWorkout(workout: FinishedWorkout, picked: string[], exerci
   for (const exercise of workout.exercises) sets[exercise.id] = exercise.sets.map((set) => ({ ...set, weight: changeUnit(set.weight, workout.units ?? today.units, today.units) }));
   // A swapped-out exercise stays out of the picks; its checked sets wait in `sets` and count again at the next Finish.
   for (const exercise of workout.exercises) if (exercise.swappedOut) markSwappedOut(exercise.id);
-  const started = workout.startedAt;
+  const startedAt = today.startedAt || workout.startedAt || workout.finishedAt;
+  // Every exercise goes on from the time it had, also one changed by hand (GYM-487).
+  const going = clockOf(today);
+  const ms = { ...going?.ms };
+  for (const { id, tookMs } of workout.exercises) if (tookMs) ms[id] = (ms[id] ?? 0) + tookMs;
   setTodayWorkout({
     finished: today.finished.filter((item) => item !== workout),
     sets,
     name: workout.name,
     currentExercise: exerciseId ?? today.currentExercise,
-    startedAt: today.startedAt || started || workout.finishedAt,
+    startedAt,
+    exerciseClock: { start: startedAt, mark: going?.mark ?? workout.finishedAt, ms },
     // The 8 hours start again, and with no new set it closes at the end it had (GYM-462).
     lastEntryAt: 0,
     reopened: { at: Date.now(), end: workout.finishedAt },
@@ -109,7 +115,8 @@ export function renameWorkout(workout: StatsWorkout, name: string) {
 export function changeDay(workout: FinishedWorkout, day: string) {
   const { finished } = getTodayWorkout();
   if (!finished.includes(workout)) return;
-  const next = movedTo(workout, day, Date.now(), finished.filter((item) => item !== workout).map((item) => item.finishedAt));
+  const moved = movedTo(workout, day, Date.now(), finished.filter((item) => item !== workout).map((item) => item.finishedAt));
+  const next = shiftSets(moved, moved.finishedAt - workout.finishedAt);
   const [from, to] = [`today-${workout.finishedAt}`, `today-${next.finishedAt}`];
   replaceFinished(workout, next);
   const move = <T,>(all: Record<string, T>) => Object.fromEntries(Object.entries(all).map(([key, value]) => [key === from ? to : key, value]));

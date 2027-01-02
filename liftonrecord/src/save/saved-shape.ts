@@ -37,6 +37,8 @@ export type SavedWorkoutPart = Pick<
   /** When a set was last checked off, and a finished workout opened again (GYM-462). Not in a copy written before then. */
   lastEntryAt?: number;
   reopened?: TodayWorkout['reopened'];
+  /** The time each exercise has had (GYM-487). Not in a copy written before then. */
+  exerciseClock?: TodayWorkout['exerciseClock'];
   /** Exercises swapped out of the workout in progress, so their checked sets still count after a restart (GYM-462). */
   swappedOut?: string[];
 };

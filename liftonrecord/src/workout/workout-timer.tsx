@@ -5,13 +5,14 @@
  * timer: Ryan took that out (GYM-85).
  */
 
-import { useEffect, useState } from 'react';
-import { AppState, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { spacing, type } from '@/constants/theme';
 import { useSession } from '@/state/session';
 import { useTodayWorkout } from '@/state/today-workout';
 
+import { between } from './times';
+import { useSeconds } from './use-seconds';
 import { clockText, spokenTime } from './workout-time';
 
 /** The start of the workout that is going, or 0 when there is none. */
@@ -24,39 +25,22 @@ export function useWorkoutStart(): number {
 /** `tight` is for narrow phones, where Add more exercises leaves little room. */
 export function WorkoutTimer({ tight = false }: { tight?: boolean }) {
   const startedAt = useWorkoutStart();
-  return startedAt > 0 ? <Ticking key={startedAt} startedAt={startedAt} tight={tight} /> : null;
+  return startedAt > 0 ? <Ticking startedAt={startedAt} tight={tight} /> : null;
 }
 
 /** Apart from the top bar, so only these numbers are drawn again each second. */
 function Ticking({ startedAt, tight }: { startedAt: number; tight: boolean }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const tick = () => {
-      clearTimeout(timer);
-      const at = Date.now();
-      setNow(at);
-      // To the next whole second of the workout, so no second is skipped.
-      timer = setTimeout(tick, 1000 - ((((at - startedAt) % 1000) + 1000) % 1000));
-    };
-    tick();
-    // Nothing runs in the background; coming back to the front shows the right time at once.
-    const listener = AppState.addEventListener('change', (state) => (state === 'active' ? tick() : clearTimeout(timer)));
-    return () => {
-      clearTimeout(timer);
-      listener.remove();
-    };
-  }, [startedAt]);
+  const time = between(startedAt, useSeconds());
   return (
     <Text
       role="timer"
       aria-live="off"
-      accessibilityLabel={`Workout time, ${spokenTime(now - startedAt)}`}
+      accessibilityLabel={`Workout time, ${spokenTime(time)}`}
       testID="workout-timer"
       numberOfLines={1}
       maxFontSizeMultiplier={1.2}
       style={[styles.time, tight && styles.tight]}>
-      {clockText(now - startedAt)}
+      {clockText(time)}
     </Text>
   );
 }

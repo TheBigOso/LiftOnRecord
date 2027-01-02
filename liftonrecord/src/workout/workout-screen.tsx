@@ -39,6 +39,7 @@ import { clipLength, hasModel, ModelBox, startingModel, type ModelState } from '
 import { Comments, Related, SuggestionBox, Videos, WhyItWorks, YourStats } from './sections';
 import { LogBar } from './log-bar';
 import { setsMostlyOut, type SetsPlace } from './log-bar-rules';
+import { ExerciseTimer } from './running-time';
 import { RecordMessageBox } from './record-message';
 import { noteSetChecked } from './records';
 import { SetsCard } from './sets-card';
@@ -47,6 +48,7 @@ import { suggestedSets, suggestionPlan } from './suggested';
 import { relatedExercises } from './stand-in';
 import { tapAwayArea } from './tap-away';
 import { exerciseName, finishWorkout, getSwappedOut, lastTime, markSwappedOut, startWorkout } from './store';
+import { clockOf } from './times';
 import { TodayPlan } from './today-plan';
 import { todayPlanLine } from './today-plan-line';
 import { TodayTiles, HowTo } from './today-tiles';
@@ -159,6 +161,9 @@ export function WorkoutScreen() {
   // weight worked out from last time for those reps and the goal's effort, so the goal and style both change it.
   const goal = goalFromInline(session.goal) ?? defaultGoal;
   const suggested = current ? suggestedSets(suggestionPlan(today, goal), rows.length, last) : [];
+  // The time of the exercise that is open runs on since the last set of the workout (GYM-487).
+  const clock = inProgress && !viewing ? clockOf(today) : null;
+  const timer = clock ? <ExerciseTimer before={clock.ms[current] ?? 0} since={clock.mark} /> : null;
   const starred = session.starredExercises.includes(current);
 
   const show = (id: string) => {
@@ -440,6 +445,7 @@ export function WorkoutScreen() {
           onNext={() => nextId && show(nextId)}
           onAddWorkout={() => backToExerciseList(screens.workout.path)}
           inProgress={session.workoutInProgress}
+          timer={timer}
         />
       ) : (
         <SetsCard
@@ -459,6 +465,7 @@ export function WorkoutScreen() {
           onNext={() => nextId && show(nextId)}
           onAddWorkout={() => backToExerciseList(screens.workout.path)}
           inProgress={session.workoutInProgress}
+          timer={timer}
           onGear={() => setGear(true)}
           // The coach's message box starts with "About (exercise name): " (GYM-133).
           onAskCoach={() => {

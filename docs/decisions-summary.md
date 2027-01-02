@@ -66,6 +66,7 @@ Last brought up to date: 2026-12-25 (exercise sources only).
 - Dragging the 3D model sideways turns it, and up or down tilts it. The page scrolls from beside the model (GYM-52, GYM-398).
 - Your stats opens on 7 days, with blank days left blank; longer ranges show one bar per time the exercise was done (GYM-358).
 - A timer of the whole workout sits at the top beside the profile icon, on every page while a workout is going (GYM-473).
+- Each exercise has its own running time in the upper right (GYM-487), and each set shows the time since the set before at its right end (GYM-484). All three timers only count up. They are changed after Finish or from the workout's day, never during it (GYM-485).
 - No rest timer and no "go up 5 lb" note (GYM-85). The screen stays awake for the whole workout, with a setting (GYM-294).
 - Videos play inside the page (GYM-56).
 

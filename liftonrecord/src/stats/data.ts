@@ -137,7 +137,8 @@ export function allWorkouts(finished: FinishedWorkout[], history: HistoryEntry[]
     const checked = allSets.filter((set) => set.done);
     const timed = minutesIn(checked);
     const measured = started && started < workout.finishedAt ? (workout.finishedAt - started) / 60000 : setCount(checked) * 2.5 + timed;
-    const minutes = Math.round(Math.max(measured, timed));
+    // A total typed in by hand is shown as typed (GYM-485).
+    const minutes = Math.round(workout.timeEdited ? measured : Math.max(measured, timed));
     return {
       key: `today-${workout.finishedAt}`,
       name: workoutName(workout.name, workout.groups, daysAgo, now),

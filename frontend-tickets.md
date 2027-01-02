@@ -6572,3 +6572,18 @@ GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on
 GitHub issue 908 has the full ticket. Built on `claude/gym-908-fresh-ideas-and-never-tried`, on top of GYM-916. Waits for Ryan's review.
 
 ---
+
+## GYM-484 Time between sets, at the right end of each set
+GitHub issue 1235 has the full ticket. Built on `claude/gym-484-workout-times`, on top of GYM-488. Waits for Ryan's review.
+
+---
+
+## GYM-485 Change the times of a finished workout
+GitHub issue 1236 has the full ticket. Built on `claude/gym-484-workout-times`, on top of GYM-488. Waits for Ryan's review.
+
+---
+
+## GYM-487 Timer on each exercise, from one to the next
+GitHub issue 1238 has the full ticket. Built on `claude/gym-484-workout-times`, on top of GYM-488. Waits for Ryan's review.
+
+---

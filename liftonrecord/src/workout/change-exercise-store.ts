@@ -11,6 +11,7 @@ import { setPicked, updateDay } from '@/pick/picks';
 import { getSession, setSession, useSession, type Session } from '@/state/session';
 import { getTodayWorkout, setsFor, setTodayWorkout, useTodayWorkout, type FinishedWorkout, type PlannedSet } from '@/state/today-workout';
 
+import { clockOf, moveTime, type ExerciseClock } from './times';
 import { changedFinished, changedGoing } from './change-exercise';
 import { exerciseName, getSwappedOut, lastTime, moveWaitingSets, replaceFinished } from './store';
 
@@ -21,7 +22,7 @@ type Going = {
   /** What the change left, to tell whether anything changed since. */
   sets: Record<string, PlannedSet[]>;
   picks: string[];
-  before: { sets: Record<string, PlannedSet[]>; session: Pick<Session, 'pickedExercises' | 'selectedGroups' | 'groupsFromPicks' | 'loadedExercises'>; putBack: () => void };
+  before: { sets: Record<string, PlannedSet[]>; exerciseClock?: ExerciseClock; session: Pick<Session, 'pickedExercises' | 'selectedGroups' | 'groupsFromPicks' | 'loadedExercises'>; putBack: () => void };
 };
 type Finished = { kind: 'finished'; from: string; to: string; workout: FinishedWorkout; before: FinishedWorkout };
 
@@ -54,6 +55,7 @@ export function changeInWorkout(from: string, to: string) {
   );
   const before = {
     sets: today.sets,
+    exerciseClock: today.exerciseClock,
     session: {
       pickedExercises: session.pickedExercises,
       selectedGroups: session.selectedGroups,
@@ -62,7 +64,8 @@ export function changeInWorkout(from: string, to: string) {
     },
     putBack: moveWaitingSets(from, to),
   };
-  setTodayWorkout({ sets, currentExercise: to });
+  const clock = clockOf(today);
+  setTodayWorkout({ sets, currentExercise: to, ...(clock ? { exerciseClock: moveTime(clock, from, to) } : {}) });
   setPicked(picks);
   updateDay();
   setSession({ loadedExercises: session.loadedExercises.map((id) => (id === from ? to : id)) });
@@ -92,7 +95,7 @@ export function useChangedInWorkout(): Changed | null {
     to: change.to,
     undo: () => {
       const { before } = change;
-      setTodayWorkout({ sets: before.sets, currentExercise: change.from });
+      setTodayWorkout({ sets: before.sets, exerciseClock: before.exerciseClock, currentExercise: change.from });
       setPicked(before.session.pickedExercises);
       setSession(before.session);
       before.putBack();

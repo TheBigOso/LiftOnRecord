@@ -779,3 +779,8 @@ Steve (the project manager) checks every change against this file. Newest entry 
 - After Finish, say the workout is saved on this phone only: yes ("Okay, sounds good."). Ryan asked for it on 2026-12-27: "A message needs to Tell the user after finishing a workout. That the data is saved on the phone and not on the cloud", then "Make it a ticket". Claude's call: the wording, that it stays on the page, that it shows after every workout, and that it steps aside while saving fails. (GYM-397, issue 1132)
 - One-tap sets, plus and minus for weight and reps on every set, and the screen staying on in a workout: yes, the full version ("lets get both add everything"). Claude's call: after one tap the next set opens without the keyboard, and no setting for the screen. (GYM-916, issue 916)
 - Fresh ideas on Home and a Never tried filter on Pick exercises: yes, both ("lets get both add everything"). Claude's call: the card is the last thing on Home, and its Equipment choice is its own. (GYM-908, issue 908)
+
+## 2027-01-01 (voice and chat: three timers, and changing the times)
+- "I would like to know the time between sets", at the right end of each set. A timer on each exercise, from one to the next, "in the upper right" once it is open. Both count up; the rest timer stays out (GYM-85). (GYM-484, GYM-487, issues 1235 and 1238)
+- "Any of the times could be edited. At the finish of the workout or reopening that workout." Not while the workout is going. (GYM-485, issue 1236)
+- "All three times you should see be able to see moving at the same rate." Claude's choices are in `docs/changes/GYM-484.md`.
