@@ -14,7 +14,7 @@ import { Icon } from '@/components/icon';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { usePictureState } from '@/exercises/stills';
 import { setsLine } from '@/home/calendar';
-import { exerciseById, kindLine, type Exercise } from '@/pick/library';
+import { exerciseById, numberedLine, type Exercise } from '@/pick/library';
 import { order } from '@/pick/order';
 import { finder, libraryAll, matcher } from '@/search-all/filter';
 import { OverSheet } from '@/shell/over-sheet';
@@ -135,7 +135,7 @@ export function ExerciseFinder({ intro, from, there, find, onFind, onPick }: { i
             key={exercise.id}
             id={exercise.id}
             name={exercise.name}
-            line={`${kindLine(exercise)}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
+            line={`${numberedLine(exercise)}${there.includes(exercise.id) ? ' · In this workout' : ''}`}
             testID={`change-to-${exercise.id}`}
             onPress={() => onPick(exercise)}
           />

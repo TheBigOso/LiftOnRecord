@@ -14,11 +14,13 @@ type StartAskProps = {
   onAdd: () => void;
   onNew: () => void;
   onCancel: () => void;
+  /** How many exercises would be added, said in the question when there are two or more (GYM-482). */
+  adding?: number;
   /** Off on Pick exercises, where unchecking what was just picked is the cancel (GYM-386). Escape still works. */
   cancelButton?: boolean;
 };
 
-export function StartAsk({ onAdd, onNew, onCancel, cancelButton = true }: StartAskProps) {
+export function StartAsk({ onAdd, onNew, onCancel, adding = 0, cancelButton = true }: StartAskProps) {
   // Escape cancels, the same as the Cancel button (validation, GYM-90).
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
@@ -30,7 +32,7 @@ export function StartAsk({ onAdd, onNew, onCancel, cancelButton = true }: StartA
   }, [onCancel]);
   return (
     <View style={styles.ask} testID="start-ask" role="alertdialog" aria-label="You have a workout going">
-      <Text style={type.bodyBold}>You have a workout going. Add these to it, or start a new one?</Text>
+      <Text style={type.bodyBold}>You have a workout going. Add these{adding > 1 ? ` ${adding}` : ''} to it, or start a new one?</Text>
       <View style={styles.row}>
         <Button label="Add to my workout" variant="primary" testID="start-ask-add" style={styles.button} onPress={onAdd} />
         <Button label="Start new" variant="secondary" testID="start-ask-new" style={styles.button} onPress={onNew} />

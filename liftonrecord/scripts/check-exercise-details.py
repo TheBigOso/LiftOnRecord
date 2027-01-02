@@ -75,7 +75,7 @@ async def one(pg, rep):
     # 2 pick from Details
     await open_details(pg, slug)
     await pg.click(D('details-pick')); await pg.wait_for_timeout(150)
-    ok(await pg.inner_text(D('details-pick')) == 'Remove from today', 'picking did not turn the button')
+    ok(await pg.inner_text(D('details-pick')) == 'Remove', 'picking did not turn the button')
     await pg.click('[data-testid="details-close"]'); await closed(pg)
     ok(await pg.inner_text(L('picked-count')) == '2 exercises picked', f'picked from Details: {await pg.inner_text(L("picked-count"))}')
     await open_details(pg, slug); await pg.click(D('details-pick')); await pg.click('[data-testid="details-close"]'); await closed(pg)

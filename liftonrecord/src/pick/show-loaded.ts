@@ -8,6 +8,7 @@ import { open } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession } from '@/state/session';
 
+import { startListOver } from './list-place';
 import { pickFirstPage } from './first-page-switch';
 import { yourWorkoutPage } from './your-workout/page-switch';
 
@@ -31,5 +32,7 @@ export function showSavedLoaded(selectedGroups: string[], exercises: string[]) {
     return;
   }
   setSession({ selectedGroups, loadedExercises: exercises, groupsFromPicks: [], searchText: '', startWorkoutFlow: false });
+  // Its exercises come first in the list, so an older search must not hide them (GYM-481).
+  startListOver();
   open(screens.muscleGroup.path);
 }

@@ -269,7 +269,8 @@ async def sheet_checks(pg, size):
     ok(await step(pg) == 'pick-exercises-step', f'{size} Done landed on {await step(pg)}')
     ok(await text(pg, S4, 'picked-count') == '2 exercises picked', f'{size} picks after Done {await text(pg, S4, "picked-count")}')
     # 17 Close keeps picks too, and reopening shows them picked
-    await tap(pg, S4, 'filters-toggle'); await tap(pg, S4, 'search-all'); await on(pg, '/search-exercises'); await shown(pg, '', 'screen-4a'); await pg.wait_for_timeout(600)
+    # The filters are still open, as they were left (GYM-481).
+    await tap(pg, S4, 'search-all'); await on(pg, '/search-exercises'); await shown(pg, '', 'screen-4a'); await pg.wait_for_timeout(600)
     ok((await text(pg, SA, 'sa-count') or '').startswith('2 '), f'{size} reopened count {await text(pg, SA, "sa-count")}')
     # the two picks were made with every group checked; check them all again to see the same rows
     await open_groups(pg); await tap(pg, SA, 'sa-group-all'); await tap(pg, SA, 'sa-groups')

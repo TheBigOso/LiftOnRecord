@@ -6572,3 +6572,23 @@ GitHub issue 916 has the full ticket. Built on `claude/gym-916-one-tap-sets`, on
 GitHub issue 908 has the full ticket. Built on `claude/gym-908-fresh-ideas-and-never-tried`, on top of GYM-916. Waits for Ryan's review.
 
 ---
+
+## GYM-480 Select an exercise from its details page
+GitHub issue 1232 has the full ticket. Built on `claude/gym-480-exercise-picking`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
+
+---
+
+## GYM-481 Going back to the exercise list keeps the search, the order and your place
+GitHub issue 1231 has the full ticket. Built on `claude/gym-480-exercise-picking`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
+
+---
+
+## GYM-482 List the exercises you picked and show how many you are adding
+GitHub issue 1233 has the full ticket. Built on `claude/gym-480-exercise-picking`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
+
+---
+
+## GYM-483 Give every exercise its own number
+GitHub issue 1234 has the full ticket. Built on `claude/gym-480-exercise-picking`, on top of `claude/try-build-1.9`. Waits for Ryan's review.
+
+---

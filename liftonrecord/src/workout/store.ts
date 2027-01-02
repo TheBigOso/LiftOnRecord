@@ -9,6 +9,7 @@ import { useSyncExternalStore } from 'react';
 
 import { entryWeight } from '@/home/history';
 import { exerciseById } from '@/pick/library';
+import { startListOver } from '@/pick/list-place';
 import { getTodayWorkout, setsFor, setTodayWorkout, type FinishedWorkout, type LastTime, type PlannedSet } from '@/state/today-workout';
 import { getSession, setSession, type Session } from '@/state/session';
 
@@ -168,6 +169,7 @@ export function finishWorkout(session: Session, options: { undo?: boolean } = {}
   set({ removed: {}, taken: {}, swappedOut: [] });
   // The picks belonged to this workout: the next one starts with nothing selected (Ryan, 2026-12-22, GYM-341).
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {} });
+  startListOver();
   return true;
 }
 
@@ -211,6 +213,7 @@ export function stopWorkout(session: Session, options: { how?: 'stopped' | 'fini
   });
   set({ removed: {}, taken: {}, swappedOut: [] });
   setSession({ workoutInProgress: false, pickedExercises: [], pickedToday: {}, unfinishedEarlier: false, resumeOrStopAsk: false, todayMessage: options.message?.(saved) ?? stopMessage(how, saved) });
+  startListOver();
   return saved;
 }
 

@@ -13,7 +13,7 @@ import { useDownload } from '@/exercises/model-source';
 import { usePictureState } from '@/exercises/stills';
 import { getSession, setSession } from '@/state/session';
 
-import { kindLine, type Exercise } from './library';
+import { numberedLine, numberLabel, spokenLine, type Exercise } from './library';
 import { pictureSide, type ListSize } from './list-size';
 import { togglePick, toggleStarred } from './picks';
 
@@ -28,7 +28,7 @@ function pickProps(exercise: Exercise, picked: boolean) {
   };
   return {
     accessibilityRole: 'checkbox',
-    accessibilityLabel: `${exercise.name}. ${kindLine(exercise, ', ')}`,
+    accessibilityLabel: `${exercise.name}. ${spokenLine(exercise)}`,
     accessibilityState: { checked: picked },
     'aria-checked': picked,
     testID: `ex-pick-${exercise.id}`,
@@ -136,10 +136,11 @@ export function ExerciseRow({ size, exercise, picked, starred, onDetails }: Prop
           </Text>
           {thin ? null : (
             <Text style={type.small}>
-              {kindLine(exercise)}
+              {numberedLine(exercise)}
             </Text>
           )}
         </View>
+        {thin ? <Text style={[type.small, styles.thinStatus]}>{numberLabel(exercise)}</Text> : null}
         {thin ? <ThinStatus id={exercise.id} /> : null}
       </Pressable>
       <View style={[styles.side, thin && styles.sideThin]}>
@@ -160,6 +161,7 @@ export function ExerciseTile({ exercise, picked, starred, onDetails }: Props) {
           <Text style={styles.name}>
             {exercise.name}
           </Text>
+          <Text style={type.small}>{numberLabel(exercise)}</Text>
         </View>
       </Pressable>
       <DetailsButton exercise={exercise} onDetails={onDetails} look="tile" />

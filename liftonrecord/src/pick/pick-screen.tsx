@@ -5,7 +5,7 @@
  */
 
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/constants/theme';
@@ -19,9 +19,11 @@ import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { getSession, setSession, useSession } from '@/state/session';
 
-import { ExerciseBar, ExerciseStep } from './exercise-step';
+import { ExerciseBar } from './exercise-bar';
+import { ExerciseStep } from './exercise-step';
 import { keyboardAway } from './keyboard-away';
 import { GiveMeWorkoutCard } from './give-me-workout-card';
+import { getDown, setDown, useListPlace } from './list-place';
 import { useSaved } from './saved/saved-store';
 import { WorkoutIdeas } from './ideas/workout-ideas-list';
 import { SavedWorkouts } from './saved/saved-workouts';
@@ -39,9 +41,9 @@ export function PickScreen() {
   // Your workout (GYM-327) and the first page (GYM-362) are off: anything still asking for one gets the exercise step.
   const pickStep = stepShown(session.pickStep);
   // What is typed in the exercise step's search box (GYM-329). The bar at the bottom slims down while it has text.
-  const [find, setFind] = useState('');
+  const { find, toTop } = useListPlace();
   const savedAsking = useSaved().asking;
-  // Leaving Pick exercises puts it back on the first step and empties the search box for the next visit. The step it was
+  // Leaving Pick exercises puts it back on the first step. The step it was
   // left on is kept, so Back from the screen it opened (How to do it, Start workout, Search all) returns there (GYM-248).
   useFocusEffect(
     useCallback(() => () => setSession({ pickStepLeft: stepShown(getSession().pickStep), pickStep: 'groups', searchText: '' }), [])
@@ -55,8 +57,43 @@ export function PickScreen() {
   };
 
   // Each step starts at its top, so the starred exercises are in sight however far down Muscle groups was (GYM-341).
+  // The exercise list opens where it was left instead (GYM-481), as soon as enough of it is drawn to reach that far.
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  useEffect(() => scroller.current?.scrollTo({ y: 0, animated: false }), [pickStep]);
+  const waiting = useRef<number | null>(null);
+  const heights = useRef({ page: 0, view: 0 });
+  const onList = pickStep === 'exercises';
+  const restore = useCallback(() => {
+    const y = waiting.current;
+    if (y === null || (y > 0 && heights.current.page - heights.current.view < y - 1)) return;
+    waiting.current = null;
+    scroller.current?.scrollTo({ y, animated: false });
+  }, []);
+  useEffect(() => {
+    if (!onList) scroller.current?.scrollTo({ y: 0, animated: false });
+  }, [onList]);
+  // Only the page in sight says where the list is: one that stays loaded under another page keeps quiet.
+  const inSight = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      inSight.current = true;
+      waiting.current = onList ? getDown() : null;
+      restore();
+      // A list that got shorter meanwhile never reaches that far: then its end is as close as it gets.
+      const giveUp = setTimeout(() => {
+        if (waiting.current !== null) scroller.current?.scrollToEnd({ animated: false });
+        waiting.current = null;
+      }, 1500);
+      return () => {
+        clearTimeout(giveUp);
+        inSight.current = false;
+      };
+    }, [onList, restore])
+  );
+  useEffect(() => {
+    if (toTop === 0 || !onList) return;
+    waiting.current = getDown();
+    restore();
+  }, [toTop, onList, restore]);
 
   // With no muscle group picked the exercise step lists every exercise (Ryan, 2026-12-26, GYM-372).
   const next = () => setSession({ pickStep: 'exercises', exercisesFrom: 'groups' });
@@ -66,6 +103,22 @@ export function PickScreen() {
       <ScrollView
         ref={scroller}
         contentContainerStyle={[styles.body, wide && styles.bodyWide]}
+        scrollEventThrottle={64}
+        onScroll={({ nativeEvent }) => {
+          if (inSight.current && onList && waiting.current === null) setDown(nativeEvent.contentOffset.y);
+        }}
+        onScrollBeginDrag={() => {
+          // The person's own scrolling wins over a place still waiting for the list to be drawn.
+          waiting.current = null;
+        }}
+        onLayout={({ nativeEvent }) => {
+          heights.current.view = nativeEvent.layout.height;
+          restore();
+        }}
+        onContentSizeChange={(_width, height) => {
+          heights.current.page = height;
+          restore();
+        }}
         // With the keyboard up, the first tap on a filter or a result counts (GYM-371).
         keyboardShouldPersistTaps="handled">
         <View style={styles.stack}>
@@ -81,7 +134,7 @@ export function PickScreen() {
               <MuscleGroups maxColumns={wide ? 3 : 2} />
             </>
           ) : pickStep === 'exercises' ? (
-            <ExerciseStep find={find} onFind={setFind} />
+            <ExerciseStep />
           ) : (
             <YourWorkoutStep />
           )}

@@ -1,14 +1,15 @@
 /**
  * One exercise in more detail, over the exercise list (Ryan, 2026-12-26, GYM-389): the 3D model, how to do it, the
  * articles, the videos and the person's own stats. The list stays mounted underneath, so closing it returns to the same
- * search, filters, picks and place in the list. It is the Workout page's own parts, so both always say the same.
+ * search, filters, picks and place in the list. The bar at the bottom selects it, says that it is selected, and adds it to
+ * the workout from here (GYM-480). It is the Workout page's own parts, so both always say the same.
  */
 
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { spacing, type } from '@/constants/theme';
+import { colors, fonts, spacing, type } from '@/constants/theme';
 import { isRecovery } from '@/exercises/recovery';
 import { useOpenGoPro } from '@/shell/navigate';
 import { OverSheet } from '@/shell/over-sheet';
@@ -20,8 +21,9 @@ import { HowTo } from '@/workout/today-tiles';
 import { Section } from '@/workout/ui';
 import { WatchItDone } from '@/workout/watch-it-done';
 
-import { kindLine, type Exercise } from './library';
-import { togglePick } from './picks';
+import { ExerciseBar } from './exercise-bar';
+import { numberedLine, type Exercise } from './library';
+import { picksToAdd, togglePick } from './picks';
 
 export function ExerciseDetails({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
   return (
@@ -31,8 +33,34 @@ export function ExerciseDetails({ exercise, onClose }: { exercise: Exercise; onC
       testID="exercise-details"
       testPrefix="details"
       onClose={onClose}>
-      <Details exercise={exercise} />
+      <View style={styles.sheet}>
+        <Details exercise={exercise} />
+        <SelectBar exercise={exercise} />
+      </View>
     </OverSheet>
+  );
+}
+
+/** Always in sight: pick the exercise, then see that it is picked, with Add exercise right under it (GYM-480). */
+function SelectBar({ exercise: { id } }: { exercise: Exercise }) {
+  const session = useSession();
+  const picked = session.pickedExercises.includes(id);
+  const inWorkout = picked && session.workoutInProgress && !picksToAdd(session).includes(id);
+  const toggle = () => togglePick(session.pickedExercises, id);
+  return (
+    <View style={styles.select} testID="details-select">
+      {picked ? (
+        <View style={styles.picked}>
+          <Text accessibilityLiveRegion="polite" style={styles.pickedText} testID="details-picked">
+            ✓ {inWorkout ? 'In your workout' : 'Picked for today'}
+          </Text>
+          <Button label="Remove" variant="quiet" testID="details-pick" style={styles.remove} onPress={toggle} />
+        </View>
+      ) : (
+        <Button label="Pick this exercise" variant="primary" testID="details-pick" onPress={toggle} />
+      )}
+      {picked ? <ExerciseBar slim inDetails /> : null}
+    </View>
   );
 }
 
@@ -43,7 +71,6 @@ function Details({ exercise }: { exercise: Exercise }) {
   const openGoPro = useOpenGoPro();
   const [model, setModel] = useState<ModelState>(startingModel);
   const [howOpen, setHowOpen] = useState(true);
-  const picked = session.pickedExercises.includes(id);
 
   // An exercise with no model yet shows a stand-in clip that moves while Play is on, as on the Workout page.
   const standIn = !hasModel(id);
@@ -54,18 +81,10 @@ function Details({ exercise }: { exercise: Exercise }) {
   }, [model.playing, standIn]);
 
   return (
-    <ScrollView contentContainerStyle={styles.body} testID="details-scroll">
-      <View style={styles.top}>
-        <Text style={type.small}>
-          {kindLine(exercise)}
-        </Text>
-        <Button
-          label={picked ? 'Remove from today' : 'Pick this exercise'}
-          variant={picked ? 'secondary' : 'primary'}
-          testID="details-pick"
-          onPress={() => togglePick(session.pickedExercises, id)}
-        />
-      </View>
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.body} testID="details-scroll">
+      <Text style={type.small} testID="details-line">
+        {numberedLine(exercise)}
+      </Text>
       <ModelBox slug={id} name={name} group={group} model={model} onModel={(change) => setModel((m) => ({ ...m, ...change }))} />
       {/* A sauna has no steps, muscles or videos (GYM-472). */}
       {isRecovery(id) ? null : (
@@ -85,5 +104,10 @@ function Details({ exercise }: { exercise: Exercise }) {
 
 const styles = StyleSheet.create({
   body: { gap: spacing.lg, padding: spacing.lg, paddingBottom: spacing.xxl },
-  top: { gap: spacing.sm },
+  sheet: { flex: 1, minHeight: 0 },
+  scroll: { flex: 1 },
+  select: { gap: spacing.sm, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: '#141414' },
+  picked: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  pickedText: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 16, color: colors.accentText },
+  remove: { minWidth: 96, paddingHorizontal: spacing.md },
 });

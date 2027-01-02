@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
+import { startListOver } from '@/pick/list-place';
 import { useGoTo } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
 import { setSession, useSession } from '@/state/session';
@@ -30,6 +31,8 @@ export function NotTrainedCard() {
   const open = (group: string) => {
     const selectedGroups = session.selectedGroups.includes(group) ? session.selectedGroups : [...session.selectedGroups, group];
     setSession({ selectedGroups, pickStep: 'exercises' });
+    // It asks for this muscle group's exercises, so an older search must not hide them (GYM-481).
+    startListOver();
     goTo(screens.pickExercises.path);
   };
   return (

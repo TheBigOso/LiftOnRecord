@@ -5,6 +5,7 @@
  * The server catalog (GYM-18, GYM-54) replaces both.
  */
 
+import { numberOf } from '@/exercises/numbers';
 import { recoveryExercises, recoveryGroup } from '@/exercises/recovery';
 import { hiddenCopies, oldSpellings } from '@/exercises/spelling';
 import { nextDisplayName } from '@/exercises/top250';
@@ -66,6 +67,21 @@ export function extrasOf(id: string): string[] {
 /** The line under a name in the lists: "Chest · Barbell", or only "Recovery" (GYM-472). */
 export function kindLine({ group, equipment }: Exercise, between = ' · '): string {
   return group === recoveryGroup ? group : `${group}${between}${equipmentNames[equipment]}`;
+}
+
+/** An exercise's number as it is shown, "#2" (GYM-483). */
+export function numberLabel({ id }: Exercise): string {
+  return `#${numberOf(id)}`;
+}
+
+/** The same line with the exercise's number first: "#1 · Chest · Barbell". */
+export function numberedLine(exercise: Exercise): string {
+  return `${numberLabel(exercise)} · ${kindLine(exercise)}`;
+}
+
+/** What a screen reader says after the name: "Chest, Barbell, number 1". */
+export function spokenLine(exercise: Exercise): string {
+  return `${kindLine(exercise, ', ')}, number ${numberOf(exercise.id)}`;
 }
 
 /** Whether the exercise belongs to one of these muscle groups or extra categories. */

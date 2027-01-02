@@ -15,7 +15,7 @@ import type { TextFieldHandle } from '@/components/text-field';
 import { colors, fonts, radius, spacing, touchTarget, type } from '@/constants/theme';
 import { useScreenSize } from '@/hooks/use-screen-size';
 import { allCategories } from '@/home/groups';
-import { kindLine, type Exercise } from '@/pick/library';
+import { numberedLine, spokenLine, type Exercise } from '@/pick/library';
 import { togglePick, toggleStarred } from '@/pick/picks';
 import { useGoBack } from '@/shell/navigate';
 import { screens } from '@/shell/routes';
@@ -34,7 +34,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
     <View style={[styles.row, picked && styles.rowPicked]} testID={`sa-row-${exercise.id}`}>
       <Pressable
         accessibilityRole="checkbox"
-        accessibilityLabel={`Pick ${exercise.name}. ${kindLine(exercise, ', ')}`}
+        accessibilityLabel={`Pick ${exercise.name}. ${spokenLine(exercise)}`}
         accessibilityState={{ checked: picked }}
         aria-checked={picked}
         testID={`sa-pick-${exercise.id}`}
@@ -54,7 +54,7 @@ function Row({ exercise, picked, starred }: { exercise: Exercise; picked: boolea
             {exercise.name}
           </Text>
           <Text numberOfLines={1} style={type.small}>
-            {kindLine(exercise)}
+            {numberedLine(exercise)}
           </Text>
         </View>
         {picked ? (

@@ -43,7 +43,7 @@ async def one(pg, size):
     for kind in KINDS:
         await choose(pg, kind)
         ok(kind in await pg.inner_text(T('filter-equipment')) and not await pg.locator(T('filter-equipment-options')).count(), f'{size} {kind} is not shown as chosen')
-        labels = [await row.get_attribute('aria-label') for row in await pg.locator(ROWS).all()]
+        labels = [(await row.get_attribute('aria-label') or '').rsplit(', number ', 1)[0] for row in await pg.locator(ROWS).all()]
         ok(labels and not any((label or '').endswith(', Other') for label in labels), f'{size} {kind} lists {len(labels)}: {labels[:3]}')
         if kind == 'Kettlebell':  # A few lifts with another main kind also use one, such as hanging kettlebells on a barbell.
             ok(sum(label.endswith(', Kettlebell') for label in labels) >= len(labels) * 0.8, f'{size} Kettlebell lists {labels[:5]}'); await shot(pg, 'kettlebell', size)

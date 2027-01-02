@@ -5,6 +5,8 @@
  * library search (GYM-70.1) replaces this.
  */
 
+import { numberMatch, numberTyped } from '@/exercises/number-search';
+import { numberOf } from '@/exercises/numbers';
 import { otherNames } from '@/exercises/other-names';
 import { oldSpellings } from '@/exercises/spelling';
 import { allCategories, extraCategoryWords } from '@/home/groups';
@@ -54,6 +56,9 @@ let last: { text: string; found: (exercise: Exercise) => Found } | null = null;
 /** How well an exercise matches typed words: in its name, in another name or muscle word, or only with a typo (GYM-911). */
 export function finder(text: string): (exercise: Exercise) => Found {
   if (last?.text === text) return last.found;
+  // "#12001" looks for the exercise with that number, and nothing else (GYM-483).
+  const number = numberTyped(text);
+  if (number !== null) return (exercise) => numberMatch(numberOf(exercise.id), number);
   const all = texts();
   search ??= makeSearch([...all.values()].map((each) => each.all));
   const find = search(text);
@@ -95,6 +100,7 @@ export function matcher(text: string): (exercise: Exercise) => boolean {
 
 export function sheetList(text: string, groups: readonly string[], starredIds: readonly string[], history: readonly HistoryEntry[]): SheetList {
   const matching = exercisesIn(groups).filter(matcher(text));
+  if (numberTyped(text) !== null) matching.sort((a, b) => numberOf(a.id)! - numberOf(b.id)!);
   const byId = new Map(matching.map((exercise) => [exercise.id, exercise]));
   const starred = matching.filter((exercise) => starredIds.includes(exercise.id));
   // Recent: each exercise done in the last 30 days once, newest first. A starred one shows under Starred only.
